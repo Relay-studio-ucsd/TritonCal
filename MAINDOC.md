@@ -4,7 +4,7 @@ All technical documentation for TritonCal lives in this file (rule: [AGENTS.md](
 
 **Authorship.** Work is credited to the git name that committed or submitted it; see §11 for how the history was attributed. This file was consolidated on 2026-11-21, at Nya~'s request, from the former `docs/01`–`docs/07`, `CLAUDE.md` and `fixtures/README.md` (last versions at commit `65ce62a`). The text was written by Claude Opus 5.5 and checked against the code and `git log`.
 
-The 0.8.0 documentation updates were written by GPT-6 (Codex), credited in the commit's `Co-Authored-By` trailer.
+The 0.8.0 and 0.9.0 documentation updates were written by GPT-6 (Codex), credited in the commits' `Co-Authored-By` trailers.
 
 ## Contents
 
@@ -28,7 +28,7 @@ The 0.8.0 documentation updates were written by GPT-6 (Codex), credited in the c
 
 TritonCal is a Chrome Manifest V3 browser extension (used in Chrome and Arc on desktop). It passively reads the courses a UCSD student has booked in **TSS** (Triton Student System, `tss.ucsd.edu`), shows them as a weekly timetable inside the TSS page, and exports an ICS calendar file or a standalone offline HTML timetable. It is an independent student project, not affiliated with or endorsed by UC San Diego.
 
-Current source version: **0.8.0**, not yet released. The latest release recorded in this document is **v0.6.0** (§10).
+Current source version: **0.9.0**, not yet released. The latest release recorded in this document is **v0.6.0** (§10).
 
 ### 1.2 Planned scope
 
@@ -261,6 +261,7 @@ extension/
 ├── shared/                  Site-independent; works on the event model (§4.1)
 │   ├── locales.js           Generated from _locales by scripts/build-locales.cjs; do not edit
 │   ├── i18n.js              Language state, translation and date formatting
+│   ├── theme.js             System/manual theme state and shared CSS colour tokens
 │   ├── ics.js               ICS generator
 │   └── offline.js           Standalone offline HTML generator
 ├── sites/
@@ -283,27 +284,29 @@ Outside `extension/`: `scripts/` (locale build, packaging, optional UI check), `
 | `sites/tss/capture.js` | TSS page, MAIN world | none (sets `window.__tritonCalCaptureInstalled`) | none | none |
 | `shared/locales.js` | isolated world, popup | `TritonCalMessages` | none | none |
 | `shared/i18n.js` | isolated world, popup | `TritonCalI18n` | `TritonCalMessages`, `chrome.storage` | none |
+| `shared/theme.js` | isolated world, popup | `TritonCalTheme` | `chrome.storage`; optional `matchMedia` | none |
 | `sites/tss/parser.js` | isolated world | `TritonCalParser` | none | none |
 | `sites/tss/plan.js` | isolated world | `TritonCalPlan` (`planWeek`, `planTypicalWeek`, `planFinal`) | `TritonCalParser` | none |
 | `shared/ics.js` | isolated world | `TritonCalIcs` | none | none |
-| `shared/offline.js` | isolated world | `TritonCalOffline` | none | `TritonCalI18n` |
-| `sites/tss/week-view.js` | isolated world | `TritonCalWeekView` (`create`) | `TritonCalI18n`, `TritonCalPlan`, `TritonCalIcs`, `TritonCalOffline` | none |
-| `sites/tss/content.js` | isolated world | none | `TritonCalI18n` | `TritonCalParser`, `TritonCalWeekView` |
-| `popup/popup.js` | popup page | none | `TritonCalI18n` | `chrome.tabs` |
+| `shared/offline.js` | isolated world | `TritonCalOffline` | none | `TritonCalI18n`, `TritonCalTheme` |
+| `sites/tss/week-view.js` | isolated world | `TritonCalWeekView` (`create`) | `TritonCalI18n`, `TritonCalTheme`, `TritonCalPlan`, `TritonCalIcs`, `TritonCalOffline` | none |
+| `sites/tss/content.js` | isolated world | none | `TritonCalI18n`, `TritonCalTheme` | `TritonCalParser`, `TritonCalWeekView` |
+| `popup/popup.js` | popup page | none | `TritonCalI18n`, `TritonCalTheme` | `chrome.tabs` |
 
 ### 5.3 Runtime flow
 
 1. **Capture → content script.** `capture.js` posts `{ channel: "tritoncal:timetable:v1", url, kind: "direct" | "batch", body }` to `location.origin`. `content.js` accepts the message only if `event.source === window`, the origin matches, the channel matches, and the URL path is again an `EventListSet` or a `$batch`. It then calls `parseTimetable` and keeps `{ totalRows, events, capturedAt }` in memory.
-2. **Initialization.** Once translations and `document.body` are ready, `content.js` creates the hidden week-view host. There is no floating launcher or small panel on the TSS page; the browser toolbar is the entry point.
+2. **Initialization.** Once language and theme preferences and `document.body` are ready, `content.js` creates the hidden week-view host. There is no floating launcher or small panel on the TSS page; the browser toolbar is the entry point.
 3. **Week view.** `week-view.js` renders a full-screen dialog (closed shadow DOM, host `#tritoncal-week-root`) with Typical week / Finals, grouped colour and export controls, and a labelled language selector. It re-renders when new data arrives while open. Escape closes it, Tab stays within the dialog, and closing restores the previous focus. Language changes and resizing preserve the scroll position and current control.
 4. **Popup.** `popup.js` checks that the active tab's origin is `https://tss.ucsd.edu`, then sends `{ type: "tritoncal:open-week-view" }` with `chrome.tabs.sendMessage`. The content script replies `{ opened: true }` or `{ waiting: true }`. The shortcut is `Ctrl+Shift+K` (`Cmd+Shift+K` on Mac). `content.js` also answers `{ type: "tritoncal:get-timetable" }`, but no current code sends that message; it is left over from the popup before `c5dbb59`.
 5. **Language.** `i18n.js` separates the preference (`auto`, `en`, `zh_CN`) from the resolved language. It defaults to the browser UI language, preserves existing manual choices, and listens to `storage.onChanged` so the popup and week view stay synchronized, including when automatic and manual preferences resolve to the same language.
+6. **Theme.** `theme.js` defaults to `matchMedia("(prefers-color-scheme: dark)")`, listens to live system changes, and synchronizes explicit preferences through `storage.onChanged`. The popup applies the resolved theme only to its own document; the timetable applies it only to its shadow host. Theme changes update CSS variables without rebuilding the grid or changing its scroll/focus state.
 
 ### 5.4 Why globals, and why load order matters
 
 All scripts listed in one `content_scripts` entry run as classic scripts in the same isolated world, and content scripts cannot `import`. Each file therefore publishes one global, and several files read other globals **when they load** (`plan.js` reads `TritonCalParser`, and `week-view.js` destructures `TritonCalPlan`). The order in `manifest.json` is part of the contract:
 
-`shared/locales.js` → `shared/i18n.js` → `sites/tss/parser.js` → `sites/tss/plan.js` → `shared/ics.js` → `shared/offline.js` → `sites/tss/week-view.js` → `sites/tss/content.js`
+`shared/locales.js` → `shared/i18n.js` → `shared/theme.js` → `sites/tss/parser.js` → `sites/tss/plan.js` → `shared/ics.js` → `shared/offline.js` → `sites/tss/week-view.js` → `sites/tss/content.js`
 
 `tests/modules.test.cjs` loads the isolated-world scripts in manifest order and fails if any `globalThis.TritonCal*.member` referenced in any extension file does not exist.
 
@@ -338,7 +341,7 @@ There is no `background/` folder or service worker yet; an empty placeholder wou
 
 - `manifest.test.cjs`: permissions are exactly `["activeTab", "storage"]`; there are no `host_permissions`, no `background` and no `externally_connectable`; every content script matches only `https://tss.ucsd.edu/*`.
 - `capture.test.cjs`: only `EventListSet` rows are forwarded, other rows in a `$batch` are dropped, failed responses and other origins are ignored, and the page's request passes through unchanged.
-- `package.test.cjs`: the ZIPs contain exactly the 20 allowlisted files (including `PRIVACY.md`) and nothing private (`input/`, `.DS_Store`, stray files).
+- `package.test.cjs`: the ZIPs contain exactly the 21 allowlisted files (including `PRIVACY.md` and `shared/theme.js`) and nothing private (`input/`, `.DS_Store`, stray files).
 - `offline.test.cjs`: offline HTML holds no TSS ids and cannot be broken out of with `</script>`.
 - `modules.test.cjs`: cross-module references resolve (§5.4).
 - `agent-entry.test.cjs`: AI tool entry files (`CLAUDE.md` and similar) exist only at the allowed paths and contain only a one-line pointer to `AGENTS.md`.
@@ -362,10 +365,14 @@ Who decided what and when is recorded in §11. Entries here state the current ru
 - Every card shows the course code and type, title, time and room in full. The time axis stretches (up to 8 px per minute) until no card's text is clipped.
 - The time grid has a 12 px inset at top and bottom so the first and last hour labels are visible (`53f195a`).
 - Timetable scrolling stays inside the rounded container; the time labels remain visible when scrolling horizontally.
-- The toolbar popup shows a status, a primary "Open schedule" button and a labelled Language menu. There is no in-page floating entry or small panel.
+- The toolbar popup shows a status, a primary "Open schedule" button and labelled Language and Theme menus. There is no in-page floating entry or small panel.
 - Desktop comes first. Phone layout exists (narrow screens get a full-screen dialog) but has not been checked on a real device.
 
 Upgrading from 0.7.0: reload TritonCal on the browser's extensions page, then fully reload the TSS home page yourself. Open the browser's Extensions menu, select TritonCal and click **Open schedule**; pin the icon for quicker access. The old bottom-right button and small panel have been removed. The toolbar shortcut opens the popup, rather than bypassing it. The popup explains waiting/connection errors when no timetable has been received; it never requests data on the page's behalf.
+
+**Theme preferences (0.9.0).** The popup and timetable offer **Follow system / Light / Dark**. With no saved choice, the resolved theme follows the browser's `prefers-color-scheme` media query, including changes while the interface is open. An explicit Light or Dark choice stays in effect across system changes and browser reloads until the user restores Follow system. Only the preference (`auto`, `light`, `dark`) is saved under `tritoncal:theme` in `chrome.storage.local`; automatic mode does not persist an inferred colour scheme. Invalid or removed values restore automatic mode. A failed storage read/write leaves the interface usable for the current session, and unavailable media-query APIs fall back to light. As with language preferences, revision checks prevent stale initial reads from overwriting a newer local choice or storage notification.
+
+`TritonCalTheme.styles(shadow)` generates shared light/dark CSS variables for the popup, timetable shadow root and offline HTML. Native controls use `color-scheme`; course backgrounds blend their existing course colours with the theme surface, while their border colours and the saved single-colour choice remain intact. These styles are scoped to TritonCal: they do not recolour the TSS document or change browser/system settings. The theme selector is in the toolbar popup and the timetable's Appearance group.
 
 ### 6.3 Typical week and Final
 
@@ -403,6 +410,7 @@ The original plan (one VEVENT per weekly meeting with `RRULE` and holiday `EXDAT
 
 - Embeds only `date`, `start`, `end`, `code`, `type`, `name`, `title`, `room` and `isExam`: no `EventId`, no `ModuleId`, no raw response.
 - Embeds the translations and language active at download, so the file runs without the extension or a network connection.
+- Embeds the theme preference and shared CSS. Automatic mode follows the device opening the file via a CSS media query, rather than freezing the desktop's resolved scheme. Explicit Light/Dark choices are retained. The offline Theme selector changes the current document only; it uses no extension API, persistent storage or network connection.
 - Data and translations are serialized with `<`, `>` and `&` escaped, so course text cannot end the script block.
 - It navigates real calendar weeks. The file is a snapshot, does not update, and contains the user's personal schedule.
 
@@ -414,7 +422,7 @@ If the extension is listed later, prepare:
 
 - A public privacy URL (`extension/PRIVACY.md` on GitHub) and GitHub Issues as the support contact.
 - At least one 1280×800 screenshot of the real UI using fixture data, never a personal schedule. The 440×280 promo tile does not replace it.
-- The single-purpose statement: "Shows the user's already-loaded TSS schedule and offers local export." Permission justifications: `activeTab` (find the current tab when the toolbar icon is clicked), the `tss.ucsd.edu` match (passively read the loaded schedule) and `storage` (the language choice only). Tick "no remote code".
+- The single-purpose statement: "Shows the user's already-loaded TSS schedule and offers local export." Permission justifications: `activeTab` (find the current tab when the toolbar icon is clicked), the `tss.ucsd.edu` match (passively read the loaded schedule) and `storage` (language and theme preferences only). Tick "no remote code".
 - Expect review to take days, sometimes weeks; contact support after three weeks. New publishers can initially publish two extensions.
 
 ### 6.7 Permissions
@@ -423,7 +431,7 @@ If the extension is listed later, prepare:
 |---|---|
 | Content scripts on `https://tss.ucsd.edu/*` | Observe the schedule TSS has loaded and show the timetable |
 | `activeTab` | When the toolbar icon is clicked, check that the tab is TSS and message it |
-| `storage` | Store only the language choice (`tritoncal:language`) so all views share it |
+| `storage` | Store only language (`tritoncal:language`) and theme (`tritoncal:theme`) preferences so all views share them |
 
 There are no host permissions, no background worker and no external messaging (§5.8).
 
@@ -432,7 +440,7 @@ There are no host permissions, no background worker and no external messaging (�
 ## 7. Internationalization
 
 - Two languages, English (`en`) and Simplified Chinese (`zh_CN`). The labelled **Language** menu in the timetable and toolbar popup offers **Follow browser / English / Simplified Chinese**. With no saved preference, the interface follows `chrome.i18n.getUILanguage()`: Chinese variants (`zh`, `zh-*`, `zh_*`) map to Simplified Chinese, and other languages fall back to English. If the API is unavailable, it uses `navigator.language`, then English. The TSS page's own language is not used.
-- `chrome.storage.local` holds only the explicit preference (`auto`, `en`, `zh_CN`) under `tritoncal:language`; the resolved language is not saved. Existing `en` and `zh_CN` choices remain manual overrides. Invalid or removed preferences restore automatic mode. Language changes are synchronized across views, and late initial storage reads cannot overwrite a newer selection or storage notification. In automatic mode a browser `languagechange` event re-resolves the language; new pages also resolve it on startup. Dates and weekdays use the resolved language through `Intl.DateTimeFormat`.
+- The language entry in `chrome.storage.local` holds the explicit preference (`auto`, `en`, `zh_CN`) under `tritoncal:language`; the resolved language is not saved. Existing `en` and `zh_CN` choices remain manual overrides. Invalid or removed preferences restore automatic mode. Language changes are synchronized across views, and late initial storage reads cannot overwrite a newer selection or storage notification. In automatic mode a browser `languagechange` event re-resolves the language; new pages also resolve it on startup. Dates and weekdays use the resolved language through `Intl.DateTimeFormat`.
 - **Translation source**: `extension/_locales/en/messages.json` and `extension/_locales/zh_CN/messages.json`. Each key's `description` names the files that use it. Run `npm run build:locales` after editing them to regenerate `extension/shared/locales.js`, which is bundled so no translation is fetched online. Chrome itself still uses `_locales` for the manifest name and description on the extensions page.
 - Language choices are labelled in the current interface language, and the selector always shows the saved preference. The English UI contains no Chinese characters (tested).
 - Course titles and rooms are never translated. ICS labels are always English. Offline HTML embeds the language active at download.
@@ -466,13 +474,14 @@ Anonymize any real response before it becomes a fixture: replace GUIDs, student 
 | `ics.test.cjs` | DST, holidays, UID stability, escaping, folding |
 | `offline.test.cjs` | Field minimization, injection safety |
 | `i18n.test.cjs` | Catalogs, persistence, sync, race conditions, generated file |
+| `theme.test.cjs` | System defaults, live changes, manual overrides, persistence, sync, failure/race handling, shared CSS scoping |
 | `integration.test.cjs` | Anonymized response → parse → plan → ICS |
 | `manifest.test.cjs` | Permission and scope guards |
 | `package.test.cjs` | ZIP allowlist and contents |
 | `modules.test.cjs` | Load order and cross-module references |
 | `agent-entry.test.cjs` | AI tool entry files are one-line pointers to `AGENTS.md` |
 
-At 0.8.0: **48 tests, all passing.** The 0.7.0 baseline had 42 passing tests.
+At 0.9.0: **60 tests, all passing.** The 0.8.0 baseline had 48 passing tests; 0.7.0 had 42.
 
 `scripts/check-ui.cjs` is an optional browser regression run. It uses a separately installed Playwright and local Chrome (path override: `TRITONCAL_CHROME`) with an isolated headless browser and fixture data. It checks both languages, automatic defaults, manual selection and return to automatic mode, synchronization, absence of the floating entry, keyboard focus, labels, full card text, both views, colours, persistence, popup states, narrow layouts and offline HTML. Screenshots go to `out/i18n/`. It never opens TSS or the user's browser profile. It is not part of `npm test`; fixture checks do not count as real-TSS or physical-device acceptance. An externally installed Playwright can be located through `NODE_PATH`; no dependency is added to this project.
 
@@ -483,6 +492,8 @@ NODE_PATH=/path/to/external/node_modules TRITONCAL_CHROME=/path/to/chrome node s
 ```
 
 The 0.8.0 fixture run passed in English and Chinese at desktop, 600 px and 390 px widths. It clicked the real export buttons, checked that the ICS contained all 128 fixture occurrences rather than just the 13 typical-week slots, and opened the downloaded HTML in a separate context with network requests blocked. `popup-ready.png`, `typical-default.png`, `final.png` and `mobile.png` under each locale's output directory are useful visual checkpoints. Generated screenshots and exported fixture files stay under ignored `out/` and are not release inputs.
+
+The 0.9.0 run also checks live light/dark changes, synchronized manual overrides, reload persistence, and at least 4.5:1 text contrast for the dark dialog surface, course cards and primary export button. It verifies that the host page is unchanged and opens the actual downloaded offline HTML with a dark preference despite downloading under light, then exercises manual and automatic offline choices. Dark previews are `popup-dark.png`, `typical-dark.png` and `offline-dark.png` in each locale's output directory.
 
 ---
 
@@ -526,6 +537,7 @@ Tag releases as `vX.Y.Z`.
 | 0.6.0 | 2026-10-25 | yes: `01ae4a5`, PR #6 → `65ce62a` | The 0.5.2–0.5.5 work rebuilt as six Issue #3 commits; released as v0.6.0 on 2026-11-21 | 40 |
 | 0.7.0 | 2026-11-21 | yes: `f7445c9` | Multi-site layout (§5); no behaviour change; not yet released | 42 |
 | 0.8.0 | 2026-12-09 | yes: `56f5deb` | Browser-language defaults with manual/automatic selection; redesigned toolbar popup and timetable; floating entry removed; not yet released | 48 |
+| 0.9.0 | 2026-12-09 | yes | Follow system / Light / Dark themes across the popup, timetable and offline HTML; 21-file ZIP; not yet released | 60 |
 
 Versions marked "no" were local iterations recorded in the project log. Their work reached git through the 0.5.1 upload or the six 0.6.0 commits. The log mentions a local backup branch `codex/backup-local-0.5.5-2026-10-25` (`6886304`); it is not on `origin`.
 
@@ -539,11 +551,11 @@ Release record as of 2026-11-21; unreleased source updated on 2026-12-09:
   - Tag `v0.6.0` points to `65ce62a`, the PR #6 merge and the last commit before the 0.7.0 restructure; the code is exactly as IpoKlay wrote it.
   - It was built from that commit (40/40 tests pass). The only asset is `tritoncal-extension-preview-0.6.0.zip` (21 files, SHA-256 `d443ff652ca020798d11b5d83ad932d75bfb262e44e2d03ebb6f727dd292a039`), and its privacy link points to the `v0.6.0` copy of `PRIVACY.md`.
   - PR #6 had no formal approving review (GitHub status `REVIEW_REQUIRED`). Daniel Chen commented "good" and merged it with admin rights.
-- The current source version is **0.8.0**, not yet released or tagged. It includes the 0.7.0 file layout and the language/UI changes in §6.2 and §7. The ZIP still contains 20 allowlisted files. The next release candidate is v0.8.0; publishing remains a separate maintainer action.
+- The current source version is **0.9.0**, not yet released or tagged. It includes the 0.7.0 file layout, the 0.8.0 language/UI changes and the system-following themes in §6.2. The ZIP contains 21 allowlisted files, adding `shared/theme.js`. The next release candidate is v0.9.0; publishing remains a separate maintainer action.
 
 Release procedure:
 
-1. On the commit being released, run `npm test` (all pass), then `npm run package`. This writes `out/tritoncal-extension-preview-<version>.zip` (files under an `extension/` folder) and `out/tritoncal-store-candidate-<version>.zip` (manifest at the root), each with 20 allowlisted files.
+1. On the commit being released, run `npm test` (all pass), then `npm run package`. This writes `out/tritoncal-extension-preview-<version>.zip` (files under an `extension/` folder) and `out/tritoncal-store-candidate-<version>.zip` (manifest at the root), each with 21 allowlisted files.
 2. Create tag `v<version>` and release title `TritonCal <version>`. Attach **only** the preview ZIP. The release notes contain the changes, the four-step install and the privacy link.
 3. Check the tag, the attachment, and the links in both READMEs. Update this section.
 
@@ -551,6 +563,7 @@ Manual acceptance still open (TSS was unreachable as of 2026-10-25; TritonCal do
 
 - Install from the release ZIP in a fresh browser profile and reload TSS.
 - Check the browser-language default, a manual language choice and return to automatic mode with the installed extension.
+- Check Follow system, live OS colour changes, manual Light/Dark overrides and offline themes with the installed extension.
 - Check the native scrollbars on Windows.
 - Check on a real phone (not a desktop release requirement).
 

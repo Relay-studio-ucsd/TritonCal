@@ -8,6 +8,7 @@ const { chromeFor } = require("./helpers/i18n.cjs");
 const context = vm.createContext({ JSON, chrome: chromeFor() });
 vm.runInContext(fs.readFileSync(path.join(__dirname, "../extension/shared/locales.js"), "utf8"), context);
 vm.runInContext(fs.readFileSync(path.join(__dirname, "../extension/shared/i18n.js"), "utf8"), context);
+vm.runInContext(fs.readFileSync(path.join(__dirname, "../extension/shared/theme.js"), "utf8"), context);
 vm.runInContext(fs.readFileSync(path.join(__dirname, "../extension/shared/offline.js"), "utf8"), context);
 const { generateOfflineHtml } = context.TritonCalOffline;
 
@@ -40,4 +41,17 @@ test("课程文本不能提前结束数据脚本或注入页面", () => {
   assert.doesNotMatch(html, /<script>globalThis\.injected=true<\/script>/);
   const payload = html.match(/<script type="application\/json" id="schedule-data">([^<]*)<\/script>/);
   assert.equal(JSON.parse(payload[1])[0].title, attack);
+});
+
+test("offline HTML retains automatic or manual theme preferences without browser APIs", async () => {
+  const theme = context.TritonCalTheme;
+  await theme.ready;
+  const automatic = generateOfflineHtml([]);
+  assert.match(automatic, /data-theme="auto"/);
+  assert.match(automatic, /@media\(prefers-color-scheme:dark\)/);
+  assert.match(automatic, /id="theme-select"/);
+  await theme.setPreference("dark");
+  const manual = generateOfflineHtml([]);
+  assert.match(manual, /<html[^>]*data-theme="dark"/);
+  assert.doesNotMatch(manual, /chrome\.storage|matchMedia\(|<script src=/);
 });

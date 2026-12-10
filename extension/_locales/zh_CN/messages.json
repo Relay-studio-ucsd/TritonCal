@@ -301,7 +301,7 @@
     "description": "popup.js, week-view.js: interface labels and language preferences"
   },
   "appearance": {
-    "message": "课程配色",
+    "message": "外观",
     "description": "popup.js, week-view.js: interface labels and language preferences"
   },
   "exportGroup": {
@@ -324,5 +324,25 @@
         "content": "$1"
       }
     }
+  },
+  "themeLabel": {
+    "message": "主题",
+    "description": "popup.js, week-view.js, offline.js: theme preferences"
+  },
+  "followSystem": {
+    "message": "跟随系统",
+    "description": "popup.js, week-view.js, offline.js: theme preferences"
+  },
+  "themeLight": {
+    "message": "浅色",
+    "description": "popup.js, week-view.js, offline.js: theme preferences"
+  },
+  "themeDark": {
+    "message": "深色",
+    "description": "popup.js, week-view.js, offline.js: theme preferences"
+  },
+  "colorSettings": {
+    "message": "课程配色",
+    "description": "week-view.js: course colour controls"
   }
 }

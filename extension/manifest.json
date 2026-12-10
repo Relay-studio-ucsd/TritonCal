@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "__MSG_name__",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "default_locale": "en",
   "description": "__MSG_description__",
   "action": {
@@ -37,7 +37,7 @@
     {
       "matches": ["https://tss.ucsd.edu/*"],
       "js": [
-        "shared/locales.js", "shared/i18n.js",
+        "shared/locales.js", "shared/i18n.js", "shared/theme.js",
         "sites/tss/parser.js", "sites/tss/plan.js",
         "shared/ics.js", "shared/offline.js",
         "sites/tss/week-view.js", "sites/tss/content.js"

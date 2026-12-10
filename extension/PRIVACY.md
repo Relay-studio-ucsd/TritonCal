@@ -1,6 +1,6 @@
 # TritonCal Privacy Policy
 
-Applies to the 0.8.0 preview. Last updated: 2026-12-09.
+Applies to the 0.9.0 preview. Last updated: 2026-12-09.
 
 TritonCal is an independent student project. It is not affiliated with or endorsed by UC San Diego.
 
@@ -20,14 +20,16 @@ The extension has no server, analytics, advertising or remote code, and never se
 
 Your colour preference is stored locally: the chosen single colour is saved in the `localStorage` of the `tss.ucsd.edu` site (key `tritoncal:mono-color`), so it survives a refresh. It contains no schedule or identity information. Clearing that site's local data deletes this preference; removing the extension does not clear it automatically.
 
-The English and Chinese translations are bundled with the extension; no online translation service is used. The interface follows the browser's UI language by default: Chinese browser locales use Simplified Chinese, and other locales use English. You can select English or Simplified Chinese manually, or return to Follow browser. The extension saves only that preference (`auto`, `en` or `zh_CN`) in its own `chrome.storage.local`, under the key `tritoncal:language`. Existing manual choices are preserved. This contains no course or identity information and does not use cloud sync. Removing the extension deletes this language preference. Offline HTML files contain the resolved language and translations from the time of download, and need no network access when opened.
+The English and Chinese translations are bundled with the extension; no online translation service is used. The interface follows the browser's UI language by default: Chinese browser locales use Simplified Chinese, and other locales use English. You can select English or Simplified Chinese manually, or return to Follow browser. The extension saves that preference (`auto`, `en` or `zh_CN`) in its own `chrome.storage.local`, under the key `tritoncal:language`. Existing manual choices are preserved. This contains no course or identity information and does not use cloud sync. Removing the extension deletes this language preference. Offline HTML files contain the resolved language and translations from the time of download, and need no network access when opened.
+
+The popup and timetable follow the system's light/dark preference by default, as reported by the browser's `prefers-color-scheme` media query. You can choose light or dark explicitly, or return to Follow system. Only this choice (`auto`, `light` or `dark`) is stored in the extension's `chrome.storage.local`, under `tritoncal:theme`; the inferred system theme is not stored or transmitted. The choice is shared across the popup and timetable, contains no identity or schedule data, and is deleted when the extension is removed. TritonCal themes its own interface without changing the TSS page's colours or system settings. Offline HTML embeds the theme preference at download: automatic mode follows the device opening the file, while manual mode keeps that choice. You can also change the offline file's theme for the current session without extension APIs, persistent storage or network access.
 
 When you click export, the browser downloads a file locally. ICS files contain course dates, times, names and rooms. Offline HTML files also contain the information needed to display the timetable, such as course types, but not raw responses or TSS event or module numbers. Downloaded files stay on your device until you delete them. If you send a file to someone or import it into an external calendar, that service handles the schedule information in the file under its own rules.
 
 ## Browser permissions
 
 - Site match `https://tss.ucsd.edu/*`: lets the page scripts observe the schedule TSS has received and show the weekly timetable.
-- `storage`: saves only the language preference, so the popup and the in-page timetable share the same choice.
+- `storage`: saves only language and theme preferences, so the popup and the in-page timetable share those choices.
 - `activeTab`: when you click the extension icon, checks whether the current tab is TSS and sends that tab the message to open the week view.
 
 ## Removal and feedback

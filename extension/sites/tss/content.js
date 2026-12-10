@@ -1,5 +1,5 @@
 (() => {
-  const { ready } = globalThis.TritonCalI18n;
+  const ready = Promise.all([globalThis.TritonCalI18n.ready, globalThis.TritonCalTheme.ready]);
   const channel = "tritoncal:timetable:v1";
   let latest = null;
   let weekView = null;

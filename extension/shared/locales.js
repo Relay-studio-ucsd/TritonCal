@@ -61,11 +61,16 @@ globalThis.TritonCalMessages = {
     "yourSchedule": "Your schedule",
     "scheduleSettings": "Schedule settings",
     "viewGroup": "Schedule view",
-    "appearance": "Course colors",
+    "appearance": "Appearance",
     "exportGroup": "Export schedule",
     "pacificTime": "Pacific Time",
     "localOnly": "Your schedule stays on this device",
-    "exportNote": "All $1 loaded events, on their real dates"
+    "exportNote": "All $1 loaded events, on their real dates",
+    "themeLabel": "Theme",
+    "followSystem": "Follow system",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "colorSettings": "Course colors"
   },
   "zh_CN": {
     "name": "TritonCal · 课表实验版",
@@ -128,10 +133,15 @@ globalThis.TritonCalMessages = {
     "yourSchedule": "我的课表",
     "scheduleSettings": "课表设置",
     "viewGroup": "课表视图",
-    "appearance": "课程配色",
+    "appearance": "外观",
     "exportGroup": "导出课表",
     "pacificTime": "美国太平洋时间",
     "localOnly": "课表仅在本机处理",
-    "exportNote": "全部 $1 条已读取安排，保留真实日期"
+    "exportNote": "全部 $1 条已读取安排，保留真实日期",
+    "themeLabel": "主题",
+    "followSystem": "跟随系统",
+    "themeLight": "浅色",
+    "themeDark": "深色",
+    "colorSettings": "课程配色"
   }
 };

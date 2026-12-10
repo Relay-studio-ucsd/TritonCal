@@ -4,7 +4,7 @@ English | [简体中文](README.zh-CN.md)
 
 TritonCal is a desktop browser extension for Chrome and Arc. It takes the classes the UCSD TSS home page has already loaded and shows them as a typical week and a finals view, with full course codes, titles, times and rooms. It can export a calendar file (.ics) or a standalone offline HTML timetable. TritonCal is an independent student project, not affiliated with or endorsed by UC San Diego.
 
-Latest recorded release: **v0.6.0**, on [GitHub Releases](https://github.com/Relay-studio-ucsd/TritonCal/releases). The current source version is **0.8.0**, not yet released: it adds browser-language defaults and a redesigned toolbar popup and timetable, and removes the in-page floating entry. The instructions below describe this source version; v0.6.0 still has the previous interface. Chrome Web Store publication is deferred because developer registration requires a fee, so the extension is loaded manually.
+Latest recorded release: **v0.6.0**, on [GitHub Releases](https://github.com/Relay-studio-ucsd/TritonCal/releases). The current source version is **0.9.0**, not yet released: it follows browser language and system light/dark preferences by default, with manual overrides. The redesigned popup and timetable use the browser toolbar as their entry point. The instructions below describe this source version; v0.6.0 still has the previous interface. Chrome Web Store publication is deferred because developer registration requires a fee, so the extension is loaded manually.
 
 ## Install
 
@@ -24,12 +24,15 @@ The interface follows your browser's UI language by default: Chinese locales use
 - **Typical week** groups recurring class slots. **Finals** shows the loaded events in the supported UCSD finals periods.
 - Colour by course or by one colour (seven presets or any custom colour). Every card shows the full course title, time and room.
 - The **Language** menu is available in the timetable and toolbar popup; automatic or manual choices stay synchronized across both. Dates and weekdays follow the resolved language. The extension's name on the browser's extensions page is managed by the browser.
+- **Theme** defaults to **Follow system**, updating when the system colour preference changes. Choose **Light** or **Dark** manually in the popup or under **Appearance** in the timetable; the choice is saved and synchronized. This themes TritonCal's interface, including course cards and controls.
 - **Calendar .ics** exports every class date the TSS tab has actually received; the button shows how many. ICS files use fixed English labels such as Lecture and Exam and keep course titles and room names exactly as TSS supplies them.
 - **Offline timetable .html** creates a standalone timetable (see below).
 
 ## Offline timetable on your phone (experimental)
 
 In the desktop week view, click **Offline timetable .html** to get `tritoncal-offline.html`. It contains only what the timetable needs to display, with no TSS event numbers and no raw responses. It keeps the language used at download and works without the extension or an internet connection, and you can move between real calendar weeks.
+
+Offline HTML also includes the theme preference from download. **Follow system** follows the device opening the file, and a manual Light/Dark choice is retained. The offline Theme menu lets you change it for the current session.
 
 Send the file to your own phone and open it in a browser that supports local HTML. Some file previewers don't run scripts; if you see only the title and no classes, report your phone model and how you opened the file. The file is a snapshot and does not update, so download it again after your courses change. It contains your personal schedule, so don't share it as if it were the extension. Phone use has not been checked on real devices yet.
 
@@ -58,6 +61,7 @@ What to check (desktop first; calendar import is optional):
 
 - Does **Open schedule** in the toolbar popup open the timetable after a TSS home-page reload?
 - Does Language follow the browser by default, support manual selection, and synchronize with the timetable? Can it return to Follow browser?
+- Does Theme follow the system by default, update live, preserve manual Light/Dark choices and return to Follow system in both views?
 - Does each regular slot appear once in the typical week? Does Final include the finals confirmed in TSS, with unflagged items labelled "Finals-period event"?
 - Are the time, course title and room of any two courses correct and fully visible?
 - Do **By course** and **Single color** switch, and do the presets and custom colour apply immediately and survive a reload?
@@ -68,7 +72,7 @@ Never send account names, passwords, student IDs or raw TSS responses. If you ch
 
 ## Data and limitations
 
-The extension only observes schedule responses TSS has already received. It never starts, replays or polls TSS requests, never automates the page, and never handles login details. It has no server, analytics or online translation. Schedule data stays in page memory. Only the single-colour choice (in TSS's local storage) and the language choice (in the extension's own storage) are saved. Exported files contain your timetable, so keep them private. Details: [privacy policy](extension/PRIVACY.md).
+The extension only observes schedule responses TSS has already received. It never starts, replays or polls TSS requests, never automates the page, and never handles login details. It has no server, analytics or online translation. Schedule data stays in page memory. Only the single-colour choice (in TSS's local storage) and the language and theme choices (in the extension's own storage) are saved. Exported files contain your timetable, so keep them private. Details: [privacy policy](extension/PRIVACY.md).
 
 - Rooms appear only when TSS fills in `Room`. The `Location` field can be just the campus name, so it is never shown as a room.
 - If TSS loads incomplete data, the timetable is incomplete too. A slot appears in the typical week only if it occurs in at least half of the loaded weeks, rounded up. Slots are grouped by course code, type, section, weekday, start and end time, and room. Exams are left out. There is no term filter yet.

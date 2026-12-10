@@ -1,0 +1,172 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const { chromeFor } = require("./helpers/i18n.cjs");
+const source = fs.readFileSync(path.join(__dirname, "../extension/shared/theme.js"), "utf8");
+const key = "tritoncal:theme";
+
+function mediaFor(dark = false) {
+  const listeners = new Set();
+  return {
+    matches: dark,
+    addEventListener(type, listener) { if (type === "change") listeners.add(listener); },
+    change(value) { this.matches = value; listeners.forEach(listener => listener({ matches: value })); }
+  };
+}
+function createTheme(chrome = chromeFor(), media = mediaFor(), globals = {}) {
+  const context = vm.createContext({ chrome, matchMedia: () => media, ...globals });
+  vm.runInContext(source, context);
+  return context.TritonCalTheme;
+}
+
+test("theme follows system light and dark by default without saving an inferred choice", async () => {
+  for (const dark of [false, true]) {
+    const chrome = chromeFor();
+    const theme = createTheme(chrome, mediaFor(dark));
+    await theme.ready;
+    assert.equal(theme.preference(), "auto");
+    assert.equal(theme.resolved(), dark ? "dark" : "light");
+    assert.deepEqual(await chrome.storage.local.get(), {});
+  }
+});
+
+test("automatic mode reacts live to system changes", async () => {
+  const media = mediaFor();
+  const theme = createTheme(chromeFor(), media);
+  await theme.ready;
+  let changes = 0;
+  const stop = theme.onChange(() => changes++);
+  media.change(true);
+  assert.equal(theme.resolved(), "dark");
+  media.change(false);
+  assert.equal(theme.resolved(), "light");
+  assert.equal(changes, 2);
+  stop();
+  media.change(true);
+  assert.equal(changes, 2);
+});
+
+test("manual choices synchronize across views, survive reopening and preserve language", async () => {
+  const chrome = chromeFor("zh-CN", "zh_CN");
+  const first = createTheme(chrome), second = createTheme(chrome);
+  await Promise.all([first.ready, second.ready]);
+  await first.setPreference("dark");
+  assert.equal(second.preference(), "dark");
+  assert.equal(second.resolved(), "dark");
+  const reopened = createTheme(chrome);
+  await reopened.ready;
+  assert.equal(reopened.preference(), "dark");
+  assert.equal(reopened.resolved(), "dark");
+  assert.deepEqual(await chrome.storage.local.get(), { "tritoncal:language": "zh_CN", [key]: "dark" });
+});
+
+test("manual mode ignores system changes until the user restores automatic mode", async () => {
+  const media = mediaFor(true);
+  const theme = createTheme(chromeFor(), media);
+  await theme.ready;
+  await theme.setPreference("light");
+  media.change(false);
+  media.change(true);
+  assert.equal(theme.resolved(), "light");
+  await theme.setPreference("auto");
+  assert.equal(theme.resolved(), "dark");
+  assert.equal(theme.preference(), "auto");
+});
+
+test("automatic and explicit light synchronize even when their resolved colours match", async () => {
+  const chrome = chromeFor();
+  const first = createTheme(chrome), second = createTheme(chrome);
+  await Promise.all([first.ready, second.ready]);
+  let changes = 0;
+  second.onChange(() => changes++);
+  await first.setPreference("light");
+  assert.equal(second.resolved(), "light");
+  assert.equal(second.preference(), "light");
+  await first.setPreference("auto");
+  assert.equal(second.preference(), "auto");
+  assert.equal(changes, 2);
+  await first.setPreference("invalid");
+  assert.equal(second.preference(), "auto");
+  assert.equal(changes, 2);
+});
+
+test("invalid or removed saved choices restore the system preference", async () => {
+  const chrome = chromeFor();
+  await chrome.storage.local.set({ [key]: "invalid" });
+  const theme = createTheme(chrome, mediaFor(true));
+  await theme.ready;
+  assert.equal(theme.preference(), "auto");
+  assert.equal(theme.resolved(), "dark");
+  await theme.setPreference("light");
+  await chrome.storage.local.set({ [key]: undefined });
+  assert.equal(theme.preference(), "auto");
+  assert.equal(theme.resolved(), "dark");
+});
+
+test("a slow initial read cannot overwrite a newer local choice", async () => {
+  const chrome = chromeFor();
+  let finish;
+  chrome.storage.local.get = () => new Promise(resolve => { finish = resolve; });
+  const theme = createTheme(chrome);
+  await theme.setPreference("dark");
+  finish({ [key]: "light" });
+  await theme.ready;
+  assert.equal(theme.resolved(), "dark");
+  assert.equal(theme.preference(), "dark");
+});
+
+test("storage notifications win over an older pending initial read", async () => {
+  const chrome = chromeFor();
+  let finish;
+  chrome.storage.local.get = () => new Promise(resolve => { finish = resolve; });
+  const theme = createTheme(chrome, mediaFor(true));
+  await chrome.storage.local.set({ [key]: "light" });
+  finish({ [key]: "dark" });
+  await theme.ready;
+  assert.equal(theme.resolved(), "light");
+  assert.equal(theme.preference(), "light");
+});
+
+test("storage failure retains system defaults and working session overrides", async () => {
+  const chrome = chromeFor();
+  chrome.storage.local.get = async () => { throw Error("Unavailable"); };
+  chrome.storage.local.set = async () => { throw Error("Unavailable"); };
+  const theme = createTheme(chrome, mediaFor(true));
+  await theme.ready;
+  assert.equal(theme.resolved(), "dark");
+  await theme.setPreference("light");
+  assert.equal(theme.resolved(), "light");
+  await theme.setPreference("auto");
+  assert.equal(theme.resolved(), "dark");
+});
+
+test("unavailable colour preference APIs safely fall back to light with manual dark available", async () => {
+  for (const matchMedia of [undefined, () => { throw Error("Unavailable"); }]) {
+    const theme = createTheme(chromeFor(), null, { matchMedia });
+    await theme.ready;
+    assert.equal(theme.resolved(), "light");
+    await theme.setPreference("dark");
+    assert.equal(theme.resolved(), "dark");
+  }
+});
+
+test("shared styles cover native controls, matching tokens and scoped automatic/explicit modes", () => {
+  const theme = createTheme();
+  const css = theme.styles();
+  const light = css.match(/:root\{([^}]+)\}/)[1];
+  const dark = css.match(/:root\[data-theme="dark"\]\{([^}]+)\}/)[1];
+  const names = block => [...block.matchAll(/(--tc-[\w-]+):/g)].map(match => match[1]).sort();
+  assert.deepEqual(names(light), names(dark));
+  assert.ok(names(light).length > 20);
+  assert.match(light, /--tc-scheme:light;/);
+  assert.match(dark, /--tc-scheme:dark;/);
+  assert.match(css, /color-scheme:var\(--tc-scheme\)/);
+  assert.match(css, /@media\(prefers-color-scheme:dark\)/);
+  assert.match(css, /:root:not\(\[data-theme="light"\]\):not\(\[data-theme="dark"\]\)/);
+  assert.doesNotMatch(css, /:host/);
+  const scoped = theme.styles(true);
+  assert.match(scoped, /:host\(\[data-theme="dark"\]\)/);
+  assert.doesNotMatch(scoped, /:root/);
+});

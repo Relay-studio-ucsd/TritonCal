@@ -34,13 +34,15 @@ const server = http.createServer((req, res) => {
     const t = (key, ...values) => getMessage(catalog, key, values);
     const output = path.join(root, "out/i18n", locale);
     fs.mkdirSync(output, { recursive: true });
-    const context = await browser.newContext({ locale, viewport: { width: 1366, height: 900 } });
-    let savedLanguage;
-    await context.exposeBinding("__getLanguage", () => savedLanguage === undefined ? {} : { "tritoncal:language": savedLanguage });
-    await context.exposeBinding("__setLanguage", async (_, values) => {
-      const previous = savedLanguage;
-      savedLanguage = values["tritoncal:language"];
-      const changes = { "tritoncal:language": { oldValue: previous, newValue: savedLanguage } };
+    const context = await browser.newContext({ locale, colorScheme: "light", viewport: { width: 1366, height: 900 } });
+    const preferences = {};
+    await context.exposeBinding("__getPreferences", () => ({ ...preferences }));
+    await context.exposeBinding("__setPreferences", async (_, values) => {
+      const changes = {};
+      for (const [key, value] of Object.entries(values)) {
+        changes[key] = { oldValue: preferences[key], newValue: value };
+        preferences[key] = value;
+      }
       await Promise.all(context.pages().map(tab => tab.evaluate(changes => {
         window.__storageListeners?.forEach(listener => listener(changes, "local"));
       }, changes)));
@@ -57,7 +59,7 @@ const server = http.createServer((req, res) => {
         getMessage: (key, values = []) => catalog[key]?.message.replace(/\$([a-z0-9_]+)\$/gi, (_, name) =>
           (catalog[key].placeholders?.[name.toLowerCase()]?.content ?? "").replace(/\$([1-9])/g, (_, index) => String(values[Number(index) - 1] ?? ""))) ?? ""
       }, storage: {
-        local: { get: () => window.__getLanguage(), set: values => window.__setLanguage(values) },
+        local: { get: () => window.__getPreferences(), set: values => window.__setPreferences(values) },
         onChanged: { addListener: listener => window.__storageListeners.push(listener) }
       }, runtime: { onMessage: { addListener(fn) { window.__listeners.push(fn); } } }, tabs: {
         async query() { return [{ id: 1, url: new URLSearchParams(location.search).get("tab") || "https://tss.ucsd.edu/fiori" }]; },
@@ -94,6 +96,9 @@ const server = http.createServer((req, res) => {
     assert.deepEqual(await send({ type: "tritoncal:open-week-view" }), { opened: true });
     const view = page.locator("#tritoncal-week-root");
     assert.equal(await view.locator(".language-select").inputValue(), "auto");
+    assert.equal(await view.getAttribute("data-theme"), "light");
+    assert.equal(await view.locator(".theme-select").inputValue(), "auto");
+    assert.equal(preferences["tritoncal:theme"], undefined, "inferred theme is not persisted");
     assert.equal(await view.locator(".event").count(), 13);
     await page.screenshot({ path: path.join(output, "typical-default.png") });
     // 从真正的导出按钮下载，确保当前视图筛选不会丢掉已读取的日期。
@@ -113,6 +118,61 @@ const server = http.createServer((req, res) => {
     const offlinePath = path.join(output, "fixture-offline.html");
     await offlineDownload.saveAs(offlinePath);
     const downloadedHtml = fs.readFileSync(offlinePath, "utf8");
+    // 系统切换即时生效；手动模式优先并同步到另一个视图，不改变 TSS 页面本身。
+    const themePopup = await context.newPage();
+    await themePopup.goto(`${origin}/popup/popup.html`);
+    await themePopup.locator("#theme-select").waitFor();
+    const pageBackground = await page.locator("body").evaluate(node => getComputedStyle(node).backgroundColor);
+    await page.emulateMedia({ colorScheme: "dark" });
+    await themePopup.emulateMedia({ colorScheme: "dark" });
+    await page.waitForFunction(() => document.getElementById("tritoncal-week-root").dataset.theme === "dark");
+    await themePopup.waitForFunction(() => document.documentElement.dataset.theme === "dark");
+    assert.equal(await view.locator(".shell").evaluate(node => getComputedStyle(node).colorScheme), "dark");
+    assert.equal(await themePopup.locator("#theme-select").inputValue(), "auto");
+    assert.equal(await page.locator("body").evaluate(node => getComputedStyle(node).backgroundColor), pageBackground);
+    assert.equal(await page.locator("html").getAttribute("data-theme"), null);
+    const contrast = await view.evaluate(host => {
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 1;
+      const ctx = canvas.getContext("2d");
+      const rgb = value => {
+        ctx.clearRect(0, 0, 1, 1);
+        ctx.fillStyle = value;
+        ctx.fillRect(0, 0, 1, 1);
+        return [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3);
+      };
+      const luminance = values => values.map(v => {
+        const n = v / 255;
+        return n <= .04045 ? n / 12.92 : ((n + .055) / 1.055) ** 2.4;
+      }).reduce((sum, n, i) => sum + n * [.2126, .7152, .0722][i], 0);
+      return [...host.shadowRoot.querySelectorAll(".shell, .event, .export-button.primary")].map(node => {
+        const css = getComputedStyle(node);
+        const a = luminance(rgb(css.color)), b = luminance(rgb(css.backgroundColor));
+        return (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+      });
+    });
+    assert.ok(contrast.every(value => value >= 4.5), `dark text contrast: ${contrast.join(", ")}`);
+    await page.screenshot({ path: path.join(output, "typical-dark.png") });
+    await themePopup.locator("body").screenshot({ path: path.join(output, "popup-dark.png") });
+    await themePopup.locator("#theme-select").selectOption("light");
+    await page.waitForFunction(() => document.getElementById("tritoncal-week-root").dataset.theme === "light");
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.emulateMedia({ colorScheme: "dark" });
+    assert.equal(await view.getAttribute("data-theme"), "light", "manual light survives a dark system");
+    await view.locator(".theme-select").selectOption("dark");
+    await themePopup.waitForFunction(() => document.documentElement.dataset.theme === "dark");
+    await themePopup.reload();
+    await themePopup.waitForFunction(() => document.documentElement.dataset.theme === "dark");
+    assert.equal(await themePopup.locator("#theme-select").inputValue(), "dark");
+    const manualThemeHtml = await page.evaluate(events => TritonCalOffline.generateOfflineHtml(events), fixture);
+    assert.ok(manualThemeHtml.includes('data-theme="dark"'));
+    await themePopup.locator("#theme-select").selectOption("auto");
+    await page.waitForFunction(() => document.getElementById("tritoncal-week-root").shadowRoot.querySelector(".theme-select").value === "auto");
+    await page.emulateMedia({ colorScheme: "light" });
+    await themePopup.emulateMedia({ colorScheme: "light" });
+    await page.waitForFunction(() => document.getElementById("tritoncal-week-root").dataset.theme === "light");
+    assert.equal(preferences["tritoncal:theme"], "auto");
+    await themePopup.close();
     assert.deepEqual(await view.locator(".day-title").allTextContents(), locale === "en-US" ? ["Mon", "Tue", "Wed", "Thu", "Fri"] : ["周一", "周二", "周三", "周四", "周五"]);
     assert.equal(await view.getByRole("button", { name: /上周|下周|本周/ }).count(), 0);
     const first = await view.locator(".hour-label").first().boundingBox();
@@ -169,7 +229,7 @@ const server = http.createServer((req, res) => {
     assert.equal(await languagePopup.locator("#status").textContent(), otherT("openTss"));
     assert.equal(await view.locator(".event").first().evaluate(node => node.style.borderColor), "rgb(56, 106, 89)");
     const switchedHtml = await page.evaluate(events => TritonCalOffline.generateOfflineHtml(events), fixture);
-    assert.ok(switchedHtml.includes(`<html lang="${otherLocale}">`));
+    assert.ok(switchedHtml.includes(`<html lang="${otherLocale}"`));
     await page.screenshot({ path: path.join(output, "switched-final.png") });
     await languagePopup.reload();
     await languagePopup.getByRole("combobox", { name: otherT("interfaceLanguage"), exact: true }).waitFor();
@@ -177,7 +237,7 @@ const server = http.createServer((req, res) => {
     await languagePopup.locator("#language-select").selectOption("auto");
     await view.getByRole("button", { name: t("typical"), exact: true }).waitFor();
     assert.equal(await view.locator(".language-select").inputValue(), "auto");
-    assert.equal(savedLanguage, "auto");
+    assert.equal(preferences["tritoncal:language"], "auto");
     await languagePopup.reload();
     await languagePopup.getByRole("combobox", { name: t("interfaceLanguage"), exact: true }).waitFor();
     assert.equal(await languagePopup.locator("#language-select").inputValue(), "auto");
@@ -224,11 +284,30 @@ const server = http.createServer((req, res) => {
     assert.equal(await popup.locator("#status").textContent(), t("openError"));
     // 导出的文件在没有扩展 API、禁止网络的浏览器环境中独立运行。
     const html = downloadedHtml;
-    const offlineContext = await browser.newContext({ locale: locale === "en-US" ? "zh-CN" : "en-US" });
+    const offlineContext = await browser.newContext({ locale: locale === "en-US" ? "zh-CN" : "en-US", colorScheme: "dark" });
     await offlineContext.route("**/*", route => route.abort());
     const offline = await offlineContext.newPage();
     offline.on("pageerror", error => errors.push(error.message));
     await offline.setContent(html);
+    assert.equal(await offline.locator("html").getAttribute("data-theme"), "auto");
+    assert.equal(await offline.locator("body").evaluate(node => getComputedStyle(node).colorScheme), "dark", "automatic export follows the receiving device");
+    await offline.emulateMedia({ colorScheme: "light" });
+    assert.equal(await offline.locator("body").evaluate(node => getComputedStyle(node).colorScheme), "light");
+    await offline.locator("#theme-select").selectOption("dark");
+    assert.equal(await offline.locator("body").evaluate(node => getComputedStyle(node).colorScheme), "dark");
+    await offline.emulateMedia({ colorScheme: "dark" });
+    await offline.emulateMedia({ colorScheme: "light" });
+    assert.equal(await offline.locator("body").evaluate(node => getComputedStyle(node).colorScheme), "dark", "manual offline theme is respected");
+    await offline.screenshot({ path: path.join(output, "offline-dark.png") });
+    await offline.locator("#theme-select").selectOption("light");
+    assert.equal(await offline.locator("body").evaluate(node => getComputedStyle(node).colorScheme), "light");
+    await offline.locator("#theme-select").selectOption("auto");
+    const manualOffline = await offlineContext.newPage();
+    await manualOffline.emulateMedia({ colorScheme: "light" });
+    await manualOffline.setContent(manualThemeHtml);
+    assert.equal(await manualOffline.locator("#theme-select").inputValue(), "dark");
+    assert.equal(await manualOffline.locator("body").evaluate(node => getComputedStyle(node).colorScheme), "dark", "manual preference survives export");
+    await manualOffline.close();
     assert.equal(await offline.title(), t("offlineTitle"));
     assert.equal(await offline.locator("html").getAttribute("lang"), locale);
     assert.ok((await offline.locator("#source").textContent()).includes(String(fixture.length)));
@@ -260,7 +339,7 @@ const server = http.createServer((req, res) => {
     assert.equal(await view.locator(".event").count(), 0);
     assert.equal(await view.locator(".day-title").count(), 0);
     assert.deepEqual(errors, []);
-    console.log(`${locale} UI checks passed: no floating entry, browser language default, manual/auto sync, keyboard navigation, complete cards, responsive layouts, exports and popup paths.`);
+    console.log(`${locale} UI checks passed: system/light/dark themes, live system changes, manual overrides, dark contrast, language sync, keyboard navigation, responsive layouts, exports and popup paths.`);
     await context.close();
     }
   } finally {

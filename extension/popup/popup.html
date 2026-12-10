@@ -1,29 +1,31 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TritonCal</title>
   <style>
+    html { background: var(--tc-canvas); }
     * { box-sizing: border-box; }
-    body { width: 360px; margin: 0; padding: 20px; background: #faf9fc; color: #292637; font: 14px/1.5 system-ui, sans-serif; }
+    body { width: 360px; margin: 0; padding: 20px; background: var(--tc-canvas); color: var(--tc-text); font: 14px/1.5 system-ui, sans-serif; }
     p { margin: 0; }
     header { display: flex; align-items: center; gap: 10px; padding: 2px 0 20px; }
-    .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: #fce8f1; color: #bb376e; font: 700 24px/1 Georgia, serif; }
+    .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: var(--tc-accent-soft); color: var(--tc-accent-text); font: 700 24px/1 Georgia, serif; }
     .brand { font-size: 18px; letter-spacing: -.5px; }
-    .site { margin-left: auto; border: 1px solid #e6e0ec; border-radius: 6px; padding: 3px 8px; color: #776f85; font-size: 11px; font-weight: 600; }
-    .schedule-card { background: white; border: 1px solid #eae6ef; border-radius: 14px; padding: 20px; box-shadow: 0 3px 10px #32214804; }
+    .site { margin-left: auto; border: 1px solid var(--tc-border); border-radius: 6px; padding: 3px 8px; color: var(--tc-muted); font-size: 11px; font-weight: 600; }
+    .schedule-card { background: var(--tc-surface); border: 1px solid var(--tc-divider); border-radius: 14px; padding: 20px; box-shadow: 0 3px 10px var(--tc-shadow); }
     h1 { margin: 0 0 8px; font-size: 20px; letter-spacing: -.5px; }
-    #status { color: #756e83; font-size: 13px; min-height: 40px; overflow-wrap: anywhere; }
-    #open-week { margin-top: 18px; width: 100%; font: inherit; font-weight: 600; padding: 12px 16px; border: 0; border-radius: 9px; background: #d93d7c; color: white; cursor: pointer; transition: background .15s; }
-    #open-week:hover { background: #c22b68; }
+    #status { color: var(--tc-muted); font-size: 13px; min-height: 40px; overflow-wrap: anywhere; }
+    #open-week { margin-top: 18px; width: 100%; font: inherit; font-weight: 600; padding: 12px 16px; border: 0; border-radius: 9px; background: var(--tc-accent); color: var(--tc-on-accent); cursor: pointer; transition: background .15s; }
+    #open-week:hover { background: var(--tc-accent-hover); }
     #open-week:disabled { opacity: .5; cursor: default; }
-    .language-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 2px; margin-top: 8px; }
-    .language-row label { font-size: 13px; color: #625a70; }
-    select { min-width: 160px; max-width: 200px; padding: 8px 10px; border: 1px solid #e1dbe9; border-radius: 8px; background: white; color: #393244; font: inherit; font-size: 12px; cursor: pointer; }
-    :is(button, select):focus-visible { outline: 2px solid #b74781; outline-offset: 3px; }
-    footer { display: flex; justify-content: center; align-items: center; gap: 6px; padding-top: 12px; border-top: 1px solid #ece7f0; font-size: 11px; color: #797184; }
-    footer::before { content: ""; width: 5px; height: 5px; background: #73947a; border-radius: 50%; }
+    .preference-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 2px; }
+    .preference-row:first-of-type { margin-top: 8px; }
+    .preference-row label { font-size: 13px; color: var(--tc-muted); }
+    select { min-width: 160px; max-width: 200px; padding: 8px 10px; border: 1px solid var(--tc-border); border-radius: 8px; background: var(--tc-surface); color: var(--tc-text); font: inherit; font-size: 12px; cursor: pointer; }
+    :is(button, select):focus-visible { outline: 2px solid var(--tc-focus); outline-offset: 3px; }
+    footer { display: flex; justify-content: center; align-items: center; gap: 6px; padding-top: 12px; border-top: 1px solid var(--tc-divider); font-size: 11px; color: var(--tc-subtle); }
+    footer::before { content: ""; width: 5px; height: 5px; background: var(--tc-success); border-radius: 50%; }
   </style>
 </head>
 <body>
@@ -33,13 +35,18 @@
     <p id="status" role="status" aria-live="polite"></p>
     <button id="open-week" type="button" hidden></button>
   </main>
-  <div class="language-row">
+  <div class="preference-row">
     <label for="language-select" id="language-label"></label>
     <select id="language-select"><option value="auto"></option><option value="en"></option><option value="zh_CN"></option></select>
+  </div>
+  <div class="preference-row">
+    <label for="theme-select" id="theme-label"></label>
+    <select id="theme-select"><option value="auto"></option><option value="light"></option><option value="dark"></option></select>
   </div>
   <footer id="local-note"></footer>
   <script src="../shared/locales.js"></script>
   <script src="../shared/i18n.js"></script>
+  <script src="../shared/theme.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>
