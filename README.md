@@ -4,32 +4,32 @@ English | [简体中文](README.zh-CN.md)
 
 TritonCal is a desktop browser extension for Chrome and Arc. It takes the classes the UCSD TSS home page has already loaded and shows them as a typical week and a finals view, with full course codes, titles, times and rooms. It can export a calendar file (.ics) or a standalone offline HTML timetable. TritonCal is an independent student project, not affiliated with or endorsed by UC San Diego.
 
-Latest release: **v0.6.0**, on [GitHub Releases](https://github.com/Relay-studio-ucsd/TritonCal/releases). The code on `main` is 0.7.0: the same features with a reorganized file layout, not yet released. Chrome Web Store publication is deferred because developer registration requires a fee, so the extension is loaded manually.
+Latest recorded release: **v0.6.0**, on [GitHub Releases](https://github.com/Relay-studio-ucsd/TritonCal/releases). The current source version is **0.8.0**, not yet released: it adds browser-language defaults and a redesigned toolbar popup and timetable, and removes the in-page floating entry. The instructions below describe this source version; v0.6.0 still has the previous interface. Chrome Web Store publication is deferred because developer registration requires a fee, so the extension is loaded manually.
 
 ## Install
 
 You don't need Node.js, the developer tools or any copied TSS responses.
 
-1. Download `tritoncal-extension-preview-<version>.zip` from [Releases](https://github.com/Relay-studio-ucsd/TritonCal/releases) and extract it to get the `extension` folder.
+1. Use this checkout's `extension` folder for the unreleased version. For a published version, download `tritoncal-extension-preview-<version>.zip` from [Releases](https://github.com/Relay-studio-ucsd/TritonCal/releases) and extract it to get the `extension` folder.
 2. Type `chrome://extensions` into the browser's address bar (Arc: `arc://extensions`) and press Enter.
 3. Turn on **Developer mode** (top right).
 4. Click **Load unpacked** and select the extracted `extension` folder. That folder must directly contain `manifest.json`.
 5. Sign in to [TSS](https://tss.ucsd.edu/fiori/) yourself, go to the home page and **fully reload it once** (`⌘R` on Mac, `Ctrl+R` on Windows).
-6. Click **Schedule** at the bottom right of the page, then **Open week view**. The TritonCal toolbar icon also opens the week view.
+6. Click TritonCal in the browser's Extensions menu or pin its icon to the toolbar, then click **Open schedule**. You can also use `Ctrl+Shift+K` (`⌘⇧K` on Mac) to open the toolbar popup.
 
-The interface starts in Chinese; click **English** to switch. The browser will mention that this local extension can run on `tss.ucsd.edu`; it needs that to read the schedule TSS has already loaded.
+The interface follows your browser's UI language by default: Chinese locales use Simplified Chinese; other languages use English. Use the **Language** menu to choose English, Simplified Chinese or Follow browser. If you previously chose a language manually, that choice is preserved. The browser will mention that this local extension can run on `tss.ucsd.edu`; it needs that to read the schedule TSS has already loaded.
 
 ## Features
 
-- **Typical week** groups recurring class slots. **Final** shows the loaded events in the supported UCSD finals periods.
+- **Typical week** groups recurring class slots. **Finals** shows the loaded events in the supported UCSD finals periods.
 - Colour by course or by one colour (seven presets or any custom colour). Every card shows the full course title, time and room.
-- Switch between English and Simplified Chinese from the timetable, the schedule panel or the toolbar popup. The choice is saved and shared across the extension's views, independently of the browser language. Dates and weekdays follow it. The extension's name on the browser's extensions page is managed by the browser.
-- **Export loaded events (.ics)** exports every class date the TSS tab has actually received; the button shows how many. ICS files use fixed English labels such as Lecture and Exam and keep course titles and room names exactly as TSS supplies them.
-- **Download offline schedule (.html)** creates a standalone timetable (see below).
+- The **Language** menu is available in the timetable and toolbar popup; automatic or manual choices stay synchronized across both. Dates and weekdays follow the resolved language. The extension's name on the browser's extensions page is managed by the browser.
+- **Calendar .ics** exports every class date the TSS tab has actually received; the button shows how many. ICS files use fixed English labels such as Lecture and Exam and keep course titles and room names exactly as TSS supplies them.
+- **Offline timetable .html** creates a standalone timetable (see below).
 
 ## Offline timetable on your phone (experimental)
 
-In the desktop week view, click **Download offline schedule (.html)** to get `tritoncal-offline.html`. It contains only what the timetable needs to display, with no TSS event numbers and no raw responses. It keeps the language used at download and works without the extension or an internet connection, and you can move between real calendar weeks.
+In the desktop week view, click **Offline timetable .html** to get `tritoncal-offline.html`. It contains only what the timetable needs to display, with no TSS event numbers and no raw responses. It keeps the language used at download and works without the extension or an internet connection, and you can move between real calendar weeks.
 
 Send the file to your own phone and open it in a browser that supports local HTML. Some file previewers don't run scripts; if you see only the title and no classes, report your phone model and how you opened the file. The file is a snapshot and does not update, so download it again after your courses change. It contains your personal schedule, so don't share it as if it were the extension. Phone use has not been checked on real devices yet.
 
@@ -38,12 +38,12 @@ Send the file to your own phone and open it in a browser that supports local HTM
 - **Can't find the extensions page:** type `chrome://extensions` into the address bar and press Enter, not into a web page's search box.
 - **No "Load unpacked" button:** turn on **Developer mode** on the extensions page first.
 - **"Manifest file is missing":** extract the ZIP first, then select the folder that directly contains `manifest.json`.
-- **Installed, but no button on TSS:** check that the extension is enabled, then fully reload the TSS home page.
-- **The button says "Waiting for TSS to load your schedule":** make sure TSS's own course area has loaded. The extension relies on the schedule the page receives itself and cannot request it for TSS.
+- **Can't find the entry:** open the browser's Extensions menu and select TritonCal; pin it to the toolbar for quicker access. Version 0.8.0 has no floating button on TSS.
+- **Open schedule says no schedule was received:** make sure TSS's own course area has loaded, then fully reload the TSS home page. The extension relies on the schedule the page receives itself and cannot request it for TSS.
 - **The typical week is empty:** let TSS load the whole term. Only slots that meet the frequency threshold appear.
 - **Final is empty:** finals dates may not be loaded yet, or the term is outside the supported calendar and TSS has no exam flag. Check Final Examination in the TSS course details. Loading no events does not mean you have no courses.
 
-If it still doesn't work, report the browser name and the text the button shows.
+If it still doesn't work, report the browser name and the status shown in the toolbar popup.
 
 ## Update and uninstall
 
@@ -56,12 +56,13 @@ When letting someone try it, share **only** the release ZIP or the `extension` f
 
 What to check (desktop first; calendar import is optional):
 
-- Does **Schedule** appear at the bottom right?
+- Does **Open schedule** in the toolbar popup open the timetable after a TSS home-page reload?
+- Does Language follow the browser by default, support manual selection, and synchronize with the timetable? Can it return to Follow browser?
 - Does each regular slot appear once in the typical week? Does Final include the finals confirmed in TSS, with unflagged items labelled "Finals-period event"?
 - Are the time, course title and room of any two courses correct and fully visible?
 - Do **By course** and **Single color** switch, and do the presets and custom colour apply immediately and survive a reload?
 
-Feedback format: `Browser: ____; Schedule button: yes/no; Typical week and Final: correct/problem; Times and rooms: correct/problem; Description: ____.`
+Feedback format: `Browser: ____; Toolbar entry: works/problem; Language: correct/problem; Typical week and Finals: correct/problem; Times and rooms: correct/problem; Description: ____.`
 
 Never send account names, passwords, student IDs or raw TSS responses. If you choose to send a screenshot, crop it to the extension's area.
 

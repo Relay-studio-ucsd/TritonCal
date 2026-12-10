@@ -1,5 +1,4 @@
 {
-  "switchLanguage": { "message": "English", "description": "popup.js, content.js, week-view.js: language switch destination" },
   "name": {
     "message": "TritonCal · 课表实验版",
     "description": "manifest.json"
@@ -17,7 +16,7 @@
     "description": "content.js"
   },
   "openWeek": {
-    "message": "打开周视图",
+    "message": "打开课表",
     "description": "content.js, popup.html"
   },
   "typical": {
@@ -25,7 +24,7 @@
     "description": "content.js, week-view.js"
   },
   "final": {
-    "message": "Final",
+    "message": "期末",
     "description": "content.js, week-view.js"
   },
   "loadingTab": {
@@ -37,7 +36,7 @@
     "description": "popup.js"
   },
   "popupHint": {
-    "message": "课表在 TSS 页面右下角的「课表」按钮里",
+    "message": "查看每周课程与期末安排，或导出你的日历。",
     "description": "popup.js"
   },
   "tabError": {
@@ -51,35 +50,6 @@
   "openError": {
     "message": "无法打开课表。请在 TSS 首页刷新后重试。",
     "description": "popup.js"
-  },
-  "waitingTss": {
-    "message": "等待 TSS 页面加载课表…",
-    "description": "content.js"
-  },
-  "scheduleCount": {
-    "message": "课表 · $ARG1$",
-    "description": "content.js",
-    "placeholders": {
-      "arg1": {
-        "content": "$1"
-      }
-    }
-  },
-  "panelCount": {
-    "message": "典型周 $ARG1$ 个时段；已读取 $ARG2$ 次课程。",
-    "description": "content.js",
-    "placeholders": {
-      "arg1": {
-        "content": "$1"
-      },
-      "arg2": {
-        "content": "$2"
-      }
-    }
-  },
-  "panelEmpty": {
-    "message": "没有符合频次条件的常规课程，可打开周视图查看 Final。",
-    "description": "content.js"
   },
   "roomUnknown": {
     "message": "教室待确认",
@@ -190,7 +160,7 @@
     "description": "week-view.js, offline.js"
   },
   "exportIcs": {
-    "message": "导出已读取课程 (.ics · $ARG1$ 条)",
+    "message": "日历 .ics · $ARG1$ 条",
     "description": "week-view.js",
     "placeholders": {
       "arg1": {
@@ -199,7 +169,7 @@
     }
   },
   "exportOffline": {
-    "message": "下载手机离线课表 (.html)",
+    "message": "离线课表 .html",
     "description": "week-view.js"
   },
   "typicalNote": {
@@ -301,5 +271,58 @@
   "noClasses": {
     "message": "无课程",
     "description": "offline.js"
+  },
+  "interfaceLanguage": {
+    "message": "界面语言",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "followBrowser": {
+    "message": "跟随浏览器",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "languageEnglish": {
+    "message": "English",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "languageChinese": {
+    "message": "简体中文",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "yourSchedule": {
+    "message": "我的课表",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "scheduleSettings": {
+    "message": "课表设置",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "viewGroup": {
+    "message": "课表视图",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "appearance": {
+    "message": "课程配色",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "exportGroup": {
+    "message": "导出课表",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "pacificTime": {
+    "message": "美国太平洋时间",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "localOnly": {
+    "message": "课表仅在本机处理",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "exportNote": {
+    "message": "全部 $ARG1$ 条已读取安排，保留真实日期",
+    "description": "week-view.js: exports include every loaded event",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
   }
 }

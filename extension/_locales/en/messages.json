@@ -1,5 +1,4 @@
 {
-  "switchLanguage": { "message": "中文", "description": "popup.js, content.js, week-view.js: language switch destination" },
   "name": {
     "message": "TritonCal · Schedule Preview",
     "description": "manifest.json"
@@ -17,7 +16,7 @@
     "description": "content.js"
   },
   "openWeek": {
-    "message": "Open week view",
+    "message": "Open schedule",
     "description": "content.js, popup.html"
   },
   "typical": {
@@ -25,7 +24,7 @@
     "description": "content.js, week-view.js"
   },
   "final": {
-    "message": "Final",
+    "message": "Finals",
     "description": "content.js, week-view.js"
   },
   "loadingTab": {
@@ -37,7 +36,7 @@
     "description": "popup.js"
   },
   "popupHint": {
-    "message": "Find your schedule using the Schedule button at the bottom right of TSS.",
+    "message": "View your weekly classes and finals, or export your calendar.",
     "description": "popup.js"
   },
   "tabError": {
@@ -51,35 +50,6 @@
   "openError": {
     "message": "Cannot open the schedule. Refresh the TSS home page and try again.",
     "description": "popup.js"
-  },
-  "waitingTss": {
-    "message": "Waiting for TSS to load your schedule…",
-    "description": "content.js"
-  },
-  "scheduleCount": {
-    "message": "Schedule · $ARG1$",
-    "description": "content.js",
-    "placeholders": {
-      "arg1": {
-        "content": "$1"
-      }
-    }
-  },
-  "panelCount": {
-    "message": "$ARG1$ regular slots; $ARG2$ events loaded.",
-    "description": "content.js",
-    "placeholders": {
-      "arg1": {
-        "content": "$1"
-      },
-      "arg2": {
-        "content": "$2"
-      }
-    }
-  },
-  "panelEmpty": {
-    "message": "No regular classes meet the frequency threshold. Open the week view to check Final.",
-    "description": "content.js"
   },
   "roomUnknown": {
     "message": "Room to be confirmed",
@@ -190,7 +160,7 @@
     "description": "week-view.js, offline.js"
   },
   "exportIcs": {
-    "message": "Export loaded events (.ics · $ARG1$)",
+    "message": "Calendar .ics · $ARG1$ events",
     "description": "week-view.js",
     "placeholders": {
       "arg1": {
@@ -199,7 +169,7 @@
     }
   },
   "exportOffline": {
-    "message": "Download offline schedule (.html)",
+    "message": "Offline timetable .html",
     "description": "week-view.js"
   },
   "typicalNote": {
@@ -301,5 +271,58 @@
   "noClasses": {
     "message": "No classes",
     "description": "offline.js"
+  },
+  "interfaceLanguage": {
+    "message": "Language",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "followBrowser": {
+    "message": "Follow browser",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "languageEnglish": {
+    "message": "English",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "languageChinese": {
+    "message": "Simplified Chinese",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "yourSchedule": {
+    "message": "Your schedule",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "scheduleSettings": {
+    "message": "Schedule settings",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "viewGroup": {
+    "message": "Schedule view",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "appearance": {
+    "message": "Course colors",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "exportGroup": {
+    "message": "Export schedule",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "pacificTime": {
+    "message": "Pacific Time",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "localOnly": {
+    "message": "Your schedule stays on this device",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "exportNote": {
+    "message": "All $ARG1$ loaded events, on their real dates",
+    "description": "week-view.js: exports include every loaded event",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -35,8 +35,8 @@ const server = http.createServer((req, res) => {
     const output = path.join(root, "out/i18n", locale);
     fs.mkdirSync(output, { recursive: true });
     const context = await browser.newContext({ locale, viewport: { width: 1366, height: 900 } });
-    let savedLanguage = locale === "en-US" ? "en" : "zh_CN";
-    await context.exposeBinding("__getLanguage", () => ({ "tritoncal:language": savedLanguage }));
+    let savedLanguage;
+    await context.exposeBinding("__getLanguage", () => savedLanguage === undefined ? {} : { "tritoncal:language": savedLanguage });
     await context.exposeBinding("__setLanguage", async (_, values) => {
       const previous = savedLanguage;
       savedLanguage = values["tritoncal:language"];
@@ -53,7 +53,7 @@ const server = http.createServer((req, res) => {
       window.__messages = [];
       window.__storageListeners = [];
       window.chrome = { i18n: {
-        getUILanguage: () => locale === "en-US" ? "zh-CN" : "en-US",
+        getUILanguage: () => locale,
         getMessage: (key, values = []) => catalog[key]?.message.replace(/\$([a-z0-9_]+)\$/gi, (_, name) =>
           (catalog[key].placeholders?.[name.toLowerCase()]?.content ?? "").replace(/\$([1-9])/g, (_, index) => String(values[Number(index) - 1] ?? ""))) ?? ""
       }, storage: {
@@ -69,7 +69,9 @@ const server = http.createServer((req, res) => {
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
     await page.goto(origin);
-    await page.waitForFunction(() => window.TritonCalI18n && document.getElementById("tritoncal-extension-root"));
+    await page.waitForFunction(() => window.TritonCalI18n && document.getElementById("tritoncal-week-root"));
+    assert.equal(await page.locator("#tritoncal-extension-root").count(), 0, "no floating entry is added to TSS");
+    assert.equal(await page.evaluate(() => TritonCalI18n.locale()), locale, "default language follows the browser");
     const send = message => page.evaluate(message => new Promise(resolve => window.__listeners[0](message, {}, resolve)), message);
     assert.deepEqual(await send({ type: "tritoncal:open-week-view" }), { waiting: true });
     async function capture(events = fixture) {
@@ -82,21 +84,35 @@ const server = http.createServer((req, res) => {
         }));
         window.postMessage({ channel: "tritoncal:timetable:v1", url: `${location.origin}/sap/opu/odata/ited/EVENT_TIMETABLE_SRV/EventListSet`, body: JSON.stringify({ d: { results } }) }, location.origin);
       }, events);
-      await page.getByRole("button", { name: t("scheduleCount", 13), exact: true }).waitFor();
+      await page.waitForFunction(count => {
+        let latest;
+        window.__listeners[0]({ type: "tritoncal:get-timetable" }, {}, result => { latest = result; });
+        return latest?.events?.length === count;
+      }, events.length);
     }
     await capture();
-    await page.getByRole("button", { name: t("scheduleCount", 13), exact: true }).click();
-    const panel = page.locator(".panel");
-    const panelBody = page.locator(".panel-body");
-    assert.equal(await panel.evaluate(node => getComputedStyle(node).overflow), "hidden");
-    assert.equal(await panelBody.evaluate(node => getComputedStyle(node).overflowY), "auto");
-    assert.ok(await panelBody.evaluate(node => node.scrollHeight > node.clientHeight));
-    await panelBody.evaluate(node => { node.scrollTop = node.scrollHeight; });
-    assert.ok(await panelBody.evaluate(node => node.scrollTop > 0));
-    await page.screenshot({ path: path.join(output, "panel.png") });
     assert.deepEqual(await send({ type: "tritoncal:open-week-view" }), { opened: true });
     const view = page.locator("#tritoncal-week-root");
+    assert.equal(await view.locator(".language-select").inputValue(), "auto");
     assert.equal(await view.locator(".event").count(), 13);
+    await page.screenshot({ path: path.join(output, "typical-default.png") });
+    // 从真正的导出按钮下载，确保当前视图筛选不会丢掉已读取的日期。
+    const [calendarDownload] = await Promise.all([
+      page.waitForEvent("download"),
+      view.getByRole("button", { name: t("exportIcs", fixture.length), exact: true }).click()
+    ]);
+    assert.equal(calendarDownload.suggestedFilename(), "tritoncal-courses.ics");
+    const calendarPath = path.join(output, "fixture-courses.ics");
+    await calendarDownload.saveAs(calendarPath);
+    assert.equal((fs.readFileSync(calendarPath, "utf8").match(/BEGIN:VEVENT\r\n/g) || []).length, fixture.length);
+    const [offlineDownload] = await Promise.all([
+      page.waitForEvent("download"),
+      view.getByRole("button", { name: t("exportOffline"), exact: true }).click()
+    ]);
+    assert.equal(offlineDownload.suggestedFilename(), "tritoncal-offline.html");
+    const offlinePath = path.join(output, "fixture-offline.html");
+    await offlineDownload.saveAs(offlinePath);
+    const downloadedHtml = fs.readFileSync(offlinePath, "utf8");
     assert.deepEqual(await view.locator(".day-title").allTextContents(), locale === "en-US" ? ["Mon", "Tue", "Wed", "Thu", "Fri"] : ["周一", "周二", "周三", "周四", "周五"]);
     assert.equal(await view.getByRole("button", { name: /上周|下周|本周/ }).count(), 0);
     const first = await view.locator(".hour-label").first().boundingBox();
@@ -123,7 +139,7 @@ const server = http.createServer((req, res) => {
     const last = await view.locator(".hour-label").last().boundingBox();
     const scroll = await view.locator(".scroll").boundingBox();
     assert.ok(last.y + last.height <= scroll.y + scroll.height, "last hour must be fully visible at bottom");
-    await view.getByRole("button", { name: "Final", exact: true }).click();
+    await view.getByRole("button", { name: t("final"), exact: true }).click();
     assert.equal(await view.locator(".event").count(), 2);
     assert.equal(await view.locator(".day-title").count(), 6);
     const dateLabel = date => new Intl.DateTimeFormat(locale, { timeZone: "UTC", year: "numeric", month: "numeric", day: "numeric" }).format(new Date(date + "T12:00:00Z"));
@@ -137,37 +153,58 @@ const server = http.createServer((req, res) => {
     assert.ok((await view.locator(".note").textContent()).includes(t("unmarkedNote", 2)));
     assert.ok(await view.locator(".event").evaluateAll(cards => cards.every(card => card.scrollHeight <= card.clientHeight + 1)));
     await page.screenshot({ path: path.join(output, "final-unmarked.png") });
-    if (locale === "en-US") assert.doesNotMatch((await view.innerText()).replace("中文", ""), /\p{Script=Han}/u);
-    // 手动切换即时更新现有 Final、面板、弹窗；刷新后保留，与浏览器语言无关。
+    if (locale === "en-US") assert.doesNotMatch(await view.innerText(), /\p{Script=Han}/u);
+    // 手动选择覆盖浏览器默认语言，课表和工具栏同步；可随时恢复跟随浏览器。
     const otherLocale = locale === "en-US" ? "zh-CN" : "en-US";
     const otherT = (key, ...values) => getMessage(catalogFor(otherLocale), key, values);
     const languagePopup = await context.newPage();
     await languagePopup.goto(`${origin}/popup/popup.html?tab=https://example.com`);
-    await languagePopup.getByRole("button", { name: t("switchLanguage"), exact: true }).waitFor();
-    await view.locator(".language-switch").click();
+    await languagePopup.getByRole("combobox", { name: t("interfaceLanguage"), exact: true }).waitFor();
+    await view.locator(".language-select").focus();
+    await view.locator(".language-select").selectOption(otherLocale === "en-US" ? "en" : "zh_CN");
     await view.getByRole("button", { name: otherT("typical"), exact: true }).waitFor();
-    await languagePopup.getByRole("button", { name: otherT("switchLanguage"), exact: true }).waitFor();
+    await languagePopup.getByRole("combobox", { name: otherT("interfaceLanguage"), exact: true }).waitFor();
     assert.equal(await view.locator(".event").count(), 2);
-    assert.equal(await view.locator(".language-switch").evaluate(button => button.getRootNode().activeElement === button), true);
-    assert.equal(await page.locator(".toggle").textContent(), otherT("scheduleCount", 13));
+    assert.equal(await view.locator(".language-select").evaluate(select => select.getRootNode().activeElement === select), true);
     assert.equal(await languagePopup.locator("#status").textContent(), otherT("openTss"));
     assert.equal(await view.locator(".event").first().evaluate(node => node.style.borderColor), "rgb(56, 106, 89)");
     const switchedHtml = await page.evaluate(events => TritonCalOffline.generateOfflineHtml(events), fixture);
     assert.ok(switchedHtml.includes(`<html lang="${otherLocale}">`));
     await page.screenshot({ path: path.join(output, "switched-final.png") });
     await languagePopup.reload();
-    await languagePopup.getByRole("button", { name: otherT("switchLanguage"), exact: true }).waitFor();
-    await languagePopup.getByRole("button", { name: otherT("switchLanguage"), exact: true }).click();
+    await languagePopup.getByRole("combobox", { name: otherT("interfaceLanguage"), exact: true }).waitFor();
+    assert.equal(await languagePopup.locator("#language-select").inputValue(), otherLocale === "en-US" ? "en" : "zh_CN");
+    await languagePopup.locator("#language-select").selectOption("auto");
     await view.getByRole("button", { name: t("typical"), exact: true }).waitFor();
+    assert.equal(await view.locator(".language-select").inputValue(), "auto");
+    assert.equal(savedLanguage, "auto");
+    await languagePopup.reload();
+    await languagePopup.getByRole("combobox", { name: t("interfaceLanguage"), exact: true }).waitFor();
+    assert.equal(await languagePopup.locator("#language-select").inputValue(), "auto");
     await languagePopup.close();
+    // 键盘焦点始终留在对话框内，Escape 可以退出，再次打开仍可用。
+    await view.locator(".language-select").focus();
+    await page.keyboard.press("Shift+Tab");
+    assert.equal(await view.evaluate(host => host.shadowRoot.activeElement.dataset.focus), "offline");
+    await page.keyboard.press("Tab");
+    assert.equal(await view.evaluate(host => host.shadowRoot.activeElement.dataset.focus), "language");
+    await page.keyboard.press("Escape");
+    assert.equal(await view.isVisible(), false);
+    await send({ type: "tritoncal:open-week-view" });
     // 同一套布局在窄屏下仍能读全课程文本。
     await page.setViewportSize({ width: 600, height: 800 });
     await view.getByRole("button", { name: t("typical"), exact: true }).click();
     assert.ok(await view.locator(".event").evaluateAll(cards => cards.every(card => card.scrollHeight <= card.clientHeight + 1)));
     await page.screenshot({ path: path.join(output, "narrow.png") });
+    await page.setViewportSize({ width: 390, height: 844 });
+    assert.ok(await view.locator(".event").evaluateAll(cards => cards.every(card => card.scrollHeight <= card.clientHeight + 1)));
+    assert.ok(await view.locator("header").evaluate(node => node.scrollWidth <= node.clientWidth), "header controls fit a narrow screen");
+    await page.screenshot({ path: path.join(output, "mobile.png") });
     // 弹窗覆盖成功、等待数据、非 TSS 与连接失败四条用户路径。
     const popup = await context.newPage();
     await popup.goto(`${origin}/popup/popup.html`);
+    await popup.getByText(t("popupHint"), { exact: true }).waitFor();
+    await popup.locator("body").screenshot({ path: path.join(output, "popup-ready.png") });
     await popup.getByRole("button", { name: t("openWeek") }).click();
     assert.deepEqual(await popup.evaluate(() => window.__messages), [{ type: "tritoncal:open-week-view" }]);
     assert.equal(await popup.evaluate(() => window.__closed), true);
@@ -176,6 +213,7 @@ const server = http.createServer((req, res) => {
     await popup.getByRole("button", { name: t("openWeek") }).click();
     assert.equal(await popup.locator("#status").textContent(), t("waitingRetry"));
     await popup.screenshot({ path: path.join(output, "popup.png") });
+    await popup.locator("body").screenshot({ path: path.join(output, "popup-card.png") });
     assert.equal(await popup.evaluate(() => Boolean(window.__closed)), false);
     await popup.goto(`${origin}/popup/popup.html?tab=https://example.com`);
     assert.equal(await popup.locator("#open-week").isVisible(), false);
@@ -185,7 +223,7 @@ const server = http.createServer((req, res) => {
     await popup.getByRole("button", { name: t("openWeek") }).click();
     assert.equal(await popup.locator("#status").textContent(), t("openError"));
     // 导出的文件在没有扩展 API、禁止网络的浏览器环境中独立运行。
-    const html = await page.evaluate(events => TritonCalOffline.generateOfflineHtml(events), fixture);
+    const html = downloadedHtml;
     const offlineContext = await browser.newContext({ locale: locale === "en-US" ? "zh-CN" : "en-US" });
     await offlineContext.route("**/*", route => route.abort());
     const offline = await offlineContext.newPage();
@@ -217,12 +255,12 @@ const server = http.createServer((req, res) => {
     await view.getByRole("button", { name: t("swatchLabel", t("rose")), exact: true }).click();
     assert.equal(await view.locator(".event").first().evaluate(node => node.style.borderColor), "rgb(165, 121, 149)");
     await page.evaluate(() => window.postMessage({ channel: "tritoncal:timetable:v1", url: `${location.origin}/sap/opu/odata/ited/EVENT_TIMETABLE_SRV/EventListSet`, body: JSON.stringify({ d: { results: [] } }) }, location.origin));
-    await view.getByRole("button", { name: "Final", exact: true }).click();
+    await view.getByRole("button", { name: t("final"), exact: true }).click();
     await view.getByText(t("finalEmpty"), { exact: true }).waitFor();
     assert.equal(await view.locator(".event").count(), 0);
     assert.equal(await view.locator(".day-title").count(), 0);
     assert.deepEqual(errors, []);
-    console.log(`${locale} UI checks passed: panel scrolling, time labels, complete cards, view modes, colors, reload persistence, popup paths, standalone offline translation.`);
+    console.log(`${locale} UI checks passed: no floating entry, browser language default, manual/auto sync, keyboard navigation, complete cards, responsive layouts, exports and popup paths.`);
     await context.close();
     }
   } finally {

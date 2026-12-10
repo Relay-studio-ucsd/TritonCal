@@ -1,20 +1,31 @@
 (() => {
   const catalogs = globalThis.TritonCalMessages;
   const storageKey = "tritoncal:language";
-  let language = "zh_CN";
+  let preference = "auto";
+  let language = browserLanguage();
   let revision = 0;
   const listeners = new Set();
-  const valid = value => value === "en" || value === "zh_CN";
-  // 用户选择独立于浏览器语言，默认中文；只持久化语言值。
+  const valid = value => value === "auto" || value === "en" || value === "zh_CN";
+  // 优先读取浏览器界面语言；未支持的语言回退到英文，不使用页面的语言。
+  function browserLanguage() {
+    let value;
+    try { value = chrome.i18n?.getUILanguage(); } catch { /* 浏览器 API 不可用时使用本地语言。 */ }
+    value ||= globalThis.navigator?.language || "en";
+    return /^zh(?:[-_]|$)/i.test(value) ? "zh_CN" : "en";
+  }
+  // 分别保存用户偏好与实际语言，同语言下切换自动/手动也要同步控件。
   function applyLanguage(value) {
-    if (!valid(value) || value === language) return;
-    language = value;
+    const next = valid(value) ? value : "auto";
+    const resolved = next === "auto" ? browserLanguage() : next;
+    if (next === preference && resolved === language) return;
+    preference = next;
+    language = resolved;
     listeners.forEach(listener => listener());
   }
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== "local" || !changes[storageKey]) return;
     revision++;
-    applyLanguage(valid(changes[storageKey].newValue) ? changes[storageKey].newValue : "zh_CN");
+    applyLanguage(changes[storageKey].newValue);
   });
   const ready = (async () => {
     const initialRevision = revision;
@@ -36,10 +47,13 @@
       .replace(/\$([1-9])/g, (_, index) => String(values[Number(index) - 1] ?? ""));
   }
   function locale() { return language === "en" ? "en-US" : "zh-CN"; }
-  function toggleLanguage() { return setLanguage(language === "en" ? "zh_CN" : "en"); }
+  function languagePreference() { return preference; }
+  globalThis.addEventListener?.("languagechange", () => {
+    if (preference === "auto") applyLanguage("auto");
+  });
   function date(ymd, options = { year: "numeric", month: "numeric", day: "numeric" }) {
     return new Intl.DateTimeFormat(locale(), { timeZone: "UTC", ...options })
       .format(new Date(`${ymd}T12:00:00Z`));
   }
-  globalThis.TritonCalI18n = { t, locale, date, ready, setLanguage, toggleLanguage, onChange };
+  globalThis.TritonCalI18n = { t, locale, date, ready, setLanguage, languagePreference, onChange };
 })();

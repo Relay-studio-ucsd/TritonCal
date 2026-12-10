@@ -55,43 +55,81 @@
     host.style.display = "none";
     const shadow = host.attachShadow({ mode: "closed" });
     const style = element("style", `
-      :host { all: initial; position: fixed; inset: 0; z-index: 2147483647; color: #26384a; font: 14px/1.4 system-ui, sans-serif; }
-      * { box-sizing: border-box; } button { font: inherit; cursor: pointer; }
-      .backdrop { position: absolute; inset: 0; background: #17233490; }
-      .shell { position: absolute; inset: 24px; display: flex; flex-direction: column; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px #101c3650; }
-      header { padding: 18px 22px 14px; border-bottom: 1px solid #e6ebf0; background: #fff; }
-      .heading, .controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-      h1 { font-size: 22px; letter-spacing: -.02em; margin: 0; } .range { color: #637486; margin: 3px 0 0; font-size: 13px; }
-      .controls { margin-top: 15px; justify-content: flex-start; } .controls button, .close { border: 1px solid #d7e0e8; background: white; color: #2b455f; border-radius: 8px; padding: 7px 10px; }
-      .controls button:hover, .close:hover { background: #f3f7fa; } .close { font-size: 20px; line-height: 1; width: 36px; height: 36px; }
-      .heading-actions { display: flex; align-items: center; gap: 10px; }
-      .language-switch { border: 1px solid #d7e0e8; background: white; color: #2b455f; border-radius: 8px; padding: 7px 10px; }
-      .controls .selected { background: #e7f1f8; border-color: #a8c8df; color: #145c8c; }
-      .note { color: #65788a; font-size: 12px; margin: 10px 0 0; }
-      .scroll { overflow: auto; flex: 1; background: #fff; }
+      :host { all: initial; position: fixed; inset: 0; z-index: 2147483647; color: #292637; font: 14px/1.5 system-ui, sans-serif; }
+      * { box-sizing: border-box; } button, select, input { font: inherit; } button, select { cursor: pointer; }
+      :is(button, select, input):focus-visible { outline: 2px solid #b74781; outline-offset: 3px; }
+      button:disabled { opacity: .45; cursor: default; }
+      .backdrop { position: absolute; inset: 0; background: #24202f66; backdrop-filter: blur(3px); }
+      .shell { position: absolute; inset: 28px; display: flex; flex-direction: column; background: #fff; border: 1px solid #ffffff80; border-radius: 20px; overflow: hidden; box-shadow: 0 24px 100px #24102f30; }
+      header { padding: 16px 24px; border-bottom: 1px solid #eee9f1; background: #fff; }
+      .heading, .heading-actions, .brand, .language-field { display: flex; align-items: center; gap: 12px; }
+      .heading { justify-content: space-between; }
+      .brand { font-size: 19px; font-weight: 700; letter-spacing: -.5px; }
+      .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #fce8f1; color: #bb376e; font: 700 23px/1 Georgia, serif; }
+      .language-field { gap: 8px; color: #776e83; font-size: 12px; }
+      .language-select { max-width: 200px; border: 1px solid #e5dfea; border-radius: 8px; color: #42394e; background: white; padding: 7px 10px; font-size: 12px; }
+      .close { border: 0; background: #f5f2f7; color: #75677e; border-radius: 9px; width: 32px; height: 32px; font-size: 22px; line-height: 1; }
+      .close:hover { background: #eee5f0; }
+      .workspace { display: flex; flex: 1; min-height: 0; }
+      .controls { width: 240px; flex-shrink: 0; padding: 24px 18px; border-right: 1px solid #eee9f1; background: #faf9fc; overflow: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 26px; }
+      .setting-group h2 { font-size: 12px; font-weight: 600; color: #7b7186; margin: 0 0 10px; }
+      .segmented { display: flex; padding: 4px; gap: 3px; border-radius: 10px; background: #ede9f1; }
+      .segmented button { flex: 1; border: 0; border-radius: 7px; background: transparent; color: #756a80; padding: 8px 4px; font-size: 12px; line-height: 1.3; }
+      .segmented button.selected { background: white; color: #b9316b; font-weight: 650; box-shadow: 0 2px 5px #39204610; }
+      .segmented button:hover { color: #b9316b; }
+      .export-group { margin-top: auto; }
+      .export-note { font-size: 11px; color: #82758e; margin: -2px 0 12px; }
+      .export-button { display: block; width: 100%; padding: 11px 10px; border: 1px solid #e1d9e9; border-radius: 9px; color: #6c537c; background: white; font-size: 12px; font-weight: 550; text-align: center; }
+      .export-button + .export-button { margin-top: 8px; }
+      .export-button:hover { background: #f4edf7; }
+      .export-button.primary { background: #d93d7c; color: white; border-color: #d93d7c; }
+      .export-button.primary:hover { background: #c22b68; }
+      .local-note { font-size: 10px; text-align: center; color: #82758e; margin: 12px 0 0; }
+      .main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+      .view-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 24px 26px 12px; }
+      h1 { font-size: 25px; line-height: 1.3; letter-spacing: -.7px; margin: 0; }
+      .range { color: #71677d; margin: 6px 0 0; font-size: 12px; }
+      .timezone { flex-shrink: 0; border: 1px solid #eee7f2; border-radius: 6px; color: #8b7b95; font-size: 10px; padding: 4px 8px; }
+      .note { color: #745b73; background: #fdf5f9; border-radius: 8px; font-size: 11px; margin: 0 26px 18px; padding: 10px 12px; }
+      .scroll { overflow: auto; overscroll-behavior: contain; flex: 1; min-height: 0; background: #fff; border: 1px solid #ece6f0; border-radius: 12px; margin: 0 26px 24px; scrollbar-width: thin; }
       .grid { display: grid; }
-      .corner, .day-title { position: sticky; top: 0; z-index: 3; background: #fff; border-bottom: 1px solid #e6ebf0; height: 44px; }
-      .day-title { padding: 11px 10px; text-align: center; font-weight: 650; border-left: 1px solid #edf0f3; }
+      .corner, .day-title { position: sticky; top: 0; z-index: 3; background: #fcfbfd; border-bottom: 1px solid #eee8f2; height: 48px; }
+      .corner { left: 0; z-index: 4; }
+      .day-title { padding: 14px 10px; text-align: center; font-size: 12px; font-weight: 600; color: #72627e; border-left: 1px solid #f0ebf4; }
       .hours, .day { position: relative; }
-      .hours { background: #fff; } .hour-label { position: absolute; right: 8px; transform: translateY(-8px); color: #91a0ad; font-size: 11px; }
-      .day { border-left: 1px solid #edf0f3; }
-      .rule { position: absolute; left: 0; right: 0; border-top: 1px solid #edf0f3; }
-      .event { position: absolute; overflow: hidden; padding: 5px 6px; border-left: 3px solid; border-radius: 6px; font-size: 10px; line-height: 1.2; overflow-wrap: anywhere; }
+      .hours { position: sticky; left: 0; z-index: 2; background: #fff; } .hour-label { position: absolute; right: 10px; transform: translateY(-8px); color: #a194ab; font-size: 10px; font-variant-numeric: tabular-nums; }
+      .day { border-left: 1px solid #f0ebf4; }
+      .rule { position: absolute; left: 0; right: 0; border-top: 1px solid #f2eef5; }
+      .event { position: absolute; overflow: hidden; padding: 9px 10px; border-left: 3px solid; border-radius: 8px; font-size: 11px; line-height: 1.4; overflow-wrap: anywhere; color: #3f3c50; }
       .event strong, .event span { display: block; white-space: normal; }
-      .event strong { font-size: 11px; } .event span { margin-top: 2px; }
-      .palette { display: flex; align-items: center; gap: 8px; }
-      .controls .swatch { padding: 0; width: 24px; height: 24px; border: 3px solid white; border-radius: 50%; background: var(--swatch); box-shadow: 0 0 0 1px #d7e0e8; }
-      .controls .swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px #26384a; }
-      .custom-color { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #637486; }
-      input[type="color"] { width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
-      .empty { padding: 24px; color: #637486; text-align: center; }
-      @media (max-width: 650px) { .shell { inset: 0; border-radius: 0; } header { padding: 14px; } h1 { font-size: 19px; } .controls { gap: 6px; } .controls button { padding: 6px 8px; } }
+      .event strong { font-size: 12px; font-weight: 650; } .event span { margin-top: 3px; }
+      .palette { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; padding: 14px 2px 0; }
+      .controls .swatch { padding: 0; width: 20px; height: 20px; border: 3px solid white; border-radius: 50%; background: var(--swatch); box-shadow: 0 0 0 1px #e3dbe9; }
+      .controls .swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px #b74781; }
+      .custom-color { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: #82758e; margin-top: 5px; }
+      input[type="color"] { width: 30px; height: 26px; padding: 2px; border: 1px solid #e5dfea; border-radius: 6px; background: white; cursor: pointer; }
+      .empty { padding: 36px; color: #82758e; text-align: center; }
+      @media (max-width: 850px) {
+        .shell { inset: 12px; border-radius: 14px; } header { padding: 12px 16px; }
+        .workspace { flex-direction: column; } .controls { width: 100%; flex-direction: row; flex-wrap: wrap; gap: 14px; padding: 14px 16px; border-right: 0; border-bottom: 1px solid #eee9f1; max-height: 38%; }
+        .setting-group { flex: 1; min-width: 165px; } .setting-group h2 { margin-bottom: 6px; }
+        .export-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; width: 100%; }
+        .export-group h2, .export-note, .local-note { display: none; } .export-button { width: auto; flex: 1; } .export-button + .export-button { margin: 0; }
+        .view-heading { padding: 16px 16px 10px; } h1 { font-size: 21px; } .timezone { display: none; }
+        .note { margin: 0 16px 12px; } .scroll { margin: 0 16px 16px; }
+      }
+      @media (max-width: 500px) {
+        .shell { inset: 0; border-radius: 0; } .language-field > span { display: none; }
+        .heading, .heading-actions { gap: 8px; } .brand { font-size: 16px; gap: 7px; } .brand-mark { width: 28px; height: 28px; font-size: 20px; }
+        .language-select { max-width: 145px; padding: 6px; font-size: 11px; } .close { width: 28px; height: 28px; }
+      }
     `);
     shadow.append(style);
     document.body.append(host);
     let events = [];
     let viewMode = "typical";
     let colorMode = "course";
+    let returnFocus = null;
     let monoColor = "#7893a9";
     const colorKey = "tritoncal:mono-color";
     try {
@@ -111,7 +149,7 @@
       }
     }
 
-    function close() { host.style.display = "none"; shadow.replaceChildren(style); }
+    function close() { host.style.display = "none"; shadow.replaceChildren(style); returnFocus?.focus(); }
     function render(focusLabel = null, pixelsPerMinute = 1.7) {
       host.lang = i18n.locale();
       const plan = viewMode === "typical" ? planTypicalWeek(events) : planFinal(events);
@@ -134,26 +172,56 @@
       const closeButton = element("button", "×", "close");
       closeButton.type = "button";
       closeButton.setAttribute("aria-label", t("closeWeek"));
+      closeButton.dataset.focus = "close";
       closeButton.addEventListener("click", close);
-      const languageButton = element("button", t("switchLanguage"), "language-switch");
-      languageButton.type = "button";
-      languageButton.lang = i18n.locale() === "en-US" ? "zh-CN" : "en";
-      languageButton.addEventListener("click", i18n.toggleLanguage);
+      const languageField = element("label", null, "language-field");
+      languageField.append(element("span", t("interfaceLanguage")));
+      const languageSelect = element("select", null, "language-select");
+      languageSelect.dataset.focus = "language";
+      languageSelect.setAttribute("aria-label", t("interfaceLanguage"));
+      for (const [value, key] of [["auto", "followBrowser"], ["en", "languageEnglish"], ["zh_CN", "languageChinese"]]) {
+        const option = element("option", t(key));
+        option.value = value;
+        languageSelect.append(option);
+      }
+      languageSelect.value = i18n.languagePreference();
+      languageSelect.addEventListener("change", () => i18n.setLanguage(languageSelect.value));
+      languageField.append(languageSelect);
       const headingActions = element("div", null, "heading-actions");
-      headingActions.append(languageButton, closeButton);
-      heading.append(title, headingActions);
+      headingActions.append(languageField, closeButton);
+      const brand = element("div", null, "brand");
+      const mark = element("span", "T", "brand-mark");
+      mark.setAttribute("aria-hidden", "true");
+      brand.append(mark, element("span", "TritonCal"));
+      heading.append(brand, headingActions);
       header.append(heading);
-      const controls = element("div", null, "controls");
+      shell.append(header);
+      const workspace = element("div", null, "workspace");
+      const controls = element("aside", null, "controls");
+      controls.setAttribute("aria-label", t("scheduleSettings"));
+      const viewGroup = element("section", null, "setting-group");
+      viewGroup.append(element("h2", t("viewGroup")));
+      const views = element("div", null, "segmented");
+      views.setAttribute("role", "group");
+      views.setAttribute("aria-label", t("viewGroup"));
       for (const [label, mode] of [[t("typical"), "typical"], [t("final"), "final"]]) {
         const button = element("button", label, viewMode === mode ? "selected" : "");
         button.type = "button";
         button.setAttribute("aria-pressed", String(viewMode === mode));
+        button.dataset.focus = `view:${mode}`;
         button.addEventListener("click", () => {
           viewMode = mode;
-          render(label);
+          render(`view:${mode}`);
         });
-        controls.append(button);
+        views.append(button);
       }
+      viewGroup.append(views);
+      controls.append(viewGroup);
+      const appearance = element("section", null, "setting-group");
+      appearance.append(element("h2", t("appearance")));
+      const colorControls = element("div", null, "segmented");
+      colorControls.setAttribute("role", "group");
+      colorControls.setAttribute("aria-label", t("appearance"));
       const palette = element("div", null, "palette");
       palette.setAttribute("role", "group");
       palette.setAttribute("aria-label", t("palette"));
@@ -162,6 +230,7 @@
         const swatch = element("button", null, "swatch");
         swatch.type = "button";
         swatch.dataset.color = color;
+        swatch.dataset.focus = `swatch:${color}`;
         swatch.style.setProperty("--swatch", color);
         swatch.title = name;
         swatch.setAttribute("aria-label", t("swatchLabel", name));
@@ -172,6 +241,7 @@
       const customLabel = element("label", t("custom"), "custom-color");
       const customInput = element("input");
       customInput.type = "color";
+      customInput.dataset.focus = "custom-color";
       customInput.value = monoColor;
       customInput.setAttribute("aria-label", t("customColor"));
       customInput.addEventListener("input", () => setMonoColor(customInput.value));
@@ -181,24 +251,36 @@
         const button = element("button", label, colorMode === mode ? "selected" : "");
         button.type = "button";
         button.setAttribute("aria-pressed", String(colorMode === mode));
-        button.addEventListener("click", () => { colorMode = mode; render(label); });
-        controls.append(button);
+        button.dataset.focus = `color:${mode}`;
+        button.addEventListener("click", () => { colorMode = mode; render(`color:${mode}`); });
+        colorControls.append(button);
       }
-      if (colorMode === "mono") controls.append(palette);
-      const exportButton = element("button", t("exportIcs", events.length));
+      appearance.append(colorControls);
+      if (colorMode === "mono") appearance.append(palette);
+      controls.append(appearance);
+      const exports = element("section", null, "setting-group export-group");
+      exports.append(element("h2", t("exportGroup")), element("p", t("exportNote", events.length), "export-note"));
+      const exportButton = element("button", t("exportIcs", events.length), "export-button primary");
       exportButton.type = "button";
+      exportButton.dataset.focus = "ics";
       exportButton.disabled = events.length === 0;
       exportButton.addEventListener("click", () => downloadCalendar(events));
-      controls.append(exportButton);
-      const offlineButton = element("button", t("exportOffline"));
+      exports.append(exportButton);
+      const offlineButton = element("button", t("exportOffline"), "export-button");
       offlineButton.type = "button";
+      offlineButton.dataset.focus = "offline";
       offlineButton.disabled = events.length === 0;
       offlineButton.addEventListener("click", () => downloadOffline(events));
-      controls.append(offlineButton);
-      header.append(controls, element("p", viewMode === "typical"
+      exports.append(offlineButton, element("p", t("localOnly"), "local-note"));
+      controls.append(exports);
+      const main = element("section", null, "main");
+      const viewHeading = element("div", null, "view-heading");
+      viewHeading.append(title, element("span", t("pacificTime"), "timezone"));
+      main.append(viewHeading, element("p", viewMode === "typical"
         ? t("typicalNote", plan.threshold || 1)
         : [t("finalNote"), plan.unmarkedCount ? t("unmarkedNote", plan.unmarkedCount) : "", plan.unknownTermCount ? t("unknownTermNote") : ""].filter(Boolean).join(" "), "note"));
-      shell.append(header);
+      workspace.append(controls, main);
+      shell.append(workspace);
 
       const scroll = element("div", null, "scroll");
       if (!plan.count) scroll.append(element("p", t(viewMode === "typical" ? "typicalEmpty" : "finalEmpty"), "empty"));
@@ -249,30 +331,43 @@
         grid.append(column);
       }
       if (plan.days.length) scroll.append(grid);
-      shell.append(scroll);
+      main.append(scroll);
       // 按实际折行高度拉开时间轴，保证代码、课名、时间、教室都完整可见。
       const overflow = Math.max(1, ...cards.map(card => card.scrollHeight / Math.max(1, card.clientHeight)));
       if (overflow > 1.02 && pixelsPerMinute < 8) {
         render(focusLabel, Math.min(8, pixelsPerMinute * overflow + 0.1));
         return;
       }
-      const focusedControl = Array.from(controls.children).find(button => button.textContent === focusLabel);
-      (focusLabel === "language-switch" ? languageButton : focusedControl || closeButton).focus();
+      const focusedControl = Array.from(shadow.querySelectorAll("[data-focus]")).find(control => control.dataset.focus === focusLabel);
+      (focusedControl || closeButton).focus();
     }
 
-    i18n.onChange(() => {
+    // 重绘时保留滚动位置与键盘焦点，语言切换不打断正在查看的课表。
+    function refresh() {
       host.lang = i18n.locale();
       if (host.style.display === "none") return;
+      const focus = shadow.activeElement?.dataset.focus;
       const scroll = shadow.querySelector(".scroll");
       const position = { top: scroll.scrollTop, left: scroll.scrollLeft };
-      render("language-switch");
+      render(focus);
       shadow.querySelector(".scroll").scrollTo(position);
-    });
+    }
+    i18n.onChange(refresh);
+    window.addEventListener("resize", refresh);
     window.addEventListener("keydown", event => {
-      if (event.key === "Escape" && host.style.display !== "none") close();
+      if (host.style.display === "none") return;
+      if (event.key === "Escape") { event.preventDefault(); close(); }
+      if (event.key === "Tab") {
+        const controls = [...shadow.querySelectorAll("button:not(:disabled), select, input")].filter(node => node.getClientRects().length);
+        const first = controls[0], last = controls.at(-1);
+        if (!shadow.activeElement) { event.preventDefault(); (event.shiftKey ? last : first).focus(); }
+        else if (event.shiftKey && shadow.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && shadow.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
     });
     return {
       open(nextEvents) {
+        if (host.style.display === "none") returnFocus = document.activeElement;
         events = nextEvents;
         host.style.display = "block";
         render();

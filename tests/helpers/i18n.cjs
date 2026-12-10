@@ -16,9 +16,9 @@ function getMessage(catalog, key, values = []) {
   });
 }
 
-function chromeFor(locale = "en-US") {
+function chromeFor(locale = "en-US", preference) {
   const catalog = catalogFor(locale);
-  const data = { "tritoncal:language": locale === "zh-CN" ? "zh_CN" : "en" };
+  const data = preference === undefined ? {} : { "tritoncal:language": preference };
   const listeners = [];
   return { i18n: { getUILanguage: () => locale, getMessage: (key, values) => getMessage(catalog, key, values) },
     storage: {

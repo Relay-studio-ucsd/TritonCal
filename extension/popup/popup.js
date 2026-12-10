@@ -1,19 +1,24 @@
 (() => {
-  const { t, locale, ready, onChange, toggleLanguage } = globalThis.TritonCalI18n;
+  const { t, locale, ready, onChange, setLanguage, languagePreference } = globalThis.TritonCalI18n;
   const status = document.querySelector("#status");
   const openButton = document.querySelector("#open-week");
   let tabId = null;
   let statusKey = "loadingTab";
-  const languageButton = document.querySelector("#language-switch");
+  const languageSelect = document.querySelector("#language-select");
   function render() {
     document.documentElement.lang = locale();
     status.textContent = t(statusKey);
     openButton.textContent = t("openWeek");
-    languageButton.textContent = t("switchLanguage");
-    languageButton.lang = locale() === "en-US" ? "zh-CN" : "en";
+    document.querySelector("#schedule-title").textContent = t("yourSchedule");
+    document.querySelector("#language-label").textContent = t("interfaceLanguage");
+    document.querySelector("#local-note").textContent = t("localOnly");
+    for (const [value, key] of [["auto", "followBrowser"], ["en", "languageEnglish"], ["zh_CN", "languageChinese"]]) {
+      languageSelect.querySelector(`option[value="${value}"]`).textContent = t(key);
+    }
+    languageSelect.value = languagePreference();
   }
   function setStatus(key) { statusKey = key; render(); }
-  languageButton.addEventListener("click", toggleLanguage);
+  languageSelect.addEventListener("change", () => setLanguage(languageSelect.value));
   onChange(render);
 
   // 工具栏只负责打开当前 TSS 标签页内的课表，避免重复显示课程列表。

@@ -6,8 +6,8 @@ const vm = require("node:vm");
 const { catalogFor, getMessage, chromeFor } = require("./helpers/i18n.cjs");
 const root = path.join(__dirname, "../extension");
 
-function createI18n(chrome) {
-  const context = vm.createContext({ chrome, Intl, Date });
+function createI18n(chrome, globals = {}) {
+  const context = vm.createContext({ chrome, Intl, Date, ...globals });
   for (const file of ["shared/locales.js", "shared/i18n.js"]) vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), context);
   return context.TritonCalI18n;
 }
@@ -24,30 +24,113 @@ test("manual language overrides browser locale, synchronizes views and persists"
   second.onChange(() => changes++);
   await first.setLanguage("zh_CN");
   assert.equal(first.locale(), "zh-CN");
-  assert.equal(second.t("openWeek"), "打开周视图");
+  assert.equal(second.t("openWeek"), "打开课表");
   assert.equal(changes, 1);
   const reopened = createI18n(chrome);
   await reopened.ready;
   assert.equal(reopened.locale(), "zh-CN");
-  await reopened.toggleLanguage();
+  await reopened.setLanguage("en");
   assert.equal(first.locale(), "en-US");
   assert.deepEqual(await chrome.storage.local.get(), { "tritoncal:language": "en" });
   await first.setLanguage("invalid");
   assert.equal(first.locale(), "en-US");
 });
 
-test("missing or unavailable storage defaults to Chinese, with working session switches", async () => {
+test("missing or unavailable storage follows the browser, with working session overrides", async () => {
   const chrome = chromeFor("en-US");
   chrome.storage.local.get = async () => ({});
   const empty = createI18n(chrome);
   await empty.ready;
-  assert.equal(empty.locale(), "zh-CN");
+  assert.equal(empty.locale(), "en-US");
+  assert.equal(empty.languagePreference(), "auto");
   chrome.storage.local.get = async () => { throw Error("Unavailable"); };
   chrome.storage.local.set = async () => { throw Error("Unavailable"); };
   const failed = createI18n(chrome);
   await failed.ready;
-  await failed.setLanguage("en");
-  assert.equal(failed.t("openWeek"), "Open week view");
+  assert.equal(failed.locale(), "en-US");
+  await failed.setLanguage("zh_CN");
+  assert.equal(failed.t("openWeek"), "打开课表");
+  await failed.setLanguage("auto");
+  assert.equal(failed.locale(), "en-US");
+});
+
+test("browser language maps Chinese variants to Chinese and unsupported languages to English", async () => {
+  for (const [browser, expected] of [["zh-CN", "zh-CN"], ["zh-TW", "zh-CN"], ["zh_HK", "zh-CN"], ["en-GB", "en-US"], ["de-DE", "en-US"]]) {
+    const current = createI18n(chromeFor(browser));
+    await current.ready;
+    assert.equal(current.locale(), expected, browser);
+    assert.equal(current.languagePreference(), "auto");
+  }
+});
+
+test("existing manual choices survive the update and auto synchronizes even when the language stays the same", async () => {
+  const chrome = chromeFor("en-US", "zh_CN");
+  const first = createI18n(chrome), second = createI18n(chrome);
+  await Promise.all([first.ready, second.ready]);
+  assert.equal(first.locale(), "zh-CN");
+  await first.setLanguage("en");
+  let changes = 0;
+  second.onChange(() => changes++);
+  await first.setLanguage("auto");
+  assert.equal(second.locale(), "en-US");
+  assert.equal(second.languagePreference(), "auto");
+  assert.equal(changes, 1);
+  const reopened = createI18n(chrome);
+  await reopened.ready;
+  assert.equal(reopened.languagePreference(), "auto");
+  assert.deepEqual(await chrome.storage.local.get(), { "tritoncal:language": "auto" });
+  await chrome.storage.local.set({ "tritoncal:language": "invalid" });
+  assert.equal(first.languagePreference(), "auto");
+});
+
+test("language changes update automatic views but leave manual choices intact", async () => {
+  const chrome = chromeFor("en-US");
+  let changed;
+  const context = vm.createContext({ chrome, Intl, Date, addEventListener(type, listener) { if (type === "languagechange") changed = listener; } });
+  for (const file of ["shared/locales.js", "shared/i18n.js"]) vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), context);
+  const current = context.TritonCalI18n;
+  await current.ready;
+  chrome.i18n.getUILanguage = () => "zh-CN";
+  changed();
+  assert.equal(current.locale(), "zh-CN");
+  await current.setLanguage("en");
+  changed();
+  assert.equal(current.locale(), "en-US");
+});
+
+test("unavailable browser language APIs fall back to navigator language and then English", async () => {
+  const chrome = chromeFor("en-US");
+  chrome.i18n.getUILanguage = () => { throw Error("Unavailable"); };
+  const fallback = createI18n(chrome, { navigator: { language: "zh-CN" } });
+  await fallback.ready;
+  assert.equal(fallback.locale(), "zh-CN");
+  delete chrome.i18n;
+  const unavailable = createI18n(chrome);
+  await unavailable.ready;
+  assert.equal(unavailable.locale(), "en-US");
+});
+
+test("removing the saved choice restores browser language in every view", async () => {
+  const chrome = chromeFor("en-US", "zh_CN");
+  const first = createI18n(chrome), second = createI18n(chrome);
+  await Promise.all([first.ready, second.ready]);
+  await chrome.storage.local.set({ "tritoncal:language": undefined });
+  for (const current of [first, second]) {
+    assert.equal(current.languagePreference(), "auto");
+    assert.equal(current.locale(), "en-US");
+  }
+});
+
+test("a storage update wins over an older pending initial read", async () => {
+  const chrome = chromeFor("zh-CN");
+  let finishRead;
+  chrome.storage.local.get = () => new Promise(resolve => { finishRead = resolve; });
+  const current = createI18n(chrome);
+  await chrome.storage.local.set({ "tritoncal:language": "en" });
+  finishRead({ "tritoncal:language": "zh_CN" });
+  await current.ready;
+  assert.equal(current.languagePreference(), "en");
+  assert.equal(current.locale(), "en-US");
 });
 
 test("a slow initial read cannot overwrite a new language choice", async () => {
@@ -75,9 +158,7 @@ test("language catalogs have matching keys and resolvable placeholders", () => {
       }
     }
   }
-  const { switchLanguage, ...englishText } = en;
-  assert.equal(switchLanguage.message, "中文");
-  assert.doesNotMatch(JSON.stringify(englishText), /\p{Script=Han}/u);
+  assert.doesNotMatch(JSON.stringify(en), /\p{Script=Han}/u);
 });
 
 test("manifest messages resolve and the helper loads before consumers", () => {
@@ -98,7 +179,7 @@ for (const locale of ["en-US", "zh-CN"]) {
     for (const file of ["shared/locales.js", "shared/i18n.js", "shared/offline.js"]) vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), context);
     await context.TritonCalI18n.ready;
     assert.equal(context.TritonCalI18n.date("2026-12-07", { weekday: "short" }), locale === "en-US" ? "Mon" : "周一");
-    assert.equal(context.TritonCalI18n.t("scheduleCount", 13), locale === "en-US" ? "Schedule · 13" : "课表 · 13");
+    assert.equal(context.TritonCalI18n.t("exportNote", 13), locale === "en-US" ? "All 13 loaded events, on their real dates" : "全部 13 条已读取安排，保留真实日期");
     const html = context.TritonCalOffline.generateOfflineHtml([]);
     assert.ok(html.includes(`<html lang="${locale}">`));
     const translations = JSON.parse(html.match(/id="schedule-i18n">([^<]*)<\/script>/)[1]);

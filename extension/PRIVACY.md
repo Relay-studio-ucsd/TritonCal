@@ -1,6 +1,6 @@
 # TritonCal Privacy Policy
 
-Applies to the 0.7.0 preview. Last updated: 2026-11-21.
+Applies to the 0.8.0 preview. Last updated: 2026-12-09.
 
 TritonCal is an independent student project. It is not affiliated with or endorsed by UC San Diego.
 
@@ -20,7 +20,7 @@ The extension has no server, analytics, advertising or remote code, and never se
 
 Your colour preference is stored locally: the chosen single colour is saved in the `localStorage` of the `tss.ucsd.edu` site (key `tritoncal:mono-color`), so it survives a refresh. It contains no schedule or identity information. Clearing that site's local data deletes this preference; removing the extension does not clear it automatically.
 
-The English and Chinese translations are bundled with the extension; no online translation service is used. The extension saves the language you choose (`en` or `zh_CN`) in its own `chrome.storage.local`, under the key `tritoncal:language`. This contains no course or identity information and does not use cloud sync. Removing the extension deletes this language preference. Offline HTML files contain the translations and language setting from the time of download, and need no network access when opened.
+The English and Chinese translations are bundled with the extension; no online translation service is used. The interface follows the browser's UI language by default: Chinese browser locales use Simplified Chinese, and other locales use English. You can select English or Simplified Chinese manually, or return to Follow browser. The extension saves only that preference (`auto`, `en` or `zh_CN`) in its own `chrome.storage.local`, under the key `tritoncal:language`. Existing manual choices are preserved. This contains no course or identity information and does not use cloud sync. Removing the extension deletes this language preference. Offline HTML files contain the resolved language and translations from the time of download, and need no network access when opened.
 
 When you click export, the browser downloads a file locally. ICS files contain course dates, times, names and rooms. Offline HTML files also contain the information needed to display the timetable, such as course types, but not raw responses or TSS event or module numbers. Downloaded files stay on your device until you delete them. If you send a file to someone or import it into an external calendar, that service handles the schedule information in the file under its own rules.
 
