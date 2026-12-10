@@ -4,7 +4,7 @@ All technical documentation for TritonCal lives in this file (rule: [AGENTS.md](
 
 **Authorship.** Work is credited to the git name that committed or submitted it; see §11 for how the history was attributed. This file was consolidated on 2026-11-21, at Nya~'s request, from the former `docs/01`–`docs/07`, `CLAUDE.md` and `fixtures/README.md` (last versions at commit `65ce62a`). The text was written by Claude Opus 5.5 and checked against the code and `git log`.
 
-Unreleased 0.8.0 documentation updates were written by GPT-6 (Codex).
+The 0.8.0 documentation updates were written by GPT-6 (Codex), credited in the commit's `Co-Authored-By` trailer.
 
 ## Contents
 
@@ -365,6 +365,8 @@ Who decided what and when is recorded in §11. Entries here state the current ru
 - The toolbar popup shows a status, a primary "Open schedule" button and a labelled Language menu. There is no in-page floating entry or small panel.
 - Desktop comes first. Phone layout exists (narrow screens get a full-screen dialog) but has not been checked on a real device.
 
+Upgrading from 0.7.0: reload TritonCal on the browser's extensions page, then fully reload the TSS home page yourself. Open the browser's Extensions menu, select TritonCal and click **Open schedule**; pin the icon for quicker access. The old bottom-right button and small panel have been removed. The toolbar shortcut opens the popup, rather than bypassing it. The popup explains waiting/connection errors when no timetable has been received; it never requests data on the page's behalf.
+
 ### 6.3 Typical week and Final
 
 **Typical week** (`planTypicalWeek`)
@@ -436,6 +438,8 @@ There are no host permissions, no background worker and no external messaging (�
 - Course titles and rooms are never translated. ICS labels are always English. Offline HTML embeds the language active at download.
 - When adding a key, add it to both catalogs. `tests/i18n.test.cjs` checks that the keys and placeholders match and that `locales.js` is up to date.
 
+Migration does not overwrite a saved manual choice. To restore the browser default after upgrading, select **Language → Follow browser** in either view. This stores `auto` and updates both views immediately; it does not clear the schedule or the single-colour preference. With no saved choice, automatic mode needs no storage write. Browser UI language changes that require restarting the browser take effect when the extension loads again.
+
 The old per-key string table (`docs/07-i18n-strings.md`) duplicated the two catalogs and was removed; the catalogs are the reference.
 
 ---
@@ -471,6 +475,14 @@ Anonymize any real response before it becomes a fixture: replace GUIDs, student 
 At 0.8.0: **48 tests, all passing.** The 0.7.0 baseline had 42 passing tests.
 
 `scripts/check-ui.cjs` is an optional browser regression run. It uses a separately installed Playwright and local Chrome (path override: `TRITONCAL_CHROME`) with an isolated headless browser and fixture data. It checks both languages, automatic defaults, manual selection and return to automatic mode, synchronization, absence of the floating entry, keyboard focus, labels, full card text, both views, colours, persistence, popup states, narrow layouts and offline HTML. Screenshots go to `out/i18n/`. It never opens TSS or the user's browser profile. It is not part of `npm test`; fixture checks do not count as real-TSS or physical-device acceptance. An externally installed Playwright can be located through `NODE_PATH`; no dependency is added to this project.
+
+To reproduce the browser check with existing external tools:
+
+```sh
+NODE_PATH=/path/to/external/node_modules TRITONCAL_CHROME=/path/to/chrome node scripts/check-ui.cjs
+```
+
+The 0.8.0 fixture run passed in English and Chinese at desktop, 600 px and 390 px widths. It clicked the real export buttons, checked that the ICS contained all 128 fixture occurrences rather than just the 13 typical-week slots, and opened the downloaded HTML in a separate context with network requests blocked. `popup-ready.png`, `typical-default.png`, `final.png` and `mobile.png` under each locale's output directory are useful visual checkpoints. Generated screenshots and exported fixture files stay under ignored `out/` and are not release inputs.
 
 ---
 
@@ -513,7 +525,7 @@ Tag releases as `vX.Y.Z`.
 | 0.5.5 | 2026-10-20 | no | In-extension language switch, default Chinese, `storage` permission | 40 |
 | 0.6.0 | 2026-10-25 | yes: `01ae4a5`, PR #6 → `65ce62a` | The 0.5.2–0.5.5 work rebuilt as six Issue #3 commits; released as v0.6.0 on 2026-11-21 | 40 |
 | 0.7.0 | 2026-11-21 | yes: `f7445c9` | Multi-site layout (§5); no behaviour change; not yet released | 42 |
-| 0.8.0 | 2026-12-09 | working tree | Browser-language defaults with manual/automatic selection; redesigned toolbar popup and timetable; floating entry removed; not yet released | 48 |
+| 0.8.0 | 2026-12-09 | yes: `56f5deb` | Browser-language defaults with manual/automatic selection; redesigned toolbar popup and timetable; floating entry removed; not yet released | 48 |
 
 Versions marked "no" were local iterations recorded in the project log. Their work reached git through the 0.5.1 upload or the six 0.6.0 commits. The log mentions a local backup branch `codex/backup-local-0.5.5-2026-10-25` (`6886304`); it is not on `origin`.
 
@@ -569,3 +581,4 @@ Store listing draft, kept for later:
 | 2026-10-25 | IpoKlay | 0.6.0: Issue #3 as six commits (`53f195a` hour labels, `dfbb573` rounded panel, `c5dbb59` popup, `07670d5` colours, `18c801b` typical week / Final, `0a11a53` bilingual), version bump `01ae4a5`, release docs `bf6b4d7` / `4df3ae0`. Opened PR #6. | PR #6 |
 | 2026-10-26 | Daniel Chen | Merged PR #6. | `65ce62a` |
 | 2026-11-21 | Nya~ | Decided that the extension will expand to other sites (Canvas, podcast and others) and integrate a backend. Asked for a multi-site layout, a written versioning scheme, all docs in one English MAINDOC with git-name attribution, an English AGENTS.md as the only source of agent instructions (tool entry files such as `CLAUDE.md` allowed only as one-line pointers to it, enforced by a test; tool instruction folders git-ignored), and English-first READMEs, with the in-ZIP `extension/README*` guides merged into the root READMEs (release ZIP 22 → 20 files). Removed the empty `input/` placeholder, since no code reads it. Published Release v0.6.0 from `65ce62a`; the next release is v0.7.0. Translated `extension/PRIVACY.md` into English from 0.7.0 on (v0.6.0 ships the Chinese original). Code and docs written by Claude Opus 5.5. | `f7445c9`, `103d569` and the follow-up commits that day |
+| 2026-12-09 | zizha | Committed 0.8.0: browser-language defaults, preserved manual preferences and a return-to-automatic option; redesigned toolbar popup and timetable; removed the floating launcher and small panel. Updated the bilingual installation guides and privacy policy. Code and documentation co-authored by GPT-6 (Codex); 48 tests and bilingual fixture UI checks passed. | `56f5deb` |
