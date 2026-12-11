@@ -4,7 +4,7 @@ All technical documentation for TritonCal lives in this file (rule: [AGENTS.md](
 
 **Authorship.** Work is credited to the git name that committed or submitted it; see §11 for how the history was attributed. This file was consolidated on 2026-11-21, at Nya~'s request, from the former `docs/01`–`docs/07`, `CLAUDE.md` and `fixtures/README.md` (last versions at commit `65ce62a`). The text was written by Claude Opus 5.5 and checked against the code and `git log`.
 
-The 0.8.0 and 0.9.0 documentation updates were written by GPT-6 (Codex), credited in the commits' `Co-Authored-By` trailers. The 0.10.0 documentation in `109de71` and `387077b` was also written by GPT-6 (Codex), with zizha as the configured human git author. The subsequent UI design decision below was requested by zizha; its implementation and documentation were written by GPT-6 (Codex).
+The 0.8.0 and 0.9.0 documentation updates were written by GPT-6 (Codex), credited in the commits' `Co-Authored-By` trailers. The 0.10.0 documentation in `109de71` and `387077b` was also written by GPT-6 (Codex), with zizha as the configured human git author. The 1.0.0 implementation and documentation were written by GPT-6 (Codex) at zizha's request. The subsequent UI design decision below was requested by zizha; its implementation and documentation were written by GPT-6 (Codex).
 
 ## Contents
 
@@ -28,7 +28,7 @@ The 0.8.0 and 0.9.0 documentation updates were written by GPT-6 (Codex), credite
 
 TritonCal is a Chrome Manifest V3 browser extension (used in Chrome and Arc on desktop). It passively reads the courses a UCSD student has booked in **TSS** (Triton Student System, `tss.ucsd.edu`), shows them as a typical, specific-week or finals timetable inside the TSS page, and exports an ICS calendar file, a standalone offline HTML timetable, or a PNG/SVG image of the selected view. It is an independent student project, not affiliated with or endorsed by UC San Diego.
 
-Current source version: **0.10.0**, released as a desktop preview on 2026-12-11. It also offers system-following dark themes for eight independently controlled groups on sixteen exact hosts: TSS, Canvas, UCSD Podcasts, UCSD SSO, selected UCSD campus websites, UCSD Parking, PrairieLearn and UCSD HDH. Only TSS processes timetable data; the other seven groups receive appearance changes only. The toolbar popup summarizes settings and opens a dedicated Settings page for language, theme and site switches. The latest release recorded in this document is **v0.10.0** (§10).
+Current source version: **1.0.0**, prepared for public distribution on 2026-12-11 at zizha's request. It also offers system-following dark themes for eight independently controlled groups on sixteen exact hosts: TSS, Canvas, UCSD Podcasts, UCSD SSO, selected UCSD campus websites, UCSD Parking, PrairieLearn and UCSD HDH. Only TSS processes timetable data; the other seven groups receive appearance changes only. The toolbar popup summarizes settings and opens a dedicated Settings page for language, theme and site switches. The release and Chrome Web Store preparation status are recorded in §10.
 
 ### 1.2 Planned scope
 
@@ -256,7 +256,7 @@ The shared modules (`ics.js`, `offline.js`) and the TSS planning and rendering c
 ### 4.2 Derived views (`sites/tss/plan.js`)
 
 - `planWeek(events, weekStart)` lays out one natural week. It shows Monday–Friday, adding Saturday and Sunday only if they have events. Overlapping events sit side by side in columns. The hour range runs from one hour before the earliest event to one hour after the latest; an empty week defaults to 08:00–18:00.
-- `planTypicalWeek(events)` and `planFinal(events)` follow the rules in §6.3.
+- `planTypicalWeek(events)` and `planFinal(events)` follow the rules in §6.3. The editor composes quarter-aware plans with `groupQuarters`, `planTypicalRange` and `planSpecificWeek`, source-aware timezone conversion, and explicit weekday/hour presentation bounds; its fitted axis overrides the legacy `planWeek` padding. Offline HTML retains the natural-week planner.
 
 ### 4.3 The original `schedule.json` design (not implemented)
 
@@ -289,7 +289,7 @@ extension/
 │   │   ├── capture.js       MAIN world: passive fetch/XHR observer
 │   │   ├── parser.js        EventListSet → events; date helpers
 │   │   ├── plan.js          UCSD term calendar; typical week, Final and week layout
-│   │   ├── timetable-image.js Full-grid vector snapshot and local PNG encoding
+│   │   ├── timetable-image.js Live picture-canvas vector snapshot and local PNG encoding
 │   │   ├── week-view.js     Full-screen timetable dialog
 │   │   ├── site-theme.css   Local dark overrides for shared SAPUI5 and neutral HTML controls
 │   │   ├── export-entry.js  Export button beside Upcoming Classes → More
@@ -309,7 +309,7 @@ extension/
 └── PRIVACY.md               Privacy policy shipped in the ZIP (the install guide is the root README)
 ```
 
-Outside `extension/`: `scripts/` (locale build, packaging, optional UI check), `tests/`, `fixtures/`, `input/` (created locally for real captures only, ignored, not in the repository) and `out/` (ignored build output).
+Outside `extension/`: `scripts/` (locale build, packaging, optional browser checks and store material generation), `store/listing.json` (submission metadata, not runtime code), `tests/`, `fixtures/`, `input/` (created locally for real captures only, ignored, not in the repository) and `out/` (ignored build output).
 
 ### 5.2 Modules
 
@@ -981,7 +981,7 @@ Anonymize any real response before it becomes a fixture: replace GUIDs, student 
 
 The current source passes 133 unit tests, including shared-canvas heading serialization, owned-editor/host-picture style scoping, explicit-week scopes, source-aware timezone conversion/DST/midnight splitting/fixed UTC offsets, weekday/hour presentation bounds, filter-free inset vector serialization and bounded 4× PNG sizing, quarter parsing/partitioning, default selection, metadata read coalescing/cache/retry, and independent site-theme inheritance/system/manual modes, persistence, stale-read protection, failure handling, Proxy early-canvas overrides, feature preferences and adaptive card sizing. The earlier Proxy maintenance patch passed 98 tests. Synthetic authentication/loading results do not establish live first-frame acceptance.
 
-This 0.10.0 maintenance patch has **98 tests, all passing**; the baseline commit (`109de71`) had 81. The 0.9.0 baseline had 60 passing tests; 0.8.0 had 48 and 0.7.0 had 42.
+The historical 0.10.0 Proxy maintenance patch had **98 tests, all passing**; the baseline commit (`109de71`) had 81. The 0.9.0 baseline had 60 passing tests; 0.8.0 had 48 and 0.7.0 had 42.
 
 `scripts/check-ui.cjs` is an optional browser regression using externally installed Playwright and Chrome (`TRITONCAL_CHROME`), an isolated headless browser and fake data. Its latest complete run passed both languages, automatic/manual interface language and global/site themes, independent picture Light/Dark, the descriptive bilingual header and download labels, default Classic, inset editor material and scoped Fiori pictures, synchronization through Settings, compact-popup summaries/height, keyboard focus, labels, full card text, both views, colours, persistence, responsive layouts, actual fixture export buttons and offline HTML. Loading-phase checks also passed. Previews are under ignored `out/i18n/`. The script never opens TSS or the user's profile and is separate from `npm test`; no dependency is added to the project. The popup maintenance patch passed the complete bilingual UI/loading/export run again, as well as the focused TSS theme run and all four additional-site fixtures with the new typed status mocks.
 
@@ -1054,7 +1054,7 @@ Versions follow semantic versioning, `MAJOR.MINOR.PATCH`. While the project is a
 
 - **MINOR** (0.x.0): new user-visible features, or changes to structure, packaging or permissions. Examples: 0.6.0 (Issue #3 features), 0.7.0 (file layout).
 - **PATCH** (0.x.y): fixes and small adjustments that change no structure, permissions or packaging.
-- **1.0.0**: not defined yet; the maintainers decide it when the extension leaves preview.
+- **1.0.0**: zizha requested a major release and Chrome Web Store preparation on 2026-12-11, ending the preview-only distribution plan. From 1.0 onward, incompatible changes increment MAJOR, backward-compatible features increment MINOR, and fixes increment PATCH. A GitHub release does not imply Chrome Web Store approval.
 - Changes to documentation only do not bump the version.
 
 ### 9.2 Where the version appears
@@ -1088,6 +1088,7 @@ Tag releases as `vX.Y.Z`.
 | 0.10.0 | 2026-12-10 | yes: `109de71` | TSS/Canvas/Podcasts/a5/campus/Parking/PrairieLearn/HDH dark styles; eight independent switches; compact popup and dedicated Settings page; matching frames, system default and original-style restoration; 33-file ZIP; not yet released | 81 |
 | 0.10.0 (maintenance) | 2026-12-11 | yes: `387077b` | Current-page popup status and settings links; rounded shell; Proxy/Duo and exact TSS ACS appearance; Product Home skeletons; owned early Proxy colour hint; 34-file ZIP; version unchanged and not yet released | 98 |
 | 0.10.0 (release) | 2026-12-11 | yes: `bb6648b`, tag `v0.10.0` | Cumulative desktop preview: appearance adapters, embedded export, adaptive dashboard, continuous Settings and independent site themes; published with a 37-file preview ZIP | 114 |
+| 1.0.0 | 2026-12-11 | tag `v1.0.0`; feature commit `752674d` | Quarter/custom-date and actual-week scopes, timezone selection, shared preview/4× PNG/native SVG, Classic default and inset editor; public-distribution release and store submission materials; 38-file extension ZIPs | 133 |
 
 Versions marked "no" were local iterations recorded in the project log. Their work reached git through the 0.5.1 upload or the six 0.6.0 commits. The log mentions a local backup branch `codex/backup-local-0.5.5-2026-10-25` (`6886304`); it is not on `origin`.
 
@@ -1105,13 +1106,15 @@ Release record updated on 2026-12-11 (documentation by GPT-6 (Codex)):
   - All 114 unit tests passed before packaging. The only attached asset is `tritoncal-extension-preview-0.10.0.zip`, containing 37 allowlisted files, each verified against that commit; SHA-256 `08de398054a7e5886af626342d30e95e84fca5fba0212dfe02b0691ad30fc8ea`. The store-candidate ZIP was built but not published.
   - The release tag, latest-release entry, asset digest, install instructions and versioned privacy link were verified. The manual acceptance items below remain open; publishing this desktop preview does not establish every live-site workflow.
 
+**v1.0.0 is prepared for release** from the quarter-aware editor feature commit `752674d` and the following version/store-preparation commit. Both extension archives contain 38 allowlisted files; the release assets and publication status will be verified after upload.
+
 Release procedure:
 
-1. On the commit being released, run `npm test` (all pass), then `npm run package`. This writes `out/tritoncal-extension-preview-<version>.zip` (files under an `extension/` folder) and `out/tritoncal-store-candidate-<version>.zip` (manifest at the root), each with 37 allowlisted files in the current source.
-2. Create tag `v<version>` and release title `TritonCal <version>`. Attach **only** the preview ZIP. The release notes contain the changes, the four-step install and the privacy link.
-3. Check the tag, the attachment, and the links in both READMEs. Update this section.
+1. On the commit being released, run `npm test` (all pass), then `npm run package`. This writes `out/tritoncal-extension-preview-<version>.zip` (files under an `extension/` folder) and `out/tritoncal-store-candidate-<version>.zip` (manifest at the root), each with 38 allowlisted files in the current source.
+2. Create tag `v<version>` and release title `TritonCal <version>`. Attach the preview ZIP, root-level store-candidate ZIP, store materials ZIP and SHA-256 checksums. The store materials are separate from the installable extension. The release notes contain the changes, the four-step install and the privacy link.
+3. Check the tag, every attachment and its checksum, and the links in both READMEs. Download both extension ZIPs and compare their contents with the tagged source. Update this section with the observed release status.
 
-Manual acceptance still open for this preview; the read-only real-page checks in §6.8 do not replace installed-extension acceptance:
+Manual acceptance still open for public distribution; the read-only real-page checks in §6.8 do not replace installed-extension acceptance:
 
 - Install from the release ZIP in a fresh browser profile and reload TSS.
 - Check the browser-language default, a manual language choice and return to automatic mode with the installed extension.
@@ -1121,15 +1124,32 @@ Manual acceptance still open for this preview; the read-only real-page checks in
 - Check the native scrollbars on Windows.
 - Check on a real phone (not a desktop release requirement).
 
-Store listing draft, kept for later:
+### 10.1 Chrome Web Store preparation
 
-> Name: TritonCal — TSS Schedule
->
-> Short description: View your UCSD TSS weekly schedule, course times and rooms, choose colours and language, and export your calendar.
->
-> Use Export beside More in TSS Upcoming Classes to preview typical weeks or finals and download an ICS calendar or offline HTML timetable. The toolbar popup shows current-page status and lets you switch page features and appearance on or off. Language defaults to your browser, with manual English and Simplified Chinese choices.
->
-> TritonCal observes timetable responses and reads booked-course quarter metadata when Export opens. It never handles login, changes university records or uploads your timetable. Refresh the TSS home page yourself after installation; display and exports cover only data actually loaded by the page. This is an independent student project, not an official UC San Diego service. Phone use of offline HTML remains experimental.
+On 2026-12-11, zizha explicitly reversed the earlier decision to defer Chrome Web Store publication because of the registration fee. The 2026-10-23 history entry remains a historical record, not current policy. This release starts store preparation; no store item, submission or approval is claimed. Implementation, listing copy and this documentation were written by GPT-6 (Codex).
+
+Submission copy is maintained as machine-readable store metadata in `store/listing.json`, with English and Simplified Chinese descriptions, a workspace-focused single-purpose statement, permission justifications, local-data disclosures and reviewer instructions. The localized manifest name and short description now cover timetable exports and website themes rather than calling the product an experimental schedule preview. Website access remains restricted to the same sixteen exact hosts; preparing a listing adds no permissions, tracking, server or runtime dependencies.
+
+To reproduce the material, first run `npm run package`, then run `node scripts/prepare-store.cjs` with the external Playwright/Chrome environment in §8. It creates `out/store/<version>/` containing `submission.json`, localized plain-text listing copy, reviewer notes, the existing 128 px icon and five 1280×800 PNG screenshots per locale. The screenshots show the actual editor's Classic/light, Fiori/dark and Neumorphism/dark views plus light/dark Settings, using invented courses in an isolated local fixture. They contain no real account, university response, credential or browsing data. They illustrate the UI; they do not establish live university workflow acceptance. Zip this directory separately as `tritoncal-store-materials-<version>.zip`; it is not an installable extension. Upload `tritoncal-store-candidate-<version>.zip`, whose manifest is at the root, to the developer dashboard. Keep the historical `extension-preview` filename for the manual-install archive so existing installation tooling remains compatible.
+
+The prepared dashboard fields are:
+
+| Field | Prepared value |
+|---|---|
+| Name and short description | Localized manifest messages; generated into the listing text files |
+| Category / languages | Productivity; English and Simplified Chinese |
+| Homepage / support | Repository homepage / GitHub Issues, as recorded in `submission.json` |
+| Privacy URL | The public `extension/PRIVACY.md` pinned to the release tag |
+| Single purpose | Personalizing the supported UCSD student web workspace with timetable/export, layout and appearance tools |
+| Permissions | `activeTab` for popup origin/status; `storage` for preferences; sixteen exact content-script host matches for the documented site features |
+| Remote code | No; executable scripts, styles and translations are bundled |
+| Data handling | Website content for the local TSS timetable; web browsing activity limited to the transient active-tab URL used by popup controls. Disclose these categories even though no developer/third-party transmission occurs; do not select a blanket no-data declaration. No browsing-history log is created. |
+| Limited use | The policy now explicitly states compliance and limits data to the disclosed features; no sale, advertising, unrelated use or credit decisions |
+| Reviewer access | Public-site appearance and Settings are testable without a university account. Timetable acceptance requires authorized UCSD access; no credentials are bundled or requested from users. The publisher must arrange university-approved reviewer access or an accepted demonstration if requested. |
+
+The publishing account has not been selected or inspected. Remaining account-specific steps are developer registration and any fee, account/email and two-step verification, publisher identity/contact and any trader declarations required by the dashboard, distribution choices, approved reviewer access if needed, and submission for review. These are distinct from the completed GitHub release and local material preparation. After approval, add the actual store URL to both READMEs and record the item ID/status here; do not invent a listing URL.
+
+Official requirements checked on 2026-12-11: [publishing flow](https://developer.chrome.com/docs/webstore/publish), [registration](https://developer.chrome.com/docs/webstore/register), [listing fields](https://developer.chrome.com/docs/webstore/cws-dashboard-listing), [image specifications](https://developer.chrome.com/docs/webstore/images), [privacy fields](https://developer.chrome.com/docs/webstore/cws-dashboard-privacy), [local-data disclosure FAQ](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq), and [Limited Use](https://developer.chrome.com/docs/webstore/program-policies/limited-use). Required artwork is a 128 px PNG icon and at least one screenshot (1280×800 or 640×400, up to five); optional promotional tiles have not been generated. Official review determines whether the submitted purpose, package and disclosures are accepted.
 
 ---
 
@@ -1151,3 +1171,4 @@ Store listing draft, kept for later:
 | 2026-12-09 | zizha | Committed 0.8.0: browser-language defaults, preserved manual preferences and a return-to-automatic option; redesigned toolbar popup and timetable; removed the floating launcher and small panel. Updated the bilingual installation guides and privacy policy. Code and documentation co-authored by GPT-6 (Codex); 48 tests and bilingual fixture UI checks passed. | `56f5deb` |
 | 2026-12-10 | zizha | 0.10.0: added local dark appearance for eight groups on fourteen exact hosts, independent site switches and a compact popup with a dedicated Settings page. Covered TSS/Canvas loading layers, Parking permit-category buttons, PrairieLearn code blocks and the Pavo RMS layout. Code and documentation co-authored by GPT-6 (Codex); inspection limits and synthetic/real evidence are recorded in §6.8 and §8. | `109de71` |
 | 2026-12-11 | zizha | 0.10.0 maintenance patch: refined popup status, retries and settings-section links; rounded the content shell and removed the local-storage footer. Added Proxy/Duo appearance, the exact TSS ACS handoff, Product Home loading skeletons and an early Proxy colour hint. Updated bilingual docs, privacy boundaries and regression fixtures. Version kept at 0.10.0; live Proxy first-frame acceptance remains pending. Code and documentation co-authored by GPT-6 (Codex). | `387077b` |
+| 2026-12-11 | zizha | Requested 1.0.0 and Chrome Web Store preparation, reversing the earlier fee-based deferral. Released the quarter-aware editor with custom dates, actual weeks, timezone controls, shared-canvas PNG/SVG and a Classic default. Store metadata, local-data disclosures and synthetic screenshots were prepared; store submission/approval remains separate. Code, copy and documentation co-authored by GPT-6 (Codex). | `752674d`, tag `v1.0.0` |

@@ -2,15 +2,15 @@
 
 [English](README.md) | 简体中文
 
-TritonCal 是电脑端 Chrome / Arc 浏览器扩展。它读取 UCSD TSS 首页已经加载的课程，显示典型周和 Final 视图，完整显示课程代码、课名、时间和教室，并可导出日历文件（.ics）或独立的离线 HTML 课表。这是独立学生项目，与 UC San Diego 官方没有隶属或背书关系。
+TritonCal 是电脑端 Chrome / Arc 浏览器扩展。它读取 UCSD TSS 首页已经加载的课程，显示典型周、具体周和 Final 视图，完整显示课程代码、课名、时间和教室，并可导出日历文件（.ics）、独立的 HTML 课表或 PNG／SVG 图片。这是独立学生项目，与 UC San Diego 官方没有隶属或背书关系。
 
-最新发布为 **[v0.10.0](https://github.com/Relay-studio-ucsd/TritonCal/releases/tag/v0.10.0)**，于 2026-12-11 发布桌面预览版。当前源码版本为 **0.10.0**：新增 TSS、Canvas、UCSD Podcasts、UCSD SSO、部分 UCSD 校园网站、UCSD Parking、PrairieLearn 和 UCSD HDH 的深色样式，八组可独立开关并选择主题，默认跟随全局，全局默认跟随系统。新版弹窗控制功能和外观，课表导出入口嵌入 TSS 页面。以下说明对应本次发布。Chrome 应用商店因开发者注册需付费，暂不上架，需要手动加载。
+当前版本为 **[1.0.0](https://github.com/Relay-studio-ucsd/TritonCal/releases/tag/v1.0.0)**，新增学期与日期范围选择、具体周、时区控制，以及与预览一致的 PNG／SVG 导出。包含八组独立网站主题、自适应 TSS 首页布局和详细设置。Chrome 应用商店上架正在准备中；商店审核通过前，请使用下方 GitHub 发布包安装。
 
 ## 安装
 
 不需要安装 Node、不需要打开开发者工具，也不需要复制接口响应。
 
-1. 下载 [tritoncal-extension-preview-0.10.0.zip](https://github.com/Relay-studio-ucsd/TritonCal/releases/download/v0.10.0/tritoncal-extension-preview-0.10.0.zip) 并解压，得到 `extension` 文件夹。开发者也可以使用当前源码目录中的 `extension` 文件夹。
+1. 下载 [tritoncal-extension-preview-1.0.0.zip](https://github.com/Relay-studio-ucsd/TritonCal/releases/download/v1.0.0/tritoncal-extension-preview-1.0.0.zip) 并解压，得到 `extension` 文件夹。开发者也可以使用当前源码目录中的 `extension` 文件夹。
 2. 在浏览器地址栏输入 `chrome://extensions` 并回车（Arc 也可输入 `arc://extensions`）。
 3. 打开页面右上角的 **开发者模式 / Developer mode**。
 4. 点击 **加载已解压的扩展程序 / Load unpacked**，选择解压出来的 `extension` 文件夹；选中的文件夹里应直接有 `manifest.json`。
@@ -21,9 +21,7 @@ TritonCal 是电脑端 Chrome / Arc 浏览器扩展。它读取 UCSD TSS 首页�
 
 ## 功能
 
-当前工作区包含尚未发布的学期／日期筛选与图片导出改进，已发布的 v0.10.0 ZIP 尚不包含这些改动。
-
-弹窗随当前页面变化：适配页面显示当前域名、网页报告的外观状态和独立适配开关；TSS 另外显示默认开启的课表导出开关，与外观互不影响。课表操作位于 TSS 的 Export 入口；页面无法响应时会明确显示状态不可用。本次 0.10.0 维护补丁完善了弹窗状态和登录加载外观。原有 SSO 开关包含 TSS Proxy 和明确的 UCSD Duo 主机，Duo 适配加载界面及已检查的安全密钥提示与失败页，包括标题、按钮、复选框、页脚和插图；已确认的 TSS ACS 中转页使用 TSS 开关且不显示课表操作。当前共十六个主机，版本仍为 0.10.0。重载扩展并刷新相关页面后生效。
+弹窗随当前页面变化：适配页面显示当前域名、网页报告的外观状态和独立适配开关；TSS 另外显示默认开启的课表导出开关，与外观互不影响。课表操作位于 TSS 的 Export 入口；页面无法响应时会明确显示状态不可用。原有 SSO 开关包含 TSS Proxy 和明确的 UCSD Duo 主机，Duo 适配加载界面及已检查的安全密钥提示与失败页，包括标题、按钮、复选框、页脚和插图；已确认的 TSS ACS 中转页使用 TSS 开关且不显示课表操作。重载扩展并刷新相关页面后生效。
 
 - **课表预览与导出**整体采用内凹新拟态界面。课表画面默认 TritonLink Classic，也可选 Fiori 和新拟态，三种风格均可选浅色／深色、时间轴／紧凑排列。默认星期范围至少为周一至周五，有周末课程则扩展至周日；仍可固定或手动选择范围。支持自动收紧或手动选择小时范围，并下载完整 PNG／SVG。整张课表适配预览区域，无需滚轮；图片导出与预览画布保持相同的比例、标题、边距和课程排列，PNG 默认以 4 倍分辨率渲染；SVG 的文字、图形和内凹渐变均保留为矢量。画面范围不裁减 ICS／离线 HTML 的实际课程日期；这两种导出按所选学期、已应用日期范围及明确选择的具体周筛选。课表配色初次取当前明暗，之后独立于网站和全局主题。
 
@@ -109,6 +107,10 @@ TritonCal 是电脑端 Chrome / Arc 浏览器扩展。它读取 UCSD TSS 首页�
 - TSS 排查覆盖首页、课程详情分区、学业历史、Holds、预约、个人/隐私页面、筛选弹窗，以及 My Timetable 的日、工作周、周和月视图。Missing Grades 仅检查了权限错误、公共空态和可访问的筛选控件，成绩记录无权访问。[MAINDOC.md §6.8](MAINDOC.md#68-site-wide-dark-appearance) 的逐页矩阵区分了截图、计算样式检查和不可访问状态。
 - 实页检查覆盖已记录的 Canvas、Podcasts、a5 错误页与登录布局、部分校园页面、Parking/HDH 公共框架，以及代表性的住房公开首页、FAQ 和费率页。最新的临时源码预览还检查了 Parking 许可类别按钮颜色、PrairieLearn 代码块与语法颜色，以及 Pavo 旧版 RMS 背景、表头和导航，仅使用结构样式与不含私人记录或题目文本的裁切。预览需重载扩展并刷新页面才能持久生效，不代表安装版的所有状态均已验收。实际认证/MFA、付款、许可下单、住房申请、答题和提交均未作为业务流程执行；具体限制见 [MAINDOC.md §6.8](MAINDOC.md#68-site-wide-dark-appearance)。
 - TSS 的导航占位栏和骨架加载屏已适配深色背景与动画配色。逐帧记录确认：初始背景变黑后，这些后续加载层仍曾闪白；加载检查现已覆盖这些阶段。Chrome 在 DOM 出现之前的空白帧及手动偏好的异步读取属于另外的启动限制。
+
+## 上架准备
+
+商店文案、权限与隐私申报、审核说明位于 `store/listing.json`。使用外部 Playwright／Chrome 环境运行 `node scripts/prepare-store.cjs`，会在忽略的 `out/store/<version>/` 生成英中说明及虚构数据截图。上架上传使用 `tritoncal-store-candidate-<version>.zip`，手动安装使用 `extension-preview` 包；商店素材包不是可安装的扩展。发布包不代表已提交或通过商店审核。
 
 ## 开发
 

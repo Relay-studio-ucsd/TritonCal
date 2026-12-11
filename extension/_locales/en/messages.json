@@ -1,10 +1,10 @@
 {
   "name": {
-    "message": "TritonCal · Schedule Preview",
+    "message": "TritonCal · UCSD Timetable & Themes",
     "description": "manifest.json"
   },
   "description": {
-    "message": "View your TSS schedule and export a calendar or offline timetable using only data already loaded by TSS.",
+    "message": "Preview and export your UCSD TSS timetable, arrange dashboard cards, and customize supported campus sites with dark themes.",
     "description": "manifest.json"
   },
   "actionTitle": {

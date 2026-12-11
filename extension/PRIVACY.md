@@ -1,6 +1,6 @@
 # TritonCal Privacy Policy
 
-Applies to the 0.10.0 preview. Last updated: 2026-12-11.
+Applies to version 1.0.0. Last updated: 2026-12-11.
 
 TritonCal is an independent student project. It is not affiliated with or endorsed by UC San Diego.
 
@@ -61,8 +61,12 @@ When you click export, the browser downloads a file locally. PNG and SVG contain
 - `storage`: saves only language, global and per-site theme preferences, the schedule-export and smart-layout feature switches and per-site appearance preferences, so the popup, Settings page, site pages and timetable share those choices.
 - `activeTab`: identifies the current supported origin when the extension icon is clicked and queries its top-frame appearance state.
 
+## Limited use
+
+TritonCal complies with the Chrome Web Store User Data Policy, including its Limited Use requirements. It uses timetable content and the current tab URL only for the disclosed timetable, layout and appearance features. It does not sell data, use it for advertising, transfer it to developers or third parties, or use it to determine creditworthiness or lending eligibility. Local processing is still data handling: the extension processes TSS course content and uses the active tab URL to show supported-site controls, without recording browsing history.
+
 ## Removal and feedback
 
 To stop the extension, remove TritonCal on the browser's extensions page, then refresh or close the affected site tabs. Delete any downloaded files yourself.
 
-Feedback from testers goes to whoever distributed this version to you. Reporting the install result, your browser name and a description of the problem is enough; you never need to send account names, passwords, student IDs or raw TSS responses.
+Report problems through [GitHub Issues](https://github.com/Relay-studio-ucsd/TritonCal/issues). Reporting the install result, your browser name and a description of the problem is enough; you never need to send account names, passwords, student IDs or raw TSS responses.

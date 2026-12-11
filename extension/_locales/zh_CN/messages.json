@@ -1,10 +1,10 @@
 {
   "name": {
-    "message": "TritonCal · 课表实验版",
+    "message": "TritonCal · UCSD 课表与主题",
     "description": "manifest.json"
   },
   "description": {
-    "message": "只读取 TSS 页面已加载的课表响应，显示周课表并导出日历或手机离线课表。",
+    "message": "预览与导出 UCSD TSS 课表，智能编排首页卡片，并为支持的校园网站设置深色主题。",
     "description": "manifest.json"
   },
   "actionTitle": {
