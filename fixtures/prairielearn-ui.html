@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Synthetic PrairieLearn public framework</title>
+<style>
+  /* Invented records and a small Bootstrap-style baseline; no live course content or library. */
+  :root { --bs-body-bg:#fff; --bs-body-color:#212529; --bs-link-color:#0d6efd; --bs-link-hover-color:#0a58ca; --bs-border-color:#dee2e6; }
+  * { box-sizing:border-box; } body { margin:0; background:var(--bs-body-bg); color:var(--bs-body-color); font:15px/1.5 system-ui,sans-serif; }
+  .d-flex { display:flex; } .flex-column { flex-direction:column; } .min-vh-100 { min-height:100vh; } .flex-grow-1 { flex-grow:1; }
+  a { color:var(--bs-link-color); } a:hover { color:var(--bs-link-hover-color); } .container { max-width:1050px; margin:auto; padding:18px; }
+  .navbar { display:flex; align-items:center; gap:22px; padding:10px 18px; --bs-navbar-color:#ffffff8c; --bs-navbar-hover-color:#ffffffbf; --bs-navbar-active-color:#fff; --bs-navbar-brand-color:#fff; }
+  .bg-dark { background:#212529!important; } .navbar-brand { color:var(--bs-navbar-brand-color); font-size:20px; text-decoration:none; }
+  .navbar-nav { display:flex; align-items:center; gap:12px; list-style:none; padding:0; margin:0; } .nav-link { display:block; color:var(--bs-navbar-color); background:transparent; border:0; padding:6px 10px; font:inherit; text-decoration:none; cursor:pointer; }
+  .nav-link:hover { color:var(--bs-navbar-hover-color); } .nav-link.active { color:var(--bs-navbar-active-color); } .dropdown { margin-left:auto; position:relative; }
+  .dropdown-menu { --bs-dropdown-bg:#fff; --bs-dropdown-link-color:#212529; --bs-dropdown-link-hover-bg:#e9ecef; position:absolute; z-index:2; right:0; min-width:210px; display:none; padding:6px 0; background:var(--bs-dropdown-bg); border:1px solid #0003; border-radius:6px; list-style:none; }
+  .dropdown-menu.show { display:block; } .dropdown-item { display:block; padding:7px 16px; color:var(--bs-dropdown-link-color); text-decoration:none; white-space:nowrap; }
+  .dropdown-item:hover { background:var(--bs-dropdown-link-hover-bg); } .dropdown-item.disabled { color:#adb5bd; pointer-events:none; } .dropdown-divider { border:0; border-top:1px solid #dee2e6; }
+  h1 { margin:0 0 18px; } .card { --bs-card-bg:#fff; --bs-card-color:var(--bs-body-color); --bs-card-cap-bg:#00000008; --bs-card-border-color:#0003; background:var(--bs-card-bg); color:var(--bs-card-color); border:1px solid var(--bs-card-border-color); border-radius:6px; overflow:hidden; }
+  .card-header { padding:10px 16px; background:var(--bs-card-cap-bg); display:flex; align-items:center; gap:16px; } .bg-primary { background:#0d6efd!important; } .bg-warning { background:#ffc107!important; } .text-dark { color:#212529!important; } .text-white { color:#fff!important; } .ms-auto { margin-left:auto; }
+  .btn { padding:5px 10px; border:1px solid transparent; border-radius:4px; font:inherit; cursor:pointer; } .btn-light { background:#f8f9fa; color:#000; border-color:#f8f9fa; } .btn-light:hover { background:#d3d4d5; }
+  .btn-danger { background:#dc3545; color:#fff; border-color:#dc3545; } .btn-danger:hover { background:#bb2d3b; } .btn:disabled { opacity:.65; cursor:default; }
+  .table-responsive { overflow:auto; } .table { --bs-table-bg:#fff; --bs-table-color:#000; --bs-table-striped-bg:#0000000d; --bs-table-striped-color:#000; --bs-table-hover-bg:#00000013; --bs-table-hover-color:#000; --bs-table-border-color:#dee2e6; width:100%; border-collapse:collapse; }
+  .table>:not(caption)>*>* { padding:8px 12px; color:var(--bs-table-color-state,var(--bs-table-color-type,var(--bs-table-color))); background:var(--bs-table-bg); border-bottom:1px solid var(--bs-table-border-color); box-shadow:inset 0 0 0 9999px var(--bs-table-bg-state,var(--bs-table-bg-type,transparent)); text-align:left; }
+  .table-striped>tbody>tr:nth-of-type(odd)>* { --bs-table-bg-type:var(--bs-table-striped-bg); --bs-table-color-type:var(--bs-table-striped-color); }
+  .table-hover>tbody>tr:hover>* { --bs-table-bg-state:var(--bs-table-hover-bg); --bs-table-color-state:var(--bs-table-hover-color); }
+  .table-success { --bs-table-bg:#d1e7dd; --bs-table-color:#0f5132; --bs-table-striped-bg:#c7dbd2; --bs-table-striped-color:#0f5132; --bs-table-hover-bg:#bfd1c8; --bs-table-hover-color:#0f5132; }
+  .footer { padding:18px; } .bg-light { background:#f8f9fa!important; } .border-top { border-top:1px solid var(--bs-border-color); } .page-footer-text { color:#6c757d; }
+  .sample-colour { display:inline-block; background:#9656aa; color:#fff; padding:2px 7px; border-radius:4px; } #sample-status { margin:14px 0; } @media(max-width:620px) { .container { padding:12px; } .table { min-width:500px; } .navbar { gap:6px; padding:8px; } }
+  .pl-code > .rounded { background:#fff; color:#000; border:1px solid #eee; border-radius:4px; padding:8px; }
+  .pl-code .highlight, .pl-code pre, .pl-code .highlighttable, .pl-code .linenodiv { color:#000; }
+  .pl-code pre { margin:0; font:14px/1.5 monospace; } .highlighttable { width:100%; border-collapse:collapse; } .linenos { width:30px; text-align:right; padding-right:12px; } .code { text-align:left; }
+</style></head>
+<body class="d-flex flex-column min-vh-100">
+<div class="app-container collapsed mobile-collapsed flex-grow-1">
+  <nav class="navbar navbar-dark bg-dark navbar-expand-md" aria-label="Synthetic public navigation"><a class="navbar-brand" href="#fixture-home">PrairieLearn example</a><ul class="navbar-nav"><li><a class="nav-link active" id="sample-home-link" href="#fixture-home">Home</a></li></ul><div class="dropdown"><button class="nav-link dropdown-toggle" id="sample-menu-toggle" type="button" aria-expanded="false" aria-controls="sample-menu">Sample menu</button><ul class="dropdown-menu" id="sample-menu"><li><a class="dropdown-item" href="#fixture-documentation" id="sample-menu-documentation">Documentation</a></li><li><a class="dropdown-item" href="#fixture-settings">Sample settings</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item disabled" aria-disabled="true" tabindex="-1" href="#fixture-disabled">Disabled example</a></li></ul></div></nav>
+  <main class="container pt-3 pb-3"><h1>Courses — synthetic framework</h1><section class="card mb-4" id="sample-card"><div class="card-header bg-primary text-white d-flex align-items-center" id="sample-course-header">Synthetic courses<button class="btn btn-light btn-sm ms-auto" type="button" id="sample-course-action">Example action</button></div><div class="table-responsive"><table class="table table-sm table-hover table-striped" id="sample-course-table"><thead><tr><th>Example course</th><th>Public interface sample</th><th>Colour sample</th></tr></thead><tbody><tr id="sample-striped-row"><td>FAKE-101</td><td>Invented first record</td><td><span class="sample-colour" id="sample-course-colour">Course colour</span></td></tr><tr id="sample-plain-row"><td>FAKE-202</td><td>Invented second record</td><td><img id="sample-course-image" alt="Synthetic coloured artwork" width="44" height="24" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='24'%3E%3Crect width='44' height='24' fill='%23ffcc33'/%3E%3Ccircle cx='22' cy='12' r='7' fill='%23bd347a'/%3E%3C/svg%3E"></td></tr><tr class="table-success" id="sample-semantic-row"><td>FAKE semantic state</td><td>A meaning-bearing success row keeps its original colour</td><td><button class="btn btn-danger btn-sm" disabled id="sample-danger-button">Disabled example</button></td></tr></tbody></table></div></section><p id="sample-status" role="status">0 synthetic actions</p>
+<section class="card" id="sample-question-card"><div class="card-header">Synthetic code rendering</div><div class="card-body" style="padding:16px"><p>This invented display sample contains no real question or answer.</p><div class="pl-code mb-3"><div class="rounded" id="sample-code-wrapper"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre>1
+2</pre></div></td><td class="code"><div class="highlight"><pre><span id="sample-code-plain" style="color: #000">sample</span> = <span id="sample-code-green" style="color: #177500; font-style:italic">"invented text"</span>
+<span id="sample-code-magenta" style="color: #A90D91">display</span>(sample)</pre></div></td></tr></tbody></table></div></div></div></section></main>
+</div><section class="card bg-warning text-dark" id="sample-authored-card">Synthetic meaning-bearing course colour<span class="text-dark" id="sample-authored-caption"> — original dark caption</span></section><footer class="footer py-3 bg-light border-top" id="sample-footer"><a class="text-decoration-none me-3 page-footer-text" href="#fixture-about">Synthetic footer link</a><p class="page-footer-text">Fake data only; no login, course enrollment, answers or grades.</p></footer>
+<script>
+// 只切换合成菜单和计数，不执行登录、选课、作答或网络操作。
+(() => {
+  let actions = 0;
+  const toggle = document.getElementById("sample-menu-toggle");
+  const menu = document.getElementById("sample-menu");
+  toggle.addEventListener("click", () => { const open = menu.classList.toggle("show"); toggle.setAttribute("aria-expanded", String(open)); });
+  toggle.addEventListener("keydown", event => { if (event.key === "Escape") { menu.classList.remove("show"); toggle.setAttribute("aria-expanded", "false"); } });
+  document.getElementById("sample-course-action").addEventListener("click", () => { document.getElementById("sample-status").textContent = `${++actions} synthetic actions`; });
+})();
+</script></body></html>

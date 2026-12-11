@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Synthetic Podcasts controls</title>
+<style>
+* { box-sizing: border-box; } html, body { background: #fff; color: #333; margin: 0; font: 15px/1.5 system-ui; }
+#tdr_title, #tdr_nav, #tdr_content, #tdr_footer { padding: 14px 22px; } #tdr_title { background: #fff; }
+#tdr_title_ucsd_title { display: inline-block; width: 110px; height: 32px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='32'%3E%3Crect width='110' height='32' fill='white'/%3E%3Ctext x='5' y='23' fill='%2317334d' font-size='20'%3ESample%3C/text%3E%3C/svg%3E") no-repeat; text-indent: -9999px; }
+#tdr_nav { background: #006b8e; } #tdr_nav_list { list-style: none; display: flex; gap: 20px; margin: 0; padding: 0; } #tdr_nav_list a { color: #fff; }
+#tdr_content_content { display: grid; grid-template-columns: 210px 1fr; gap: 22px; } #tdr_2_col_nav, #page_nav, .styled { background: #eee; } #page_nav { padding: 12px; } #courses_search_div { padding: 8px; background: #e1f5ff; }
+.tablist { display: flex; gap: 6px; list-style: none; padding: 0; border-bottom: 1px solid #aaa; } .tablist a { display: block; padding: 7px 12px; background: #006b8e; color: #fff; } .tablist .current a { background: #fff; color: #333; }
+.alert-info { background: #d9edf7; color: #31708f; padding: 12px; border: 1px solid #bce8f1; }
+iframe { width: 100%; height: 420px; border: 0; margin-top: 15px; } #ContentWrapper { padding: 15px; }
+input { padding: 8px; background: #fff; color: #333; border: 1px solid #aaa; width: 80%; font: inherit; } table { width: 100%; border-collapse: collapse; } td, th { padding: 10px; border-bottom: 1px solid #ddd; } .directory tr:hover td { background: #eee; } a { color: #0b4a67; }
+#tdr_footer { background: #006b8e; color: #fff; } .video-js { background: #000; } .vjs-control-bar { background: #eee; color: #111; padding: 10px; }
+/* Reproduce public watch/help controls with invented content, without media requests. */
+.watch-fixture { margin-top: 22px; } .meta { color: #555; } .meta li { display: inline; border-left: 1px solid #ddd; padding: 0 6px; }
+.LectureList { display: grid; gap: 8px; margin: 12px 0; } .LectureList a { display: block; padding: 8px; border: 1px solid #ddd; }
+a.mismatch.video { background-color: #fff; } a.instructor-only.video { background: #fdd; } a.current-media { border: 2px solid #458bd1; }
+.callout { padding: 12px; background: white; color: black; border: 1px solid #888; border-radius: 10px; text-shadow: 2px 2px 4px #6666; }
+.playkit-tooltip-label { display: inline-block; padding: 5px; background: white; color: black; }
+#helpInstructions ul, #helpInstructions li, #helpInstructions .shortcut { color: black; } #helpInstructions .action { color: #777; } #helpInstructions .shortcut span { color: black; background: #eee; border: 1px solid #aaa; padding: 3px; }
+span.feedURL { display: block; padding: 6px; background: #eee; color: #333; border: 1px dotted #999; } .button.secondary { background: #eee linear-gradient(#fff,#ddd); color: #333; padding: 7px 12px; border: 1px solid #aaa; }
+#tabs ul, #tabs > div, #tabs li.active { background: #fff; color: #333; padding: 10px; } #tabs li { display: inline-block; } #tabs li a { color: #555; } #tabs li.active a { color: #06c; }
+.highlightbig { display: block; padding: 7px; background: #d5eaff; color: #333; }
+.site-banner { padding: 12px; background: #d9edf7; color: #31708f; } .site-banner-content p { color: #31708f; }
+</style></head><body>
+<header id="tdr_title"><div id="tdr_title_content"><a id="tdr_title_ucsd_title" href="#home">Synthetic wordmark</a><h1>Podcasts fixture</h1></div></header>
+<nav id="tdr_nav"><ul id="tdr_nav_list"><li><a href="#courses">Podcasts</a></li><li><a href="#help">Help</a></li></ul></nav>
+<div class="site-banner"><div class="site-banner-content"><p>Synthetic recording service announcement</p></div></div>
+<div id="tdr_content"><div id="tdr_content_content"><aside id="tdr_2_col_nav"><div class="styled"><h2>Podcasts</h2><ul id="page_nav"><li><a href="#courses">Course List</a></li><li><a href="#view">How to View</a></li></ul></div></aside>
+<main id="tdr_2_col_content"><div id="Tabber"><ul id="ClickerList" class="tablist"><li class="current"><a href="#courses">Current Courses</a></li><li><a href="#past">Past Quarters</a></li></ul></div><div class="alert-info">Synthetic recording availability note</div><div id="courses_div"><iframe title="Synthetic Podcast List" src="/podcast/frame"></iframe></div>
+<section class="watch-fixture"><h2>Sample recording details</h2><ul class="meta"><li><span>Sample lecturer</span></li><li>Sample quarter</li></ul>
+<div class="LectureList"><a class="current-media video" href="#sample-current">Sample current lecture</a><a class="other-media mismatch video" href="#sample-other">Sample alternate format</a><a class="instructor-only video" href="#sample-offline">Sample unavailable recording</a></div>
+<button class="button secondary" type="button">Sample help action</button><div id="helpInstructions" class="callout"><h4>Sample keyboard help</h4><ul><li><span class="shortcut"><span>Space</span></span> <span class="action">Sample play shortcut</span></li></ul><span class="feedURL">https://example.invalid/sample-feed</span></div>
+<span id="sample-player-tooltip" class="playkit-tooltip-label">Sample player hint</span>
+<div id="tabs"><ul class="tabnav"><li class="active"><a href="#sample-details">Sample details</a></li><li><a href="#sample-notes">Sample notes</a></li></ul><div><span class="highlightbig">Synthetic highlighted notice</span></div></div></section>
+</main></div></div>
+<footer id="tdr_footer"><div id="tdr_footer_content">Synthetic footer</div></footer>
+<template id="podcast-frame-fixture"><div id="ContentWrapper"><h1>Sample recording list</h1><div id="courses_search_div"><label>Filter <input id="LiveSearchInputBox" placeholder="Filter sample recordings" value="Synthetic filter"></label></div><table class="directory"><tbody><tr><td class="title"><a class="PodcastLink" href="#sample">TEST 101 — Sample recording</a></td><td>Sample instructor</td></tr><tr><td><a class="PodcastLink" href="#another">TEST 202 — Another recording</a></td><td>Another instructor</td></tr></tbody></table><div class="video-js"><div class="vjs-control-bar">Sample player controls</div></div></div></template>
+</body></html>

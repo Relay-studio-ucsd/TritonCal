@@ -1,0 +1,395 @@
+/* Local overrides only: keep SAP's theme and ordinary content-image colours. */
+@media screen and (forced-colors: none) {
+  :root[data-tritoncal-site-theme="dark"] {
+    color-scheme: dark;
+    scrollbar-color: var(--tritoncal-tss-border) var(--tritoncal-tss-canvas) !important;
+    --tritoncal-tss-canvas: #141b24;
+    --tritoncal-tss-surface: #1e2834;
+    --tritoncal-tss-raised: #273442;
+    --tritoncal-tss-field: #17212c;
+    --tritoncal-tss-text: #edf2f7;
+    --tritoncal-tss-muted: #bdcad8;
+    --tritoncal-tss-border: #52667b;
+    --tritoncal-tss-divider: #364759;
+    --tritoncal-tss-accent: #9dccff;
+    --tritoncal-tss-selected: #25415f;
+    --tritoncal-tss-hover: #304356;
+    --tritoncal-tss-error: #ffb4b4;
+    --tritoncal-tss-warning: #ffcf89;
+    --tritoncal-tss-success: #a2e2b5;
+    --tritoncal-tss-info: #add4ff;
+    /* Modern SAPUI5 and custom controls that consume public theme parameters. */
+    --sapBackgroundColor: var(--tritoncal-tss-canvas) !important;
+    --sapBaseColor: var(--tritoncal-tss-surface) !important;
+    --sapTextColor: var(--tritoncal-tss-text) !important;
+    --sapTitleColor: var(--tritoncal-tss-text) !important;
+    --sapContent_LabelColor: var(--tritoncal-tss-muted) !important;
+    --sapContent_ForegroundColor: var(--tritoncal-tss-surface) !important;
+    --sapContent_ForegroundBorderColor: var(--tritoncal-tss-divider) !important;
+    --sapContent_ForegroundTextColor: var(--tritoncal-tss-text) !important;
+    --sapContent_ContrastTextColor: #ffffff !important;
+    --sapContent_IconColor: var(--tritoncal-tss-accent) !important;
+    --sapContent_ContrastIconColor: #ffffff !important;
+    --sapContent_FocusColor: var(--tritoncal-tss-accent) !important;
+    --sapContent_ImagePlaceholderBackground: var(--tritoncal-tss-raised) !important;
+    --sapContent_ImagePlaceholderForegroundColor: var(--tritoncal-tss-muted) !important;
+    --sapContent_Shadow0: 0 0 0 1px #ffffff1a !important;
+    --sapContent_Shadow1: 0 2px 8px #00000050 !important;
+    --sapContent_Shadow2: 0 6px 24px #00000070 !important;
+    --sapContent_Shadow3: 0 12px 48px #00000080 !important;
+    --sapLinkColor: var(--tritoncal-tss-accent) !important;
+    --sapLink_Hover_Color: #c5e2ff !important;
+    --sapLink_Active_Color: #d8ebff !important;
+    --sapLink_Visited_Color: #c9b9ff !important;
+    --sapLink_InvertedColor: var(--tritoncal-tss-accent) !important;
+    --sapHighlightColor: var(--tritoncal-tss-accent) !important;
+    --sapSelectedColor: var(--tritoncal-tss-accent) !important;
+    --sapSelected_Background: var(--tritoncal-tss-selected) !important;
+    --sapList_Background: var(--tritoncal-tss-surface) !important;
+    --sapList_TextColor: var(--tritoncal-tss-text) !important;
+    --sapList_BorderColor: var(--tritoncal-tss-divider) !important;
+    --sapList_HeaderBackground: var(--tritoncal-tss-raised) !important;
+    --sapList_HeaderTextColor: var(--tritoncal-tss-text) !important;
+    --sapList_AlternatingBackground: #222f3d !important;
+    --sapList_Hover_Background: var(--tritoncal-tss-hover) !important;
+    --sapList_SelectionBackgroundColor: var(--tritoncal-tss-selected) !important;
+    --sapList_SelectionBorderColor: var(--tritoncal-tss-accent) !important;
+    --sapList_Active_Background: var(--tritoncal-tss-selected) !important;
+    --sapList_Active_TextColor: var(--tritoncal-tss-text) !important;
+    --sapGroup_ContentBackground: var(--tritoncal-tss-surface) !important;
+    --sapGroup_ContentBorderColor: var(--tritoncal-tss-divider) !important;
+    --sapGroup_TitleBackground: var(--tritoncal-tss-surface) !important;
+    --sapGroup_TitleTextColor: var(--tritoncal-tss-text) !important;
+    --sapPageHeader_Background: var(--tritoncal-tss-surface) !important;
+    --sapPageHeader_TextColor: var(--tritoncal-tss-text) !important;
+    --sapPageHeader_BorderColor: var(--tritoncal-tss-divider) !important;
+    --sapPageFooter_Background: var(--tritoncal-tss-surface) !important;
+    --sapPageFooter_TextColor: var(--tritoncal-tss-text) !important;
+    --sapPageFooter_BorderColor: var(--tritoncal-tss-divider) !important;
+    --sapShell_Background: var(--tritoncal-tss-canvas) !important;
+    --sapShellColor: #17334d !important;
+    --sapShell_TextColor: var(--tritoncal-tss-text) !important;
+    --sapShell_InteractiveTextColor: var(--tritoncal-tss-text) !important;
+    --sapShell_InteractiveBackground: var(--tritoncal-tss-hover) !important;
+    --sapField_Background: var(--tritoncal-tss-field) !important;
+    --sapField_TextColor: var(--tritoncal-tss-text) !important;
+    --sapField_PlaceholderTextColor: var(--tritoncal-tss-muted) !important;
+    --sapField_BorderColor: var(--tritoncal-tss-border) !important;
+    --sapField_Hover_Background: var(--tritoncal-tss-field) !important;
+    --sapField_Hover_BorderColor: var(--tritoncal-tss-accent) !important;
+    --sapField_ReadOnly_Background: var(--tritoncal-tss-raised) !important;
+    --sapField_ReadOnly_BorderColor: var(--tritoncal-tss-divider) !important;
+    --sapField_InvalidColor: var(--tritoncal-tss-error) !important;
+    --sapField_WarningColor: var(--tritoncal-tss-warning) !important;
+    --sapField_SuccessColor: var(--tritoncal-tss-success) !important;
+    --sapField_InformationColor: var(--tritoncal-tss-info) !important;
+    --sapButton_Background: var(--tritoncal-tss-raised) !important;
+    --sapButton_TextColor: var(--tritoncal-tss-text) !important;
+    --sapButton_BorderColor: var(--tritoncal-tss-border) !important;
+    --sapButton_Hover_Background: var(--tritoncal-tss-hover) !important;
+    --sapButton_Hover_TextColor: var(--tritoncal-tss-text) !important;
+    --sapButton_Hover_BorderColor: var(--tritoncal-tss-accent) !important;
+    --sapButton_Emphasized_Background: #1d527d !important;
+    --sapButton_Emphasized_TextColor: #ffffff !important;
+    --sapButton_Emphasized_BorderColor: #79baff !important;
+    --sapButton_Selected_Background: var(--tritoncal-tss-selected) !important;
+    --sapButton_Selected_TextColor: var(--tritoncal-tss-text) !important;
+    --sapButton_Lite_TextColor: var(--tritoncal-tss-accent) !important;
+    --sapTile_Background: var(--tritoncal-tss-surface) !important;
+    --sapTile_TitleTextColor: var(--tritoncal-tss-text) !important;
+    --sapTile_TextColor: var(--tritoncal-tss-muted) !important;
+    --sapTile_IconColor: var(--tritoncal-tss-accent) !important;
+    --sapNegativeColor: var(--tritoncal-tss-error) !important;
+    --sapCriticalColor: var(--tritoncal-tss-warning) !important;
+    --sapPositiveColor: var(--tritoncal-tss-success) !important;
+    --sapNeutralColor: var(--tritoncal-tss-muted) !important;
+    --sapInformationColor: var(--tritoncal-tss-info) !important;
+    --sapErrorColor: var(--tritoncal-tss-error) !important;
+    --sapErrorBorderColor: var(--tritoncal-tss-error) !important;
+    --sapErrorBackground: #43282d !important;
+    --sapWarningColor: var(--tritoncal-tss-warning) !important;
+    --sapWarningBorderColor: var(--tritoncal-tss-warning) !important;
+    --sapWarningBackground: #403421 !important;
+    --sapSuccessColor: var(--tritoncal-tss-success) !important;
+    --sapSuccessBorderColor: var(--tritoncal-tss-success) !important;
+    --sapSuccessBackground: #213b2d !important;
+    --sapInformationBorderColor: var(--tritoncal-tss-info) !important;
+    --sapInformationBackground: #223c56 !important;
+  }
+
+  /* Legacy UI5 themes use compiled colours instead of CSS variables. */
+  :root[data-tritoncal-site-theme="dark"],
+  :root[data-tritoncal-site-theme="dark"] :where(body, .sapUiBody, .sapMApp, .sapMPage, .sapMPageBgStandard, .sapMSplitContainer, .sapMSplitApp, .sapFDynamicPage, .sapFDynamicPageContent, .sapFDynamicPageContentFitContainer, .sapUxAPObjectPageLayout, .sapUxAPObjectPageContainer, .sapUshellShell, .sapUshellShellBG, .sapUshellShellCanvas, .sapUshellApplicationContainer, #sapUshellApplicationContainer, .sapThemePageBG, .sapThemePageBG-asBackgroundColor) {
+    background-color: var(--tritoncal-tss-canvas) !important;
+    color: var(--tritoncal-tss-text) !important;
+    background-blend-mode: multiply !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapMPanel, .sapMPanelContent, .sapMPanelWrappingDiv, .sapMPanelWrappingDivTb, .sapFCard, .sapFCardContent, .sapFCardHeader, .sapMGT, .sapMGTContent, .sapMGTInnerHdrContent, .sapMCustomTile, .sapMStdTile, .sapUshellTile, .sapUshellTileInner, .sapMList, .sapMListUl, .sapMLIB, .sapMListTbl, .sapMListTblCell, .sapUiTable, .sapUiTableCnt, .sapUiTableCCnt, .sapUiTableCtrlCnt, .sapUiTableCell, .sapUiTableRowHdr, .sapUiTableRowAction, .sapTntSideNavigation, .sapTntNavLI, .sapTntNavLIGroup, .sapTntNavLIItem, .sapMITBContent, .sapMITBContainerContent, .sapMITBHead, .sapMITH, .sapMBar, .sapMTB, .sapMOTB, .sapFDynamicPageTitle, .sapFDynamicPageHeader, .sapUxAPObjectPageHeader, .sapUxAPObjectPageHeaderContent, .sapUxAPAnchorBar, .sapMOH, .sapMPageHeader, .sapMPageFooter, .sapMDialog, .sapMDialogSection, .sapMDialogScrollCont, .sapMDialogTitleGroup, .sapMDialogFooter, .sapMPopover, .sapMPopoverCont, .sapMPopoverHeader, .sapMQuickView, .sapMMenu, .sapUiMnu, .sapUiTooltip, .sapThemeBaseBG, .sapThemeBaseBG-asBackgroundColor, table, td) {
+    background-color: var(--tritoncal-tss-surface) !important;
+    color: var(--tritoncal-tss-text) !important;
+    border-color: var(--tritoncal-tss-divider) !important;
+    background-blend-mode: multiply !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapUshellShellHead, .sapUshellShellHeader, .sapUshellShellHeadContainer, .sapFShellBar) {
+    background-color: #17334d !important;
+    color: var(--tritoncal-tss-text) !important;
+    background-blend-mode: multiply !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapMText, .sapMLabel, .sapMTitle, .sapMLIBContent, .sapMSLITitle, .sapMSLITitleOnly, .sapMObjLTitle, .sapMObjectIdentifierTitle, .sapMObjectIdentifierText, .sapMGTHdrTxt, .sapMGTSubHdrTxt, .sapMPanelHdr, .sapMITHTextContent, .sapMITBText, .sapMObjectNumberText, .sapMObjectNumberUnit, .sapMListTblHeaderCell, .sapUiTableCell, .sapThemeText, .sapThemeText-asColor, .sapThemeTitle, h1, h2, h3, h4, h5, h6, label, p, legend, caption, th) {
+    color: var(--tritoncal-tss-text) !important;
+    text-shadow: none !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapMSLIDescription, .sapMSLIInfo, .sapMTextMaxLine, .sapMInputBaseReadonly, .sapMObjLIntro, .sapMGTSubHdrTxt, .sapMObjectAttributeText, .sapMObjectIdentifierText, .sapThemeLightText, .sapThemeLightText-asColor, small) {
+    color: var(--tritoncal-tss-muted) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] .sapMPanelHdr { background-color: var(--tritoncal-tss-surface) !important; border-color: var(--tritoncal-tss-divider) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(a, .sapMLnk, .sapUiLnk, .sapThemeLink, .sapThemeLink-asColor) {
+    color: var(--tritoncal-tss-accent) !important;
+    text-shadow: none !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(a, .sapMLnk, .sapUiLnk):hover { color: #d8ebff !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapUiIcon, .sapMBtnIcon, .sapMSltArrow, .sapMInputBaseIcon) { color: var(--tritoncal-tss-accent) !important; }
+
+  /* Object-page detail routes have separate navigation and block surfaces. */
+  :root[data-tritoncal-site-theme="dark"] :where(.sapUxAPObjectPageNavigation, .sapUxAPBlockContainer) {
+    background-color: var(--tritoncal-tss-surface) !important;
+    color: var(--tritoncal-tss-text) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapUxAPObjectPageSectionTitle, .sapUxAPObjectPageSubSectionHeaderTitle) { color: var(--tritoncal-tss-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapUxAPAnchorBar .anchorBarArrowLeft { background-image: linear-gradient(to right, var(--tritoncal-tss-surface) 0%, var(--tritoncal-tss-surface) 75%, transparent 100%) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapUxAPAnchorBar .anchorBarArrowRight { background-image: linear-gradient(to right, transparent 0%, var(--tritoncal-tss-surface) 25%, var(--tritoncal-tss-surface) 100%) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapFFCLColumnSeparator { background-color: var(--tritoncal-tss-raised) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapFFCLColumnSeparator:hover,
+  :root[data-tritoncal-site-theme="dark"] .sapFFCLColumnSeparator:focus-visible { background-color: var(--tritoncal-tss-hover) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapUxAPObjectPageWrapper { background-color: var(--tritoncal-tss-canvas) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapUxAPObjectPageHeaderObjectImageIcon { background-color: var(--tritoncal-tss-raised) !important; border-color: var(--tritoncal-tss-divider) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapFDynamicPageHeaderWrapper.sapFDynamicPageHeaderSolid { background-color: var(--tritoncal-tss-surface) !important; }
+  /* Compiled UI5 scrollbar colours can keep a white track despite color-scheme. */
+  :root[data-tritoncal-site-theme="dark"]::-webkit-scrollbar-corner,
+  :root[data-tritoncal-site-theme="dark"] ::-webkit-scrollbar-corner { background-color: var(--tritoncal-tss-canvas) !important; }
+  :root[data-tritoncal-site-theme="dark"]::-webkit-scrollbar-thumb,
+  :root[data-tritoncal-site-theme="dark"] ::-webkit-scrollbar-thumb { border-color: var(--tritoncal-tss-canvas) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapMFlexBoxBGSolid, .myAppMFBContent) {
+    background-color: var(--tritoncal-tss-surface) !important;
+    border-color: var(--tritoncal-tss-divider) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapMIllustratedMessageTitle, .sapMIllustratedMessageDescription) { color: var(--tritoncal-tss-muted) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapMObjStatusNone .sapMObjStatusText { color: var(--tritoncal-tss-text) !important; text-shadow: none !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapMObjStatusText, .sapMObjStatusTitle, .sapMObjStatusIcon) { text-shadow: none !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapMObjStatusTitle { color: var(--tritoncal-tss-muted) !important; text-shadow: none !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapTntInfoLabel.backgroundColor6 { background-color: var(--tritoncal-tss-selected) !important; color: var(--tritoncal-tss-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapTntInfoLabel.backgroundColor6 :where(.sapTntInfoLabelInner, .sapTntInfoLabelText) { color: inherit !important; text-shadow: none !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapMSegBBtnInnerWrapper { background-color: var(--tritoncal-tss-raised) !important; border-color: var(--tritoncal-tss-border) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapUiCompFilterBar {
+    background-color: var(--tritoncal-tss-surface) !important;
+    color: var(--tritoncal-tss-text) !important;
+    border-color: var(--tritoncal-tss-divider) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] .sapUiCompFilterBar :where(.sapMLabel, .sapMLabelTextWrapper) { color: var(--tritoncal-tss-text) !important; }
+
+  /* Student Overview uses OVP, QuickView and Unified controls, not Fiori cards. */
+  :root[data-tritoncal-site-theme="dark"] :where(.sapOvpBaseCard, .sapOvpCardHeader, .sapOvpCardContentContainer, .sapMQuickViewCard, .sapMQuickViewPage, .sapMQuickViewPageContent, .sapUiFormResGrid.sapUiFormBackgrTranslucent, .sapUiFormResLayout.sapUiFormBackgrTranslucent, .sapUiUnifiedLegend) {
+    background-color: var(--tritoncal-tss-surface) !important;
+    color: var(--tritoncal-tss-text) !important;
+    border-color: var(--tritoncal-tss-divider) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapUshellHeadTitle, .sapUshellAppTitle, .sapUshellAppTitleText, .sapUshellShellHeadAction, .sapMNLITitleText, .sapMNLIDescription) {
+    color: var(--tritoncal-tss-text) !important;
+    text-shadow: none !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapUiUnifiedLegend, .sapUiUnifiedLegendItems, .sapUiUnifiedLegendItem, .sapUiUnifiedLegendDescription, .sapMNLIFooterItem) {
+    color: var(--tritoncal-tss-muted) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] .SearchFieldGroup > .sapMFlexBox {
+    background-color: var(--tritoncal-tss-field) !important;
+    color: var(--tritoncal-tss-text) !important;
+    border-color: var(--tritoncal-tss-border) !important;
+    background-blend-mode: multiply !important;
+  }
+  /* The header wordmark has an opaque white JPEG background. */
+  :root[data-tritoncal-site-theme="dark"] #shell-header-icon {
+    filter: invert(1) hue-rotate(180deg);
+    mix-blend-mode: screen;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapMSFF, .sapMSelectList, .sapMSelectListItemBase) {
+    background-color: var(--tritoncal-tss-field) !important;
+    color: var(--tritoncal-tss-text) !important;
+    border-color: var(--tritoncal-tss-border) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapMSFB, .sapMSFI) { color: var(--tritoncal-tss-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapUshellAppTitle:hover, .sapUshellAppTitle:active, .sapUshellShellHeadItm:hover, .sapUshellShellHeadItm:active, .sapUshellShellHeadAction:hover, .sapUshellShellHeadAction:active, .sapMInputBaseIcon:hover, .sapMSltArrow:hover, .sapMSFB:hover, .sapMSelectListItemBase:hover, .sapUiCalHeadB:hover, .sapUiCalItem:not(.sapUiCalItemDsbl):hover .sapUiCalItemText) {
+    background-color: var(--tritoncal-tss-hover) !important;
+    color: var(--tritoncal-tss-text) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapMInputBaseContentWrapper, .sapMSFF):focus-within { border-color: var(--tritoncal-tss-accent) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapMSliderHandle, .sapMSliderHandle:hover, .sapMSliderHandle:focus) { background-color: var(--tritoncal-tss-raised) !important; border-color: var(--tritoncal-tss-accent) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapMSliderProgress { background-color: var(--tritoncal-tss-accent) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapMSliderLabel { color: var(--tritoncal-tss-muted) !important; text-shadow: none !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapMLabelRequired::before { color: var(--tritoncal-tss-error) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapUshellShellHeader .sapFAvatar { background-color: var(--tritoncal-tss-raised) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapUshellShellHeader .sapFAvatar:hover { background-color: var(--tritoncal-tss-hover) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapUshellShellHeader .sapFAvatarInitialsHolder { color: var(--tritoncal-tss-text) !important; }
+  /* Header actions have an independently painted inner icon container. */
+  :root[data-tritoncal-site-theme="dark"] .sapUshellShellHeadItm .sapUshellShellHeadItmCntnt {
+    background-color: inherit !important;
+    color: inherit !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] .sapUshellShellHeadItm:is(:hover, :active, :focus-visible, [aria-expanded="true"]) .sapUshellShellHeadItmCntnt { border-color: var(--tritoncal-tss-border) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapUshellShellHeadItm:focus-visible,
+  :root[data-tritoncal-site-theme="dark"] .sapUshellShellHeadItm[aria-expanded="true"],
+  :root[data-tritoncal-site-theme="dark"] :where(.sapUshellAppTitle:focus-visible, .sapUshellShellIco:focus-visible, .sapUshellShellHeader .sapFAvatar:focus-visible) {
+    background-color: var(--tritoncal-tss-hover) !important;
+    color: var(--tritoncal-tss-text) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] .sapMPopoverArr::after { background-color: var(--tritoncal-tss-surface) !important; border-color: var(--tritoncal-tss-divider) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapUiTableTreeIcon::before { color: var(--tritoncal-tss-accent) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapUiIcon, .sapMInputBaseIcon, .sapMSltArrow, .sapUshellShellHeadItmCntnt)::before { color: inherit !important; }
+
+  /* Inputs keep their original values, validation state and interaction. */
+  :root[data-tritoncal-site-theme="dark"] :where(.sapMInputBaseContentWrapper, .sapMInputBaseInner, .sapMTextAreaInner, .sapMComboBoxTextFieldInner, .sapMSlt, .sapMSltLabel, .sapMTokenizer, .sapMToken, select, textarea, input:not([type="password"]):not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"])) {
+    color: var(--tritoncal-tss-text) !important;
+    background-color: var(--tritoncal-tss-field) !important;
+    border-color: var(--tritoncal-tss-border) !important;
+    background-blend-mode: multiply !important;
+    box-shadow: none !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(input, textarea)::placeholder { color: var(--tritoncal-tss-muted) !important; opacity: 1; }
+  :root[data-tritoncal-site-theme="dark"] :where(input[type="checkbox"], input[type="radio"], progress) { accent-color: var(--tritoncal-tss-accent); }
+  /* UI5 draws the visible checkbox separately from its native input. */
+  :root[data-tritoncal-site-theme="dark"] .sapMCbBg { background-color: var(--tritoncal-tss-field) !important; border-color: var(--tritoncal-tss-border) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapMCbBg.sapMCbMarkChecked::before { color: var(--tritoncal-tss-accent) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapMCb:not(.sapMCbBgDis) .sapMCbBg.sapMCbHoverable:not(.sapMCbBgDis):hover { background-color: var(--tritoncal-tss-hover) !important; border-color: var(--tritoncal-tss-accent) !important; }
+  :root[data-tritoncal-site-theme="dark"] :is(.sapMCbBgDis .sapMCbBg, .sapMCbBg.sapMCbBgDis) { background-color: var(--tritoncal-tss-raised) !important; border-color: var(--tritoncal-tss-border) !important; }
+  :root[data-tritoncal-site-theme="dark"] :is(.sapMCbBgDis .sapMCbBg, .sapMCbBg.sapMCbBgDis).sapMCbMarkChecked::before { color: var(--tritoncal-tss-muted) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapMCb:focus-within .sapMCbBg { border-color: var(--tritoncal-tss-accent) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapMCb:focus-visible::before { border-color: var(--tritoncal-tss-accent) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(input:disabled, select:disabled, textarea:disabled, input[readonly], textarea[readonly], .sapMInputBaseReadonlyWrapper, .sapMInputBaseDisabledWrapper) {
+    color: var(--tritoncal-tss-muted) !important;
+    background-color: var(--tritoncal-tss-raised) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(button, input[type="button"], input[type="submit"], input[type="reset"], .sapMBtnInner, .sapMSegBBtnInner, .sapUiBtn) {
+    color: var(--tritoncal-tss-text) !important;
+    background-color: var(--tritoncal-tss-raised) !important;
+    border-color: var(--tritoncal-tss-border) !important;
+    background-blend-mode: multiply !important;
+    text-shadow: none !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapMBtnContent, .sapMBtnInner .sapUiIcon, .sapUiBtnTxt) { color: inherit !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapMBtnEmphasized, .sapUiBtnEmph) {
+    background-color: #1d527d !important;
+    border-color: #79baff !important;
+    color: #ffffff !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapMBtnTransparent, .sapMBtnGhost) { background-color: transparent !important; color: var(--tritoncal-tss-accent) !important; }
+
+  /* Tables, navigation and selections, including controls rendered after routing. */
+  :root[data-tritoncal-site-theme="dark"] :where(.sapUiTableRow, .sapUiTableCellDummy) { background-color: var(--tritoncal-tss-surface) !important; color: var(--tritoncal-tss-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapUiTableVSbHeader { background-color: var(--tritoncal-tss-raised) !important; color: var(--tritoncal-tss-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapUiTableVSbContainer, .sapUiTableVSb) { background-color: var(--tritoncal-tss-canvas) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapUiTableVSbContainer, .sapUiTableVSb)::-webkit-scrollbar { background-color: var(--tritoncal-tss-canvas) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapUiTableCellDummy, .sapUiTableVSbHeader) { border-color: var(--tritoncal-tss-divider) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapUiTableRow:hover, .sapUiTableRow:hover .sapUiTableCell, .sapUiTableRow:hover .sapUiTableCellDummy) { background-color: var(--tritoncal-tss-hover) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapUiTableRowSel,
+  :root[data-tritoncal-site-theme="dark"] .sapUiTableRowSel :where(.sapUiTableCell, .sapUiTableCellDummy) { background-color: var(--tritoncal-tss-selected) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapUiTableRowSelectionCell::after { background-color: var(--tritoncal-tss-field) !important; color: var(--tritoncal-tss-accent) !important; border-color: var(--tritoncal-tss-border) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapUiTableRowSel .sapUiTableRowSelectionCell::after,
+  :root[data-tritoncal-site-theme="dark"] .sapUiTableRowSelectionCell[aria-selected="true"]::after { background-color: var(--tritoncal-tss-selected) !important; color: var(--tritoncal-tss-text) !important; border-color: var(--tritoncal-tss-accent) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapMColumnHeaderActive:hover,
+  :root[data-tritoncal-site-theme="dark"] .sapMColumnHeaderActive:focus-visible { background-color: var(--tritoncal-tss-hover) !important; color: var(--tritoncal-tss-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapMListTblSubRow) { background-color: var(--tritoncal-tss-surface) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapMListTblSubRow:hover) { background-color: var(--tritoncal-tss-hover) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(th, .sapMListHdr, .sapMListTblHeader, .sapMListTblHeaderCell, .sapUiTableColHdrCnt, .sapUiTableCol, .sapUiTableColCell, .sapUiTableHeaderDataCell, .sapUiTableHeaderRow, .sapMGroupHeader) {
+    background-color: var(--tritoncal-tss-raised) !important;
+    color: var(--tritoncal-tss-text) !important;
+    border-color: var(--tritoncal-tss-divider) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapMListTblAlternateRowColors .sapMLIB:nth-child(even), .sapMListTblAlternateRowColors .sapMLIB:nth-child(even) > td, .sapUiTableRowAlternate > td) { background-color: #222f3d !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapMLIBHoverable:hover, .sapTntNavLIItem:hover, .sapMGT:hover, tr:hover > td, .sapMBtnInner:hover, .sapMSegBBtnInner:hover, .sapUiBtn:hover) { background-color: var(--tritoncal-tss-hover) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapMLIBSelected, .sapMLIBSelected > td, .sapUiTableRowSel > td, .sapTntNavLIItemSelected, .sapTntNavLIItemSelected .sapTntNavLIItem, .sapMSegBBtnSel .sapMSegBBtnInner, [aria-selected="true"]) {
+    background-color: var(--tritoncal-tss-selected) !important;
+    color: var(--tritoncal-tss-text) !important;
+    border-color: var(--tritoncal-tss-accent) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapMITBSelected .sapMITBText, .sapMITBSelected .sapMITBFilterIcon, .sapMITBSelected .sapMITBCount) { color: var(--tritoncal-tss-accent) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapMITBContent, .sapMITBSelected, .sapMTB, .sapMBar, .sapMPanel, .sapMPanelHdr, hr) { border-color: var(--tritoncal-tss-divider) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(button, a, input, textarea, select, [tabindex]):focus-visible { outline: 2px solid var(--tritoncal-tss-accent) !important; outline-offset: 2px; }
+  :root[data-tritoncal-site-theme="dark"] .sapUiBLy { background-color: #000000 !important; }
+  /* Real TSS startup has a separate navigation strip and OVP placeholder layer. */
+  :root[data-tritoncal-site-theme="dark"] #navigationBar-shellArea.sapUshellMenuBarHeight { background-color: #17334d !important; color: var(--tritoncal-tss-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapUiBlockLayer { background-color: rgba(20, 27, 36, .72) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapUiPlaceholder .sapFePlaceholderContainer, .sapFePlaceholderContainer .sapFeHeader, .sapFePlaceholderContainer .sapFeOVPHeader, .sapFePlaceholderContainer .sapFeContent) { background-color: var(--tritoncal-tss-canvas) !important; color: var(--tritoncal-tss-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapFePlaceholderContainer .sapFeOVPCard { background-color: var(--tritoncal-tss-surface) !important; border-color: var(--tritoncal-tss-divider) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapFePlaceholderContainer :where(.sapFeText, .sapFeAction, .sapFeVerticalBar, .sapFeAvatar, .sapFeDonutChart),
+  :root[data-tritoncal-site-theme="dark"] .sapFePlaceholderContainer .sapFeChartVertMeasure::before,
+  :root[data-tritoncal-site-theme="dark"] .sapFePlaceholderContainer .sapFeChartHorMeasure::after {
+    background-color: var(--tritoncal-tss-divider) !important;
+    background-image: linear-gradient(90deg, var(--tritoncal-tss-divider) 0%, var(--tritoncal-tss-border) 50%, var(--tritoncal-tss-divider) 100%) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapUiLocalBusyIndicator, .sapUiLocalBusyIndicatorSizeMedium, .sapUiLocalBusyIndicatorSizeBig) { background-color: var(--tritoncal-tss-surface) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapUiLocalBusyIndicatorAnimation > div { background-color: var(--tritoncal-tss-accent) !important; }
+
+  /* Calendars, date pickers and chart scaffolding: keep data/series colours. */
+  :root[data-tritoncal-site-theme="dark"] :where(.sapMShellContent.sapMShellGlobalInnerBackground, .sapFFCLBackgroundDesignTranslucent) { background-color: var(--tritoncal-tss-canvas) !important; }
+  /* My Timetable uses SinglePlanningCalendar, a separate family from .sapMPC. */
+  :root[data-tritoncal-site-theme="dark"] :where(.sapMSinglePC, .sapMSinglePCGridContent) { background-color: var(--tritoncal-tss-surface) !important; color: var(--tritoncal-tss-text) !important; border-color: var(--tritoncal-tss-divider) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapMSinglePCColumnHeader, .sapMSinglePCBlockersRow, .sapMSinglePCRowHeaders, .sapMSinglePCColumnWeekend) { background-color: var(--tritoncal-tss-raised) !important; color: var(--tritoncal-tss-text) !important; border-color: var(--tritoncal-tss-divider) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapMSinglePCRow { border-color: var(--tritoncal-tss-divider) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapMSinglePCNowMarkerText, .sapMSinglePCNowMarkerAMPM) { color: #e6a8ff !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapMSinglePCNowMarker::after { border-top-color: #e6a8ff !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapMSPCMonthDay) { background-color: var(--tritoncal-tss-surface) !important; color: var(--tritoncal-tss-text) !important; border-color: var(--tritoncal-tss-divider) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapMSPCMonthDay.nonWorkingTimeframe, .sapMSPCMonthWeekNumber) { background-color: var(--tritoncal-tss-raised) !important; color: var(--tritoncal-tss-text) !important; border-color: var(--tritoncal-tss-divider) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapMSPCMonthDayNumber { color: var(--tritoncal-tss-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapMSPCMonthNowMarker { border-color: #e6a8ff !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapMPlanCalLegendHeader { color: var(--tritoncal-tss-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapUiUnifiedLegendToday .sapUiUnifiedLegendSquareColor { background-color: var(--tritoncal-tss-surface) !important; border-color: #e6a8ff !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapUiUnifiedLegendSquare { background-color: var(--tritoncal-tss-surface) !important; border-color: var(--tritoncal-tss-divider) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapUiCalMonthPicker, .sapUiCalYearPicker) { background-color: var(--tritoncal-tss-surface) !important; color: var(--tritoncal-tss-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapUiCalWH { border-color: var(--tritoncal-tss-divider) !important; }
+  /* This transparent navigation pictogram is dark blue, not a content image. */
+  :root[data-tritoncal-site-theme="dark"] img.sapMImg.sapMSLIImg[src="/sap/public/bc/ui2/logon/img/disability_services.png"] { filter: brightness(0) invert(.9) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapUiCal, .sapUiCalContent, .sapUiCalMonthView, .sapUiCalHead, .sapUiCalItem, .sapMPC, .sapMPlanCal, .sapMPlanCalRow, .sapUiCalendarRow, .sapUiCalendarRowApps, .sapUiCalendarRowAppsInt) {
+    background-color: var(--tritoncal-tss-surface) !important;
+    color: var(--tritoncal-tss-text) !important;
+    border-color: var(--tritoncal-tss-divider) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapUiCalItemText, .sapUiCalWH, .sapUiCalHeadText, .sapUiCalHeadB, .sapUiCalendarAppTitle, .sapUiCalendarAppText, .sapUiCalendarRowHeadTitle, .sapUiCalendarRowHeadText) { color: var(--tritoncal-tss-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapUiCalItemWeekEnd, .sapUiCalItemWeekEnd .sapUiCalItemText) { background-color: var(--tritoncal-tss-raised) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapUiCalItemSel, .sapUiCalItemSel .sapUiCalItemText, .sapUiCalendarApp) { background-color: var(--tritoncal-tss-selected) !important; color: var(--tritoncal-tss-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapUiCalItemNow { border-color: var(--tritoncal-tss-accent) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapVizFrame, .sapSuiteUiMicroChart) { background-color: var(--tritoncal-tss-surface) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapVizFrame svg text, .sapSuiteUiMicroChart svg text) { fill: var(--tritoncal-tss-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.sapVizFrame svg rect[fill="white" i], .sapVizFrame svg rect[fill="#fff" i], .sapVizFrame svg rect[fill="#ffffff" i]) { fill: var(--tritoncal-tss-surface) !important; }
+
+  /* Match complete neutral values, not semantic colours such as #3333ff or #fff5cc. */
+  :root[data-tritoncal-site-theme="dark"] :where([bgcolor="white" i], [bgcolor="#fff" i], [bgcolor="#ffffff" i], [style*="background-color:white;" i], [style$="background-color:white" i], [style*="background-color: white;" i], [style$="background-color: white" i], [style*="background-color:#fff;" i], [style$="background-color:#fff" i], [style*="background-color: #fff;" i], [style$="background-color: #fff" i], [style*="background-color:#ffffff;" i], [style$="background-color:#ffffff" i], [style*="background-color: #ffffff;" i], [style$="background-color: #ffffff" i], [style*="background-color:rgb(255, 255, 255);" i], [style$="background-color:rgb(255, 255, 255)" i], [style*="background-color: rgb(255, 255, 255);" i], [style$="background-color: rgb(255, 255, 255)" i], [style*="background-color:rgb(255,255,255);" i], [style$="background-color:rgb(255,255,255)" i], [style*="background-color: rgb(255,255,255);" i], [style$="background-color: rgb(255,255,255)" i]) {
+    background-color: var(--tritoncal-tss-surface) !important;
+    color: var(--tritoncal-tss-text) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where([style*="color:black;" i], [style$="color:black" i], [style*="color: black;" i], [style$="color: black" i], [style*="color:#000;" i], [style$="color:#000" i], [style*="color: #000;" i], [style$="color: #000" i], [style*="color:#000000;" i], [style$="color:#000000" i], [style*="color: #000000;" i], [style$="color: #000000" i], [style*="color:#333;" i], [style$="color:#333" i], [style*="color: #333;" i], [style$="color: #333" i], [style*="color:#333333;" i], [style$="color:#333333" i], [style*="color: #333333;" i], [style$="color: #333333" i], [style*="color:rgb(0, 0, 0);" i], [style$="color:rgb(0, 0, 0)" i], [style*="color: rgb(0, 0, 0);" i], [style$="color: rgb(0, 0, 0)" i], [style*="color:rgb(0,0,0);" i], [style$="color:rgb(0,0,0)" i], [style*="color: rgb(0,0,0);" i], [style$="color: rgb(0,0,0)" i], [style*="color:rgb(51, 51, 51);" i], [style$="color:rgb(51, 51, 51)" i], [style*="color: rgb(51, 51, 51);" i], [style$="color: rgb(51, 51, 51)" i], [style*="color:rgb(51,51,51);" i], [style$="color:rgb(51,51,51)" i], [style*="color: rgb(51,51,51);" i], [style$="color: rgb(51,51,51)" i]) { color: var(--tritoncal-tss-text) !important; }
+
+  /* Semantic states override neutral rules; errors and successes remain distinct. */
+  :root[data-tritoncal-site-theme="dark"] :is(.sapMObjStatusError, .sapMObjectNumberStatusError, .sapMSLIInfoError, .sapThemeNegativeText, .sapThemeNegativeText-asColor),
+  :root[data-tritoncal-site-theme="dark"] :is(.sapMObjStatusError, .sapMObjectNumberStatusError) :where(.sapMObjStatusText, .sapMObjStatusIcon, .sapUiIcon) { color: var(--tritoncal-tss-error) !important; }
+  :root[data-tritoncal-site-theme="dark"] :is(.sapMObjStatusWarning, .sapMObjectNumberStatusWarning, .sapMSLIInfoWarning, .sapThemeCriticalText, .sapThemeCriticalText-asColor),
+  :root[data-tritoncal-site-theme="dark"] .sapMObjStatusWarning :where(.sapMObjStatusText, .sapMObjStatusIcon, .sapUiIcon) { color: var(--tritoncal-tss-warning) !important; }
+  :root[data-tritoncal-site-theme="dark"] :is(.sapMObjStatusSuccess, .sapMObjectNumberStatusSuccess, .sapMSLIInfoSuccess, .sapThemePositiveText, .sapThemePositiveText-asColor),
+  :root[data-tritoncal-site-theme="dark"] .sapMObjStatusSuccess :where(.sapMObjStatusText, .sapMObjStatusIcon, .sapUiIcon) { color: var(--tritoncal-tss-success) !important; }
+  :root[data-tritoncal-site-theme="dark"] :is(.sapMObjStatusInformation, .sapMObjectNumberStatusInformation, .sapMSLIInfoInformation),
+  :root[data-tritoncal-site-theme="dark"] .sapMObjStatusInformation :where(.sapMObjStatusText, .sapMObjStatusIcon, .sapUiIcon) { color: var(--tritoncal-tss-info) !important; }
+  /* Inverted badges put their semantic surface on the child text span. */
+  :root[data-tritoncal-site-theme="dark"] .sapMObjStatusInverted.sapMObjStatusError .sapMObjStatusText { background-color: #43282d !important; color: var(--tritoncal-tss-error) !important; text-shadow: none !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapMObjStatusInverted.sapMObjStatusSuccess .sapMObjStatusText { background-color: #213b2d !important; color: var(--tritoncal-tss-success) !important; text-shadow: none !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapMObjStatusInverted.sapMObjStatusWarning .sapMObjStatusText { background-color: #403421 !important; color: var(--tritoncal-tss-warning) !important; text-shadow: none !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapMObjStatusInverted.sapMObjStatusInformation .sapMObjStatusText { background-color: #223c56 !important; color: var(--tritoncal-tss-info) !important; text-shadow: none !important; }
+  :root[data-tritoncal-site-theme="dark"] :is(.sapMInputBaseContentWrapperError, .sapMInputBaseError, [aria-invalid="true"]) { border-color: var(--tritoncal-tss-error) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapMInputBaseContentWrapperWarning { border-color: var(--tritoncal-tss-warning) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapMInputBaseContentWrapperSuccess { border-color: var(--tritoncal-tss-success) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapMInputBaseContentWrapperInformation { border-color: var(--tritoncal-tss-info) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapMMsgStripError { background-color: #43282d !important; border-color: var(--tritoncal-tss-error) !important; color: var(--tritoncal-tss-error) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapMMsgStripWarning { background-color: #403421 !important; border-color: var(--tritoncal-tss-warning) !important; color: var(--tritoncal-tss-warning) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapMMsgStripSuccess { background-color: #213b2d !important; border-color: var(--tritoncal-tss-success) !important; color: var(--tritoncal-tss-success) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapMMsgStripInformation { background-color: #223c56 !important; border-color: var(--tritoncal-tss-info) !important; color: var(--tritoncal-tss-info) !important; }
+  :root[data-tritoncal-site-theme="dark"] :is(.sapMMsgStripError, .sapMMsgStripWarning, .sapMMsgStripSuccess, .sapMMsgStripInformation) :where(.sapMText, .sapUiIcon, .sapMMsgStripIcon) { color: inherit !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapMBtnAccept { background-color: #255738 !important; color: #c3f5d0 !important; border-color: var(--tritoncal-tss-success) !important; }
+  :root[data-tritoncal-site-theme="dark"] .sapMBtnReject { background-color: #6b3039 !important; color: #ffe0e0 !important; border-color: var(--tritoncal-tss-error) !important; }
+}

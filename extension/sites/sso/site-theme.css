@@ -1,0 +1,80 @@
+/* UCSD SSO appearance only; this stylesheet never changes authentication behaviour. */
+@media screen and (forced-colors: none) {
+  :root[data-tritoncal-site-theme="dark"] {
+    color-scheme: dark;
+    --tc-site-canvas: #141b24;
+    --tc-site-surface: #1e2834;
+    --tc-site-raised: #273442;
+    --tc-site-field: #17212c;
+    --tc-site-text: #edf2f7;
+    --tc-site-muted: #bdcad8;
+    --tc-site-border: #52667b;
+    --tc-site-divider: #364759;
+    --tc-site-link: #9dccff;
+    --tc-site-hover: #304356;
+    --tc-site-selected: #25415f;
+  }
+  :root[data-tritoncal-site-theme="dark"],
+  :root[data-tritoncal-site-theme="dark"] :where(body, .layout-main) {
+    background-color: var(--tc-site-canvas) !important;
+    color: var(--tc-site-text) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.layout-header, .layout-login, .layout-title, .navbar, .navbar-default, .navbar-header, .navbar-collapse, .footer) {
+    background-color: #17334d !important;
+    color: var(--tc-site-text) !important;
+    border-color: var(--tc-site-divider) !important;
+    background-image: none !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.title-header, .title-header-large, .title-header-short, .footer-links, .footer-links a, .navbar-brand, .navbar-default .navbar-nav > li > a, .navbar-default .navbar-text) { color: var(--tc-site-text) !important; }
+  /* Only the blue sprite wordmark needs conversion; other header/footer logos stay intact. */
+  :root[data-tritoncal-site-theme="dark"] a.title-logo { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+  :root[data-tritoncal-site-theme="dark"] :where(.login, .login-form, .layout-form, .panel, .panel-heading, .panel-body, .panel-footer, .well, fieldset, .dropdown-menu, .modal-content, .modal-header, .modal-footer, [role="dialog"], [role="menu"], table, th, td, pre, code, blockquote) {
+    background-color: var(--tc-site-surface) !important;
+    color: var(--tc-site-text) !important;
+    border-color: var(--tc-site-divider) !important;
+    background-image: none !important;
+  }
+  /* The real sign-in page uses this cream card instead of the error-page panels. */
+  :root[data-tritoncal-site-theme="dark"] .sso-screen { background-color: var(--tc-site-surface) !important; border-color: var(--tc-site-divider) !important; }
+  :root[data-tritoncal-site-theme="dark"] .signing .s-type { color: var(--tc-site-muted) !important; text-shadow: none !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(h1, h2, h3, h4, h5, h6, p, li, dl, dt, dd, label, legend, caption, .panel-title, .control-label, .form-control-static) { color: var(--tc-site-text) !important; text-shadow: none !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(a, a:visited, .dropdown-menu > li > a) { color: var(--tc-site-link) !important; }
+  :root[data-tritoncal-site-theme="dark"] a:hover { color: #d8ebff !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(small, .help-block, .text-muted, .description) { color: var(--tc-site-muted) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.navbar-default .navbar-nav > li > a:hover, .navbar-default .navbar-nav > li > a:focus, .navbar-default .navbar-nav > .open > a, .navbar-default .navbar-nav > .open > a:hover, .dropdown-menu > li > a:hover, .dropdown-menu > li > a:focus, .navbar-toggle:hover, .navbar-toggle:focus) {
+    background-color: var(--tc-site-hover) !important;
+    color: var(--tc-site-text) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.navbar-default .navbar-nav > .active > a, .dropdown-menu > .active > a, [aria-selected="true"]) { background-color: var(--tc-site-selected) !important; color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.navbar-toggle, .form-control, select, textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"])) {
+    background-color: var(--tc-site-field) !important;
+    color: var(--tc-site-text) !important;
+    border-color: var(--tc-site-border) !important;
+    box-shadow: none !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] .navbar-default .navbar-toggle .icon-bar { background-color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(input, textarea)::placeholder { color: var(--tc-site-muted) !important; opacity: 1; }
+  :root[data-tritoncal-site-theme="dark"] input:-webkit-autofill {
+    -webkit-text-fill-color: var(--tc-site-text) !important;
+    caret-color: var(--tc-site-text) !important;
+    -webkit-box-shadow: 0 0 0 1000px var(--tc-site-field) inset !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(input[type="checkbox"], input[type="radio"]) { accent-color: var(--tc-site-link); }
+  :root[data-tritoncal-site-theme="dark"] :where(button, .btn, input[type="button"], input[type="submit"], input[type="reset"]) {
+    background-color: var(--tc-site-raised) !important;
+    color: var(--tc-site-text) !important;
+    border-color: var(--tc-site-border) !important;
+    background-image: none !important;
+    text-shadow: none !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.btn-primary, button[type="submit"], input[type="submit"]) { background-color: #1d527d !important; color: #fff !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(button, .btn, input[type="button"], input[type="submit"], input[type="reset"]):hover { background-color: var(--tc-site-hover) !important; color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(button, a, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--tc-site-link) !important; outline-offset: 2px; }
+  :root[data-tritoncal-site-theme="dark"] :where(.alert, .alert-info, .message, .notice) { background-color: #223c56 !important; color: #add4ff !important; border-color: #52667b !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.alert-danger, .alert-error, .error) { background-color: #43282d !important; color: #ffb4b4 !important; border-color: #ffb4b4 !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.alert-warning, .warning) { background-color: #423824 !important; color: #f2d18b !important; border-color: #f2d18b !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.alert-success, .success) { background-color: #213b2d !important; color: #a2e2b5 !important; border-color: #a2e2b5 !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.alert, .message, .notice, .error, .warning, .success) :where(p, li, a) { color: inherit !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.has-error .form-control, [aria-invalid="true"]) { border-color: #ffb4b4 !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.dropdown-menu .divider, hr) { border-color: var(--tc-site-divider) !important; background-color: var(--tc-site-divider) !important; }
+}

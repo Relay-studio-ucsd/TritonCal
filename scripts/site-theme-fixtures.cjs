@@ -1,0 +1,97 @@
+const fs = require("node:fs");
+const path = require("node:path");
+const http = require("node:http");
+const root = path.join(__dirname, "..");
+
+// 共享本地合成站点服务器；仅发行文件和虚构fixture可以被读取。
+function createFixtureServer(siteHosts, fixturePaths = {}) {
+  const extension = path.join(root, "extension");
+  const manifest = JSON.parse(fs.readFileSync(path.join(extension, "manifest.json"), "utf8"));
+  const entries = manifest.content_scripts.filter(entry => entry.world !== "MAIN");
+  const files = new Set(entries.flatMap(entry => [...entry.js, ...(entry.css || [])]).concat(["popup/popup.html", "popup/popup.js", "options/options.html", "options/options.js"]));
+  const fixtures = Object.fromEntries(Object.keys(siteHosts).map(id => [id, fs.readFileSync(path.join(root, fixturePaths[id] ?? `fixtures/${id}-ui.html`), "utf8")]));
+
+  // 保留重复的 theme.js，按真实清单顺序验证幂等加载。
+  function htmlFor(frame = false, site = Object.keys(siteHosts)[0]) {
+    const siteEntries = entries.filter(entry => entry.matches.includes(`https://${siteHosts[site]}/*`));
+    const selected = frame ? siteEntries.filter(entry => entry.all_frames) : siteEntries;
+    const styles = selected.flatMap(entry => entry.css || []).map(file => `<link rel="stylesheet" href="/extension/${file}">`).join("");
+    // Only the URL resolver is stubbed for localhost; production origin matching has unit coverage.
+    const scripts = selected.flatMap(entry => entry.js).map(file => `<script src="/extension/${file}"></script>${file === "shared/site-preferences.js" ? `<script>TritonCalSitePreferences.forUrl = () => ${JSON.stringify(site)};</script>` : ""}`).join("");
+    let fixture = fixtures[site];
+    if (frame && site === "podcast") {
+      const content = fixture.match(/<template id="podcast-frame-fixture">([\s\S]*?)<\/template>/)[1];
+      fixture = fixture.replace(/<body>[\s\S]*<\/body>/, `<body>${content}</body>`);
+    }
+    return fixture.replace(/<head>/, `<head>${styles}${scripts}`);
+  }
+  const server = http.createServer((req, res) => {
+    const pathname = new URL(req.url, "http://localhost").pathname;
+    if (pathname.startsWith("/extension/")) {
+      const file = pathname.slice("/extension/".length);
+      if (!files.has(file)) { res.writeHead(404); res.end(); return; }
+      res.setHeader("Content-Type", file.endsWith(".css") ? "text/css" : file.endsWith(".js") ? "text/javascript" : "text/html");
+      res.end(fs.readFileSync(path.join(extension, file)));
+    } else if (pathname === "/sap/public/bc/ui2/logon/img/disability_services.png") {
+      // Same public asset selector, but invented pixels; no real site asset is copied.
+      res.setHeader("Content-Type", "image/svg+xml");
+      res.end('<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48"><path fill="#17334d" d="M8 8h14v28H8zM22 28h18v8H22z"/><circle fill="#e6bb55" cx="34" cy="12" r="6"/></svg>');
+    } else {
+      res.setHeader("Content-Type", "text/html; charset=utf-8");
+      const site = Object.keys(siteHosts).find(id => pathname.startsWith(`/${id}/`)) ?? Object.keys(siteHosts)[0];
+      res.end(htmlFor(pathname.endsWith("/frame"), site));
+    }
+  });
+  return { server, htmlFor };
+}
+
+// 浏览器计算真实继承后的前景/背景对比度，覆盖旧版硬编码颜色的控件。
+async function contrast(locator) {
+  return locator.evaluate(element => {
+    const rgb = value => value.match(/[\d.]+/g).map(Number);
+    let node = element;
+    while (node && rgb(getComputedStyle(node).backgroundColor)[3] === 0) node = node.parentElement;
+    const luminance = values => values.slice(0, 3).map(value => {
+      const n = value / 255;
+      return n <= .04045 ? n / 12.92 : ((n + .055) / 1.055) ** 2.4;
+    }).reduce((total, n, i) => total + n * [.2126, .7152, .0722][i], 0);
+    const text = luminance(rgb(getComputedStyle(element).color));
+    const background = luminance(rgb(getComputedStyle(node || document.body).backgroundColor));
+    return (Math.max(text, background) + .05) / (Math.min(text, background) + .05);
+  });
+}
+
+// 模拟扩展本地偏好广播；网络仅允许本地fixture源，绝不连接用户浏览器。
+async function createThemeContext(browser, origin, options = { colorScheme: "dark", viewport: { width: 1440, height: 1050 } }) {
+  const context = await browser.newContext(options);
+  const preferences = {};
+  const errors = [], foreignRequests = [];
+  await context.route("**/*", route => {
+    if (route.request().url().startsWith(origin + "/")) route.continue();
+    else { foreignRequests.push(route.request().url()); route.abort(); }
+  });
+  await context.exposeBinding("__getPreferences", () => ({ ...preferences }));
+  await context.exposeBinding("__setPreferences", async (_, values) => {
+    const changes = {};
+    for (const [key, value] of Object.entries(values)) {
+      changes[key] = { oldValue: preferences[key], newValue: value };
+      preferences[key] = value;
+    }
+    await Promise.all(context.pages().flatMap(page => page.frames().map(frame => frame.evaluate(changes => {
+      window.__storageListeners?.forEach(listener => listener(changes, "local"));
+    }, changes))));
+  });
+  await context.addInitScript(version => {
+    window.__storageListeners = [];
+    window.chrome = {
+      i18n: { getUILanguage: () => "en-US" },
+      storage: { local: { get: () => window.__getPreferences(), set: values => window.__setPreferences(values) },
+        onChanged: { addListener: listener => window.__storageListeners.push(listener) } },
+      runtime: { onMessage: { addListener() {} }, getManifest: () => ({ version }), openOptionsPage: async () => { window.__optionsOpenCount = (window.__optionsOpenCount ?? 0) + 1; } },
+      tabs: { query: async () => [{ id: 1, url: "https://tss.ucsd.edu/fiori" }], sendMessage: async () => ({ waiting: true }) }
+    };
+  }, JSON.parse(fs.readFileSync(path.join(root, "extension/manifest.json"), "utf8")).version);
+  return { context, preferences, errors, foreignRequests };
+}
+
+module.exports = { createFixtureServer, contrast, createThemeContext };

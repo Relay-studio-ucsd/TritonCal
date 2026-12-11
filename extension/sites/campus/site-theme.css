@@ -1,0 +1,223 @@
+/* Local appearance for the explicitly supported UCSD campus CMS hosts. */
+@media screen and (forced-colors: none) {
+  :root[data-tritoncal-site-theme="dark"] {
+    color-scheme: dark;
+    --tc-site-canvas: #141b24;
+    --tc-site-surface: #1e2834;
+    --tc-site-raised: #273442;
+    --tc-site-field: #17212c;
+    --tc-site-text: #edf2f7;
+    --tc-site-muted: #bdcad8;
+    --tc-site-border: #52667b;
+    --tc-site-divider: #364759;
+    --tc-site-link: #9dccff;
+    --tc-site-hover: #304356;
+    --tc-site-selected: #25415f;
+  }
+  :root[data-tritoncal-site-theme="dark"],
+  :root[data-tritoncal-site-theme="dark"] :where(body, .layout-main, .main-content, #main-content, .layout-content) {
+    background-color: var(--tc-site-canvas) !important;
+    color: var(--tc-site-text) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.layout-header, .layout-title, .container-fluid.header-wrap, .navbar, .navbar-default, .navbar-header, .navbar-collapse, .footer) {
+    background-color: #17334d !important;
+    color: var(--tc-site-text) !important;
+    border-color: var(--tc-site-divider) !important;
+    background-image: none !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.layout-header, .navbar, .footer) .layout-container { background-color: transparent !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.title-header, .title-header-large, .title-header-short, .navbar-brand, .navbar-default .navbar-nav > li > a, .navbar-default .navbar-text, .footer-links a) { color: var(--tc-site-text) !important; }
+  /* These observed wordmarks differ by template; never filter a logo twice. */
+  :root[data-tritoncal-site-theme="dark"] .layout-header a.title-logo:not(#logo-container a.title-logo) { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+  :root[data-tritoncal-site-theme="dark"] .layout-header #logo-container { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+  :root[data-tritoncal-site-theme="dark"] .navbar-brand > span > img[alt="UC San Diego"] { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+  :root[data-tritoncal-site-theme="dark"] .navbar-brand.visible-xs.visible-sm > span > img[alt="Brand"] { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+  :root[data-tritoncal-site-theme="dark"] .navbar a.search-icon.search-expand { background-color: var(--tc-site-raised) !important; color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] .navbar a.search-icon.search-expand:hover { background-color: var(--tc-site-hover) !important; }
+  /* The observed search glyph is a monochrome background image, not page artwork. */
+  :root[data-tritoncal-site-theme="dark"] .navbar a.search-icon.search-expand > span.search-icon { color: inherit !important; filter: brightness(0) invert(1); }
+  :root[data-tritoncal-site-theme="dark"] :where(.bsidebar, .bsidebar .list-group, .bsidebar .list-group-item, .main-content-nav, .breadcrumb, .panel, .panel-heading, .panel-body, .panel-footer, .well, div.styled, .drawer-wrapper, .drawer, .drawer-header, .drawer-title, .drawer-content, .accordion, .accordion-heading, .accordion-inner, details, summary, .dropdown-menu, .modal-content, [role="dialog"], [role="menu"], .table-responsive, table, th, td, pre, code, blockquote) {
+    background-color: var(--tc-site-surface) !important;
+    color: var(--tc-site-text) !important;
+    border-color: var(--tc-site-divider) !important;
+    background-image: none !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(h1, h2, h3, h4, h5, h6, p, li, dl, dt, dd, label, legend, caption, .panel-title, .drawer-title, .form-control-static) { color: var(--tc-site-text) !important; text-shadow: none !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(a, a:visited, .dropdown-menu > li > a, .bsidebar a) { color: var(--tc-site-link) !important; }
+  :root[data-tritoncal-site-theme="dark"] a:hover { color: #d8ebff !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(small, .help-block, .text-muted, .breadcrumb > .active, .byline, .dateline, .update-date, .lastmodified, .last-modified, #lastmodified, #last-modified, .article_info, .article_updated_at, .panel-news-date) { color: var(--tc-site-muted) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.navbar-default .navbar-nav > li > a:hover, .navbar-default .navbar-nav > li > a:focus, .navbar-default .navbar-nav > .open > a, .dropdown-menu > li > a:hover, .bsidebar a:hover, .list-group-item-action:hover, .drawer-title:hover, .panel-title > a:hover, summary:hover, .table-hover > tbody > tr:hover > td) { background-color: var(--tc-site-hover) !important; color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.navbar-default .navbar-nav > .active > a, .bsidebar li.active > a, .bsidebar a.active, .list-group-item.active, .dropdown-menu > .active > a, [aria-current="page"], [aria-selected="true"]) { background-color: var(--tc-site-selected) !important; color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(th, .table-striped > tbody > tr:nth-of-type(odd) > td) { background-color: var(--tc-site-raised) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(table.styled tr.even > td, table.styled-dark tr.even > td) { background-color: var(--tc-site-raised) !important; }
+  :root[data-tritoncal-site-theme="dark"] .table-hover > tbody > tr:hover > td { background-color: var(--tc-site-hover) !important; color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.navbar-toggle, .form-control, select, textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="password"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"])) { background-color: var(--tc-site-field) !important; color: var(--tc-site-text) !important; border-color: var(--tc-site-border) !important; box-shadow: none !important; }
+  :root[data-tritoncal-site-theme="dark"] .navbar-default .navbar-toggle .icon-bar { background-color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(input, textarea)::placeholder { color: var(--tc-site-muted) !important; opacity: 1; }
+  :root[data-tritoncal-site-theme="dark"] :where(input[type="checkbox"], input[type="radio"], progress) { accent-color: var(--tc-site-link); }
+  :root[data-tritoncal-site-theme="dark"] :where(button, .btn, .button, input[type="button"], input[type="submit"], input[type="reset"]) { background-color: var(--tc-site-raised) !important; color: var(--tc-site-text) !important; border-color: var(--tc-site-border) !important; background-image: none !important; text-shadow: none !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.btn-primary, .button-primary) { background-color: #1d527d !important; color: #fff !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(button, .btn, .button, input[type="button"], input[type="submit"], input[type="reset"]):hover { background-color: var(--tc-site-hover) !important; color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(button, a, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--tc-site-link) !important; outline-offset: 2px; }
+  :root[data-tritoncal-site-theme="dark"] :where(.alert, .alert-info, .message, .notice) { background-color: #223c56 !important; color: #add4ff !important; border-color: #52667b !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.alert-danger, .alert-error, .error) { background-color: #43282d !important; color: #ffb4b4 !important; border-color: #ffb4b4 !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.alert-warning, .warning) { background-color: #423824 !important; color: #f2d18b !important; border-color: #f2d18b !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.alert-success, .success) { background-color: #213b2d !important; color: #a2e2b5 !important; border-color: #a2e2b5 !important; }
+  :root[data-tritoncal-site-theme="dark"] .msg.info { background-color: #223c56 !important; color: #add4ff !important; border-color: #52667b !important; }
+  :root[data-tritoncal-site-theme="dark"] .msg.alert { background-color: #423824 !important; color: #f2d18b !important; border-color: #f2d18b !important; }
+  :root[data-tritoncal-site-theme="dark"] .msg.alert::before,
+  :root[data-tritoncal-site-theme="dark"] .msg.alert h2::before { color: inherit !important; }
+  :root[data-tritoncal-site-theme="dark"] .msg :where(h1, h2, h3, h4, h5, h6, p, li, a) { color: inherit !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.alert, .message, .notice, .error, .warning, .success) :where(p, li, a) { color: inherit !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.has-error .form-control, [aria-invalid="true"]) { border-color: #ffb4b4 !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(hr, .dropdown-menu .divider, .bsidebar li, .table-bordered, .table-bordered th, .table-bordered td) { border-color: var(--tc-site-divider) !important; }
+
+  /* Observed flat CMS/marketing modules: preserve their image/video descendants and textures. */
+  :root[data-tritoncal-site-theme="dark"] :where(.jumbotron.jumbotron-inset-img.side-image-white, .jumbotron.side-image.jumbotron-full-height.jumbotron-athletics.side-image-white.text-dark, .jumbotron.jumbotron-events-news, .jumbotron.side-image-white.jumbotron-news-events, .jumbotron.jumbotron-sand, .jumbotron.jumbotron-gray, .jumbotron.jumbotron-news) {
+    background-color: var(--tc-site-surface) !important;
+    color: var(--tc-site-text) !important;
+    border-color: var(--tc-site-divider) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.jumbotron-inset-img.side-image-white, .jumbotron-athletics.side-image-white.text-dark, .jumbotron-events-news, .jumbotron-news-events, .jumbotron-sand, .jumbotron-gray, .jumbotron-news) :where(h1, h2, h3, h4, h5, h6, p, li, dl, dt, dd, .date-time, .text-dark, .panel-news-title) { color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] .jumbotron-events-news .event { background-color: #173f49 !important; color: #d8f5f5 !important; }
+  :root[data-tritoncal-site-theme="dark"] .jumbotron-events-news .event :where(h2, h3, h4, p, li, span) { color: inherit !important; }
+  :root[data-tritoncal-site-theme="dark"] .jumbotron-events-news .event a { color: #b8eef2 !important; }
+  :root[data-tritoncal-site-theme="dark"] .jumbotron-events-news .event:hover { background-color: #21515d !important; }
+  :root[data-tritoncal-site-theme="dark"] .jumbotron-events-news .event a:hover { color: #efffff !important; }
+  :root[data-tritoncal-site-theme="dark"] .main-content-nav a:hover,
+  :root[data-tritoncal-site-theme="dark"] .drawer-wrapper .drawer > h2 > a:hover { background-color: var(--tc-site-hover) !important; color: var(--tc-site-text) !important; }
+
+  /* Match whole neutral declarations, not colour prefixes or background-colour text. */
+  :root[data-tritoncal-site-theme="dark"] .layout-main :where(
+    [style="color: #000" i],
+    [style="color:#000" i],
+    [style^="color: #000;" i],
+    [style^="color:#000;" i],
+    [style*="; color: #000;" i],
+    [style*=";color:#000;" i],
+    [style$="; color: #000" i],
+    [style$=";color:#000" i],
+    [style="color: #000000" i],
+    [style="color:#000000" i],
+    [style^="color: #000000;" i],
+    [style^="color:#000000;" i],
+    [style*="; color: #000000;" i],
+    [style*=";color:#000000;" i],
+    [style$="; color: #000000" i],
+    [style$=";color:#000000" i],
+    [style="color: #333" i],
+    [style="color:#333" i],
+    [style^="color: #333;" i],
+    [style^="color:#333;" i],
+    [style*="; color: #333;" i],
+    [style*=";color:#333;" i],
+    [style$="; color: #333" i],
+    [style$=";color:#333" i],
+    [style="color: #333333" i],
+    [style="color:#333333" i],
+    [style^="color: #333333;" i],
+    [style^="color:#333333;" i],
+    [style*="; color: #333333;" i],
+    [style*=";color:#333333;" i],
+    [style$="; color: #333333" i],
+    [style$=";color:#333333" i],
+    [style="color: black" i],
+    [style="color:black" i],
+    [style^="color: black;" i],
+    [style^="color:black;" i],
+    [style*="; color: black;" i],
+    [style*=";color:black;" i],
+    [style$="; color: black" i],
+    [style$=";color:black" i],
+    [style="color: rgb(0, 0, 0)" i],
+    [style="color:rgb(0, 0, 0)" i],
+    [style^="color: rgb(0, 0, 0);" i],
+    [style^="color:rgb(0, 0, 0);" i],
+    [style*="; color: rgb(0, 0, 0);" i],
+    [style*=";color:rgb(0, 0, 0);" i],
+    [style$="; color: rgb(0, 0, 0)" i],
+    [style$=";color:rgb(0, 0, 0)" i],
+    [style="color: rgb(51, 51, 51)" i],
+    [style="color:rgb(51, 51, 51)" i],
+    [style^="color: rgb(51, 51, 51);" i],
+    [style^="color:rgb(51, 51, 51);" i],
+    [style*="; color: rgb(51, 51, 51);" i],
+    [style*=";color:rgb(51, 51, 51);" i],
+    [style$="; color: rgb(51, 51, 51)" i],
+    [style$=";color:rgb(51, 51, 51)" i]
+  ):not([style*="background" i]) { color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] .layout-main :where(
+    [style="background-color: #fff" i],
+    [style="background-color:#fff" i],
+    [style^="background-color: #fff;" i],
+    [style^="background-color:#fff;" i],
+    [style*="; background-color: #fff;" i],
+    [style*=";background-color:#fff;" i],
+    [style$="; background-color: #fff" i],
+    [style$=";background-color:#fff" i],
+    [style="background-color: #ffffff" i],
+    [style="background-color:#ffffff" i],
+    [style^="background-color: #ffffff;" i],
+    [style^="background-color:#ffffff;" i],
+    [style*="; background-color: #ffffff;" i],
+    [style*=";background-color:#ffffff;" i],
+    [style$="; background-color: #ffffff" i],
+    [style$=";background-color:#ffffff" i],
+    [style="background-color: white" i],
+    [style="background-color:white" i],
+    [style^="background-color: white;" i],
+    [style^="background-color:white;" i],
+    [style*="; background-color: white;" i],
+    [style*=";background-color:white;" i],
+    [style$="; background-color: white" i],
+    [style$=";background-color:white" i],
+    [style="background-color: rgb(255, 255, 255)" i],
+    [style="background-color:rgb(255, 255, 255)" i],
+    [style^="background-color: rgb(255, 255, 255);" i],
+    [style^="background-color:rgb(255, 255, 255);" i],
+    [style*="; background-color: rgb(255, 255, 255);" i],
+    [style*=";background-color:rgb(255, 255, 255);" i],
+    [style$="; background-color: rgb(255, 255, 255)" i],
+    [style$=";background-color:rgb(255, 255, 255)" i],
+    [style="background-color: #eee" i],
+    [style="background-color:#eee" i],
+    [style^="background-color: #eee;" i],
+    [style^="background-color:#eee;" i],
+    [style*="; background-color: #eee;" i],
+    [style*=";background-color:#eee;" i],
+    [style$="; background-color: #eee" i],
+    [style$=";background-color:#eee" i],
+    [style="background-color: #eeeeee" i],
+    [style="background-color:#eeeeee" i],
+    [style^="background-color: #eeeeee;" i],
+    [style^="background-color:#eeeeee;" i],
+    [style*="; background-color: #eeeeee;" i],
+    [style*=";background-color:#eeeeee;" i],
+    [style$="; background-color: #eeeeee" i],
+    [style$=";background-color:#eeeeee" i],
+    [style="background-color: #f5f5f5" i],
+    [style="background-color:#f5f5f5" i],
+    [style^="background-color: #f5f5f5;" i],
+    [style^="background-color:#f5f5f5;" i],
+    [style*="; background-color: #f5f5f5;" i],
+    [style*=";background-color:#f5f5f5;" i],
+    [style$="; background-color: #f5f5f5" i],
+    [style$=";background-color:#f5f5f5" i],
+    [style="background-color: rgb(238, 238, 238)" i],
+    [style="background-color:rgb(238, 238, 238)" i],
+    [style^="background-color: rgb(238, 238, 238);" i],
+    [style^="background-color:rgb(238, 238, 238);" i],
+    [style*="; background-color: rgb(238, 238, 238);" i],
+    [style*=";background-color:rgb(238, 238, 238);" i],
+    [style$="; background-color: rgb(238, 238, 238)" i],
+    [style$=";background-color:rgb(238, 238, 238)" i],
+    [style="background-color: rgb(245, 245, 245)" i],
+    [style="background-color:rgb(245, 245, 245)" i],
+    [style^="background-color: rgb(245, 245, 245);" i],
+    [style^="background-color:rgb(245, 245, 245);" i],
+    [style*="; background-color: rgb(245, 245, 245);" i],
+    [style*=";background-color:rgb(245, 245, 245);" i],
+    [style$="; background-color: rgb(245, 245, 245)" i],
+    [style$=";background-color:rgb(245, 245, 245)" i]
+  ) { background-color: var(--tc-site-surface) !important; color: var(--tc-site-text) !important; }
+}

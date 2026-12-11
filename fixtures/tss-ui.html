@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en" class="sap-desktop">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synthetic SAPUI5 controls — TritonCal theme fixture</title>
+<style>
+  /* Hand-written controls, not a capture or a copy of the TSS application. */
+  :root { --sapBackgroundColor: #f5f7fa; --sapTextColor: #333333; --sapGroup_ContentBackground: #ffffff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #333; background: #f5f7fa; font: 14px/1.45 system-ui, sans-serif; }
+  header { display: flex; gap: 12px; align-items: center; padding: 16px 24px; }
+  .sapUshellShellHead { background: #edf3fa; color: #222; }
+  .layout { display: grid; grid-template-columns: 210px minmax(0,1fr); min-height: calc(100vh - 72px); }
+  nav { padding: 20px 12px; }
+  .sapTntSideNavigation, .sapTntNavLIItem { background: #fff; color: #333; }
+  nav a { display: block; padding: 12px; border-radius: 6px; margin-bottom: 4px; }
+  .sapTntNavLIItemSelected { background: #e2efff; }
+  main { padding: 24px; }
+  h1 { margin: 0 0 6px; font-size: 24px; }
+  h2 { margin: 0 0 12px; font-size: 17px; }
+  h3 { margin: 0 0 8px; font-size: 14px; }
+  p { margin: 0 0 16px; }
+  .section-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+  .sapMPanel, .sapFCard { padding: 20px; border: 1px solid #ccc; border-radius: 10px; background: #fff; color: #333; }
+  .sapMPanelHdr { padding: 12px; background: white; color: #333; border-bottom: 1px solid #ddd; }
+  .wide { grid-column: 1/-1; }
+  .sapMText, .sapMLabel, .sapMTitle, .sapUiIcon { color: #333; }
+  .sapMLnk, a { color: #005ea8; }
+  .sapMInputBaseContentWrapper { display: flex; margin: 6px 0 14px; border: 1px solid #999; border-radius: 4px; background: #fff; }
+  .sapMInputBaseInner, select, textarea { width: 100%; padding: 9px; border: 1px solid #999; color: #333; background: #fff; font: inherit; }
+  .sapMInputBaseContentWrapper > input { border: 0; }
+  .sapMInputBaseContentWrapperError { border: 2px solid #a40000; }
+  button, .sapMBtnInner { padding: 9px 14px; border: 1px solid #999; background: #f3f3f3; color: #333; border-radius: 5px; font: inherit; cursor: pointer; }
+  .sapMBtnEmphasized { background: #005ea8; color: #fff; }
+  .sapMBtnAccept { background: #d5f0df; color: #18552b; }
+  .sapMBtnReject { background: #ffe0e0; color: #8b1b1b; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; color: #333; }
+  th, td { padding: 12px; text-align: left; border: 1px solid #ccc; }
+  th { background: #e8edf3; }
+  .sapMColumnHeaderActive { background: transparent; cursor: pointer; padding: 5px; }
+  .sapMColumnHeaderActive:hover { background: #eaecee; }
+  .sapMLIBSelected, .sapMLIBSelected td { background: #e2efff; }
+  .sapMObjStatusSuccess { color: #146b2d; }
+  .sapMObjStatusError { color: #aa1111; }
+  .sapMMsgStripWarning { padding: 12px; background: #fff1cd; color: #5e4200; border: 1px solid #aa7900; border-radius: 5px; margin: 10px 0; }
+  .sapUiCal, .sapUiCalItem { background: #fff; color: #333; }
+  .sapUiCal { padding: 12px; border: 1px solid #ccc; }
+  .sapUiCalItem { margin: 2px; min-width: 38px; }
+  .sapUiCalItemSel { background: #d5eaff; }
+  .sapUiCalMonthPicker, .sapUiCalYearPicker { background: #fff; width: 264px; height: 208px; padding: 32px 4px; }
+  .sapUiCalWH { border: 1px solid #fff; }
+  .sapMShellContent.sapMShellGlobalInnerBackground { background: #f5f6f7; padding: 4px; }
+  .sapFFCLBackgroundDesignTranslucent { background: #fff; padding: 4px; }
+  .sapMSinglePC, .sapMSinglePCColumnHeader, .sapMSinglePCGridContent { background: #fff; color: #131e29; border: 1px solid #d9e2ec; padding: 8px; }
+  .sapMSinglePCBlockersRow, .sapMSinglePCRowHeaders, .sapMSinglePCColumnWeekend { background: #f5f6f7; color: #131e29; border: 1px solid #d9e2ec; padding: 8px; }
+  .fixture-planning-event { background: #563b00; border-left: 4px solid #d58215; color: #fff; padding: 8px; }
+  .sapMSinglePCRow { border-bottom: 1px solid #e5e5e5; border-left: 1px solid #e5e5e5; }
+  .sapMSinglePCNowMarkerText, .sapMSinglePCNowMarkerAMPM { color: #a100c2; }
+  .sapMSinglePCNowMarker::after { content: ""; display: block; width: 80px; height: 0; border-top: 2px solid #a100c2; }
+  .sapMSPCMonthDay { background: #fff; color: #131e29; border-top: 1px solid #e5e5e5; border-left: 1px solid #e5e5e5; padding: 8px; }
+  .sapMSPCMonthDay.nonWorkingTimeframe { background: #f5f6f7; }
+  .sapMSPCMonthWeekNumber { background: #fff; color: #131e29; }
+  .sapMSPCMonthDayNumber { color: #131e29; }
+  .sapMSPCMonthNowMarker { border: 2px solid #a100c2; width: 40px; height: 32px; }
+  .sapUiCalendarApp { padding: 10px; background: #ffead0; border-left: 4px solid #d68a20; margin-top: 10px; }
+  .parameter-card { padding: 12px; background: var(--sapGroup_ContentBackground); color: var(--sapTextColor); }
+  .sapMDialog, .sapMPopover { background: #fff; color: #333; border: 1px solid #ccc; border-radius: 8px; padding: 18px; box-shadow: 0 12px 40px #0004; }
+  #sap-ui-static > * { position: fixed; z-index: 100; right: 28px; bottom: 24px; width: 360px; }
+  .sapMTreeItemBase { padding: 8px; }
+  /* Fake content in the control families observed on Student Overview. */
+  .sapUshellHeadTitle, .sapUshellAppTitle, .sapUshellAppTitleText, .sapUshellShellHeadAction, .sapMNLITitleText, .sapMNLIDescription { color: #131e29; }
+  .sapUshellAppTitle { padding: 5px; }
+  .sapUshellAppTitle:hover { background: #fff; }
+  .sapFAvatar { background: #d1efff; border-radius: 50%; padding: 6px; }
+  .sapFAvatarInitialsHolder { color: #003b65; }
+  .sapFAvatar:hover { background: #e8f7ff; }
+  .sapUxAPObjectPageHeaderObjectImageIcon { display: inline-flex; width: 80px; height: 80px; align-items: center; justify-content: center; }
+  .sapFAvatarTypeIcon { color: #003b65; }
+  .fixture-shell-actions { display: flex; align-items: center; gap: 12px; padding: 12px; }
+  .sapUshellShellHeadItm { display: inline-flex; width: 42px; height: 42px; align-items: center; justify-content: center; color: #005ea8; cursor: pointer; }
+  .sapUshellShellHeadItmCntnt { display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; border: 1px solid transparent; }
+  .sapUshellShellHeadItm:is(:hover, :active, :focus-visible, [aria-expanded="true"]) .sapUshellShellHeadItmCntnt { background-color: white; border-color: #d9d9d9; }
+  .sapFDynamicPageHeaderWrapper.sapFDynamicPageHeaderSolid { padding: 12px; background-color: white; }
+  html.sap-desktop:not(.sapUiNativeScrollbars) { scrollbar-color: #7b91a8 white; }
+  .fixture-scroll-host { width: 260px; height: 100px; overflow: auto; }
+  .fixture-scroll-content { width: 340px; min-height: 190px; padding: 12px; }
+  .fixture-scroll-host::-webkit-scrollbar-thumb { background-color: #7b91a8; border: 2px solid white; }
+  .fixture-scroll-host::-webkit-scrollbar-corner { background-color: white; }
+  .fixture-arrow-surface { position: relative; margin-top: 16px; padding: 14px; }
+  .sapMPopoverArr { position: absolute; top: -7px; left: 24px; width: 14px; height: 14px; }
+  .sapMPopoverArr::after { content: ""; position: absolute; inset: 2px; width: 10px; height: 10px; transform: rotate(45deg); background-color: white; border: 1px solid #ccc; }
+  .sapUiTableTreeIcon { display: inline-block; min-width: 24px; padding: 4px; }
+  .sapUiTableTreeIcon::before { color: #131e29; }
+  .sapUiTableTreeIconNodeOpen::before { content: "▾"; }
+  .sapUiTableTreeIconNodeClosed::before { content: "▸"; }
+  .sapUiTableTreeIconLeaf::before { content: none; }
+  .fixture-input-icon { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; min-height: 30px; cursor: pointer; }
+  .fixture-input-icon::before { content: "▾"; color: #27367b; }
+  .fixture-semantic-statuses .sapMObjStatusText { text-shadow: 0 0 2px white; }
+  .sapMObjStatusWarning { color: #e76500; }
+  .sapMObjStatusInformation { color: #0070b1; }
+  .sapMSliderLabel { color: #556b82; }
+  .fixture-slider-tick { display: inline-block; width: 1px; height: 8px; background: #556b81; }
+  .fixture-grid-row { display: grid; grid-template-columns: 32px 160px minmax(180px, 1fr); }
+  .sapUiTableRow, .sapUiTableCellDummy, .sapUiTableVSbHeader { background-color: white; }
+  .sapUiTableVSbHeader { width: 17px; height: 33px; }
+  .sapUiTableVSbContainer { width: 17px; height: 120px; background: white; }
+  .sapUiTableVSb { width: 16px; height: 120px; overflow-y: scroll; background: white; }
+  .sapUiTableVSb::-webkit-scrollbar { width: 16px; background: white; }
+  .fixture-grid-row > div { min-height: 33px; border-bottom: 1px solid #ccc; padding: 5px; }
+  .sapUiTableRowSelectionCell { position: relative; cursor: pointer; }
+  .sapUiTableRowSelectionCell::after { content: ""; position: absolute; top: 8px; left: 8px; box-sizing: border-box; width: 16px; height: 16px; font: 14px/14px sans-serif; text-align: center; background-color: white; color: #27367b; border: 1px solid #556b81; }
+  .sapUiTableRowSel .sapUiTableRowSelectionCell::after { content: "✓"; color: #27367b; border-color: #27367b; }
+  .sapUxAPObjectPageNavigation, .sapUxAPBlockContainer { background: #fff; padding: 12px; }
+  .sapUxAPAnchorBar { position: relative; padding: 4px 44px; background: white; }
+  .anchorBarArrow { position: absolute; top: 0; bottom: 0; width: 40px; display: flex; align-items: center; justify-content: center; }
+  .anchorBarArrowLeft { left: 0; background-image: linear-gradient(to right, #fff 0%, #fff 75%, transparent 100%); }
+  .anchorBarArrowRight { right: 0; background-image: linear-gradient(to right, transparent 0%, #fff 25%, #fff 100%); }
+  .sapMListTblSubRow { background: white; border-left: 4px solid #30914c; }
+  .sapMListTblSubRow.fixture-muted-subrow { background: #eaecee; }
+  .sapMListTblSubRow:hover { background: #f5f5f5; }
+  .fixture-fcl-layout { display: grid; grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1fr); min-height: 220px; }
+  .fixture-fcl-pane { padding: 12px; border: 1px solid #ccc; }
+  .sapFFCLColumnSeparator { position: relative; display: flex; align-items: center; justify-content: center; width: 18px; min-height: 220px; background: #eff1f2; cursor: col-resize; touch-action: none; }
+  .sapFFCLColumnSeparator:hover { background-color: #eaecee; }
+  .fixture-fcl-grip { color: #9dccff; }
+  .fixture-fcl-decoration-before, .fixture-fcl-decoration-after { position: absolute; left: 2px; right: 2px; height: 44px; pointer-events: none; }
+  .fixture-fcl-decoration-before { top: 20px; background-image: linear-gradient(to bottom, #27367b 0%, transparent 100%); }
+  .fixture-fcl-decoration-after { bottom: 20px; background-image: linear-gradient(to top, #27367b 0%, transparent 100%); }
+  .sapUxAPObjectPageSectionTitle { color: #131e29; }
+  .sapUxAPObjectPageWrapper { background: #f5f6f7; padding-bottom: 20px; }
+  .sapMFlexBoxBGSolid { background: #fff; padding: 16px; }
+  .sapMIllustratedMessageDescription { color: #f5f6f7; }
+  .sapMObjStatusNone .sapMObjStatusText { color: #131e29; text-shadow: 0 0 2px white; }
+  .sapMObjStatusTitle { color: #556b82; }
+  .sapTntInfoLabel.backgroundColor6 { background: #d1efff; }
+  .sapTntInfoLabelInner { color: #0057d2; }
+  .sapMSegBBtnInnerWrapper { background: white; padding: 4px; }
+  .sapUiCompFilterBar { background: white; padding: 14px; border: 1px solid #ddd; }
+  .sapUiCompFilterBar .sapMLabel { color: #556b82; }
+  .fixture-statuses { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  .sapMObjStatusInverted .sapMObjStatusText { display: inline-block; padding: 4px 8px; border-radius: 4px; color: white; }
+  .sapMObjStatusInverted.sapMObjStatusError .sapMObjStatusText { background: rgb(245,50,50); }
+  .sapMObjStatusInverted.sapMObjStatusSuccess .sapMObjStatusText { background: rgb(48,145,76); }
+  .sapMObjStatusInverted.sapMObjStatusWarning .sapMObjStatusText { background: rgb(231,101,0); }
+  .sapMObjStatusInverted.sapMObjStatusInformation .sapMObjStatusText { background: #0070b1; }
+  .sapMCb { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 8px; margin: 4px; }
+  .sapMCbBg { display: inline-block; width: 22px; height: 22px; line-height: 18px; text-align: center; background: white; border: 2px solid #bfbfbf; border-radius: 3px; }
+  .sapMCbBg.sapMCbHoverable:hover { background: #eaecee; border-color: #427cac; }
+  .sapMCbBg.sapMCbMarkChecked::before { content: "✓"; color: #427cac; }
+  .sapMCbBgDis { opacity: .5; } .sapMCbBgDis .sapMCbBg { background: #eaecee; }
+  .sapMCb input { position: absolute; left: -10000px; width: 1px; height: 1px; }
+  .sapMCb:focus-visible::before { content: ""; position: absolute; inset: 2px; border: 1px dotted black; pointer-events: none; }
+  /* Fake shells reproduce the two loading surfaces recorded on real TSS. */
+  .sapUshellMenuBarHeight { height: 48px; padding: 12px; background: white; color: #131e29; }
+  .fixture-startup-preview { position: relative; height: 300px; margin-top: 12px; }
+  .sapUiBlockLayer { position: absolute; inset: 0; background-color: rgba(245,246,247,.72); }
+  .sapFePlaceholderContainer, .sapFeHeader, .sapFeOVPHeader, .sapFeContent { background-color: white; }
+  .sapFePlaceholderContainer { min-height: 100%; padding: 12px; }
+  .sapFeHeader { display: flex; align-items: center; gap: 12px; padding: 12px; }
+  .sapFeContent { display: flex; gap: 14px; padding: 12px; }
+  .sapFeOVPCard { flex: 1; min-height: 170px; padding: 14px; background-color: white; border: 1px solid #ccc; }
+  .sapFeText, .sapFeAction, .sapFeVerticalBar, .sapFeAvatar, .sapFeDonutChart, .sapFeChartVertMeasure::before, .sapFeChartHorMeasure::after {
+    display: inline-block; background-color: #ccc; background-image: linear-gradient(90deg, #ccc 0%, #999 50%, #ccc 100%); background-size: 200% 100%; background-repeat: no-repeat; background-position: 0 0; animation: fixturePlaceholderShift 1.8s linear infinite;
+  }
+  .sapFeText { width: 60%; height: 12px; margin: 8px 0; border-radius: 4px; } .sapFeAction { width: 70px; height: 28px; border-radius: 5px; }
+  .sapFeVerticalBar { width: 10px; height: 44px; } .sapFeAvatar { width: 40px; height: 40px; border-radius: 50%; } .sapFeDonutChart { width: 56px; height: 56px; border-radius: 50%; }
+  .sapFeChartVertMeasure::before { content: ""; width: 18px; height: 44px; } .sapFeChartHorMeasure::after { content: ""; width: 80px; height: 10px; }
+  @keyframes fixturePlaceholderShift { to { background-position: -200% 0; } }
+  .sapMSFF { background: #fff; padding: 3px; border: 1px solid #ccc; }
+  .sapUiCalItem:hover .sapUiCalItemText { background: #fff; color: #111; }
+  .SearchFieldGroup > .sapMFlexBox { background: #eff1f2 linear-gradient(0deg, #556b81, #556b81); border: 1px solid #fff; border-radius: 8px; padding: 4px; }
+  .sapOvpBaseCard { background: #fff; border: 1px solid transparent; border-radius: 10px; overflow: hidden; }
+  .sapOvpCardHeader { padding: 14px; border-bottom: 1px solid #ccc; }
+  .sapOvpCardContentContainer { padding: 12px; background: #fff; border: 1px solid #ddd; }
+  .sapMQuickViewCard, .sapUiFormResGrid.sapUiFormBackgrTranslucent { background: #fff; padding: 12px; }
+  .sapUiUnifiedLegend { padding: 12px; background: #fff; }
+  .sapUiUnifiedLegend, .sapUiUnifiedLegendDescription, .sapMNLIFooterItem { color: #556b82; }
+  .sapUiUnifiedLegendItem { display: inline-flex; gap: 6px; margin-right: 12px; }
+  .sapUiUnifiedLegendSquare { padding: 1px; background: #fff; border: 1px solid #bdcad8; }
+  .sapUiUnifiedLegendSquareColor { width: 12px; height: 12px; background: #d58215; }
+  .sapMPlanCalLegendHeader { color: #131e29; }
+  .sapUiUnifiedLegendToday .sapUiUnifiedLegendSquareColor { background: #fff; border: 2px solid #a100c2; width: 16px; height: 16px; }
+  .sapUiUnifiedLegendSelected .sapUiUnifiedLegendSquareColor { background: #27367b; border: 1px solid #758ca4; width: 16px; height: 16px; }
+  .sample-holiday .sapUiUnifiedLegendSquareColor { background: #1193a2; }
+  .sapMNLI { padding: 12px; }
+  [hidden] { display: none !important; }
+  @media(max-width:700px) { .layout { grid-template-columns: 1fr; } nav { display:flex; overflow:auto; gap:8px; } nav a { white-space:nowrap; } .section-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body class="sapUiBody">
+<header class="sapUshellShellHead sapUshellShellHeader"><img id="brand-image" alt="Synthetic brand" width="32" height="32" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Crect width='32' height='32' rx='6' fill='%23e6bb55'/%3E%3Cpath d='M8 10h16M16 10v14' stroke='%23002542' stroke-width='3'/%3E%3C/svg%3E"><img id="shell-header-icon" alt="Synthetic wordmark" width="90" height="32" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='32'%3E%3Crect width='90' height='32' fill='white'/%3E%3Ctext x='5' y='23' fill='%2317334d' font-size='20'%3ESample%3C/text%3E%3C/svg%3E"><div class="sapUshellHeadTitle"><div class="sapUshellAppTitle"><strong class="sapUshellAppTitleText">UI5 control fixture</strong></div></div><span>· synthetic data only</span><button class="sapFAvatar" aria-label="Synthetic profile"><span class="sapFAvatarInitialsHolder">AB</span></button></header>
+<div class="layout">
+<nav class="sapTntSideNavigation" aria-label="Fixture pages">
+  <a href="#overview" class="sapTntNavLIItem sapTntNavLIItemSelected" aria-selected="true">Overview controls</a>
+  <a href="#courses" class="sapTntNavLIItem">Course tables</a>
+  <a href="#schedule" class="sapTntNavLIItem">Calendar controls</a>
+  <a href="#forms" class="sapTntNavLIItem">Forms and dialogs</a>
+  <a href="#custom" class="sapTntNavLIItem">Custom HTML / charts</a>
+</nav>
+<main class="sapMPage">
+<h1 class="sapMTitle">TSS theme component coverage</h1>
+<p class="sapMText">This fixture exercises shared UI5 class families; it is not a real student account.</p>
+<section class="sapMPanel" id="sample-shell-regressions">
+  <h2 class="sapMTitle">Synthetic shell and split-column controls</h2>
+  <span class="sapFAvatar sapUxAPObjectPageHeaderObjectImageIcon" id="sample-object-icon" aria-hidden="true"><span class="sapUiIcon sapFAvatarTypeIcon">◇</span></span>
+  <div class="sapUshellShellHead fixture-shell-actions">
+    <a id="sample-shell-back" class="sapUshellShellHeadItm" role="button" tabindex="0" aria-label="Synthetic back"><span class="sapUshellShellHeadItmCntnt">←</span></a>
+    <a id="sample-shell-search" class="sapUshellShellHeadItm" role="button" tabindex="0" aria-label="Synthetic shell search" aria-expanded="false"><span class="sapUshellShellHeadItmCntnt">⌕</span></a>
+    <a id="sample-shell-notifications" class="sapUshellShellHeadItm" role="button" tabindex="0" aria-label="Synthetic notifications" aria-expanded="false"><span class="sapUshellShellHeadItmCntnt">♧</span></a>
+    <output id="sample-shell-action-status">0 synthetic shell actions</output>
+  </div>
+  <div class="sapFDynamicPageHeaderWrapper sapFDynamicPageHeaderSolid" id="sample-solid-header"><p class="sapMText">Synthetic collapsed column header</p></div>
+  <img class="sapMImg sapMSLIImg" id="sample-navigation-icon" width="48" height="48" alt="Synthetic navigation pictogram" src="/sap/public/bc/ui2/logon/img/disability_services.png">
+  <div class="sapUiCalMonthPicker" id="sample-month-picker"><span class="sapUiCalItem">Sample month</span></div>
+  <div class="sapUiCalYearPicker" id="sample-year-picker"><span class="sapUiCalItem">Sample year</span></div>
+  <span class="sapUiCalWH" id="sample-weekday">Sample weekday</span>
+  <div class="sapMShellContent sapMShellGlobalInnerBackground" id="sample-planning-shell"><div class="sapFFCLBackgroundDesignTranslucent" id="sample-planning-column"><div class="sapMSinglePC" id="sample-planning-calendar">
+    <div class="sapMSinglePCColumnHeader" id="sample-planning-header">Synthetic day header</div>
+    <div class="sapMSinglePCBlockersRow" id="sample-planning-blockers">Synthetic all-day row</div>
+    <div class="sapMSinglePCGridContent" id="sample-planning-grid"><div class="sapMSinglePCRowHeaders" id="sample-planning-time">Synthetic hour <span class="sapMSinglePCNowMarkerText" id="sample-now-time">12:00</span> <span class="sapMSinglePCNowMarkerAMPM" id="sample-now-ampm">PM</span></div><div class="sapMSinglePCColumnWeekend" id="sample-planning-weekend">Synthetic weekend</div><div class="sapMSinglePCRow" id="sample-planning-row">Synthetic row</div><div class="sapMSinglePCNowMarker" id="sample-now-line"></div><div class="fixture-planning-event" id="sample-planning-event">Invented event</div></div>
+    <div class="sapMSPCMonthWeekNumber" id="sample-month-week">Synthetic week</div><div class="sapMSPCMonthDay" id="sample-month-day"><span class="sapMSPCMonthDayNumber" id="sample-month-number">8</span><div class="sapMSPCMonthNowMarker" id="sample-month-now"></div></div><div class="sapMSPCMonthDay nonWorkingTimeframe" id="sample-month-weekend">Synthetic non-working day</div>
+    <div class="sapUiUnifiedLegend sapMPlanCalLegend"><div class="sapMPlanCalLegendHeader" id="sample-planning-legend-title">Synthetic calendar legend</div><div class="sapUiUnifiedLegendToday"><div class="sapUiUnifiedLegendSquareColor" id="sample-planning-today-key"></div></div><div class="sapUiUnifiedLegendSelected"><div class="sapUiUnifiedLegendSquareColor" id="sample-planning-selected-key"></div></div></div>
+  </div></div></div>
+  <div class="sapUiScrollDelegate fixture-scroll-host" id="sample-scroll-host"><div class="fixture-scroll-content sapMText">Synthetic overflow content exercises both scrollbar directions and the corner without changing scrollbar dimensions.</div></div>
+  <div class="sapMDialogScrollCont fixture-scroll-host" id="sample-dialog-scroll"><div class="fixture-scroll-content sapMText">Synthetic dialog scrolling inherits the same site-root track colour.</div></div>
+  <div class="fixture-arrow-surface"><span class="sapMPopoverArr sapMPopoverArrUp" id="sample-popover-arrow" aria-hidden="true"></span><span class="sapMText">Synthetic popup arrow</span></div>
+  <div aria-label="Synthetic tree glyphs"><span class="sapUiTableTreeIcon sapUiTableTreeIconNodeOpen" id="sample-tree-open" role="button" tabindex="0" aria-label="Synthetic expanded node" aria-expanded="true"></span><span class="sapUiTableTreeIcon sapUiTableTreeIconNodeClosed" id="sample-tree-closed" role="button" tabindex="0" aria-label="Synthetic collapsed node" aria-expanded="false"></span><span class="sapUiTableTreeIcon sapUiTableTreeIconLeaf" id="sample-tree-leaf" aria-hidden="true"></span></div>
+  <span class="sapMInputBaseIcon fixture-input-icon" id="sample-input-icon" role="button" tabindex="0" aria-label="Synthetic value help"></span>
+  <div class="fixture-semantic-statuses"><span class="sapMObjStatus sapMObjStatusSuccess"><span class="sapMObjStatusText" id="sample-status-success">Synthetic success</span></span> <span class="sapMObjStatus sapMObjStatusWarning"><span class="sapMObjStatusText" id="sample-status-warning">Synthetic warning</span></span> <span class="sapMObjStatus sapMObjStatusError"><span class="sapMObjStatusText" id="sample-status-error">Synthetic error</span></span> <span class="sapMObjStatus sapMObjStatusInformation"><span class="sapMObjStatusText" id="sample-status-information">Synthetic information</span></span></div>
+  <div><span class="sapMSliderLabel" id="sample-slider-label">4</span><span class="sapMSliderTickLabel fixture-slider-tick" id="sample-slider-tick" aria-hidden="true"></span><input id="sample-slider" type="range" min="0" max="8" value="4" aria-label="Synthetic credits"></div>
+  <div role="grid" aria-label="Synthetic value-help table">
+    <div class="sapUiTableVSbHeader" id="sample-grid-scroll-header" aria-hidden="true"></div>
+    <div class="sapUiTableVSbContainer" id="sample-grid-scroll-container"><div class="sapUiTableVSb" id="sample-grid-scrollbar"><div style="height:360px;width:1px"></div></div></div>
+    <div class="sapUiTableRow sapUiTableContentRow fixture-grid-row" id="sample-grid-row" role="row"><div class="sapUiTableRowSelectionCell" id="sample-grid-selector" role="gridcell" tabindex="0" aria-selected="false" aria-label="Select synthetic value"></div><div class="sapUiTableCell" role="gridcell">Invented department</div><div class="sapUiTableCellDummy" id="sample-grid-dummy" role="gridcell"></div></div>
+  </div>
+  <output id="sample-grid-status">0 synthetic selections</output>
+</section>
+<div class="section-grid">
+  <section class="sapOvpBaseCard" data-page="overview" id="overview-card">
+    <div class="sapOvpCardHeader"><h2 class="sapMTitle">Overview and contact controls</h2></div>
+    <div class="sapOvpCardContentContainer">
+      <div class="sapMQuickViewCard"><div class="sapUiFormResGrid sapUiFormBackgrTranslucent"><span class="sapMLabel" id="sample-contact">Synthetic contact value</span></div></div>
+      <div class="SearchFieldGroup"><div class="sapMFlexBox"><input class="sapMInputBaseInner" aria-label="Search fixture apps" placeholder="Search fixture apps"></div></div>
+      <form class="sapMSFF" role="search"><input class="sapMSFI" aria-label="Search fixture catalog" placeholder="Search fixture catalog"></form>
+    </div>
+  </section>
+  <section class="sapOvpBaseCard" data-page="overview">
+    <div class="sapOvpCardHeader"><h2 class="sapMTitle">Legend and notification controls</h2></div>
+    <div class="sapOvpCardContentContainer">
+      <div class="sapUiUnifiedLegend"><div class="sapUiUnifiedLegendItems">
+        <div class="sapUiUnifiedLegendItem"><div class="sapUiUnifiedLegendSquare"><div class="sapUiUnifiedLegendSquareColor" id="class-swatch"></div></div><div class="sapUiUnifiedLegendDescription">Sample class</div></div>
+        <div class="sapUiUnifiedLegendItem sample-holiday"><div class="sapUiUnifiedLegendSquare"><div class="sapUiUnifiedLegendSquareColor" id="holiday-swatch"></div></div><div class="sapUiUnifiedLegendDescription">Sample holiday</div></div>
+      </div></div>
+      <div class="sapMLIB sapMNLI"><div class="sapMNLITitleText">Sample time</div><div class="sapMNLIDescription">Synthetic notification</div><div class="sapMNLIFooterItem">Sample room</div></div>
+    </div>
+  </section>
+  <section class="sapFCard" data-page="overview">
+    <h2 class="sapMTitle">Cards and parameters</h2>
+    <p class="sapMText">Course data already loaded by a page stays unchanged.</p>
+    <div class="parameter-card" id="parameter-card">Modern CSS-parameter control</div>
+    <div class="sapMMsgStripWarning"><span class="sapUiIcon" aria-hidden="true">!</span> <span class="sapMText">Synthetic warning remains distinguishable</span></div>
+    <a class="sapMLnk" href="#courses">View example course table</a>
+  </section>
+  <section class="sapMPanel" data-page="forms">
+    <h2 class="sapMTitle">Inputs and actions</h2>
+    <label class="sapMLabel" for="course-search">Course search</label>
+    <div class="sapMInputBaseContentWrapper"><input class="sapMInputBaseInner" id="course-search" value="TEST-101" placeholder="Search fixture courses"></div>
+    <label class="sapMLabel" for="invalid-input">Validation example</label>
+    <div class="sapMInputBaseContentWrapper sapMInputBaseContentWrapperError" id="invalid-wrapper"><input class="sapMInputBaseInner" id="invalid-input" aria-invalid="true" value="FAKE invalid value"></div>
+    <label class="sapMLabel" for="quarter-select">Quarter</label>
+    <select class="sapMSlt" id="quarter-select"><option>Sample quarter</option><option>Another sample</option></select>
+    <div class="actions"><button class="sapMBtnInner sapMBtnEmphasized" id="fixture-action">Example action</button><button class="sapMBtnInner" id="open-dialog">Open dialog</button><button class="sapMBtnInner" disabled>Disabled</button></div>
+    <p class="sapMText" id="action-count">0 fixture actions</p>
+  </section>
+  <section class="sapMPanel" data-page="forms" id="sample-standard-panel">
+    <div class="sapMPanelHdr" id="sample-panel-header">Synthetic personal-details panel</div>
+    <div class="sapMPanelContent" id="sample-panel-content"><p class="sapMText">Invented panel content for the standard UI5 header surface.</p></div>
+  </section>
+  <section class="sapMPanel wide" data-page="courses">
+    <div class="sapUxAPObjectPageNavigation"><div class="sapUxAPAnchorBar" id="sample-anchor-bar"><div class="sapUiHLayout anchorBarArrow anchorBarArrowLeft" id="sample-anchor-left" aria-hidden="true">‹</div><button class="sapMBtnInner">Sample course section</button><div class="sapUiHLayout anchorBarArrow anchorBarArrowRight" id="sample-anchor-right" aria-hidden="true">›</div></div></div>
+    <div class="sapUxAPObjectPageWrapper"><div class="sapUxAPBlockContainer"><div class="sapUxAPObjectPageSectionTitle">Synthetic course details</div></div></div>
+    <div class="sapMFlexBoxBGSolid myAppMFBContent"><div class="sapMIllustratedMessageDescription">Synthetic empty state</div></div>
+    <div class="sapMObjStatus sapMObjStatusNone"><span class="sapMObjStatusTitle">Sample status:</span><span class="sapMObjStatusText">Synthetic value</span></div>
+    <div class="sapTntInfoLabel backgroundColor6"><span class="sapTntInfoLabelInner"><span class="sapTntInfoLabelText">Sample units</span></span></div>
+    <div class="sapMSegBBtnInnerWrapper">Sample segmented control</div>
+    <h2 class="sapMTitle">Tables and status</h2>
+    <p class="sapMText" id="sample-sort-status">0 synthetic sorts</p>
+    <table class="sapMListTbl" id="course-table"><thead><tr class="sapMListTblHeader"><th class="sapMListTblHeaderCell" id="sample-active-column-th" aria-sort="none"><div class="sapMColumnHeader sapMColumnHeaderActive" id="sample-active-column-header" role="button" tabindex="0"><span class="sapMText">Course</span></div></th><th>Time</th><th>Location</th><th>Status</th></tr></thead><tbody>
+      <tr class="sapMLIB sapMLIBSelected" aria-selected="true"><td class="sapMListTblCell"><span class="sapMText">TEST-101</span></td><td>13:00–13:50</td><td>Example Hall</td><td><span class="sapMObjStatusSuccess" id="success-state">Example success</span></td></tr>
+      <tr class="sapMLIB"><td class="sapMListTblCell">TEST-202</td><td>15:00–15:50</td><td>Example Room</td><td><span class="sapMObjStatusError" id="error-state">Example error</span></td></tr>
+      <tr class="sapMListTblSubRow" id="sample-responsive-subrow"><td colspan="4">Synthetic responsive course details with a meaning-bearing success border.</td></tr>
+      <tr class="sapMListTblSubRow fixture-muted-subrow" id="sample-responsive-subrow-muted"><td colspan="4">Synthetic alternate responsive details.</td></tr>
+    </tbody></table>
+  </section>
+  <section class="sapMPanel" data-page="schedule">
+    <h2 class="sapMTitle">Calendar and appointments</h2>
+    <div class="sapUiCal"><button class="sapUiCalItem sapUiCalItemNow"><span class="sapUiCalItemText">7</span></button><button class="sapUiCalItem sapUiCalItemSel"><span class="sapUiCalItemText">8</span></button><button class="sapUiCalItem sapUiCalItemWeekEnd"><span class="sapUiCalItemText">9</span></button><div class="sapUiCalendarApp"><span class="sapUiCalendarAppTitle">Example appointment</span></div></div>
+    <div class="actions"><button class="sapMBtnInner sapMBtnAccept">Positive action</button><button class="sapMBtnInner sapMBtnReject">Negative action</button><button class="sapMBtnInner" id="open-popover">Open popover</button></div>
+  </section>
+  <section class="sapMPanel wide" data-page="forms" id="appointment-privacy-fixture">
+    <h2 class="sapMTitle">Appointment filters and privacy controls</h2>
+    <div class="sapUiRespGrid sapUiCompFilterBar sapUiCompFilterBarMarginBottom sapUiCompFilterBarPaddingPanel sapContrastPlus sapUiCompFilterBarNonPhone" id="sample-filter-bar">
+      <label class="sapMLabel" id="sample-filter-label" for="sample-appointment-filter"><span class="sapMLabelTextWrapper">Sample appointment year</span></label>
+      <div class="sapMInputBaseContentWrapper"><input id="sample-appointment-filter" class="sapMInputBaseInner" value="FAKE 2026"></div>
+      <button class="sapMBtnInner" id="sample-appointment-action" type="button">Apply synthetic filter</button><p class="sapMText" id="sample-appointment-status">0 synthetic filters</p>
+    </div>
+    <div class="fixture-statuses">
+      <span class="sapMObjStatus sapMObjStatusError sapMObjStatusInverted"><span class="sapMObjStatusText" id="sample-inverted-error">Sample error</span></span>
+      <span class="sapMObjStatus sapMObjStatusSuccess sapMObjStatusInverted"><span class="sapMObjStatusText" id="sample-inverted-success">Sample success</span></span>
+      <span class="sapMObjStatus sapMObjStatusWarning sapMObjStatusInverted"><span class="sapMObjStatusText" id="sample-inverted-warning">Sample warning</span></span>
+      <span class="sapMObjStatus sapMObjStatusInformation sapMObjStatusInverted"><span class="sapMObjStatusText" id="sample-inverted-info">Sample information</span></span>
+    </div>
+    <div id="sample-privacy-controls">
+      <div class="sapMCb sapMCbHasLabel" id="sample-cb-unchecked-root" tabindex="0" role="checkbox" aria-checked="false"><span class="sapMCbBg sapMCbHoverable sapMCbMark" id="sample-cb-unchecked-bg"><input type="checkbox" tabindex="-1" id="sample-cb-unchecked" value="FAKE-unchecked"></span><label class="sapMLabel" for="sample-cb-unchecked">Synthetic unchecked preference</label></div>
+      <div class="sapMCb sapMCbHasLabel" id="sample-cb-checked-root" tabindex="0" role="checkbox" aria-checked="true"><span class="sapMCbBg sapMCbHoverable sapMCbMark sapMCbMarkChecked" id="sample-cb-checked-bg"><input type="checkbox" tabindex="-1" id="sample-cb-checked" value="FAKE-checked" checked></span><label class="sapMLabel" for="sample-cb-checked">Synthetic checked preference</label></div>
+      <div class="sapMCb sapMCbHasLabel sapMCbBgDis" id="sample-cb-disabled-root" role="checkbox" aria-checked="true" aria-disabled="true"><span class="sapMCbBg sapMCbMark sapMCbMarkChecked" id="sample-cb-disabled-bg"><input type="checkbox" tabindex="-1" id="sample-cb-disabled" value="FAKE-disabled" checked disabled></span><label class="sapMLabel" for="sample-cb-disabled">Synthetic disabled preference</label></div>
+    </div>
+  </section>
+  <section class="sapMPanel wide" data-page="courses" id="sample-fcl-fixture">
+    <h2 class="sapMTitle">Synthetic multi-column details</h2>
+    <div class="fixture-fcl-layout" id="sample-fcl-layout"><div class="fixture-fcl-pane"><p class="sapMText">Invented course-list pane.</p></div><div class="sapFFCLColumnSeparator sapContrastPlus sapFFCLColumnSeparatorBegin" id="sample-fcl-separator" role="separator" aria-label="Synthetic resizable divider" aria-orientation="vertical" aria-valuenow="320" tabindex="0"><span class="fixture-fcl-decoration-before" id="sample-fcl-decoration-before"></span><span class="sapUiIcon fixture-fcl-grip" id="sample-fcl-grip" aria-hidden="true">⋮</span><span class="fixture-fcl-decoration-after" id="sample-fcl-decoration-after"></span></div><div class="fixture-fcl-pane"><p class="sapMText">Invented detail pane. Resizing this fixture viewport adjusts its columns while the divider stays narrow.</p></div></div>
+    <p class="sapMText" id="sample-fcl-action-status">0 synthetic divider actions</p>
+  </section>
+  <section class="sapMPanel wide" data-page="overview" id="sample-loading-shell">
+    <h2 class="sapMTitle">Synthetic startup navigation and skeletons</h2>
+    <div id="navigationBar-shellArea" class="sapUshellMenuBarHeight">Synthetic loading navigation</div>
+    <div class="fixture-startup-preview" id="sample-loading-preview"><div class="sapUiBlockLayer sapUiPlaceholder" id="sample-loading-block">
+      <div class="sapFePlaceholderContainer" id="sample-fe-placeholder">
+        <div class="sapFeHeader sapFeOVPHeader" id="sample-fe-header"><span class="sapFeAvatar" id="sample-fe-avatar"></span><span class="sapFeText" id="sample-fe-text"></span><span class="sapFeAction" id="sample-fe-action"></span></div>
+        <div class="sapFeContent" id="sample-fe-content"><div class="sapFeOVPCard" id="sample-fe-card"><span class="sapFeVerticalBar" id="sample-fe-vertical"></span><span class="sapFeChartVertMeasure" id="sample-fe-chart-vert"></span><span class="sapFeChartHorMeasure" id="sample-fe-chart-hor"></span><span class="sapFeDonutChart" id="sample-fe-donut"></span></div><div class="sapFeOVPCard"><span class="sapFeText"></span><span class="sapFeText"></span></div></div>
+      </div>
+    </div></div>
+  </section>
+  <section class="sapMPanel" data-page="custom">
+    <h2 class="sapMTitle">Custom content and charts</h2>
+    <div id="custom-white" style="background-color: #fff; color: #333; padding: 12px">Custom neutral inline styles</div>
+    <div class="sapVizFrame"><svg width="240" height="95" aria-label="Synthetic chart"><rect id="chart-canvas" fill="#ffffff" width="240" height="95"></rect><path id="chart-series" d="M10 70L70 30L130 50L200 15" fill="none" stroke="#e05858" stroke-width="3"></path><text x="10" y="90" fill="#333333">Example series</text></svg></div>
+  </section>
+</div>
+<div id="frame-host"></div>
+</main>
+</div>
+<div id="sap-ui-static"></div>
+<script>
+(() => {
+  let count = 0;
+  let shellActions = 0;
+  let gridActions = 0;
+  const gridSelector = document.getElementById("sample-grid-selector");
+  gridSelector.onclick = () => {
+    const selected = gridSelector.getAttribute("aria-selected") !== "true";
+    gridSelector.setAttribute("aria-selected", String(selected));
+    document.getElementById("sample-grid-row").classList.toggle("sapUiTableRowSel", selected);
+    document.getElementById("sample-grid-status").textContent = `${++gridActions} synthetic selections`;
+  };
+  gridSelector.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); gridSelector.click(); } });
+  for (const action of document.querySelectorAll(".fixture-shell-actions .sapUshellShellHeadItm")) {
+    action.onclick = () => {
+      if (action.hasAttribute("aria-expanded")) action.setAttribute("aria-expanded", String(action.getAttribute("aria-expanded") !== "true"));
+      document.getElementById("sample-shell-action-status").textContent = `${++shellActions} synthetic shell actions`;
+    };
+    action.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); action.click(); } });
+  }
+  let sorts = 0;
+  const sortHeader = document.getElementById("sample-active-column-header");
+  sortHeader.onclick = () => {
+    const direction = ++sorts % 2 ? "ascending" : "descending";
+    document.getElementById("sample-active-column-th").setAttribute("aria-sort", direction);
+    document.getElementById("sample-sort-status").textContent = `${sorts} synthetic sorts`;
+  };
+  sortHeader.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); sortHeader.click(); } });
+  let filters = 0;
+  let dividerActions = 0;
+  const divider = document.getElementById("sample-fcl-separator");
+  divider.onclick = () => { document.getElementById("sample-fcl-action-status").textContent = `${++dividerActions} synthetic divider actions`; };
+  window.__fixtureFclSnapshot = () => ({ width: divider.getBoundingClientRect().width, height: divider.getBoundingClientRect().height, paneWidth: document.getElementById("sample-fcl-layout").getBoundingClientRect().width, cursor: getComputedStyle(divider).cursor, value: divider.getAttribute("aria-valuenow"), actions: dividerActions });
+  document.getElementById("sample-appointment-action").onclick = () => { document.getElementById("sample-appointment-status").textContent = `${++filters} synthetic filters`; };
+  for (const input of document.querySelectorAll("#sample-privacy-controls input")) input.addEventListener("change", () => {
+    input.parentElement.classList.toggle("sapMCbMarkChecked", input.checked);
+    input.closest(".sapMCb").setAttribute("aria-checked", String(input.checked));
+  });
+  document.getElementById("fixture-action").onclick = () => { document.getElementById("action-count").textContent = `${++count} fixture actions`; };
+  for (const link of document.querySelectorAll("nav a")) link.addEventListener("click", () => {
+    for (const item of document.querySelectorAll("nav a")) {
+      item.classList.toggle("sapTntNavLIItemSelected", item === link);
+      item.setAttribute("aria-selected", String(item === link));
+    }
+    document.querySelector("h1").textContent = link.textContent;
+  });
+  document.getElementById("open-dialog").onclick = () => {
+    const dialog = document.createElement("section");
+    dialog.className = "sapMDialog";
+    dialog.setAttribute("role", "dialog");
+    dialog.innerHTML = '<h2 class="sapMTitle">Synthetic dialog</h2><p class="sapMText">Rendered outside the application root.</p><input class="sapMInputBaseInner" value="FAKE dialog value"><button class="sapMBtnInner">Close</button>';
+    dialog.querySelector("button").onclick = () => dialog.remove();
+    document.getElementById("sap-ui-static").append(dialog);
+  };
+  document.getElementById("open-popover").onclick = () => {
+    const popover = document.createElement("section");
+    popover.className = "sapMPopover";
+    popover.innerHTML = '<p class="sapMText">Synthetic late-rendered popover</p>';
+    document.getElementById("sap-ui-static").append(popover);
+  };
+})();
+</script>
+<script>
+// Optional staged fake startup for the document_start regression; normal fixtures are unchanged.
+(() => {
+  if (!new URLSearchParams(location.search).has("loading-fixture")) return;
+  const body = document.body;
+  const navigation = document.getElementById("navigationBar-shellArea");
+  const placeholder = document.getElementById("sample-loading-block");
+  const preview = document.getElementById("sample-loading-preview");
+  const surface = document.createElement("section");
+  surface.id = "fixture-loading-surface";
+  surface.className = "sapMPage";
+  surface.style.cssText = "position:fixed;inset:0;z-index:1000;display:grid;place-items:center";
+  surface.innerHTML = '<div><h1 class="sapMTitle">Synthetic TSS startup</h1><p class="sapMText">Fake loading surface; no account information or live requests.</p></div>';
+  body.append(surface);
+  body.remove();
+  window.__tssLoadingFixture = {
+    phase: "root",
+    advance(phase) {
+      this.phase = phase;
+      if (phase === "body") document.documentElement.append(body);
+      if (phase === "navigation") { surface.style.display = "block"; surface.replaceChildren(navigation); }
+      if (phase === "placeholder") { surface.style.display = "block"; surface.replaceChildren(placeholder); }
+      if (phase === "late-css") {
+        const legacy = document.createElement("style");
+        legacy.textContent = 'body.sapUiBody { background-color:#fff; color:#333; } #fixture-loading-surface { background-color:#fff; color:#333; } #navigationBar-shellArea { background-color:#fff; color:#333; } .sapUiBlockLayer { background-color:rgba(245,246,247,.72); } .sapFePlaceholderContainer,.sapFeHeader,.sapFeOVPHeader,.sapFeContent,.sapFeOVPCard { background-color:#fff; } .sapFeText,.sapFeAction,.sapFeVerticalBar,.sapFeAvatar,.sapFeDonutChart,.sapFeChartVertMeasure::before,.sapFeChartHorMeasure::after { background-color:#ccc; background-image:linear-gradient(90deg,#ccc 0%,#999 50%,#ccc 100%); }';
+        document.head.append(legacy);
+      }
+      if (phase === "ready") { preview.before(navigation); preview.append(placeholder); surface.remove(); }
+    }
+  };
+})();
+</script>
+</body>
+</html>

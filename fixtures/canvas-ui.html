@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Synthetic Canvas controls</title>
+<style>
+* { box-sizing: border-box; } body { margin: 0; background: #fff; color: #000; font: 16px/1.5 system-ui; }
+#header { width: 100px; position: fixed; inset: 0 auto 0 0; background: #182b49; padding: 15px 8px; }
+.ic-app-header__menu-list-link { display: block; color: #fff; padding: 10px 4px; }
+.ic-app-header__menu-list-item--active .ic-app-header__menu-list-link, .ic-app-header__menu-list-link:hover { background: #fff; color: #066a96; }
+#wrapper { margin-left: 100px; padding: 24px; } #content { max-width: 1100px; } h1 { margin-top: 0; }
+.ic-DashboardCard { display: inline-block; vertical-align: top; width: 270px; margin: 0 20px 20px 0; border: 1px solid #ddd; background: #fff; box-shadow: 0 2px 5px #0003; }
+.ic-DashboardCard__header_content { padding: 12px; background: #fff; color: #066a96; }
+.ic-DashboardCard__header-title { color: #066a96; font-size: 17px; } .ic-DashboardCard__header-subtitle, .ic-DashboardCard__header-term { color: #555; }
+.ic-app-header__menu-list-item--active .menu-item__text { color: #182b49; } .ToDoSidebarItem__Info span { color: #586874; } .ToDoSidebarItem__Info li { color: #000; }
+.ic-DashboardCard__header_hero { height: 100px; background: #0078ac; } .ic-DashboardCard__action-container { padding: 12px; background: #fff; }
+.ig-header, .ig-row, .ui-dialog { padding: 12px; border: 1px solid #ddd; background: #fff; color: #333; } .ig-row:hover { background: #f5f5f5; }
+input, select, textarea { background: #fff; color: #333; border: 1px solid #aaa; padding: 8px; font: inherit; } button, .Button { background: #f3f3f3; color: #333; border: 1px solid #ccc; padding: 8px 14px; font: inherit; }
+a { color: #066a96; } th, td { border: 1px solid #ddd; padding: 9px; } .ui-dialog { position: fixed; bottom: 20px; right: 20px; width: 300px; } [hidden] { display: none !important; }
+#right-side .button-sidebar-wide { display: block; padding: 10px; background: #f2f4f4 !important; color: #333; }
+.fixture-sections { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; margin: 20px 0; }
+.fixture-sections > section { border: 1px solid #ddd; padding: 12px; }
+.ic-app-crumbs, .module-sequence-footer-content, .tray-with-space-for-global-nav, .discussion_entry, .ef-item-row, .message-item-view, .tox-editor-header, .tox-toolbar, .tox-statusbar, .EmptyDays-styles__root { background: #fff; color: #2d3b45; padding: 10px; border: 1px solid #ddd; }
+.list-view a { display:block; padding:8px; } .list-view a:hover { background: #eee; }
+.fc-day { background:#fff; border:1px solid #ddd; padding:10px; } .fc-today { background:#fff4d8; }
+.fc-day-number, .ig-header-title, .ig-details__item, .ef-name-col, .message-list .date { color:#2d3b45; }
+.fc-event { display:block; background:#e6bb55; color:#162c3b; padding:5px; border-left:4px solid #cb8700; }
+.tox-tbtn { background:#f3f3f3; color:#222; } .tox-tbtn svg { fill:#222; }
+.tray-with-space-for-global-nav .css-example-text { color:#000; font-size:14px; }
+#minical, #calendar-list-holder { background:#fff !important; color:#333; padding:8px; }
+.fc-body { background:#fff !important; padding:6px; }
+.fc-event.assignment { background:#fff; color:#254284; border:2px solid #254284; margin-top:6px; }
+.fc-content { background:transparent; color:inherit; }
+.css-example-textInput__facade { display:block; background:#fff; border:1px solid #aaa; }
+.css-example-textInput__layout { display:flex; align-items:center; gap:8px; background:#fff; color:#000; padding:8px; }
+.css-example-textInput__layout svg { color:#000; fill:currentColor; }
+.css-example-radioInput__control, .css-example-radioInput__label { color:#000; }
+</style></head><body><div id="application" class="ic-app">
+<header id="header" class="ic-app-header"><div class="ic-app-header__menu-list-item--active"><a class="ic-app-header__menu-list-link" href="#dashboard"><span class="menu-item__text">Dashboard</span></a></div><a class="ic-app-header__menu-list-link" href="#modules">Courses</a></header>
+<div id="wrapper" class="ic-Layout-wrapper"><main id="content"><h1>Canvas fixture</h1><p>Hand-written control families with synthetic values.</p>
+<div class="ic-DashboardCard"><div class="ic-DashboardCard__header_hero" id="sample-course-colour"></div><div class="ic-DashboardCard__header_content"><a href="#course"><h2 class="ic-DashboardCard__header-title"><span style="color:#254284">TEST 101 — Sample course</span></h2></a><div class="ic-DashboardCard__header-subtitle">Synthetic course code</div><div class="ic-DashboardCard__header-term">Sample term</div></div><nav class="ic-DashboardCard__action-container"><a class="ic-DashboardCard__action" href="#assignments">Assignments</a></nav></div>
+<div class="ic-DashboardCard"><img id="sample-course-image" alt="Synthetic course artwork" width="268" height="100" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='268' height='100'%3E%3Crect width='268' height='100' fill='%23e6bb55'/%3E%3C/svg%3E"><div class="ic-DashboardCard__header_content"><h2 class="ic-DashboardCard__header-title">Image course</h2><div class="ic-DashboardCard__header-term">Sample term</div></div></div>
+<div class="ig-header">Sample modules</div><div class="ig-row"><a href="#reading">Synthetic reading</a></div>
+<div class="ToDoSidebarItem__Info"><span>Sample course reminder</span><ul><li>Sample due date</li></ul></div>
+<aside id="right-side"><a href="#course" class="btn button-sidebar-wide">Sample course action</a></aside>
+<p><label>Search <input id="sample-search" placeholder="Search sample content" value="Synthetic query"></label></p><p><label>Sample status <select><option>All items</option></select></label></p>
+<div class="css-example-textInput__facade"><span class="css-example-textInput__layout" id="sample-instui-layout"><svg id="sample-search-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1a6 6 0 1 0 3.9 10.6l3.2 3.1 1.4-1.4-3.1-3.2A6 6 0 0 0 7 1zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg><input id="sample-instui-search" aria-label="Synthetic assignment search" value="Sample assignment query"></span></div>
+<label class="css-example-radioInput__control"><input id="sample-type-radio" type="radio" checked name="sample-assignment-type"><span id="sample-radio-label" class="css-example-radioInput__label">Show sample assignment types</span></label>
+<table><thead><tr><th>Item</th><th>Status</th></tr></thead><tbody><tr><td>Fake assignment</td><td>Sample status</td></tr></tbody></table>
+<p><button id="sample-dialog-open" class="Button">Open sample dialog</button></p>
+<div class="fixture-sections">
+<section><h2>Course navigation and drawer</h2><nav class="ic-app-crumbs" aria-label="Synthetic breadcrumbs"><a href="#course">Sample course</a></nav><nav class="list-view"><ul id="section-tabs"><li><a class="active" aria-current="page" href="#course">Sample home</a></li><li><a id="sample-course-nav" href="#files">Sample files</a></li></ul></nav><div class="module-sequence-footer-content">Synthetic module navigation</div><div class="tray-with-space-for-global-nav">Sample course tray <a href="#course"><span class="css-example-text">Example course</span></a><div class="css-example-text" id="sample-tray-subtitle">Synthetic course term</div></div></section>
+<section><h2>Calendar scaffolding</h2><div id="minical">Synthetic mini calendar</div><div id="calendar-list-holder">Synthetic calendar list</div><div class="fc-body"><div class="fc-day fc-today"><span class="fc-day-number">12</span><a class="fc-event" id="sample-calendar-event" href="#event"><span class="fc-content">Fake course event</span></a><a class="fc-day-grid-event fc-h-event fc-event assignment" id="sample-calendar-assignment" href="#assignment"><span class="fc-content"><span class="fc-title">Fake assignment event</span></span></a></div></div><div class="EmptyDays-styles__root">Synthetic empty planner day</div></section>
+<section><h2>Files, messages and discussion</h2><div class="ef-item-row"><span class="ef-name-col">sample-file.txt</span></div><article class="discussion_entry"><p>Sample discussion content</p></article><div class="message-list"><article class="message-item-view">Fake conversation <span class="date">Example date</span></article></div></section>
+<section><h2>Rich content and editor</h2><div class="user_content"><p><span id="sample-inline-black" style="color: rgb(0, 0, 0); background-color: rgb(255, 255, 255)">Synthetic neutral author formatting</span></p><span id="sample-content-colour" style="color: #d04f8f">Synthetic meaning-bearing colour</span><p><span id="sample-content-highlight" style="background-color: #fff4d8; color: #222222">Synthetic meaningful highlight</span></p></div><div class="ic-RichContentEditor tox"><div class="tox-editor-header"><div class="tox-toolbar"><button class="tox-tbtn" id="sample-editor-button" aria-label="Sample formatting"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h7v3H6v2h3v3H6v4H3z"/></svg></button></div></div><div class="tox-statusbar">Sample editor status</div></div></section>
+</div>
+<section class="ui-dialog" role="dialog" hidden><h2>Sample dialog</h2><p>Synthetic course details</p><button id="sample-dialog-close">Close</button></section>
+</main></div></div><script>document.getElementById('sample-dialog-open').onclick=()=>document.querySelector('.ui-dialog').hidden=false;document.getElementById('sample-dialog-close').onclick=()=>document.querySelector('.ui-dialog').hidden=true;</script></body></html>

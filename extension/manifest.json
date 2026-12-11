@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "__MSG_name__",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "default_locale": "en",
   "description": "__MSG_description__",
   "action": {
@@ -11,6 +11,10 @@
       "16": "icons/icon-16.png",
       "32": "icons/icon-32.png"
     }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
   },
   "icons": {
     "16": "icons/icon-16.png",
@@ -36,12 +40,79 @@
     },
     {
       "matches": ["https://tss.ucsd.edu/*"],
+      "css": ["sites/tss/site-theme.css"],
+      "js": ["shared/theme.js", "shared/site-preferences.js", "shared/site-theme.js"],
+      "all_frames": true,
+      "match_about_blank": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://tss.ucsd.edu/*"],
       "js": [
         "shared/locales.js", "shared/i18n.js", "shared/theme.js",
         "sites/tss/parser.js", "sites/tss/plan.js",
         "shared/ics.js", "shared/offline.js",
         "sites/tss/week-view.js", "sites/tss/content.js"
       ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://canvas.ucsd.edu/*"],
+      "css": ["sites/canvas/site-theme.css"],
+      "js": ["shared/theme.js", "shared/site-preferences.js", "shared/site-theme.js"],
+      "all_frames": true,
+      "match_about_blank": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://podcast.ucsd.edu/*"],
+      "css": ["sites/podcast/site-theme.css"],
+      "js": ["shared/theme.js", "shared/site-preferences.js", "shared/site-theme.js"],
+      "all_frames": true,
+      "match_about_blank": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://a5.ucsd.edu/*"],
+      "css": ["sites/sso/site-theme.css"],
+      "js": ["shared/theme.js", "shared/site-preferences.js", "shared/site-theme.js"],
+      "all_frames": true,
+      "match_about_blank": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://students.ucsd.edu/*", "https://blink.ucsd.edu/*", "https://catalog.ucsd.edu/*",
+        "https://www.ucsd.edu/*", "https://ucsd.edu/*"
+      ],
+      "css": ["sites/campus/site-theme.css"],
+      "js": ["shared/theme.js", "shared/site-preferences.js", "shared/site-theme.js"],
+      "all_frames": true,
+      "match_about_blank": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://ucsd.aimsparking.com/*"],
+      "css": ["sites/parking/site-theme.css"],
+      "js": ["shared/theme.js", "shared/site-preferences.js", "shared/site-theme.js"],
+      "all_frames": true,
+      "match_about_blank": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://us.prairielearn.com/*"],
+      "css": ["sites/prairielearn/site-theme.css"],
+      "js": ["shared/theme.js", "shared/site-preferences.js", "shared/site-theme.js"],
+      "all_frames": true,
+      "match_about_blank": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://hdh-web.ucsd.edu/*", "https://hdhughousing.ucsd.edu/*", "https://pavo.ucsd.edu/*"],
+      "css": ["sites/hdh/site-theme.css"],
+      "js": ["shared/theme.js", "shared/site-preferences.js", "shared/site-theme.js"],
+      "all_frames": true,
+      "match_about_blank": true,
       "run_at": "document_start"
     }
   ]

@@ -4,7 +4,7 @@ All technical documentation for TritonCal lives in this file (rule: [AGENTS.md](
 
 **Authorship.** Work is credited to the git name that committed or submitted it; see §11 for how the history was attributed. This file was consolidated on 2026-11-21, at Nya~'s request, from the former `docs/01`–`docs/07`, `CLAUDE.md` and `fixtures/README.md` (last versions at commit `65ce62a`). The text was written by Claude Opus 5.5 and checked against the code and `git log`.
 
-The 0.8.0 and 0.9.0 documentation updates were written by GPT-6 (Codex), credited in the commits' `Co-Authored-By` trailers.
+The 0.8.0 and 0.9.0 documentation updates were written by GPT-6 (Codex), credited in the commits' `Co-Authored-By` trailers. The 0.10.0 documentation in this commit was also written by GPT-6 (Codex), with zizha as the configured human git author.
 
 ## Contents
 
@@ -28,7 +28,7 @@ The 0.8.0 and 0.9.0 documentation updates were written by GPT-6 (Codex), credite
 
 TritonCal is a Chrome Manifest V3 browser extension (used in Chrome and Arc on desktop). It passively reads the courses a UCSD student has booked in **TSS** (Triton Student System, `tss.ucsd.edu`), shows them as a weekly timetable inside the TSS page, and exports an ICS calendar file or a standalone offline HTML timetable. It is an independent student project, not affiliated with or endorsed by UC San Diego.
 
-Current source version: **0.9.0**, not yet released. The latest release recorded in this document is **v0.6.0** (§10).
+Current source version: **0.10.0**, an unreleased source preview. It also offers system-following dark themes for eight independently controlled groups on fourteen exact hosts: TSS, Canvas, UCSD Podcasts, UCSD SSO (a5), selected UCSD campus websites, UCSD Parking, PrairieLearn and UCSD HDH. Only TSS processes timetable data; the other seven groups receive appearance changes only. The toolbar popup summarizes settings and opens a dedicated Settings page for language, theme and site switches. The latest release recorded in this document is **v0.6.0** (§10).
 
 ### 1.2 Planned scope
 
@@ -41,7 +41,7 @@ The backend plan reverses a non-goal from the original roadmap: "no backend, no 
 
 ### 1.3 Hard rules (non-negotiable)
 
-- **Passive capture only.** Read only data the TSS page has already loaded. Never send requests to `tss.ucsd.edu`, never replay or poll, never automate clicks, never touch login or passwords. Seen from the server, a TritonCal user's traffic must be identical to any other student's.
+- **Passive capture only.** Read only data the TSS page has already loaded. Never send requests to `tss.ucsd.edu`, never replay or poll, never automate page actions, and never read credentials or handle authentication. The separately requested a5 appearance adapter only applies CSS and a document-root marker; it does not read form inputs. Seen from the server, a TritonCal user's traffic must be identical to any other student's.
 - **Privacy.** Real captures go in `input/`, which is git-ignored because they contain student IDs and booking GUIDs. The folder is not in the repository; create it locally when you need it. Never commit them, and never paste raw responses into docs or code comments. Use the fake data in `fixtures/` for examples.
 - **Zero dependencies.** Use Node ≥ 20 built-ins and plain static files. No frameworks, bundlers or npm dependencies. (The optional UI check `scripts/check-ui.cjs` uses an externally installed Playwright; nothing is added to `package.json`.)
 - **Real data over guesses.** Trust only fields marked verified in §2. Anything else must be confirmed against a real captured response before parsing code is written for it.
@@ -258,20 +258,31 @@ extension/
 ├── manifest.json            MV3 manifest; the source of truth for the version (§9)
 ├── _locales/en, zh_CN/      Translation sources (§7)
 ├── icons/                   Toolbar and store icons
-├── shared/                  Site-independent; works on the event model (§4.1)
+├── shared/                  Event-model utilities and shared preferences
 │   ├── locales.js           Generated from _locales by scripts/build-locales.cjs; do not edit
 │   ├── i18n.js              Language state, translation and date formatting
 │   ├── theme.js             System/manual theme state and shared CSS colour tokens
+│   ├── site-preferences.js  Exact site origins and independent appearance switches
+│   ├── site-theme.js        Root-marker controller for supported documents/frames
 │   ├── ics.js               ICS generator
 │   └── offline.js           Standalone offline HTML generator
 ├── sites/
-│   └── tss/                 Everything that knows about TSS
-│       ├── capture.js       MAIN world: passive fetch/XHR observer
-│       ├── parser.js        EventListSet → events; date helpers
-│       ├── plan.js          UCSD term calendar; typical week, Final and week layout
-│       ├── week-view.js     Full-screen timetable dialog
-│       └── content.js       In-memory state, message handling, toolbar-to-dialog wiring
-├── popup/                   Toolbar popup (popup.html, popup.js)
+│   ├── tss/                 TSS timetable and appearance
+│   │   ├── capture.js       MAIN world: passive fetch/XHR observer
+│   │   ├── parser.js        EventListSet → events; date helpers
+│   │   ├── plan.js          UCSD term calendar; typical week, Final and week layout
+│   │   ├── week-view.js     Full-screen timetable dialog
+│   │   ├── site-theme.css   Local dark overrides for shared SAPUI5 and neutral HTML controls
+│   │   └── content.js       In-memory state, message handling, toolbar-to-dialog wiring
+│   ├── canvas/site-theme.css Canvas appearance only
+│   ├── podcast/site-theme.css UCSD Podcasts appearance only
+│   ├── sso/site-theme.css    UCSD a5 SSO appearance only
+│   ├── campus/site-theme.css Selected UCSD campus CMS hosts
+│   ├── parking/site-theme.css UCSD AIMS Parking appearance only
+│   ├── prairielearn/site-theme.css PrairieLearn appearance only
+│   └── hdh/site-theme.css    HDH resident portal, undergraduate-housing site and Pavo housing information
+├── popup/                   Compact toolbar status/settings overview (popup.html, popup.js)
+├── options/                 Dedicated settings page (options.html, options.js)
 └── PRIVACY.md               Privacy policy shipped in the ZIP (the install guide is the root README)
 ```
 
@@ -282,25 +293,30 @@ Outside `extension/`: `scripts/` (locale build, packaging, optional UI check), `
 | File | Runs in | Publishes | Needs at load time | Calls later |
 |---|---|---|---|---|
 | `sites/tss/capture.js` | TSS page, MAIN world | none (sets `window.__tritonCalCaptureInstalled`) | none | none |
-| `shared/locales.js` | isolated world, popup | `TritonCalMessages` | none | none |
-| `shared/i18n.js` | isolated world, popup | `TritonCalI18n` | `TritonCalMessages`, `chrome.storage` | none |
-| `shared/theme.js` | isolated world, popup | `TritonCalTheme` | `chrome.storage`; optional `matchMedia` | none |
+| `shared/locales.js` | isolated world, popup, options | `TritonCalMessages` | none | none |
+| `shared/i18n.js` | isolated world, popup, options | `TritonCalI18n` | `TritonCalMessages`, `chrome.storage` | none |
+| `shared/theme.js` | isolated world, popup, options | `TritonCalTheme` | `chrome.storage`; optional `matchMedia` | none |
+| `shared/site-preferences.js` | isolated world, popup, options | `TritonCalSitePreferences` | `chrome.storage`, `URL` | none |
+| `shared/site-theme.js` | isolated world, supported documents/frames | `TritonCalSiteTheme` | `TritonCalTheme`, `TritonCalSitePreferences`, document root and URL | none |
 | `sites/tss/parser.js` | isolated world | `TritonCalParser` | none | none |
 | `sites/tss/plan.js` | isolated world | `TritonCalPlan` (`planWeek`, `planTypicalWeek`, `planFinal`) | `TritonCalParser` | none |
 | `shared/ics.js` | isolated world | `TritonCalIcs` | none | none |
 | `shared/offline.js` | isolated world | `TritonCalOffline` | none | `TritonCalI18n`, `TritonCalTheme` |
 | `sites/tss/week-view.js` | isolated world | `TritonCalWeekView` (`create`) | `TritonCalI18n`, `TritonCalTheme`, `TritonCalPlan`, `TritonCalIcs`, `TritonCalOffline` | none |
 | `sites/tss/content.js` | isolated world | none | `TritonCalI18n`, `TritonCalTheme` | `TritonCalParser`, `TritonCalWeekView` |
-| `popup/popup.js` | popup page | none | `TritonCalI18n`, `TritonCalTheme` | `chrome.tabs` |
+| `popup/popup.js` | popup page | none | `TritonCalI18n`, `TritonCalTheme`, `TritonCalSitePreferences` | `chrome.tabs`, `chrome.runtime.openOptionsPage` |
+| `options/options.js` | options page | none | `TritonCalI18n`, `TritonCalTheme`, `TritonCalSitePreferences` | Shared preference setters |
 
 ### 5.3 Runtime flow
 
 1. **Capture → content script.** `capture.js` posts `{ channel: "tritoncal:timetable:v1", url, kind: "direct" | "batch", body }` to `location.origin`. `content.js` accepts the message only if `event.source === window`, the origin matches, the channel matches, and the URL path is again an `EventListSet` or a `$batch`. It then calls `parseTimetable` and keeps `{ totalRows, events, capturedAt }` in memory.
 2. **Initialization.** Once language and theme preferences and `document.body` are ready, `content.js` creates the hidden week-view host. There is no floating launcher or small panel on the TSS page; the browser toolbar is the entry point.
 3. **Week view.** `week-view.js` renders a full-screen dialog (closed shadow DOM, host `#tritoncal-week-root`) with Typical week / Finals, grouped colour and export controls, and a labelled language selector. It re-renders when new data arrives while open. Escape closes it, Tab stays within the dialog, and closing restores the previous focus. Language changes and resizing preserve the scroll position and current control.
-4. **Popup.** `popup.js` checks that the active tab's origin is `https://tss.ucsd.edu`, then sends `{ type: "tritoncal:open-week-view" }` with `chrome.tabs.sendMessage`. The content script replies `{ opened: true }` or `{ waiting: true }`. The shortcut is `Ctrl+Shift+K` (`Cmd+Shift+K` on Mac). `content.js` also answers `{ type: "tritoncal:get-timetable" }`, but no current code sends that message; it is left over from the popup before `c5dbb59`.
-5. **Language.** `i18n.js` separates the preference (`auto`, `en`, `zh_CN`) from the resolved language. It defaults to the browser UI language, preserves existing manual choices, and listens to `storage.onChanged` so the popup and week view stay synchronized, including when automatic and manual preferences resolve to the same language.
-6. **Theme.** `theme.js` defaults to `matchMedia("(prefers-color-scheme: dark)")`, listens to live system changes, and synchronizes explicit preferences through `storage.onChanged`. The popup applies the resolved theme only to its own document; the timetable applies it only to its shadow host. Theme changes update CSS variables without rebuilding the grid or changing its scroll/focus state.
+4. **Popup.** `popup.js` shows timetable status and a compact Settings overview: interface language/theme and the enabled-site count. **Detailed settings** calls `chrome.runtime.openOptionsPage()`; the popup contains no detailed selectors or site checkboxes. **Open schedule** checks the active tab's `https://tss.ucsd.edu` origin and sends `{ type: "tritoncal:open-week-view" }` with `chrome.tabs.sendMessage`; the content script replies `{ opened: true }` or `{ waiting: true }`. The shortcut remains `Ctrl+Shift+K` (`Cmd+Shift+K` on Mac). `content.js` still answers the unused `{ type: "tritoncal:get-timetable" }` message retained from before `c5dbb59`.
+5. **Settings.** The manifest's `options_ui` opens `options/options.html` in a browser tab. `options.js` uses the existing language/theme/site-preference modules. Language, Theme and eight independent site checkboxes save on change; each site lists its exact domains. Controls wait for initial preference reads before becoming editable. Storage notifications update the page, timetable and popup summaries without a separate Save action.
+6. **Language.** `i18n.js` separates the preference (`auto`, `en`, `zh_CN`) from the resolved language. It defaults to the browser UI language, preserves existing manual choices, and listens to `storage.onChanged` so the Settings page, popup summary and week view stay synchronized, including when automatic and manual preferences resolve to the same language.
+7. **Theme.** `theme.js` defaults to `matchMedia("(prefers-color-scheme: dark)")`, listens to live system changes, and synchronizes explicit preferences through `storage.onChanged`. The popup and Settings page apply the resolved theme only to their own documents; the timetable applies it only to its shadow host. Theme changes update CSS variables without rebuilding the timetable grid or changing its scroll/focus state.
+8. **Site appearance.** Eight independent appearance content-script entries inject each group's CSS and `shared/theme.js` → `shared/site-preferences.js` → `shared/site-theme.js` at `document_start`, with `all_frames` and `match_about_blank`. The exact HTTPS host registry is in §6.8; no arbitrary host or subdomain wildcard is used. The controller only sets/removes `data-tritoncal-site-theme` on the document root. CSS handles late controls and SPA routes. Matching child frames run theme code, not capture or timetable handlers. Authentication routes are excluded except on a5. Related blank/srcdoc frames inherit the parent URL's group and exclusion policy.
 
 ### 5.4 Why globals, and why load order matters
 
@@ -308,24 +324,26 @@ All scripts listed in one `content_scripts` entry run as classic scripts in the 
 
 `shared/locales.js` → `shared/i18n.js` → `shared/theme.js` → `sites/tss/parser.js` → `sites/tss/plan.js` → `shared/ics.js` → `shared/offline.js` → `sites/tss/week-view.js` → `sites/tss/content.js`
 
+Each site-theme entry is independently loadable as `shared/theme.js` → `shared/site-preferences.js` → `shared/site-theme.js`. Shared modules reuse existing globals instead of creating duplicate preferences or listeners. There is no dependency on which entry starts first. These entries follow Chrome's [matching-frame and related blank-frame rules](https://developer.chrome.com/docs/extensions/reference/manifest/content-scripts#frames); origins outside the explicit registry, including external authentication providers and embedded tools, are not matched. The TSS theme entry precedes the timetable entry so its small controller can mark the root before the larger timetable scripts initialize; the MAIN capture entry remains first.
+
 `tests/modules.test.cjs` loads the isolated-world scripts in manifest order and fails if any `globalThis.TritonCal*.member` referenced in any extension file does not exist.
 
 `capture.js` must run in the MAIN world, because only there can it see the page's own `fetch` and XHR. The MAIN and isolated worlds share nothing except `window.postMessage`.
 
 ### 5.5 Shared versus site code
 
-- `shared/` knows nothing about any particular site and works only on the event model.
+- `shared/` holds the event-model utilities and reusable language/appearance controllers. The site-preferences module contains the explicit supported-origin registry.
 - `sites/<site>/` holds everything site-specific: how to observe the site, how to parse it, and its UI.
 - `plan.js` and `week-view.js` stay in `sites/tss/` for now, because they embed the UCSD term calendar and TSS-specific UI. Move them, or the parts a second site needs, into `shared/` when that site exists, not before.
 
 ### 5.6 Adding a site (checklist)
 
-1. Create `extension/sites/<site>/` with its own capture, parser and content script. Capture must stay passive (§1.3), and the parser should emit the §4.1 event shape.
+1. Create `extension/sites/<site>/`. An appearance-only site needs CSS and a registry entry in `shared/site-preferences.js`. Add capture/parser/content scripts only if data functionality is separately authorized; capture must stay passive (§1.3), and parsers should emit the §4.1 event shape.
 2. Add `content_scripts` entries for the site's `matches`, listing the shared files the site needs. Each entry is injected independently.
-3. Widen `tests/manifest.test.cjs` deliberately. It currently asserts that every content script matches only `https://tss.ucsd.edu/*`, as a privacy guard. Update `extension/PRIVACY.md` (where the extension runs) and both root READMEs in the same change.
+3. Widen `tests/manifest.test.cjs` deliberately. Its allowlist contains only the explicit §6.8 HTTPS hosts, and capture/timetable entries remain TSS-only. Update `extension/PRIVACY.md` and both root READMEs in the same change.
 4. Add the new files to the allowlist in `scripts/package.cjs` and the file count in `tests/package.test.cjs`.
-5. Extend `tests/modules.test.cjs`, which today checks only the first isolated-world entry, to load every entry.
-6. Add tests for the new parser, using fixtures.
+5. Keep `tests/modules.test.cjs` loading all isolated-world entries together and each entry independently. Shared modules that appear in more than one entry must remain idempotent.
+6. Add synthetic fixtures and tests for the new site's styles and any parser.
 
 ### 5.7 Backend (planned, not built)
 
@@ -339,9 +357,11 @@ There is no `background/` folder or service worker yet; an empty placeholder wou
 
 ### 5.8 Guards enforced by tests
 
-- `manifest.test.cjs`: permissions are exactly `["activeTab", "storage"]`; there are no `host_permissions`, no `background` and no `externally_connectable`; every content script matches only `https://tss.ucsd.edu/*`.
+- `manifest.test.cjs`: permissions are exactly `["activeTab", "storage"]`; there are no `host_permissions`, no `background` and no `externally_connectable`. Content scripts match only the exact §6.8 hosts; capture and timetable scripts remain in the TSS top frame.
 - `capture.test.cjs`: only `EventListSet` rows are forwarded, other rows in a `$batch` are dropped, failed responses and other origins are ignored, and the page's request passes through unchanged.
-- `package.test.cjs`: the ZIPs contain exactly the 21 allowlisted files (including `PRIVACY.md` and `shared/theme.js`) and nothing private (`input/`, `.DS_Store`, stray files).
+- `package.test.cjs`: the ZIPs contain exactly the 33 allowlisted files (including `PRIVACY.md`, shared appearance modules, eight group CSS files and the two options-page files) and nothing private (`input/`, `.DS_Store`, stray files).
+- `site-preferences.test.cjs`: default-enabled switches use independent keys, synchronize safely across pages, preserve newer changes during initial reads, and accept only exact supported HTTPS origins.
+- `site-theme.test.cjs` and `manifest.test.cjs`: only theming enters matching child/related blank frames, authentication paths are skipped outside the a5-only appearance exception, delayed/replaced document roots work, and the controller never requests resources or reads page/form content.
 - `offline.test.cjs`: offline HTML holds no TSS ids and cannot be broken out of with `</script>`.
 - `modules.test.cjs`: cross-module references resolve (§5.4).
 - `agent-entry.test.cjs`: AI tool entry files (`CLAUDE.md` and similar) exist only at the allowed paths and contain only a one-line pointer to `AGENTS.md`.
@@ -365,14 +385,14 @@ Who decided what and when is recorded in §11. Entries here state the current ru
 - Every card shows the course code and type, title, time and room in full. The time axis stretches (up to 8 px per minute) until no card's text is clipped.
 - The time grid has a 12 px inset at top and bottom so the first and last hour labels are visible (`53f195a`).
 - Timetable scrolling stays inside the rounded container; the time labels remain visible when scrolling horizontally.
-- The toolbar popup shows a status, a primary "Open schedule" button and labelled Language and Theme menus. There is no in-page floating entry or small panel.
+- The 0.8.0 toolbar popup introduced status, **Open schedule**, Language and Theme controls. The current 0.10.0 popup keeps status/Open schedule and shows settings-category summaries; **Detailed settings** opens the dedicated Settings page. The timetable retains its own labelled Language and Appearance controls. No in-page floating entry or small panel is present.
 - Desktop comes first. Phone layout exists (narrow screens get a full-screen dialog) but has not been checked on a real device.
 
 Upgrading from 0.7.0: reload TritonCal on the browser's extensions page, then fully reload the TSS home page yourself. Open the browser's Extensions menu, select TritonCal and click **Open schedule**; pin the icon for quicker access. The old bottom-right button and small panel have been removed. The toolbar shortcut opens the popup, rather than bypassing it. The popup explains waiting/connection errors when no timetable has been received; it never requests data on the page's behalf.
 
-**Theme preferences (0.9.0).** The popup and timetable offer **Follow system / Light / Dark**. With no saved choice, the resolved theme follows the browser's `prefers-color-scheme` media query, including changes while the interface is open. An explicit Light or Dark choice stays in effect across system changes and browser reloads until the user restores Follow system. Only the preference (`auto`, `light`, `dark`) is saved under `tritoncal:theme` in `chrome.storage.local`; automatic mode does not persist an inferred colour scheme. Invalid or removed values restore automatic mode. A failed storage read/write leaves the interface usable for the current session, and unavailable media-query APIs fall back to light. As with language preferences, revision checks prevent stale initial reads from overwriting a newer local choice or storage notification.
+**Theme preferences (introduced in 0.9.0).** The shared preference offers **Follow system / Light / Dark**. With no saved choice, the resolved theme follows the browser's `prefers-color-scheme` media query, including live changes. A manual Light/Dark choice persists until Follow system is restored. Only the preference (`auto`, `light`, `dark`) is saved under `tritoncal:theme` in `chrome.storage.local`; automatic mode never saves an inferred scheme. Invalid/removed values restore automatic mode. Failed storage or unavailable media-query APIs leave the current interface usable with the existing fallback behaviour. Revision checks prevent stale initial reads from overwriting a newer local choice or storage notification.
 
-`TritonCalTheme.styles(shadow)` generates shared light/dark CSS variables for the popup, timetable shadow root and offline HTML. Native controls use `color-scheme`; course backgrounds blend their existing course colours with the theme surface, while their border colours and the saved single-colour choice remain intact. These styles are scoped to TritonCal: they do not recolour the TSS document or change browser/system settings. The theme selector is in the toolbar popup and the timetable's Appearance group.
+`TritonCalTheme.styles(shadow)` generates shared light/dark variables for the popup, Settings page, timetable shadow root and offline HTML. Native controls use `color-scheme`; course backgrounds blend existing course colours with the surface while borders and the saved single-colour choice remain intact. These styles stay scoped to TritonCal's own UI. From 0.10.0 the same preference also controls enabled site adapters (§6.8), without changing browser/system settings. Theme selectors are on the Settings page and in the timetable's Appearance group; the popup shows the summary.
 
 ### 6.3 Typical week and Final
 
@@ -422,31 +442,398 @@ If the extension is listed later, prepare:
 
 - A public privacy URL (`extension/PRIVACY.md` on GitHub) and GitHub Issues as the support contact.
 - At least one 1280×800 screenshot of the real UI using fixture data, never a personal schedule. The 440×280 promo tile does not replace it.
-- The single-purpose statement: "Shows the user's already-loaded TSS schedule and offers local export." Permission justifications: `activeTab` (find the current tab when the toolbar icon is clicked), the `tss.ucsd.edu` match (passively read the loaded schedule) and `storage` (language and theme preferences only). Tick "no remote code".
+- The purpose statement must describe the loaded TSS timetable, local exports and optional local appearance changes on all eight groups in §6.8. Permission justifications: `activeTab` (find the current tab when the toolbar icon is clicked), the exact site matches (§6.7) and `storage` (language, theme and site-switch preferences only). Tick "no remote code".
 - Expect review to take days, sometimes weeks; contact support after three weeks. New publishers can initially publish two extensions.
 
 ### 6.7 Permissions
 
 | Permission | Why |
 |---|---|
-| Content scripts on `https://tss.ucsd.edu/*` | Observe the schedule TSS has loaded and show the timetable |
+| Content scripts on `https://tss.ucsd.edu/*` | Observe the loaded schedule in the top frame, show the timetable, and theme all matching TSS documents/child frames |
+| Content scripts on `https://canvas.ucsd.edu/*` and `https://podcast.ucsd.edu/*` | Local appearance only, including matching child frames; no schedule/content capture |
+| Content scripts on `https://a5.ucsd.edu/*` | Local SSO appearance only, including password-field styling through CSS; no credential/form reads or authentication actions |
+| Content scripts on the five campus hosts in §6.8 | Local campus-site appearance only; no page-content capture or arbitrary subdomain access |
+| Content scripts on `https://ucsd.aimsparking.com/*` and `https://us.prairielearn.com/*` | Local Parking/PrairieLearn appearance only; no parking, payment, assessment or other page-content capture |
+| Content scripts on `https://hdh-web.ucsd.edu/*`, `https://hdhughousing.ucsd.edu/*` and `https://pavo.ucsd.edu/*` | Local HDH appearance only; no housing/application/contract/account-content capture |
 | `activeTab` | When the toolbar icon is clicked, check that the tab is TSS and message it |
-| `storage` | Store only language (`tritoncal:language`) and theme (`tritoncal:theme`) preferences so all views share them |
+| `storage` | Store language (`tritoncal:language`), theme (`tritoncal:theme`) and eight independent group switches (`tritoncal:siteTheme:<id>`) |
 
 There are no host permissions, no background worker and no external messaging (§5.8).
+
+### 6.8 Site-wide dark appearance
+
+The adapters in 0.10.0 apply **Follow system / Light / Dark** to eight appearance groups on fourteen exact hosts. All eight switches on the dedicated Settings page default to enabled without writing inferred defaults to storage. The popup only summarizes the settings categories and opens this page through **Detailed settings**. Site names, descriptions and exact domains accompany each switch. Changes save automatically; disabling a group restores only its original styling, while the popup, Settings page and timetable retain their theme.
+
+| Group id | Exact HTTPS hostnames | Behaviour |
+|---|---|---|
+| `tss` | `tss.ucsd.edu` | TSS appearance; timetable processing remains in the top frame only |
+| `canvas` | `canvas.ucsd.edu` | Canvas appearance only |
+| `podcast` | `podcast.ucsd.edu` | UCSD Podcasts appearance only |
+| `sso` | `a5.ucsd.edu` | UCSD SSO appearance only, including authentication routes |
+| `campus` | `students.ucsd.edu`, `blink.ucsd.edu`, `catalog.ucsd.edu`, `www.ucsd.edu`, `ucsd.edu` | Campus CMS appearance only; one switch controls this explicit group |
+| `parking` | `ucsd.aimsparking.com` | UCSD AIMS Parking appearance only |
+| `prairielearn` | `us.prairielearn.com` | PrairieLearn appearance only |
+| `hdh` | `hdh-web.ucsd.edu`, `hdhughousing.ucsd.edu`, `pavo.ucsd.edu` | HDH resident-portal, public undergraduate-housing and Pavo housing-information appearance only; one switch controls all three |
+
+There is no arbitrary host or subdomain wildcard: `*.ucsd.edu`, `*.aimsparking.com` and `*.prairielearn.com` are not matched. Each group stores its boolean in a separate `tritoncal:siteTheme:<id>` key, so concurrent edits to different groups cannot overwrite one another. Invalid/removed values restore enabled; revision guards preserve newer choices during asynchronous initialization. Matching HTML paths, newly rendered SPA routes and matching child frames receive the group's shared rules. Light restores original site styles. The seven non-TSS groups do not acquire timetable capture, parsers or page-data handlers. Parking, PrairieLearn and HDH use their own switches and local CSS through the existing shared controller; the exact origins do not enable other tenants or related HDH hosts.
+
+TSS's `site-theme.css` overrides public SAP theme parameters for newer controls and supplies class-based fallbacks for older compiled SAPUI5 styles. Families include shell/navigation, OVP cards, QuickView forms, Unified calendar legends, notifications, object-page navigation/content sections, lists/tables, inputs, tabs, dialogs/popovers/tooltips, empty states and calendars. Loading styles also cover the shell navigation placeholder, UI5 block layer and Fiori skeleton header/content/cards, with dark shimmer bars rather than hidden placeholders. Hover, focus and selected states use dark surfaces; error/warning/success/information distinctions, validation borders and calendar legend swatches remain distinct.
+
+Canvas styles cover dashboard cards, course-page navigation/content, modules, calendar/planner scaffolding, file rows, discussion/conversation panels, menus/dialogs and TinyMCE controls. Course colour regions, filled calendar event chips and artwork retain their colours. White assignment-event chips receive dark surfaces and readable text while preserving their course-colour borders. Stable InstUI semantic suffixes cover the navigation tray, composite search-field facade/icon area and radio labels rather than generated CSS hashes. Neutral authored text/background declarations are matched by complete values so coloured emphasis is preserved. Cross-school coverage areas and component names were researched in [Canvas Dark Mode's stylesheet](https://github.com/DeGrandis/canvas-dark-mode/blob/master/plugin/css/styles.css) and [Better Canvas](https://github.com/UseBetterCanvas/bettercanvas). The inspected Canvas Dark Mode tree did not expose a license file; [Better Canvas's license](https://github.com/UseBetterCanvas/bettercanvas/blob/main/LICENSE) is AGPL-3.0. Only component clues and coverage areas were used; no implementation or assets from either project were copied into TritonCal.
+
+A Canvas Dashboard refresh follow-up reproduced a light loading graphic after the root was already dark: each `.ic-DashboardCard__placeholder-svg` contained `.ic-DashboardCard__placeholder-animates` with `path`, `rect` and `circle` fills at `rgb(234,237,237)`. The adapter now changes only those loading-shape fills to the dark divider (`rgb(54,71,89)`). A temporary source preview in an owned QA tab confirmed the dark placeholder in real refresh frames, followed by the original course covers. CPU throttling briefly extended this short phase for inspection; it was reset, network throttling was reset, and the QA tab was closed. The original `placeholder` animation and 0.5 s duration remained, and the ready course-colour paints, background image and 0.6 image-overlay opacity matched the earlier observations. Real crops covered only the loading/cover region and were emitted directly, not saved. This fixes the observed SVG layer; the separate pre-DOM and asynchronous-preference limits below still apply.
+
+A subsequent three-tab follow-up inspected the already-open Parking permit-category page, PrairieLearn question-page scaffolding and Pavo housing-information page in parallel. Parking's `.panel.panel-default > button` rule forced important dark text over a dark surface; the adapter now wins that specific selector and provides readable normal, hover, keyboard-focus and disabled states. Five observed monochrome navbar sprite classes also receive the existing icon treatment. PrairieLearn's `.pl-code > .rounded` wrappers remained white, while Pygments supplied black, dark green and dark magenta text. The wrapper and neutral code text now follow the dark palette, with separate lighter green/magenta syntax colours. Cropped source previews verified the actual button/code surfaces; no assessment text, responses, grades, form values or account records were read or saved.
+
+Pavo used a third HDH hostname that was outside the earlier two-host scope. `pavo.ucsd.edu` now joins the existing HDH switch, with exact-origin manifest/registry checks and no new permission type, capture path or authentication exception. The observed legacy RMS layout receives dark document/component backgrounds, table headers and borders, an environment notice and readable inline navy/blue/red text while retaining warning distinctions. A temporary colour-only preview verified the real document background (`rgb(20,27,36)`), table headers (`rgb(39,52,66)`) and inline colours through structural paint metadata and crops limited to blank background or public column labels. The decorative housing photograph retains its original pixels. The page's scroll position and content were preserved, and all three tabs' temporary inspector styles were removed. These are source previews; reloading TritonCal and refreshing the tabs is still required for persistent use. Housing records, permit selection/order submission and assessment interactions were not inspected or exercised.
+
+Podcasts styles cover the UCSD header/sidebar, tabs, directory/search tables, announcements, detail/help scaffolding and matching embedded course-list frames. SSO and campus styles cover the shared UCSD layout, navigation, forms, panels, tables, notices and legacy header wordmarks. Password inputs on a5 may receive CSS colours, but no JavaScript reads their values, inspects login forms or participates in authentication. Colour filters are limited to explicitly targeted UCSD/HDH header wordmarks, the monochrome navigation search glyph, HDH's existing FAQ expand/collapse pseudo-element and TSS's exact public Disability Services navigation image (`img.sapMImg.sapMSLIImg[src="/sap/public/bc/ui2/logon/img/disability_services.png"]`). That image's dark-blue/yellow wheelchair becomes a readable light-grey silhouette; ordinary content images, media pixels and chart series retain their colours.
+
+The shared controller uses bundled CSS and a root attribute only. It does not invoke SAP `applyTheme`, fetch another theme, inspect content or form values, rewrite application stylesheets or perform page actions. A document-level child-list observer only handles the appearance/replacement of the document root; late controls are covered by CSS without a subtree scan or DOM polling. The overrides are restricted to screen media with forced colours disabled, preserving printing and operating-system high-contrast handling. Known login (including `Login.aspx`), SAML/OAuth and other authentication paths remain excluded in every group except `sso`; that exception is confined to the exact a5 origin. External authentication providers are outside the registry.
+
+The TSS theme entry is placed before the timetable entry to apply the root marker earlier during loading. Initial automatic mode resolves synchronously from the browser's system preference; explicit saved choices and disabled groups are confirmed asynchronously through extension storage. This reduces avoidable initialization delay but does not guarantee zero white frames: Chrome's initial blank frame precedes DOM styling, and a saved manual dark choice on a light system is not known until its asynchronous read completes. There is no permanent `:root:not(marker)` dark fallback, because absence of the marker also means a disabled group or excluded route.
+
+The earlier five-group inspection on 2026-12-10 used connected Chrome, read-only navigation and real screenshots, supplemented by computed-style checks and the synthetic regressions in §8. No account, enrollment or privacy changes were submitted.
+
+| Site | Screens and interaction states inspected |
+|---|---|
+| TSS | Student Overview; launchpad/home empty states; Schedule of Classes, requirements and sections; Adapt Filters dialog; Booked Courses and a course detail; Academic History bookings; Holds; Appointment Times; Personal Details and Privacy Details |
+| Canvas | Dashboard; course home/syllabus; Courses tray; Assignments search/radio controls; Calendar, including mini calendar, course list and assignment-event chips |
+| Podcasts | Directory and embedded course list; help page; a real watch page, metadata/Tips, player Settings menu and transcript sidebar; playback left paused |
+| UCSD SSO | The a5 stale-request error page, header wordmark and footer; actual credential/MFA entry was not exercised |
+| Campus websites | Student Tools, Catalog, Blink and the UCSD homepage, including narrow navigation, wordmarks, news/content modules and unchanged hero/media images |
+
+A further read-only TSS pass entered all eight entries in the inspected **Main Campus** menu. This records the screens and states below, without account/course identifiers, personal values or saved real-page screenshots.
+
+| Main Campus entry | Subsections and states actually inspected in this pass |
+|---|---|
+| Schedule of Classes | Academic Year and Term value-help dialogs; course-detail views with **Notes**, **Enrollment Requirements** and **Class Sections**. Class Sections was scrolled to its observed bottom (maximum scroll position: 2016 px). The later parallel A inspection also rendered and separately captured a completed **Description**, correcting the earlier placeholder-only observation. |
+| My Academic History | **Bookings**, **Academic History**, **Cumulative Summary**, **External Work**, **Admissions**, **Degrees Awarded** and **Academic Events**; also the **By Course** display and **External Work Detail** view. |
+| My Appointment Times | Entry opened and its visible appointment-time controls/panels inspected. |
+| My Holds | Empty items state inspected. |
+| My Personal Details | **Addresses**, **Related Persons**, **Lived Name**, **Social Identity** and **Tuition Information**. |
+| My Privacy Details | Checkbox rendering inspected read-only; no choices changed. |
+| My Bank Accounts | Empty master/detail state inspected; no account actions performed. |
+| Triton Enrollment Authorization | Empty request-list state inspected; **Create Request** was not activated. |
+
+This pass exposed five white panel-title strips, left/right anchor-bar arrow fades, responsive table-subrow backgrounds, active column-header hover surfaces and narrow/tall FlexibleColumnLayout separators. Source rules now address `.sapMPanelHdr`, `.anchorBarArrowLeft`/`.anchorBarArrowRight`, `.sapMListTblSubRow`, `.sapMColumnHeaderActive` and `.sapFFCLColumnSeparator`. Temporary source-style previews checked the panel/header, anchor-fade, subrow and active-header changes. The final combined preview also confirmed the visible 16 px column separator at `#273442` and readable column-header hover at `#304356` with `#edf2f7` text; the former white separator was dark in the real screenshot. Other separators had zero width and remained hidden. Both anchor-fade ends were inspected at the observed scroll limits (0 and 79 px), and all five panel-title strips were dark in screenshots. These source changes require reloading the extension and refreshing TSS for persistent use. The inspected Main Campus entries do not constitute acceptance of every business state, Extended Studies or other TSS menus.
+
+After the installed extension was reloaded, real screenshots confirmed the a5 error-page theme, Canvas calendar/search fixes and readable TSS neutral-status text without its former white text shadow. Later source-style previews checked the newly found Appointment Times FilterBar/inverted status badges, Privacy Details checkboxes, and campus header, mobile wordmark and event-card corrections. Source-style previews are temporary inspector styles, not an extension update; reload TritonCal and refresh affected tabs to apply subsequent source changes permanently.
+
+A follow-up frame recording of a real TSS reload reproduced white loading layers after the root was already dark: first `#navigationBar-shellArea`, then `.sapUiBlockLayer.sapUiPlaceholder` containing the white `.sapFePlaceholderContainer`, `.sapFeHeader` and `.sapFeContent` skeleton. The initial dark screenshot had missed these later phases. These specific surfaces and their shimmer shapes now have scoped dark colours; their layout, loading animation and application-controlled lifetime are preserved. A second real reload with the source CSS delta temporarily applied recorded 51 frames and showed the dark navigation strip and visible dark skeleton/shimmer in place of those white layers; computed colours agreed with the screenshots. The temporary inspector stylesheet was removed after validation. The isolated loading regression checks these intermediate layers as well as the first animation frame with delayed storage and late page styles. Chrome's pre-DOM blank frame and asynchronous saved preferences remain separate startup limitations.
+
+A subsequent parallel actual-page audit on 2026-12-10 split TSS inspection between three temporary QA tabs. Following the user's suggestion, two additional Chrome windows separated the A and B tabs from C's original window; all three could capture their own real screenshots in parallel. The tables below record individual pages, modes and popups, rather than inferring coverage from a related control family. Screenshots were emitted directly for inspection and were not saved to files. Reports retained public UI labels, classes and colours only, without personal values. No account, enrollment, appointment or privacy changes were submitted.
+
+The root inspection separately hovered and captured each shell-header control and profile-menu item below. Search and Notifications initially exposed white `.sapUshellShellHeadItmCntnt` interiors. In the final temporary source preview, all six header hover screenshots were dark and the two interiors inherited `rgb(48,67,86)`. The logo's original image/filter combination could report a white computed colour while rendering dark; the screenshot, rather than that isolated computed value, determined its result. Notification-arrow `::after` colours were checked as dark surface/divider (`rgb(30,40,52)` / `rgb(54,71,89)`), but its body was not visually rechecked: automatic approval review declined a screenshot that could expose private notification content, and no notification contents were read.
+
+| Root: shell-header control or profile-menu item | Actual inspection and limit |
+|---|---|
+| Back | Final source-preview hover screenshot remained dark. |
+| Navigate to Home — logo | Final source-preview hover screenshot remained dark with no rendered white block. |
+| Triton Student System — title | Final source-preview hover screenshot remained dark. |
+| Open Search | Final source-preview hover screenshot confirmed the dark inner surface; expanded search field was `rgb(23,33,44)`. |
+| Notifications | Final source-preview hover screenshot confirmed the dark inner surface; notification-body visual acceptance is excluded. |
+| Profile | Final source-preview hover screenshot remained dark. |
+| Profile — Recent Activities | Individual menu-item hover remained dark. |
+| Profile — Frequently Used | Individual menu-item hover remained dark. |
+| Profile — App Finder | Individual menu-item hover remained dark. |
+| Profile — Settings | Individual menu-item hover remained dark. |
+| Profile — About | Individual menu-item hover remained dark. |
+| Profile — App Support | Individual menu-item hover remained dark. |
+| Profile — Manage Cards | Individual menu-item hover remained dark. |
+| Profile — Sign Out | Individual menu-item hover remained dark; Sign Out was not activated. |
+| Title menu — Home | Menu opened and actual hover screenshot remained dark. |
+| Title menu — All My Apps | Menu opened and actual hover screenshot remained dark. |
+| All My Apps — Student Catalog | Real popup screenshot inspected: 12 application entries, selected Student Catalog and Back control were dark. Each visible entry's accessible landing was independently checked, including Missing Grades' authorization-limited state and My Timetable below. This is directory-entry coverage, not acceptance of every account record or business state. |
+
+| A: Schedule of Classes screen or state | Actual inspection and limit |
+|---|---|
+| Initial filters | Actual form and initial no-results prompt captured. |
+| Academic Year value help | Popup opened and real screenshot inspected. |
+| Term value help | Popup opened and real screenshot inspected. |
+| Academic Level value help | Multi-value popup opened and real screenshot inspected. |
+| Department — Search and Select | Actual popup exposed white dummy rows, virtual scrollbar and custom selection boxes; final source-preview screenshot showed no remaining white surface of at least 8 × 8 px in the inspected popup. |
+| Department — Define Conditions | Separate popup mode opened and real screenshot inspected. |
+| Department — Show Filters | Expanded Search and Select filters opened and real screenshot inspected. |
+| Department — local selection/unselection | Public row selected and unselected, restored to No Items or Conditions Selected, then Cancel. Final source preview retained 16 × 16 px boxes and original empty/`U+E05B` glyph states, with default `rgb(23,33,44)` and checked `rgb(37,65,95)` surfaces. No filter selection was applied. |
+| Building value help | Visible list view opened and real screenshot inspected; individual building records were not exhaustively visited. |
+| Location value help | Popup opened and real screenshot inspected. |
+| Modality value help | Multi-value popup opened and real screenshot inspected. |
+| Instructor value help | Visible list view opened and real screenshot inspected; individual instructor records were not exhaustively visited. |
+| Day of the Week value help | Popup opened and real screenshot inspected. |
+| Section ID — Define Conditions | Actual dialog opened and captured; this picker had no Search and Select tab. |
+| Seats Available value help | Popup opened and real screenshot inspected. |
+| Wishlisted value help | Popup opened and real screenshot inspected. |
+| Adapt Filters — List View | Actual dialog mode opened and captured; no field checkbox changes, then Cancel. |
+| Adapt Filters — Group View | Separate dialog mode opened and captured; no field checkbox changes, then Cancel. |
+| Results table | Actual results screenshot inspected. |
+| Results — Course header hover | Real screenshot confirmed `rgb(48,67,86)` surface / `rgb(237,242,247)` text. |
+| Results — Title header hover | Separate real screenshot confirmed the same readable dark hover colours. |
+| Results — Units header hover | Separate real screenshot confirmed the same readable dark hover colours. |
+| Results — Increments header hover | Separate real screenshot confirmed the same readable dark hover colours. |
+| Column settings — main | Actual popover opened and captured. |
+| Column settings — Sort | Separate subpage opened and captured. |
+| Column settings — Group | Separate subpage opened and captured. |
+| Column settings — Columns | Separate subpage opened and captured. |
+| View Settings — Columns | Actual tab opened and captured; exited with Cancel without saving preferences. |
+| View Settings — Sort | Separate tab opened and captured; exited with Cancel without saving preferences. |
+| View Settings — Group | Separate tab opened and captured; exited with Cancel without saving preferences. |
+| Additional Options | Actual popup captured; only Add Card to Insights was offered and was not executed. |
+
+Three public course-detail cases were inspected without recording course names or identifiers. A transient absence after a fresh reload is kept distinct from content that had rendered in an earlier SPA visit.
+
+| A: anonymous course-detail case and region | Actual inspection and limit |
+|---|---|
+| Case 1 — Class Sections | Real top and bottom screenshots inspected. |
+| Case 1 — Description | Actual course-description content rendered and real screenshot inspected. |
+| Case 2 — Enrollment Requirements | Real screenshot and final source preview confirmed the NodeOpen `::before` glyph (`U+E1E2`) at `rgb(157,204,255)`; leaf content remained `none`. |
+| Case 2 — Description | Actual course-specific content captured during the earlier SPA visit; absent after the final fresh reload, so permanent availability is not claimed. |
+| Case 2 — Class Sections | Full one-section body captured after application-busy/reload recovery; Go To Booking was not clicked. |
+| Case 3 — Notes | Actual Department Notes rendered and separately captured. |
+| Case 3 — Enrollment Requirements | Completed content rendered and separately captured. |
+| Case 3 — Class Sections | Actual top, middle, later and end-region screenshots inspected; the last observed scroll was 2588 px of a 2880 px maximum, showing the final class/lab followed by Description. |
+| Case 3 — Description | Genuine course-specific description rendered and separately captured, superseding the earlier placeholder-only exclusion. |
+
+| A: My Courses screen or state | Actual inspection and limit |
+|---|---|
+| Modules list — top | Actual list screenshot inspected; seven rendered rows, no record edits. |
+| Modules list — bottom | Separate bottom screenshot inspected. |
+| Filter dialog — default | Actual dialog opened and captured. |
+| Filter — Status | Actual options opened and captured, then Cancel. |
+| Filter — Year/Period | Actual options opened and captured, then Cancel. |
+| Filter — Program of Study | Default control surface inspected; account-specific options were not read. |
+| Booked module — Classes top | Actual detail screenshot inspected without changing enrollment. |
+| Booked module — Classes bottom | Separate bottom screenshot inspected. |
+| Classes — first More meeting list | Actual popover opened and captured; no export or download. |
+| Classes — second More meeting list | Separate actual popover opened and captured; no export or download. |
+| Booked module — Instructor | Actual anchor content opened and captured. |
+| Booked module — Information | Actual anchor content opened and captured. |
+| My Courses — title navigation | Actual Home / All My Apps popup captured; neither option selected in A's check. |
+
+A entered My Courses from the Appointment Times footer. Root independently clicked the Home Booked Courses card's More entry and confirmed `#ZUSModule-display?TileType=MYMOD&sap-app-origin-hint=&/MyModules`, the My Courses/Modules list and dark Search/Filter toolbar. The earlier “Booked Courses” wording refers to this entry/card and booked-module detail, not a separately observed application. No Book, Save, Drop, Favorite, Calendar Download, Grading or Credits business controls were used.
+
+The Missing Grades entry was reached through the actual title menu → All My Apps → Student Catalog item. This session lacked service authorization. Only the public error, empty frame and accessible filter metadata below were inspected; no technical error details were expanded, access settings changed or academic information submitted.
+
+| A: Missing Grades screen or state | Actual inspection and limit |
+|---|---|
+| Authorization alert | Cropped real screenshot showed a readable dark Error dialog denying service access; detailed error content was not expanded. |
+| Empty frame | After Close, a cropped real screenshot showed only the NoData row and initial set-filters/Go prompt. No grade records or values were read. |
+| Academic Year filter | Empty public control shell captured; options were not selected or applied. |
+| Academic Session filter | Empty public control shell captured; options were not selected or applied. |
+| Department filter | Empty public control shell captured; options were not selected or applied. |
+| Public toolbar and column metadata | Cropped real screenshot inspected four metadata headers, including Number of Ungraded Bookings; Go was not clicked. |
+| Adapt Filters — List View | Opened and captured readable dark public field metadata; no checkbox change or OK. |
+| Adapt Filters — Group View | Selected and captured after restoring own-tab capture; surface `rgb(30,40,52)`. Screenshot covered Basic empty controls and the collapsed Missing Grades metadata group, not hidden group contents. |
+| Settings | Not tested; no Settings state from another application is substituted as acceptance. |
+| Grade list and details | Unavailable because this session lacked authorization; no record, grade or populated-detail acceptance claimed. |
+
+The dialog was dismissed and the Missing Grades QA tab/window closed. No values were selected or saved, no exports were invoked and no real screenshot files were created. No new appearance defect was found in the accessible public states; that result does not extend to the unauthorized grade records.
+
+My Timetable was reached through the actual title menu → All My Apps → Student Catalog item, confirming the distinct `#ZTimetable-display` route. It uses the previously uninspected `.sapMSinglePC` family. Initial Week screenshots exposed white grid/axis layers, followed by a white row border and a low-contrast current-time marker. The final source-preview checks below cover the actual corrected controls. Screenshots were cropped to public toolbars, blank grid/axis edges and the legend, protecting event-body text and personal timetable values.
+
+| C: My Timetable screen or state | Actual final source-preview inspection and limit |
+|---|---|
+| Day | Actual one-column view entered; public toolbar and blank axis/grid screenshot inspected after the fixes. |
+| Work Week | Actual five-column view entered; public toolbar and blank axis/grid screenshot inspected after the fixes. |
+| Week | Actual stable seven-column view entered; public toolbar and blank axis/grid screenshot inspected after the fixes. |
+| Month | Actual Month view entered; public toolbar and blank calendar edges screenshot inspected after the fixes. |
+| Week grid | Actual after screenshot and styles confirmed `#1e2834` rather than the original white surface. |
+| Week time axis / weekend | Actual after screenshots and styles confirmed `#273442` surfaces. |
+| Week row border | Actual after screenshot confirmed a readable `#364759` divider at 1 px. |
+| Current-time label and line | Actual after screenshot and styles confirmed `#e6a8ff` text and 2 px `::after` line, replacing the low-contrast dark-purple marker. |
+| Month day / Today surfaces | Actual after screenshot and styles confirmed `#1e2834`. |
+| Month nonworking days / week numbers | Actual after screenshot and styles confirmed `#273442` surfaces and `#edf2f7` day/week-number text. |
+| Month current-day marker | Actual after screenshot confirmed a 2 px `#e6a8ff` border. |
+| Month day hover | Actual hover screenshot remained dark. |
+| Full Day | Actual view toggle showed hours 0–23 and 1152 px grid height. |
+| Working Hours restored | Actual return showed hours 8–19 and 576 px grid height; this view-range toggle was not a persisted setting change. |
+| Date picker | Actually opened and captured, then dismissed with Escape; no date selected. |
+| Independent Filter | Not provided in the inspected UI (`count = 0`); no filter state is substituted from another app. |
+| Inline Legend — full public crop | `.sapUiUnifiedLegend.sapMPlanCalLegend` was scrolled into view and captured after the fixes; the Calendar heading was `#edf2f7`. This was an inline legend, not a popup. |
+| Legend — Today | Actual after crop showed dark fill and a 2 px light-purple marker. |
+| Legend — Selected | Original blue selection fill and border retained in the actual after crop. |
+| Legend — semantic swatches | All five original colours retained: `#d58215`, `#1193a2`, `#8b9668`, `#ee82ee`, `#bd0000`. |
+| Home Upcoming Classes — More | After returning normally to `#YStudent-Overview`, the enabled public More control was clicked. It remained on Home with no dialog, new tab or observed window-open event; this session produced no confirmable landing or alias. It is not accepted as another path to `#ZTimetable-display`. |
+
+| B: Academic History screen or state | Actual inspection and limit |
+|---|---|
+| Bookings | Real screenshot and academic-period arrow hover; cards, tables, links and status/unit labels inspected. |
+| Bookings — Academic Period dropdown | Opened and captured; dark options and selected state inspected, then closed without selecting another value. |
+| Bookings — overflow menu | Opened and captured; the visible Triton Enrollment Authorization link was not invoked. |
+| Academic History — By Quarter | Real screenshot of the information strip, program-type tab and quarter tables; no active sortable-column control was available in this state. |
+| Academic History — By Course | Real screenshot of search, course table and responsive subrows; selected view-button hover inspected. |
+| Cumulative Summary | Real screenshot of the future-release information state; a populated summary was unavailable and is not accepted by this check. |
+| External Work — Summary | Separate real screenshot of the summary table and Summary-button hover. |
+| External Work — Detail | Separate real screenshot of mapped-credit detail and tables, including Detail-button hover. |
+| Admissions | Real screenshot exposed a white shadow on non-inverted `.sapMObjStatusSuccess > .sapMObjStatusText`. A final read-only source-style recheck confirmed `rgb(162,226,181)` and `text-shadow: none`; the attempted public-heading crop timed out, so that final recheck supplies computed-style evidence rather than a new screenshot acceptance. |
+| Degrees Awarded | Real screenshot of the empty table and future-release messages; no existing degree-detail state was available. |
+| Academic Events | Real screenshot of the table and information banner, including the data-pending message state. |
+| By Course — Course Work Settings, Fields | Opened and captured the dialog's search, field list, checked controls and buttons; no checkbox choices changed. |
+| Course Work Settings — Sort | Separate real screenshot of sort controls; exited with Cancel without applying a sort or reset. |
+
+Each of Academic History's seven anchor sections was visited. By Quarter/By Course and External Work Summary/Detail were checked as distinct rendered modes. Computed-style inspection also covered rendered offscreen controls; this does not mean every row of a long personal table received an individual screenshot.
+
+| B: Appointment Times / Holds screen or state | Actual inspection and limit |
+|---|---|
+| Appointment Times — First Pass | Visible card captured in the main-page screenshot; filter, information and semantic inverted-status styling inspected. |
+| Appointment Times — Second Pass | Visible card independently inspected in the same main-page screenshot. |
+| Appointment Times — Instruction Session Enrollment | Visible card independently inspected in the same main-page screenshot; no further tabs were available. |
+| Appointment Times — Academic Year dropdown | Opened and captured; selected option and dark list inspected without changing the value. |
+| Appointment Times — Academic Session dropdown | Opened and captured in B's separate window without changing the value; a dark-blue `::before` caret was the original defect. The final source-style recheck confirmed the `.sapMInputBaseIcon` and its `::before` both at `rgb(157,204,255)`. The later screenshot/input attempt timed out with the dropdown still closed, so a final open/hover screenshot is not claimed. |
+| My Holds — list | Real screenshot of “No items available”; no existing hold-detail state was available. |
+| My Holds — active column-header hover/click | Hover/focus captured with readable dark styling. Clicking did not expose a column popup, so no popup state is claimed. |
+
+| C: Personal Details / related screen or state | Actual inspection and limit |
+|---|---|
+| My Personal Details — Addresses | Cropped public UI screenshot and personal-field colour checks were readable; personal values were excluded from the crop. |
+| My Personal Details — Related Persons | Cropped public UI screenshot and personal-field colour checks were readable; personal values were excluded from the crop. |
+| My Personal Details — Lived Name | Cropped public UI screenshot and personal-field colour checks were readable; personal values were excluded from the crop. |
+| My Personal Details — Social Identity | Cropped public UI screenshot and personal-field colour checks were readable; personal values were excluded from the crop. |
+| Tuition Information — CA Residency | Separate readable panel-title screenshot; `.sapMPanelHdr` surface `#1e2834`, text `#edf2f7`. |
+| Tuition Information — Current Tuition Cohort | Separate readable panel-title screenshot; `.sapMPanelHdr` surface `#1e2834`, text `#edf2f7`. |
+| Tuition Information — UCSA | Separate readable panel-title screenshot; `.sapMPanelHdr` surface `#1e2834`, text `#edf2f7`. |
+| Tuition Information — UCGPC | Separate readable panel-title screenshot; `.sapMPanelHdr` surface `#1e2834`, text `#edf2f7`. |
+| Tuition Information — Opt-out | Separate readable panel-title screenshot; `.sapMPanelHdr` surface `#1e2834`, text `#edf2f7`; no preference changed. |
+| Personal Details header — Expand | Actual expanded state and control hover captured. |
+| Personal Details header — Collapse | Actual collapsed state and control hover captured. |
+| Personal Details header — Pin | Readable control-hover screenshot; Pin was not activated. |
+| Definitions — top | Readable real screenshot at the top of the rendered content. |
+| Definitions — bottom | Separate readable real screenshot after scrolling to the bottom. |
+| My Privacy Details — top | Readable real screenshot and checkbox appearance inspection, without reading checked values. |
+| My Privacy Details — bottom | Separate readable real screenshot at the observed 1075 px scroll maximum; 20 rendered rows inspected without reading checked values or changing choices. |
+| My Bank Accounts — master | Empty master state captured; a light computed underlay covered by dark child content was not treated as a visible white-background defect. |
+| My Bank Accounts — detail | Empty detail state captured; no existing bank-account detail or account action exercised. |
+| Triton Enrollment Authorization — list | Readable NoData state captured; no request created. |
+| Triton Enrollment Authorization — Filters | Readable Filters popup opened and captured, then dismissed without applying a request change. |
+| Triton Enrollment Authorization — Academic Year dropdown | Opened and captured as a separate readable dropdown state without selecting a value. |
+| Triton Enrollment Authorization — Academic Session dropdown | Opened and captured as a separate readable dropdown state without selecting a value. |
+| Triton Enrollment Authorization — Status dropdown | Opened and captured as a separate readable dropdown state without selecting a value. |
+| Triton Enrollment Authorization — Status Reason dropdown | Readable empty dropdown captured; populated options were unavailable and are not accepted by this check. |
+| Triton Enrollment Authorization Request — Student Catalog entry | Root independently opened the actual catalog entry and confirmed `#YTEA-studentView`, the same previously inspected landing. Public NoData list, Go and Create Request were visible; only Delete was confirmed disabled. No Create, Delete or Go action was invoked. |
+
+C then inspected all 26 visible entries across Alumni, DES and More Links. Real screenshots covered the three card grids and selected hover states; the sampled hover surface/text were `#304356` / `#edf2f7`. Each entry's observed landing, alias or handoff is recorded below. External destinations were checked only for their navigation hostname, without inspecting destination content or handling authentication. A matched Canvas or a5 hostname here does not establish additional visual acceptance of that application or its login flow. The DES Disability Services card exposed a separate contrast defect: the dark-blue wheelchair in its transparent PNG was hard to distinguish on a dark card. Root's final source preview used `brightness(0) invert(.9)` on that exact image and confirmed a readable light-grey wheelchair in the actual screenshot. Other grid/hover screenshots were readable.
+
+| C: menu group | Actual public entry | Observed landing, alias or handoff; acceptance limit |
+|---|---|---|
+| Alumni | My Personal Details | Stayed on Home in this session; no new tab or native dialog. No landing acceptance claimed. |
+| Alumni | Order Transcripts | `www.parchment.com`; external hostname only. |
+| DES | Course Catalog | `extendedstudies.ucsd.edu`; destination hostname only. |
+| DES | Certificate Audit | `itsuachieve.ucsd.edu` → `tssproxy.ucsd.edu`; gate/handoff observed, application content uninspected. |
+| DES | Disability Services | `extendedstudies.ucsd.edu`; destination hostname only. The TSS card's exact wheelchair PNG was separately confirmed readable in the final source-preview screenshot. |
+| DES | Extended Studies Canvas | `extcanvas.ucsd.edu` → `tssproxy.ucsd.edu`; gate/handoff observed, application content uninspected. |
+| DES | Financial Assistance | `extendedstudies.ucsd.edu`; destination hostname only. |
+| DES | Legal Name Change | `extendedstudies.ucsd.edu`; destination hostname only. |
+| DES | My Academic History | Alias of the already-inspected `#YStudent-myAcademicHistory`; no new TSS landing. |
+| DES | My Applications | `apply-des.ucsd.edu`; asynchronous new-tab destination confirmed in an isolated recheck, hostname only. |
+| DES | My Personal Details | Alias of the already-inspected `#YStudent-myPersonalDetails`; no new TSS landing. |
+| DES | My Privacy Details | Alias of the already-inspected `#YSharingPermission-maintain`; no new TSS landing. |
+| DES | My Holds | Alias of the already-inspected `#YStudent-myHolds`; no new TSS landing. |
+| DES | Order Transcripts | `www.parchment.com`; external hostname only. |
+| DES | Student Services Contact Information | `extendedstudies.ucsd.edu`; destination hostname only. |
+| DES | TritonPay | `commerce.cashnet.com`; external hostname only, no billing content or payment action. |
+| DES | Veterans Education Benefits | `extendedstudies.ucsd.edu`; destination hostname only. |
+| More Links | Canvas | `canvas.ucsd.edu`; destination hostname only in this pass. |
+| More Links | Class Planner | `classplanner.apps.ucsd.edu` → `a5.ucsd.edu`; authentication handoff only. |
+| More Links | Degree Audit | `itsuachieve.ucsd.edu` → `tssproxy.ucsd.edu`; gate/handoff observed, application content uninspected. |
+| More Links | Financial Aid | `act.ucsd.edu` → `a5.ucsd.edu`; authentication handoff only. |
+| More Links | Order Transcripts | `www.parchment.com`; external hostname only. |
+| More Links | Triton Cash Account | `eacct-ucsd-sp.transactcampus.com`; external hostname only. |
+| More Links | TritonPay | `commerce.cashnet.com`; external hostname only, no billing content or payment action. |
+| More Links | U.S. Citizens Register to Vote | `registertovote.ca.gov`; external hostname only. |
+| More Links | Virtual Advising Center | `vac.ucsd.edu` → `a5.ucsd.edu`; authentication handoff only. |
+
+| Final source-preview control family | Actual recheck and preservation limit |
+|---|---|
+| Five calendar-legend outer frames | Actual screenshots confirmed surface `rgb(30,40,52)` and border `rgb(54,71,89)`; all five inner semantic swatches retained their original colours. |
+| Month picker | Its original 264 × 208 px white panel was dark in the final real screenshot; dimensions remained unchanged. |
+| Year picker | Its original 264 × 208 px white panel was dark in the final real screenshot; dimensions remained unchanged. |
+| Calendar weekday border | Former white 1 px border used the dark divider, retaining its width. |
+| Four calendar-header control hovers | Each actual hover screenshot was dark. |
+| Year-cell hover | Actual hover screenshot was dark. |
+| Object-header icon shell | Actual source-preview image and styles confirmed `rgb(39,52,66)` at the original 80 × 80 px size. |
+| Large Information status | Actual source preview confirmed `rgb(173,212,255)` text without the former white shadow. |
+| Slider labels | Actual source preview confirmed `rgb(189,202,216)` with no text shadow; ticks and application-controlled clipping/layout were unchanged. |
+| Root scrollbar and corner | Actual source preview confirmed thumb `rgb(82,102,123)` over `rgb(20,27,36)`, with a `rgb(20,27,36)` corner. |
+| Solid wrapper | Computed source-preview surface was `rgb(30,40,52)`; its collapsed, application-controlled height was zero, so no visible expanded surface is accepted by this measurement. |
+| Department grid rows/dummies | Final real popup screenshot and styles confirmed `rgb(30,40,52)` surfaces and `rgb(39,52,66)` scroll header. |
+| Department virtual-scroll hosts | Final real popup screenshot and styles confirmed dark element/bar surfaces at the observed 17/16 × 396 px dimensions, preserving their sizes. |
+
+All temporary audit tabs/windows and their external child tabs were closed, including the final My Timetable QA window. Temporary inspector styles in those QA tabs disappeared with them. The two B rechecks above distinguish final computed-style evidence from screenshots that could not be completed; the Home Upcoming Classes More entry retains its unconfirmed-landing limitation. These source previews are temporary, not an extension reload, and do not establish that every business state or every loading frame has been accepted.
+
+The later exact-host expansion and actual a5 login-layout follow-up used the limited evidence below. These are temporary source-style previews, not installed-extension or complete private-workflow acceptance.
+
+| Site / actual view | Evidence and limits |
+|---|---|
+| a5 — existing SINGLE SIGN-ON layout, `/tritON/profile/SAML2/Redirect/SSO` | Public title/card-edge before/after crops and computed styles confirmed `.sso-screen` changed from cream `rgb(245,240,230)` to `rgb(30,40,52)`, and `.signing .s-type` from `rgb(102,102,102)` to `rgb(189,202,216)`. No input values were read, fields clicked, login submitted or SSO URL replayed. The earlier stale-request screen did not establish this layout's acceptance; actual credential/MFA flows remain untested. |
+| Parking — public portal framing | Actual after crop covered the public header, readable wordmark and cart control. News panel/header/body and ten home-card surfaces had computed dark-style evidence; reliable real after-hover screenshots were not completed. This is not a whole-page or full installed-adapter visual pass. |
+| Parking — restricted or gated states | The public Order Items view showed no available permit types. `/login/` remains excluded by the authentication policy. Ticket lookup/payment/appeal routes stopped at Cloudflare verification and were not bypassed. Authenticated account, vehicle, billing and citation content is not accepted by this audit; no purchase, payment, appeal or account change was submitted. |
+| PrairieLearn — `/` public framing and controls | Real crops checked brand/Home navigation, Home hover, the blue Courses card header, the neutral Add course button and its hover, the account menu's public Settings row, and footer links/branding. The menu was closed without Settings/Logout navigation and Add course was not clicked. The blue header remained `rgb(13,110,253)`. |
+| PrairieLearn — table and media limits | Only compiled Bootstrap table variables and cell/striped-shadow colours were sampled; course records were not read. The footer PNG's existing white pixels remain as ordinary media, without a colour filter. Course/assessment pages, grades, answers, submissions and course changes were not accepted as workflows. |
+| HDH portal — `/ssoAD/rmsportal/home/index/U` | Public header/wordmark and Resident Portal title crops were checked before/after. The actual plain header section and outer header use `rgb(23,51,77)`; body/title use `rgb(20,27,36)` / `rgb(237,242,247)`. The exact header PNG is readable through its local wordmark filter. Housing applications, contracts, room/address fields and account content were not inspected or accepted. No authentication or application action was performed. |
+| Undergraduate Housing — `/` | Real after crops checked the public header/sprite wordmark, search glyph, navigation hover and photo heading. The search icon is an existing Glyphicons `::before`, so clearing the button's background gradient does not remove it. Ordinary content images remained unfiltered and the existing photo background URL was retained; the blue content panels and news fallback had computed dark-style evidence. |
+| Undergraduate Housing — `/faq/index.html` | The public Financial & Billing FAQ section was opened and closed. Expanded header/text used `rgb(37,65,95)` / `rgb(237,242,247)`. Its existing `h2::after` expand/collapse SVG received a local light-glyph filter; the original URL, content and 30 × 25 px dimensions were retained. The expanded after crop was readable; the collapsed asset/state also had computed evidence. This was public guidance, not a personal billing view. |
+| Undergraduate Housing — `/living-on-campus/housing-contract/rates.html` | Public sidebar and two table variants had computed surface/text/divider checks. The two blue header accents remained distinct, with readable text. Public prices were not copied into fixtures or documentation; other public routes and private housing workflows are not implied by these samples. |
+
+The a5 preview remained on the user's existing login screen. The added-site QA tabs/windows and their temporary inspector styles were closed. The detailed Settings page and eight-group preference behaviour were verified separately with synthetic data (§8); the live previews above do not establish installed automatic-mode, all-frame or every-page acceptance. Parking's accepted evidence is deliberately limited to the stated crop and computed styles, rather than every account-bearing screen reached during navigation.
+
+These checks cover real screens and control families, rather than every account/business state, future TSS application, campus route or embedded third-party tool. Actual authentication/MFA, unvisited custom pages and physical-device acceptance remain outside these passes. Only synthetic data is used in repository fixtures and saved test screenshots; real account information was not copied into them. Future site changes may need additional overrides.
+
+---
+
+### 6.9 Candidate sites and inspection inventory
+
+The fourteen exact hosts now matched by the eight appearance groups are listed in §6.8. A host match does not establish visual acceptance of all its pages. This inventory originally listed unmatched candidates; the status column records the undergraduate-housing host's later activation without enabling unrelated origins. Parking, PrairieLearn and the separate HDH portal are active entries in §6.8 rather than extra candidates here. `transportation.ucsd.edu` remains a distinct unmatched public guidance site; `hdhdining.ucsd.edu` is not covered by the HDH name alone.
+
+Public entries were checked on 2026-12-10 using the official [Student Tools directory](https://students.ucsd.edu/my-tritonlink/tools/index.html), [Student Forms directory](https://students.ucsd.edu/my-tritonlink/forms/), [Blink service links](https://blink.ucsd.edu/) and [V5 CMS client list](https://department.ucsd.edu/about/client-list.html). The V5 label describes the listed public content site, not every application on that hostname. No account sign-in or user-browser inspection was performed for this inventory. Priorities indicate inspection order: **P0** for common student workflows, **P1** for public resources and related services, and **P2** for staff or external platforms.
+
+| Priority | Host and official entry | Service / page family | Representative screens to inspect | Current status |
+|---|---|---|---|---|
+| P0 | [itsuachieve.ucsd.edu](https://itsuachieve.ucsd.edu/uAchieveDashboard/general/selectinstitution.html?src=institutionrequired) | Degree Audit / uAchieve entry; official menus currently differ | Institution selection, audit report, expandable requirements | Unmatched; not visually inspected |
+| P0 | [degree-planner.ucsd.edu](https://degree-planner.ucsd.edu/) | Degree-planning application entry | Plan list, quarter grid, course-search dialog | Unmatched; not visually inspected |
+| P0 | [vac.ucsd.edu](https://vac.ucsd.edu/) | Virtual Advising Center application entry | Home, advising-message list and read-only detail | Unmatched; not visually inspected |
+| P0 | [finaidportal.ucsd.edu](https://finaidportal.ucsd.edu/) | Current FAS student portal; public entry reaches a5 authentication | Portal home, award/task lists, expandable instructions | Application unmatched; a5 authentication host is in §6.8; no visual inspection of the application |
+| P0 | [student-sis.ucsd.edu](https://student-sis.ucsd.edu/studenttuitioninformation/) | Tuition-information application / authentication entry | Tuition view, tables and loading states | Unmatched; not visually inspected |
+| P0 | [support.ucsd.edu](https://support.ucsd.edu/students) | Student/IT support portal; public fetch returned a JavaScript loading shell | Public knowledge articles, search, service catalog and dialogs | Unmatched; not visually inspected |
+| P0 | [realportal.ucsd.edu](https://realportal.ucsd.edu/) | Consolidated REAL, CCR and AIP application | Opportunity list, filters, detail and record list | Unmatched; not visually inspected |
+| P1 | [itsweb.ucsd.edu](https://itsweb.ucsd.edu/directory/search) | Faculty/staff directory application; destination of the old act directory link | Advanced-search form, selects and results table | Unmatched; not visually inspected |
+| P1 | [sa-web.ucsd.edu](https://sa-web.ucsd.edu/onbasesso/Register/RegisterForm?formName=UN_Part-Time_Form) | Student OnBase electronic-form entry | Form shell, instructions, validation and step navigation without submission | Unmatched; not visually inspected |
+| P1 | [gradforms.ucsd.edu](https://gradforms.ucsd.edu/halftime/) | Graduate electronic-form entry | Half-time/leave form shell and steps without submission | Unmatched; not visually inspected |
+| P1 | [academicaffairs.ucsd.edu](https://academicaffairs.ucsd.edu/Modules/Evals/SET/Reports/Search.aspx) | V5 content host with a SET `.aspx` reporting route | Evaluation search, filters and report tables | Unmatched; not visually inspected |
+| P1 | [cape.ucsd.edu](https://cape.ucsd.edu/responses/Results.aspx) | V5 content host with historical CAPE `.aspx` reports | Historical search, results table and report detail | Unmatched; not visually inspected |
+| P1 | [fas.ucsd.edu](https://fas.ucsd.edu/forms/index.html) | Financial Aid & Scholarships public V5 site | Forms, FAQ/drawers and cost tables | Unmatched; not visually inspected |
+| P1 | [sfs.ucsd.edu](https://sfs.ucsd.edu/) | Student Financial Solutions public V5 site | Billing guidance, tutorials, cards and tables | Unmatched; not visually inspected |
+| P1 | [transportation.ucsd.edu](https://transportation.ucsd.edu/) | Transportation Services public V5 site | Commute and parking/permit guidance, account handoffs | Unmatched; not visually inspected |
+| P1 | [hdhughousing.ucsd.edu](https://hdhughousing.ucsd.edu/) | Undergraduate Housing public V5 site | Home, public FAQ/drawers and rates-table families | Now active in the `hdh` group (§6.8); only the recorded public screens/states are accepted |
+| P1 | [hdhdining.ucsd.edu](https://hdhdining.ucsd.edu/) | Dining Services public V5 site | Dining plans, location/time information and tables | Unmatched; not visually inspected |
+| P1 | [iseo.ucsd.edu](https://iseo.ucsd.edu/) | International Services & Engagement Office public V5 site | Service guides, lists and drawers; application handoffs separately | Unmatched; not visually inspected |
+| P1 | [library.ucsd.edu](https://library.ucsd.edu/) | Library site; public fetch returned an Anubis access-denied page | Home and search handoff in a normal browser; search destination not recorded here | Unmatched; not visually inspected |
+| P1 | [calendar.ucsd.edu](https://calendar.ucsd.edu/) | Campus events application entry; structure uninspected | Event list, calendar, filters and detail | Unmatched; not visually inspected |
+| P1 | [tritongpt.ucsd.edu](https://tritongpt.ucsd.edu/app) | TritonGPT web application; root entry redirects to `/app` | Home, conversation sidebar, settings and menus without sending content | Unmatched; not visually inspected |
+| P2 | [ecotimecampus.ucsd.edu](https://ecotimecampus.ucsd.edu/) | Staff time-reporting application entry | Read-only timesheet, date picker and menus | Unmatched; not visually inspected |
+| P2 | [uclearning.ucsd.edu](https://uclearning.ucsd.edu/) | Staff learning entry; final application origin not recorded | Course catalog, learning record and dialogs | Unmatched; not visually inspected |
+| P2 | [ucsd.joinhandshake.com](https://ucsd.joinhandshake.com/login) | External Handshake platform | Sign-in landing, job list and detail | External origin unmatched; not visually inspected |
+| P2 | [commerce.cashnet.com](https://commerce.cashnet.com/cashneti/static/epayment/ucsdpay/login?sso=true) | External TritonPay billing application | Sign-in landing, read-only bill/status screens and dialogs; no payment actions | External origin unmatched; not visually inspected |
+
+Entry and migration status recorded during research:
+
+- **TritonPay:** `tritonpay.ucsd.edu` redirected to the already-matched `students.ucsd.edu/finances/billing-payment/` content page. Its Student Login link leads to the separate Cashnet origin listed above. The content page and billing application are distinct inspection targets. See [Billing & Payment](https://students.ucsd.edu/finances/billing-payment/index.html).
+- **Directory:** the official `act.ucsd.edu/directory/search` link redirected to `itsweb.ucsd.edu/directory/search`, so the destination host is listed once. This observation applies to that directory path, not every application on `act.ucsd.edu`. See [Campus and Health directory links](https://blink.ucsd.edu/technology/help-desk/directory/index.html).
+- **REAL/CCR/AIP:** the public `real.ucsd.edu` site announces that `realportal.ucsd.edu` combines the former REAL, CCR and AIP platforms. The new application is listed once rather than treating the old `myccr` entry as another equally current application. The announcement site is itself a separate public content host. See the [REAL Portal migration announcement](https://real.ucsd.edu/).
+- **Financial aid:** the current FAS forms page links to `finaidportal.ucsd.edu` and its separate document-submission service on `ucsd.studentforms.com`. The public portal entry reached a5 authentication; that does not establish theme coverage inside the application. The older `act` Financial Aid menu item does not by itself identify the current portal. See [FAS Forms](https://fas.ucsd.edu/forms/index.html).
+- **Degree Audit:** the Student Tools menu pointed to uAchieve, while the Student Forms menu pointed to TSS. Both official entry states are recorded without classifying either authenticated workflow as retired or fully inspected. See [Student Tools](https://students.ucsd.edu/my-tritonlink/tools/index.html) and [Student Forms](https://students.ucsd.edu/my-tritonlink/forms/).
 
 ---
 
 ## 7. Internationalization
 
-- Two languages, English (`en`) and Simplified Chinese (`zh_CN`). The labelled **Language** menu in the timetable and toolbar popup offers **Follow browser / English / Simplified Chinese**. With no saved preference, the interface follows `chrome.i18n.getUILanguage()`: Chinese variants (`zh`, `zh-*`, `zh_*`) map to Simplified Chinese, and other languages fall back to English. If the API is unavailable, it uses `navigator.language`, then English. The TSS page's own language is not used.
+- Two languages, English (`en`) and Simplified Chinese (`zh_CN`). The **Language** selector on the Settings page and the timetable's labelled Language menu offer **Follow browser / English / Simplified Chinese**. With no saved preference, the interface follows `chrome.i18n.getUILanguage()`: Chinese variants (`zh`, `zh-*`, `zh_*`) map to Simplified Chinese, and other languages fall back to English. If the API is unavailable, it uses `navigator.language`, then English. The TSS page's own language is not used.
 - The language entry in `chrome.storage.local` holds the explicit preference (`auto`, `en`, `zh_CN`) under `tritoncal:language`; the resolved language is not saved. Existing `en` and `zh_CN` choices remain manual overrides. Invalid or removed preferences restore automatic mode. Language changes are synchronized across views, and late initial storage reads cannot overwrite a newer selection or storage notification. In automatic mode a browser `languagechange` event re-resolves the language; new pages also resolve it on startup. Dates and weekdays use the resolved language through `Intl.DateTimeFormat`.
 - **Translation source**: `extension/_locales/en/messages.json` and `extension/_locales/zh_CN/messages.json`. Each key's `description` names the files that use it. Run `npm run build:locales` after editing them to regenerate `extension/shared/locales.js`, which is bundled so no translation is fetched online. Chrome itself still uses `_locales` for the manifest name and description on the extensions page.
 - Language choices are labelled in the current interface language, and the selector always shows the saved preference. The English UI contains no Chinese characters (tested).
 - Course titles and rooms are never translated. ICS labels are always English. Offline HTML embeds the language active at download.
 - When adding a key, add it to both catalogs. `tests/i18n.test.cjs` checks that the keys and placeholders match and that `locales.js` is up to date.
 
-Migration does not overwrite a saved manual choice. To restore the browser default after upgrading, select **Language → Follow browser** in either view. This stores `auto` and updates both views immediately; it does not clear the schedule or the single-colour preference. With no saved choice, automatic mode needs no storage write. Browser UI language changes that require restarting the browser take effect when the extension loads again.
+Migration does not overwrite a saved manual choice. To restore the browser default after upgrading, select **Language → Follow browser** on the Settings page or in the timetable. This stores `auto` and updates both views immediately; it does not clear the schedule or the single-colour preference. With no saved choice, automatic mode needs no storage write. Browser UI language changes that require restarting the browser take effect when the extension loads again.
 
 The old per-key string table (`docs/07-i18n-strings.md`) duplicated the two catalogs and was removed; the catalogs are the reference.
 
@@ -460,6 +847,15 @@ The old per-key string table (`docs/07-i18n-strings.md`) duplicated the two cata
 |---|---|---|---|
 | `term-events.json` | §4.1 events (128) | `week.test.cjs`, `scripts/check-ui.cjs` | Expanded sample term with 13 regular slots and 2 finals, including one invented exam |
 | `tss-anonymized.json` | raw `EventListSet` | `integration.test.cjs` | Anonymized response with fake ids and values, 3 rows (2 valid) |
+| `tss-ui.html` | synthetic HTML/CSS controls | `scripts/check-site-themes.cjs` | Hand-written SAPUI5-like controls, including real-inspection regression families, with fake values |
+| `canvas-ui.html` | synthetic HTML/CSS controls | `scripts/check-site-themes.cjs` | Dashboard cards, navigation tray, course/module content, calendar colour preservation, rich-content/editor controls, forms and dialogs with fake values |
+| `canvas-loading.html` | staged synthetic Dashboard loading | `scripts/check-canvas-loading.cjs` | Five invented SVG skeletons, late light site CSS, delayed preferences and ready colour/image cards; no real courses or image assets |
+| `podcast-ui.html` | synthetic HTML/CSS controls | `scripts/check-site-themes.cjs` | Directory, announcement, header/sidebar, course-list frame, help/details and media scaffolding with fake values; not a captured watch page |
+| `sso-ui.html` | synthetic HTML/CSS controls | `scripts/check-site-themes.cjs`, `scripts/check-additional-themes.cjs` | Fake a5 authentication form, cream login wrapper/subtitle, notices, control states and header; autofill not exercised; no real credentials |
+| `campus-ui.html` | synthetic HTML/CSS controls | `scripts/check-site-themes.cjs` | Campus CMS navigation, drawers, forms, tables and authored colour examples with fake values |
+| `parking-ui.html` | synthetic HTML/CSS controls | `scripts/check-additional-themes.cjs` | Invented parking-portal navigation, cards, notices, controls and tables; no real account, vehicle or payment data |
+| `prairielearn-ui.html` | synthetic HTML/CSS controls | `scripts/check-additional-themes.cjs` | Invented Bootstrap-style navigation/cards/tables and local actions; no real courses, assessments or answers |
+| `hdh-ui.html` | synthetic HTML/CSS controls | `scripts/check-additional-themes.cjs` | Invented portal/public-site frames, wordmarks, FAQ glyphs, search, tables and artwork; no real housing records |
 | `fall2026-sample.json` | original `schedule.json` (§4.3) | nothing | Copied by hand from the Apple Calendar screenshot. Meeting days and times match the screenshot; course titles, credits, final times and "Center Hall 115" are invented. |
 
 Anonymize any real response before it becomes a fixture: replace GUIDs, student IDs and `ModregId` values with fake ones and keep only the structure.
@@ -475,15 +871,17 @@ Anonymize any real response before it becomes a fixture: replace GUIDs, student 
 | `offline.test.cjs` | Field minimization, injection safety |
 | `i18n.test.cjs` | Catalogs, persistence, sync, race conditions, generated file |
 | `theme.test.cjs` | System defaults, live changes, manual overrides, persistence, sync, failure/race handling, shared CSS scoping |
+| `site-preferences.test.cjs` | Exact origins, independent switches, defaults, persistence, synchronization, failure/race handling |
+| `site-theme.test.cjs` | Eight-group/frame startup, routing, a5-only authentication appearance exception, root replacement, idempotency and passive/local operation |
 | `integration.test.cjs` | Anonymized response → parse → plan → ICS |
-| `manifest.test.cjs` | Permission and scope guards |
+| `manifest.test.cjs` | Permission/scope guards and theme-before-timetable initialization order |
 | `package.test.cjs` | ZIP allowlist and contents |
 | `modules.test.cjs` | Load order and cross-module references |
 | `agent-entry.test.cjs` | AI tool entry files are one-line pointers to `AGENTS.md` |
 
-At 0.9.0: **60 tests, all passing.** The 0.8.0 baseline had 48 passing tests; 0.7.0 had 42.
+At 0.10.0: **81 tests, all passing.** The 0.9.0 baseline had 60 passing tests; 0.8.0 had 48 and 0.7.0 had 42.
 
-`scripts/check-ui.cjs` is an optional browser regression run. It uses a separately installed Playwright and local Chrome (path override: `TRITONCAL_CHROME`) with an isolated headless browser and fixture data. It checks both languages, automatic defaults, manual selection and return to automatic mode, synchronization, absence of the floating entry, keyboard focus, labels, full card text, both views, colours, persistence, popup states, narrow layouts and offline HTML. Screenshots go to `out/i18n/`. It never opens TSS or the user's browser profile. It is not part of `npm test`; fixture checks do not count as real-TSS or physical-device acceptance. An externally installed Playwright can be located through `NODE_PATH`; no dependency is added to this project.
+`scripts/check-ui.cjs` is an optional browser regression using externally installed Playwright and Chrome (`TRITONCAL_CHROME`), an isolated headless browser and fake data. Its latest complete run passed both languages, automatic/manual language and theme choices, synchronization through Settings and timetable controls, compact-popup summaries/height, keyboard focus, labels, full card text, both views, colours, persistence, responsive layouts, actual fixture export buttons and offline HTML. Loading-phase checks also passed. Previews are under ignored `out/i18n/`. The script never opens TSS or the user's profile and is separate from `npm test`; no dependency is added to the project.
 
 To reproduce the browser check with existing external tools:
 
@@ -494,6 +892,31 @@ NODE_PATH=/path/to/external/node_modules TRITONCAL_CHROME=/path/to/chrome node s
 The 0.8.0 fixture run passed in English and Chinese at desktop, 600 px and 390 px widths. It clicked the real export buttons, checked that the ICS contained all 128 fixture occurrences rather than just the 13 typical-week slots, and opened the downloaded HTML in a separate context with network requests blocked. `popup-ready.png`, `typical-default.png`, `final.png` and `mobile.png` under each locale's output directory are useful visual checkpoints. Generated screenshots and exported fixture files stay under ignored `out/` and are not release inputs.
 
 The 0.9.0 run also checks live light/dark changes, synchronized manual overrides, reload persistence, and at least 4.5:1 text contrast for the dark dialog surface, course cards and primary export button. It verifies that the host page is unchanged and opens the actual downloaded offline HTML with a dark preference despite downloading under light, then exercises manual and automatic offline choices. Dark previews are `popup-dark.png`, `typical-dark.png` and `offline-dark.png` in each locale's output directory.
+
+`scripts/check-site-themes.cjs` covers five group fixtures: TSS, Canvas, Podcasts, SSO and campus. The complete pre-commit run passed using the dedicated Settings page and the current eight-group/fourteen-host registry. It checks legacy SAP controls/parameters, routes and late panels; Canvas content/trays/search/editor/calendar colours; Podcasts scaffolding/frames; fake SSO forms; campus navigation/drawers/forms; theme restoration, matching frames and contrast. It blocks foreign requests and uses no signed-in profile. Outputs remain under ignored `out/tss-theme/`. The current eight-group/fourteen-host registry, independent switches and a5-only authentication exception have unit coverage. Synthetic pages do not establish real-site or account-state acceptance.
+
+Run `node scripts/check-site-themes.cjs --tss-only` to reuse the TSS fixture checks while skipping browser checks for the other four legacy group fixtures. The latest focused run covers panel titles, anchor fades, responsive subrows, column separators, empty/academic-history states, sorting, related frames, input/action preservation and contrast. The parallel audit added regressions for shell-icon interiors under hover/keyboard focus/expanded states, popup arrows, standard and virtual table scrollbar hosts, collapsed solid headers, tree and input glyphs, status text shadows, slider labels, filler cells and native table-selector painting. Checkbox glyphs, dimensions and action counts are preserved.
+
+Home checks cover month/year picker padding, weekday borders and legend framing with unchanged semantic swatches. A synthetic image at the exact public navigation-asset path checks the pictogram exception while ordinary artwork remains unfiltered. My Timetable checks reproduce the separate SinglePlanningCalendar hour grid, all-day band, time axis, weekend cells, month cells and week-number gutter. They verify readable day/time labels, divider lines and current-time indicators while preserving line/marker dimensions and an invented event's coded colours. The Today legend key matches the readable current-time marker; the Selected key retains its original colours and dimensions.
+
+The focused run also verifies manual/system themes and original-style restoration for Light, the TSS switch, printing and forced colours. Negative runs removing only the shell-interior inheritance, filler-cell selector or SinglePlanningCalendar grid selector reproduced the corresponding white-surface failures. The fixture browser disables background timer/renderer throttling so popup-to-page storage broadcasts remain observable across its local tabs. This records the latest focused regression result; the earlier five-group result remains a separate historical run.
+
+`scripts/check-additional-themes.cjs` covers the current SSO, Parking, PrairieLearn and HDH fixtures. It shares the local fixture server, isolated theme context and contrast helper in `scripts/site-theme-fixtures.cjs` with the original site check. Run all four, or select existing fixture IDs without changing production host access:
+
+```sh
+NODE_PATH=/path/to/external/node_modules TRITONCAL_CHROME=/path/to/chrome node scripts/check-additional-themes.cjs
+NODE_PATH=/path/to/external/node_modules TRITONCAL_CHROME=/path/to/chrome node scripts/check-additional-themes.cjs --sites=hdh
+```
+
+The latest complete additional-site run passed the real a5-style cream wrapper/subtitle reproduction; default automatic mode without inferred storage writes; live system/manual changes; independent disable/Light restoration; print/forced-colour restoration; at least 4.5:1 sampled text contrast; and fake action/input preservation. It also passed the compact popup's actual `openOptionsPage` entry, absence of detailed popup controls, eight Settings switches and exact-domain descriptions, automatic saving and cross-page summaries, English/Chinese rendering, popup height within 600 px and a 390 px Settings layout. HDH checks preserve both image/photo backgrounds and the FAQ pseudo-element's asset, content and dimensions; the other fixtures preserve their ordinary media and coded colours.
+
+Current verification is **81/81 unit tests**, the complete bilingual `check-ui.cjs` run (including loading phases and exports), the complete five-group `check-site-themes.cjs` run, and all four additional-site fixtures, all passing. Both 0.10.0 ZIPs were generated with **33 allowlisted files**. The earlier 28-file/five-group build is historical. The generated Settings/popup previews under ignored `out/additional-themes/` include `popup-dark-zh_CN.png`, `settings-dark-zh_CN.png` and `settings-narrow.png`; all data in those images and site-fixture previews is invented. These results do not establish real private parking, housing or assessment-workflow acceptance.
+
+For the focused TSS loading regression, run `scripts/check-ui.cjs --loading-only` (or set `TRITONCAL_LOADING_ONLY=1`) with the same external Playwright/Chrome settings. Its staged fake startup covers the missing body, navigation placeholder, Fiori skeleton, late legacy styles and loading completion. The intermediate layers are sampled separately from the document root so a dark root cannot hide a white skeleton regression. The fixed CSS passed automatic dark, manual light, manual dark and site-off cases, including animation/layout preservation and original print/forced-colour handling. Negative checks against the pre-fix CSS caught the white navigation placeholder and, with that failure masked in isolation, the old light skeleton bars. Screenshots and colour/frame samples use only synthetic content under `out/i18n/loading/`.
+
+For the Canvas cover-loading regression, run `node scripts/check-canvas-loading.cjs` with the same external Playwright/Chrome settings. It samples at least four animation frames per stage: a root before the body, SVG placeholders, late original light CSS, resolved preferences, ready course colours and a delayed invented background image. Automatic dark, saved dark on a light system, manual Light and Canvas-off cases passed. The intentionally delayed storage gate distinguishes provisional system styling from the resolved saved choice. Print and forced-colour paints are compared to the unadapted page; animation, opacity changes, geometry, ARIA, pseudo-elements, ready artwork and the synthetic action handler are preserved. `--negative` removes only the new fill rule from the CSS response in memory and succeeds only when it detects the expected light-placeholder regression. Synthetic screenshots and frame JSON remain under ignored `out/canvas-loading/`.
+
+The three-tab follow-up also extended `check-additional-themes.cjs` and the existing invented Parking/PrairieLearn/HDH fixtures. `--sites=parking,prairielearn,hdh` passed with the HDH fixture injected through the Pavo manifest match. The checks include the important-colour category buttons in normal/hover/keyboard-focus states, code wrapper and distinct syntax-token contrast, RMS surfaces and inline text, all three HDH domains in Settings, manual Light, site-off, print and forced-colour restoration. Six desktop/narrow synthetic screenshots were visually reviewed; no real records or page assets were copied into these fixtures. The required `npm test` run passed 81/81 after the exact monochrome sprite filter allowlist was updated.
 
 ---
 
@@ -537,7 +960,8 @@ Tag releases as `vX.Y.Z`.
 | 0.6.0 | 2026-10-25 | yes: `01ae4a5`, PR #6 → `65ce62a` | The 0.5.2–0.5.5 work rebuilt as six Issue #3 commits; released as v0.6.0 on 2026-11-21 | 40 |
 | 0.7.0 | 2026-11-21 | yes: `f7445c9` | Multi-site layout (§5); no behaviour change; not yet released | 42 |
 | 0.8.0 | 2026-12-09 | yes: `56f5deb` | Browser-language defaults with manual/automatic selection; redesigned toolbar popup and timetable; floating entry removed; not yet released | 48 |
-| 0.9.0 | 2026-12-09 | yes | Follow system / Light / Dark themes across the popup, timetable and offline HTML; 21-file ZIP; not yet released | 60 |
+| 0.9.0 | 2026-12-09 | yes: `a1dc76a` | Follow system / Light / Dark themes across the popup, timetable and offline HTML; 21-file ZIP; not yet released | 60 |
+| 0.10.0 | 2026-12-10 | included in this 0.10.0 commit | TSS/Canvas/Podcasts/a5/campus/Parking/PrairieLearn/HDH dark styles; eight independent switches; compact popup and dedicated Settings page; matching frames, system default and original-style restoration; 33-file ZIP; not yet released | 81 |
 
 Versions marked "no" were local iterations recorded in the project log. Their work reached git through the 0.5.1 upload or the six 0.6.0 commits. The log mentions a local backup branch `codex/backup-local-0.5.5-2026-10-25` (`6886304`); it is not on `origin`.
 
@@ -545,25 +969,27 @@ Versions marked "no" were local iterations recorded in the project log. Their wo
 
 ## 10. Release status
 
-Release record as of 2026-11-21; unreleased source updated on 2026-12-09:
+Release record as of 2026-11-21; unreleased source updated on 2026-12-10:
 
 - **v0.6.0 is released** ([release page](https://github.com/Relay-studio-ucsd/TritonCal/releases/tag/v0.6.0)), published by Nya~ on 2026-11-21.
   - Tag `v0.6.0` points to `65ce62a`, the PR #6 merge and the last commit before the 0.7.0 restructure; the code is exactly as IpoKlay wrote it.
   - It was built from that commit (40/40 tests pass). The only asset is `tritoncal-extension-preview-0.6.0.zip` (21 files, SHA-256 `d443ff652ca020798d11b5d83ad932d75bfb262e44e2d03ebb6f727dd292a039`), and its privacy link points to the `v0.6.0` copy of `PRIVACY.md`.
   - PR #6 had no formal approving review (GitHub status `REVIEW_REQUIRED`). Daniel Chen commented "good" and merged it with admin rights.
-- The current source version is **0.9.0**, not yet released or tagged. It includes the 0.7.0 file layout, the 0.8.0 language/UI changes and the system-following themes in §6.2. The ZIP contains 21 allowlisted files, adding `shared/theme.js`. The next release candidate is v0.9.0; publishing remains a separate maintainer action.
+- The current source version is **0.10.0**, with the changes in §6.8 included in this source commit; it remains unreleased and untagged. Both generated ZIPs contain 33 allowlisted files, including the shared site preferences/controller, eight group CSS files and the dedicated options-page HTML/JavaScript. The next release candidate is v0.10.0; publishing a tagged release remains a separate maintainer action.
 
 Release procedure:
 
-1. On the commit being released, run `npm test` (all pass), then `npm run package`. This writes `out/tritoncal-extension-preview-<version>.zip` (files under an `extension/` folder) and `out/tritoncal-store-candidate-<version>.zip` (manifest at the root), each with 21 allowlisted files.
+1. On the commit being released, run `npm test` (all pass), then `npm run package`. This writes `out/tritoncal-extension-preview-<version>.zip` (files under an `extension/` folder) and `out/tritoncal-store-candidate-<version>.zip` (manifest at the root), each with 33 allowlisted files.
 2. Create tag `v<version>` and release title `TritonCal <version>`. Attach **only** the preview ZIP. The release notes contain the changes, the four-step install and the privacy link.
 3. Check the tag, the attachment, and the links in both READMEs. Update this section.
 
-Manual acceptance still open (TSS was unreachable as of 2026-10-25; TritonCal does not probe it):
+Manual acceptance still open for this preview; the read-only real-page checks in §6.8 do not replace installed-extension acceptance:
 
 - Install from the release ZIP in a fresh browser profile and reload TSS.
 - Check the browser-language default, a manual language choice and return to automatic mode with the installed extension.
 - Check Follow system, live OS colour changes, manual Light/Dark overrides and offline themes with the installed extension.
+- Inspect real Student Overview, My Courses, Schedule of Classes and other used TSS apps, including dialogs and embedded views, under dark/light/system preferences. Synthetic fixtures do not replace this acceptance.
+- Verify all eight appearance groups on the installed extension, including matching embedded views, and ensure each checkbox restores only its group's original appearance. Check a5 login/error screens without storing or sharing credentials; a stale-request error page does not establish login-form or MFA acceptance.
 - Check the native scrollbars on Windows.
 - Check on a real phone (not a desktop release requirement).
 
@@ -595,3 +1021,4 @@ Store listing draft, kept for later:
 | 2026-10-26 | Daniel Chen | Merged PR #6. | `65ce62a` |
 | 2026-11-21 | Nya~ | Decided that the extension will expand to other sites (Canvas, podcast and others) and integrate a backend. Asked for a multi-site layout, a written versioning scheme, all docs in one English MAINDOC with git-name attribution, an English AGENTS.md as the only source of agent instructions (tool entry files such as `CLAUDE.md` allowed only as one-line pointers to it, enforced by a test; tool instruction folders git-ignored), and English-first READMEs, with the in-ZIP `extension/README*` guides merged into the root READMEs (release ZIP 22 → 20 files). Removed the empty `input/` placeholder, since no code reads it. Published Release v0.6.0 from `65ce62a`; the next release is v0.7.0. Translated `extension/PRIVACY.md` into English from 0.7.0 on (v0.6.0 ships the Chinese original). Code and docs written by Claude Opus 5.5. | `f7445c9`, `103d569` and the follow-up commits that day |
 | 2026-12-09 | zizha | Committed 0.8.0: browser-language defaults, preserved manual preferences and a return-to-automatic option; redesigned toolbar popup and timetable; removed the floating launcher and small panel. Updated the bilingual installation guides and privacy policy. Code and documentation co-authored by GPT-6 (Codex); 48 tests and bilingual fixture UI checks passed. | `56f5deb` |
+| 2026-12-10 | zizha | 0.10.0: added local dark appearance for eight groups on fourteen exact hosts, independent site switches and a compact popup with a dedicated Settings page. Covered TSS/Canvas loading layers, Parking permit-category buttons, PrairieLearn code blocks and the Pavo RMS layout. Code and documentation co-authored by GPT-6 (Codex); inspection limits and synthetic/real evidence are recorded in §6.8 and §8. | this 0.10.0 commit |

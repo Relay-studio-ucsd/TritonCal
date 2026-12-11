@@ -1,4 +1,5 @@
 (() => {
+  if (globalThis.TritonCalTheme) return;
   const storageKey = "tritoncal:theme";
   const listeners = new Set();
   const valid = value => value === "auto" || value === "light" || value === "dark";

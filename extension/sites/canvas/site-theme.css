@@ -1,0 +1,374 @@
+/* Local Canvas appearance only; course images and colour regions retain their colours. */
+@media screen and (forced-colors: none) {
+  :root[data-tritoncal-site-theme="dark"] {
+    color-scheme: dark;
+    --tc-site-canvas: #141b24;
+    --tc-site-surface: #1e2834;
+    --tc-site-raised: #273442;
+    --tc-site-field: #17212c;
+    --tc-site-text: #edf2f7;
+    --tc-site-muted: #bdcad8;
+    --tc-site-border: #52667b;
+    --tc-site-divider: #364759;
+    --tc-site-link: #9dccff;
+    --tc-site-hover: #304356;
+    --tc-site-selected: #25415f;
+    --ic-brand-font-color-dark: var(--tc-site-text);
+    --ic-brand-font-color-dark-lightened-15: var(--tc-site-muted);
+    --ic-brand-font-color-dark-lightened-30: var(--tc-site-muted);
+    --ic-brand-font-color-dark-lightened-45: var(--tc-site-muted);
+    --ic-link-color: var(--tc-site-link);
+    --ic-link-color-darkened-10: #c5e2ff;
+    --ic-brand-button--primary-bgd: #1d527d;
+    --ic-brand-button--primary-text: #ffffff;
+    --ic-brand-button--secondary-bgd: var(--tc-site-raised);
+    --ic-brand-button--secondary-text: var(--tc-site-text);
+    --ic-brand-global-nav-bgd: #17334d;
+    --ic-brand-global-nav-logo-bgd: #17334d;
+    --ic-brand-global-nav-menu-item__text-color: var(--tc-site-text);
+    --ic-brand-global-nav-menu-item__text-color--active: var(--tc-site-text);
+    --ic-brand-global-nav-ic-icon-svg-fill: var(--tc-site-text);
+    --ic-brand-global-nav-ic-icon-svg-fill--active: var(--tc-site-text);
+  }
+  :root[data-tritoncal-site-theme="dark"],
+  :root[data-tritoncal-site-theme="dark"] :where(body, #application, #wrapper, #main, #content-wrapper, #content, #not_right_side, #right-side, #dashboard, .ic-Layout-wrapper, .ic-app-main-content, .ic-Dashboard-header__layout) {
+    background-color: var(--tc-site-canvas) !important;
+    color: var(--tc-site-text) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.ic-DashboardCard, .ic-DashboardCard__header_content, .ic-DashboardCard__action-container, .ic-Action-header, .header-bar, .item-group-container, .ig-header, .ig-row, .context_module, .module-sequence-footer, .ui-dialog, .ui-dialog-titlebar, .ui-dialog-content, .ui-dialog-buttonpane, .ui-menu, .ui-menu-item, .ui-datepicker, .ic-NavMenu__layout, .ic-NavMenu-list, .ReactModal__Content, [role="dialog"], [role="menu"], [role="listbox"], table, th, td, pre, code, blockquote) {
+    background-color: var(--tc-site-surface) !important;
+    color: var(--tc-site-text) !important;
+    border-color: var(--tc-site-divider) !important;
+  }
+  /* Dashboard loading art has its own light SVG fills before course data arrives. */
+  :root[data-tritoncal-site-theme="dark"] .ic-DashboardCard__placeholder-svg .ic-DashboardCard__placeholder-animates > :where(path, rect, circle) { fill: var(--tc-site-divider) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(h1, h2, h3, h4, h5, h6, p, label, legend, caption, .ic-Dashboard-header__title, .ig-title) { color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(a:not(.fc-event), a:not(.fc-event):visited, .ic-DashboardCard__header-title, .ic-DashboardCard__action) { color: var(--tc-site-link) !important; }
+  :root[data-tritoncal-site-theme="dark"] .ic-DashboardCard__header-title span { color: inherit !important; }
+  :root[data-tritoncal-site-theme="dark"] .ic-app-header__menu-list-link .menu-item__text { color: inherit !important; }
+  :root[data-tritoncal-site-theme="dark"] .ToDoSidebarItem__Info :where(span, li) { color: var(--tc-site-muted) !important; }
+  :root[data-tritoncal-site-theme="dark"] a:not(.fc-event):hover { color: #d8ebff !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(small, .muted, .secondary, .secondary-content, .ic-DashboardCard__header-subtitle, .ic-DashboardCard__header-term, .ic-DashboardCard__action-layout, .item-details, .todo-list-item__details, .todo-details, .todo-list-item .course, .todo-list-item .details) { color: var(--tc-site-muted) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.ic-Dashboard-header, .ic-Dashboard-header__layout, .ic-DashboardCard, .ic-Layout-contentMain, .ic-Action-header, .item-group-container, .ig-row, .ig-header, .header-bar, #footer, hr) { border-color: var(--tc-site-divider) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(#header, .ic-app-header, .ic-app-header__menu-list-link) { background-color: #17334d !important; color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.ic-app-header__menu-list-item--active .ic-app-header__menu-list-link, .ic-app-header__menu-list-link:hover, .ic-NavMenu-list-item__link:hover, .ui-menu-item:hover, .ig-row:hover, tr:hover > td, [role="option"]:hover, [role="menuitem"]:hover) { background-color: var(--tc-site-hover) !important; color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.active > .ig-row, [aria-selected="true"], .ui-state-active) { background-color: var(--tc-site-selected) !important; color: var(--tc-site-text) !important; }
+
+  /* Stable Canvas component names also cover courses reached outside Dashboard. */
+  :root[data-tritoncal-site-theme="dark"] :where(.ic-app-crumbs, .ic-app-nav-toggle-and-crumbs, #breadcrumbs, .header-bar-outer-container, .module-sequence-footer-content, .ic-app-course-menu, #left-side, #section-tabs) {
+    background-color: var(--tc-site-canvas) !important;
+    color: var(--tc-site-text) !important;
+    border-color: var(--tc-site-divider) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.tray-with-space-for-global-nav, .navigation-tray-container, .course-list-table-row, .content_box, .syllabus_assignment, .day_date, .discussion_entry, .entry-content, .discussion-reply-box, .pinned-discussions-v2__wrapper, .unpinned-discussions-v2__wrapper, .ic-discussion-row, .ic-announcement-row, .conversations .panel, .message-list-scroller, .message-item-view, .message-header, .message-detail, .message-list .messages > li, .ef-main, .ef-folder-content, .ef-header, .ef-directory-header, .ef-item-row, .quiz-submission, .question, .rubric_title, .react-rubric) {
+    background-color: var(--tc-site-surface) !important;
+    color: var(--tc-site-text) !important;
+    border-color: var(--tc-site-divider) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.ig-header-title, .ig-header .name, .status-description, .locked_title, .points_possible_display, .score_value, .ef-name-col, .message-participants-toggle, .navigation_title_text, .student_assignment .title) { color: var(--tc-site-text) !important; text-shadow: none !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.ig-details__item, .message-list .date, #section-tabs-header-subtitle) { color: var(--tc-site-muted) !important; }
+  /* InstUI hashes change between builds; the semantic text suffix is stable. */
+  :root[data-tritoncal-site-theme="dark"] .tray-with-space-for-global-nav :where([class$="-text"], [class*="-text "]) { color: var(--tc-site-muted) !important; }
+  :root[data-tritoncal-site-theme="dark"] .tray-with-space-for-global-nav :where(a, h1, h2, h3, h4) :where([class$="-text"], [class*="-text "]) { color: inherit !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.list-view > ul > li > a, .list-view > nav > ul > li > a, .course-list-table-row, .ef-item-row):hover {
+    background-color: var(--tc-site-hover) !important;
+    color: var(--tc-site-text) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(#section-tabs a.active, #section-tabs a[aria-current="page"], .list-view a:focus-visible) { background-color: var(--tc-site-selected) !important; color: var(--tc-site-text) !important; }
+
+  /* InstUI input facades include the leading icon area outside the native input. */
+  :root[data-tritoncal-site-theme="dark"] :is([class$="-textInput__facade"], [class*="-textInput__facade "], [class$="-textInput__layout"], [class*="-textInput__layout "]) {
+    background-color: var(--tc-site-field) !important;
+    color: var(--tc-site-text) !important;
+    border-color: var(--tc-site-border) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :is([class$="-textInput__facade"], [class*="-textInput__facade "], [class$="-textInput__layout"], [class*="-textInput__layout "]):focus-within { border-color: var(--tc-site-link) !important; }
+  :root[data-tritoncal-site-theme="dark"] :is([class$="-textInput__layout"], [class*="-textInput__layout "]) svg { color: var(--tc-site-text) !important; fill: currentColor !important; }
+  :root[data-tritoncal-site-theme="dark"] :is([class$="-radioInput__label"], [class*="-radioInput__label "], [class$="-radioInput__control"], [class*="-radioInput__control "]) { color: var(--tc-site-text) !important; }
+
+  /* Calendar event chips keep their course colours; only the surrounding grid changes. */
+  :root[data-tritoncal-site-theme="dark"] :where(.fc-row, .fc-day, .fc-day-header, .fc-widget-content, .fc-widget-header, .fc-agenda-slots, .agenda-wrapper, .agenda-day, .agenda-event__container, .event-details, .event-details-content, #context-list-holder) {
+    background-color: var(--tc-site-surface) !important;
+    color: var(--tc-site-text) !important;
+    border-color: var(--tc-site-divider) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :is(#minical, #calendar-list-holder),
+  :root[data-tritoncal-site-theme="dark"] .fc-body { background-color: var(--tc-site-surface) !important; color: var(--tc-site-text) !important; border-color: var(--tc-site-divider) !important; }
+  /* Assignments use a white chip with a course-colour border, unlike coloured events. */
+  :root[data-tritoncal-site-theme="dark"] .fc-event.assignment { background-color: var(--tc-site-surface) !important; color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] .fc-event.assignment :where(.fc-content, .fc-title, .fc-time) { background-color: transparent !important; color: inherit !important; }
+  :root[data-tritoncal-site-theme="dark"] .fc-event.assignment:hover { background-color: var(--tc-site-hover) !important; color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.fc-today, .agenda-today, .mini_calendar .day.today) { background-color: var(--tc-site-selected) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.fc-day-number, .fc-day-header, .mini-cal-month-and-year, .day_number) { color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.planner-day, .Day-styles__root, .PlannerItem-styles__root) { color: var(--tc-site-text) !important; border-color: var(--tc-site-divider) !important; }
+  :root[data-tritoncal-site-theme="dark"] .EmptyDays-styles__root { background-color: var(--tc-site-surface) !important; color: var(--tc-site-muted) !important; }
+
+  /* The rich-content editor and its matching child document use the same surfaces. */
+  :root[data-tritoncal-site-theme="dark"] :where(.ic-RichContentEditor, .tox, .tox .tox-editor-header, .tox .tox-toolbar, .tox .tox-toolbar__primary, .tox .tox-toolbar__overflow, .tox .tox-menubar, .tox .tox-menu, .tox .tox-statusbar, .tox .tox-dialog, .tox .tox-dialog__header, .tox .tox-dialog__body, .tox .tox-dialog__footer) {
+    background-color: var(--tc-site-surface) !important;
+    color: var(--tc-site-text) !important;
+    border-color: var(--tc-site-divider) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] .tox :where(.tox-tbtn, .tox-mbtn, .tox-collection__item) { background-color: transparent !important; color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] .tox :where(.tox-tbtn, .tox-mbtn, .tox-collection__item):hover { background-color: var(--tc-site-hover) !important; }
+  :root[data-tritoncal-site-theme="dark"] .tox :where(.tox-tbtn--enabled, .tox-tbtn--active, .tox-collection__item--active) { background-color: var(--tc-site-selected) !important; }
+  :root[data-tritoncal-site-theme="dark"] .tox :where(.tox-tbtn svg, .tox-mbtn svg) { fill: currentColor !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.mce-content-body, .user_content) { color: var(--tc-site-text) !important; }
+  /* Match complete declarations; preserve coloured foregrounds and authored highlight pairs. */
+  :root[data-tritoncal-site-theme="dark"] :where(.user_content, .mce-content-body) :where(
+    [style="color: black" i],
+    [style^="color: black;" i],
+    [style*="; color: black;" i],
+    [style*=";color: black;" i],
+    [style$="; color: black" i],
+    [style$=";color: black" i],
+    [style="color:black" i],
+    [style^="color:black;" i],
+    [style*="; color:black;" i],
+    [style*=";color:black;" i],
+    [style$="; color:black" i],
+    [style$=";color:black" i],
+    [style="color: #000" i],
+    [style^="color: #000;" i],
+    [style*="; color: #000;" i],
+    [style*=";color: #000;" i],
+    [style$="; color: #000" i],
+    [style$=";color: #000" i],
+    [style="color:#000" i],
+    [style^="color:#000;" i],
+    [style*="; color:#000;" i],
+    [style*=";color:#000;" i],
+    [style$="; color:#000" i],
+    [style$=";color:#000" i],
+    [style="color: #000000" i],
+    [style^="color: #000000;" i],
+    [style*="; color: #000000;" i],
+    [style*=";color: #000000;" i],
+    [style$="; color: #000000" i],
+    [style$=";color: #000000" i],
+    [style="color:#000000" i],
+    [style^="color:#000000;" i],
+    [style*="; color:#000000;" i],
+    [style*=";color:#000000;" i],
+    [style$="; color:#000000" i],
+    [style$=";color:#000000" i],
+    [style="color: #333" i],
+    [style^="color: #333;" i],
+    [style*="; color: #333;" i],
+    [style*=";color: #333;" i],
+    [style$="; color: #333" i],
+    [style$=";color: #333" i],
+    [style="color:#333" i],
+    [style^="color:#333;" i],
+    [style*="; color:#333;" i],
+    [style*=";color:#333;" i],
+    [style$="; color:#333" i],
+    [style$=";color:#333" i],
+    [style="color: #333333" i],
+    [style^="color: #333333;" i],
+    [style*="; color: #333333;" i],
+    [style*=";color: #333333;" i],
+    [style$="; color: #333333" i],
+    [style$=";color: #333333" i],
+    [style="color:#333333" i],
+    [style^="color:#333333;" i],
+    [style*="; color:#333333;" i],
+    [style*=";color:#333333;" i],
+    [style$="; color:#333333" i],
+    [style$=";color:#333333" i],
+    [style="color: rgb(0, 0, 0)" i],
+    [style^="color: rgb(0, 0, 0);" i],
+    [style*="; color: rgb(0, 0, 0);" i],
+    [style*=";color: rgb(0, 0, 0);" i],
+    [style$="; color: rgb(0, 0, 0)" i],
+    [style$=";color: rgb(0, 0, 0)" i],
+    [style="color:rgb(0, 0, 0)" i],
+    [style^="color:rgb(0, 0, 0);" i],
+    [style*="; color:rgb(0, 0, 0);" i],
+    [style*=";color:rgb(0, 0, 0);" i],
+    [style$="; color:rgb(0, 0, 0)" i],
+    [style$=";color:rgb(0, 0, 0)" i],
+    [style="color: rgb(0,0,0)" i],
+    [style^="color: rgb(0,0,0);" i],
+    [style*="; color: rgb(0,0,0);" i],
+    [style*=";color: rgb(0,0,0);" i],
+    [style$="; color: rgb(0,0,0)" i],
+    [style$=";color: rgb(0,0,0)" i],
+    [style="color:rgb(0,0,0)" i],
+    [style^="color:rgb(0,0,0);" i],
+    [style*="; color:rgb(0,0,0);" i],
+    [style*=";color:rgb(0,0,0);" i],
+    [style$="; color:rgb(0,0,0)" i],
+    [style$=";color:rgb(0,0,0)" i],
+    [style="color: rgb(51, 51, 51)" i],
+    [style^="color: rgb(51, 51, 51);" i],
+    [style*="; color: rgb(51, 51, 51);" i],
+    [style*=";color: rgb(51, 51, 51);" i],
+    [style$="; color: rgb(51, 51, 51)" i],
+    [style$=";color: rgb(51, 51, 51)" i],
+    [style="color:rgb(51, 51, 51)" i],
+    [style^="color:rgb(51, 51, 51);" i],
+    [style*="; color:rgb(51, 51, 51);" i],
+    [style*=";color:rgb(51, 51, 51);" i],
+    [style$="; color:rgb(51, 51, 51)" i],
+    [style$=";color:rgb(51, 51, 51)" i],
+    [style="color: rgb(51,51,51)" i],
+    [style^="color: rgb(51,51,51);" i],
+    [style*="; color: rgb(51,51,51);" i],
+    [style*=";color: rgb(51,51,51);" i],
+    [style$="; color: rgb(51,51,51)" i],
+    [style$=";color: rgb(51,51,51)" i],
+    [style="color:rgb(51,51,51)" i],
+    [style^="color:rgb(51,51,51);" i],
+    [style*="; color:rgb(51,51,51);" i],
+    [style*=";color:rgb(51,51,51);" i],
+    [style$="; color:rgb(51,51,51)" i],
+    [style$=";color:rgb(51,51,51)" i]
+  ):is(:not([style*="background" i]), :where(
+    [style="background-color: #fff" i],
+    [style^="background-color: #fff;" i],
+    [style*="; background-color: #fff;" i],
+    [style*=";background-color: #fff;" i],
+    [style$="; background-color: #fff" i],
+    [style$=";background-color: #fff" i],
+    [style="background-color:#fff" i],
+    [style^="background-color:#fff;" i],
+    [style*="; background-color:#fff;" i],
+    [style*=";background-color:#fff;" i],
+    [style$="; background-color:#fff" i],
+    [style$=";background-color:#fff" i],
+    [style="background-color: #ffffff" i],
+    [style^="background-color: #ffffff;" i],
+    [style*="; background-color: #ffffff;" i],
+    [style*=";background-color: #ffffff;" i],
+    [style$="; background-color: #ffffff" i],
+    [style$=";background-color: #ffffff" i],
+    [style="background-color:#ffffff" i],
+    [style^="background-color:#ffffff;" i],
+    [style*="; background-color:#ffffff;" i],
+    [style*=";background-color:#ffffff;" i],
+    [style$="; background-color:#ffffff" i],
+    [style$=";background-color:#ffffff" i],
+    [style="background-color: white" i],
+    [style^="background-color: white;" i],
+    [style*="; background-color: white;" i],
+    [style*=";background-color: white;" i],
+    [style$="; background-color: white" i],
+    [style$=";background-color: white" i],
+    [style="background-color:white" i],
+    [style^="background-color:white;" i],
+    [style*="; background-color:white;" i],
+    [style*=";background-color:white;" i],
+    [style$="; background-color:white" i],
+    [style$=";background-color:white" i],
+    [style="background-color: rgb(255, 255, 255)" i],
+    [style^="background-color: rgb(255, 255, 255);" i],
+    [style*="; background-color: rgb(255, 255, 255);" i],
+    [style*=";background-color: rgb(255, 255, 255);" i],
+    [style$="; background-color: rgb(255, 255, 255)" i],
+    [style$=";background-color: rgb(255, 255, 255)" i],
+    [style="background-color:rgb(255, 255, 255)" i],
+    [style^="background-color:rgb(255, 255, 255);" i],
+    [style*="; background-color:rgb(255, 255, 255);" i],
+    [style*=";background-color:rgb(255, 255, 255);" i],
+    [style$="; background-color:rgb(255, 255, 255)" i],
+    [style$=";background-color:rgb(255, 255, 255)" i],
+    [style="background-color: rgb(255,255,255)" i],
+    [style^="background-color: rgb(255,255,255);" i],
+    [style*="; background-color: rgb(255,255,255);" i],
+    [style*=";background-color: rgb(255,255,255);" i],
+    [style$="; background-color: rgb(255,255,255)" i],
+    [style$=";background-color: rgb(255,255,255)" i],
+    [style="background-color:rgb(255,255,255)" i],
+    [style^="background-color:rgb(255,255,255);" i],
+    [style*="; background-color:rgb(255,255,255);" i],
+    [style*=";background-color:rgb(255,255,255);" i],
+    [style$="; background-color:rgb(255,255,255)" i],
+    [style$=";background-color:rgb(255,255,255)" i]
+  )) { color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.user_content, .mce-content-body) :where(
+    [style="background-color: #fff" i],
+    [style^="background-color: #fff;" i],
+    [style*="; background-color: #fff;" i],
+    [style*=";background-color: #fff;" i],
+    [style$="; background-color: #fff" i],
+    [style$=";background-color: #fff" i],
+    [style="background-color:#fff" i],
+    [style^="background-color:#fff;" i],
+    [style*="; background-color:#fff;" i],
+    [style*=";background-color:#fff;" i],
+    [style$="; background-color:#fff" i],
+    [style$=";background-color:#fff" i],
+    [style="background-color: #ffffff" i],
+    [style^="background-color: #ffffff;" i],
+    [style*="; background-color: #ffffff;" i],
+    [style*=";background-color: #ffffff;" i],
+    [style$="; background-color: #ffffff" i],
+    [style$=";background-color: #ffffff" i],
+    [style="background-color:#ffffff" i],
+    [style^="background-color:#ffffff;" i],
+    [style*="; background-color:#ffffff;" i],
+    [style*=";background-color:#ffffff;" i],
+    [style$="; background-color:#ffffff" i],
+    [style$=";background-color:#ffffff" i],
+    [style="background-color: white" i],
+    [style^="background-color: white;" i],
+    [style*="; background-color: white;" i],
+    [style*=";background-color: white;" i],
+    [style$="; background-color: white" i],
+    [style$=";background-color: white" i],
+    [style="background-color:white" i],
+    [style^="background-color:white;" i],
+    [style*="; background-color:white;" i],
+    [style*=";background-color:white;" i],
+    [style$="; background-color:white" i],
+    [style$=";background-color:white" i],
+    [style="background-color: rgb(255, 255, 255)" i],
+    [style^="background-color: rgb(255, 255, 255);" i],
+    [style*="; background-color: rgb(255, 255, 255);" i],
+    [style*=";background-color: rgb(255, 255, 255);" i],
+    [style$="; background-color: rgb(255, 255, 255)" i],
+    [style$=";background-color: rgb(255, 255, 255)" i],
+    [style="background-color:rgb(255, 255, 255)" i],
+    [style^="background-color:rgb(255, 255, 255);" i],
+    [style*="; background-color:rgb(255, 255, 255);" i],
+    [style*=";background-color:rgb(255, 255, 255);" i],
+    [style$="; background-color:rgb(255, 255, 255)" i],
+    [style$=";background-color:rgb(255, 255, 255)" i],
+    [style="background-color: rgb(255,255,255)" i],
+    [style^="background-color: rgb(255,255,255);" i],
+    [style*="; background-color: rgb(255,255,255);" i],
+    [style*=";background-color: rgb(255,255,255);" i],
+    [style$="; background-color: rgb(255,255,255)" i],
+    [style$=";background-color: rgb(255,255,255)" i],
+    [style="background-color:rgb(255,255,255)" i],
+    [style^="background-color:rgb(255,255,255);" i],
+    [style*="; background-color:rgb(255,255,255);" i],
+    [style*=";background-color:rgb(255,255,255);" i],
+    [style$="; background-color:rgb(255,255,255)" i],
+    [style$=";background-color:rgb(255,255,255)" i]
+  ) { background-color: var(--tc-site-surface) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(button, .Button, .btn, .ui-button) {
+    background-color: var(--tc-site-raised) !important;
+    color: var(--tc-site-text) !important;
+    border-color: var(--tc-site-border) !important;
+    text-shadow: none !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(button, .Button, .btn, .ui-button):hover { background-color: var(--tc-site-hover) !important; }
+  :root[data-tritoncal-site-theme="dark"] #right-side .button-sidebar-wide { background-color: var(--tc-site-raised) !important; color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] #right-side .button-sidebar-wide:hover { background-color: var(--tc-site-hover) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.Button--primary, .btn-primary) { background-color: #1d527d !important; color: #ffffff !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.Button--link, .Button--icon-action, .Button--icon-action-rev, .btn-link) { background-color: transparent !important; color: var(--tc-site-link) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(select, textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="password"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"])) {
+    background-color: var(--tc-site-field) !important;
+    color: var(--tc-site-text) !important;
+    border-color: var(--tc-site-border) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(input, textarea)::placeholder { color: var(--tc-site-muted) !important; opacity: 1; }
+  :root[data-tritoncal-site-theme="dark"] :where(input[type="checkbox"], input[type="radio"], progress) { accent-color: var(--tc-site-link); }
+  :root[data-tritoncal-site-theme="dark"] :where(button, a, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--tc-site-link) !important; outline-offset: 2px; }
+  :root[data-tritoncal-site-theme="dark"] :where(.alert, .ic-flash-info) { background-color: #223c56 !important; color: #add4ff !important; border-color: #add4ff !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.alert-error, .alert-danger, .ic-flash-error) { background-color: #43282d !important; color: #ffb4b4 !important; border-color: #ffb4b4 !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.alert-success, .ic-flash-success) { background-color: #213b2d !important; color: #a2e2b5 !important; border-color: #a2e2b5 !important; }
+  :root[data-tritoncal-site-theme="dark"] [aria-invalid="true"] { border-color: #ffb4b4 !important; }
+}

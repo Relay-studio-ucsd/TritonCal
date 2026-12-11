@@ -1,0 +1,67 @@
+/* Applies in both the page and matching course-list/player frames. */
+@media screen and (forced-colors: none) {
+  :root[data-tritoncal-site-theme="dark"] {
+    color-scheme: dark;
+    --tc-site-canvas: #141b24;
+    --tc-site-surface: #1e2834;
+    --tc-site-raised: #273442;
+    --tc-site-field: #17212c;
+    --tc-site-text: #edf2f7;
+    --tc-site-muted: #bdcad8;
+    --tc-site-border: #52667b;
+    --tc-site-divider: #364759;
+    --tc-site-link: #9dccff;
+    --tc-site-hover: #304356;
+    --tc-site-selected: #25415f;
+  }
+  :root[data-tritoncal-site-theme="dark"],
+  :root[data-tritoncal-site-theme="dark"] :where(body, #ContentWrapper, #tdr_content, #tdr_content_content, #tdr_2_col_content, #courses_div, #pastcourses_div, #mypodcasts_div, #Tabber, #TabberContent) {
+    background-color: var(--tc-site-canvas) !important;
+    color: var(--tc-site-text) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(#tdr_title, #tdr_title_content, #tdr_2_col_nav, #page_nav, .page_nav, .styled, #courses_search_div, .tablist a, .ui-tabs-panel, .ui-dialog, .ui-dialog-titlebar, .ui-dialog-content, .ui-menu, .panel, .well, .modal-content, [role="dialog"], [role="menu"], table, th, td, pre, code, blockquote) {
+    background-color: var(--tc-site-surface) !important;
+    color: var(--tc-site-text) !important;
+    border-color: var(--tc-site-divider) !important;
+    background-blend-mode: multiply !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(h1, h2, h3, h4, h5, h6, p, label, legend, caption, #tdr_title_content a) { color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(a, a:visited, .PodcastLink) { color: var(--tc-site-link) !important; }
+  :root[data-tritoncal-site-theme="dark"] a:hover { color: #d8ebff !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(#tdr_nav, #tdr_nav_content, #tdr_nav_list, #tdr_nav_list ul, #tdr_footer, #tdr_footer_content) { background-color: #17334d !important; color: var(--tc-site-text) !important; background-blend-mode: multiply !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(#tdr_nav_list a, #tdr_footer_content a) { color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] #tdr_title_ucsd_title { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+  :root[data-tritoncal-site-theme="dark"] :where(#ClickerList, #page_nav li, .tablist, .directory tr, .directory td, hr, iframe) { border-color: var(--tc-site-divider) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.directory tr:nth-child(even) > td, th) { background-color: var(--tc-site-raised) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(#tdr_nav_list a:hover, #page_nav a:hover, .tablist a:hover, .directory tr:hover > td, .ui-menu-item:hover) { background-color: var(--tc-site-hover) !important; color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.tablist .current a, .tablist .active a, .tablist a.current, .ui-state-active, [aria-selected="true"]) { background-color: var(--tc-site-selected) !important; color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.alert, .alert-info, .info, .notice, .site-banner, .site-banner-content) { background-color: #223c56 !important; color: #add4ff !important; border-color: #52667b !important; }
+  :root[data-tritoncal-site-theme="dark"] .site-banner :where(p, span, .site-banner-content) { color: #add4ff !important; }
+  /* The public watch/help pages use the older tab, callout and media-list widgets. */
+  :root[data-tritoncal-site-theme="dark"] :where(#tabs ul, #tabs > div, #tabs .tabnav, #tabs li.active, .callout, .info-signup, .info-call, .info-faq, .info-rss, .info-ask, span.feedURL, #IssueCollector, #agreement_search_div, #pastcourses_search_div, #community_search_div) {
+    background-color: var(--tc-site-surface) !important;
+    color: var(--tc-site-text) !important;
+    border-color: var(--tc-site-divider) !important;
+    text-shadow: none !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(#tabs a, .LectureList a, .mediatype a) { color: var(--tc-site-link) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(#tabs li.active a, .LectureList a.current-media, .mediatype li.current a) { background-color: var(--tc-site-selected) !important; color: var(--tc-site-text) !important; border-color: var(--tc-site-link) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(#tabs a:hover, #page_nav li:hover, #page_nav li:hover a, .LectureList a:hover) { background-color: var(--tc-site-hover) !important; color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.LectureList a.mismatch, .highlightbig, #tabs #courses fieldset) { background-color: #223c56 !important; color: #add4ff !important; border-color: var(--tc-site-border) !important; }
+  :root[data-tritoncal-site-theme="dark"] #tabs #courses fieldset { background-image: none !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.LectureList a.instructor-only, .mediatype.bad a) { background-color: #43282d !important; color: #ffb4b4 !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.meta, .meta span, .meta li, #helpInstructions ul, #helpInstructions li, #helpInstructions .shortcut, #helpInstructions .action, #subscribeTip div) { color: var(--tc-site-muted) !important; text-shadow: none !important; }
+  :root[data-tritoncal-site-theme="dark"] #helpInstructions .shortcut span { background-color: var(--tc-site-raised) !important; color: var(--tc-site-text) !important; border-color: var(--tc-site-border) !important; }
+  :root[data-tritoncal-site-theme="dark"] .callout::before { border-bottom-color: var(--tc-site-border) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.callout h4, .LectureList a.other-media, .meta > li, .podcast-list li, #tabs .tabnav) { border-color: var(--tc-site-divider) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(small, .muted, .placeholder) { color: var(--tc-site-muted) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(button, .button, .btn, .ui-button, input[type="button"], input[type="submit"], input[type="reset"]) { background-color: var(--tc-site-raised) !important; color: var(--tc-site-text) !important; border-color: var(--tc-site-border) !important; text-shadow: none !important; }
+  :root[data-tritoncal-site-theme="dark"] .button { background-image: none !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(button, .button, .btn, .ui-button, input[type="button"], input[type="submit"], input[type="reset"]):hover { background-color: var(--tc-site-hover) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(select, textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="password"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"])) { background-color: var(--tc-site-field) !important; color: var(--tc-site-text) !important; border-color: var(--tc-site-border) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(input, textarea)::placeholder { color: var(--tc-site-muted) !important; opacity: 1; }
+  :root[data-tritoncal-site-theme="dark"] :where(input[type="checkbox"], input[type="radio"], progress) { accent-color: var(--tc-site-link); }
+  :root[data-tritoncal-site-theme="dark"] :where(button, a, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--tc-site-link) !important; outline-offset: 2px; }
+  :root[data-tritoncal-site-theme="dark"] :where(.video-js, .vjs-control-bar, .vjs-menu-content) { background-color: var(--tc-site-field) !important; color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] .playkit-tooltip-label { background-color: var(--tc-site-surface) !important; color: var(--tc-site-text) !important; border-color: var(--tc-site-border) !important; }
+}

@@ -344,5 +344,156 @@
   "colorSettings": {
     "message": "课程配色",
     "description": "week-view.js: course colour controls"
+  },
+  "siteThemeLegend": {
+    "message": "网站外观",
+    "description": "popup.js: independent website theme switches"
+  },
+  "siteThemeHint": {
+    "message": "已启用的网站使用所选主题；关闭某组即可恢复该组网站的原始外观。",
+    "description": "options.js: independent website theme switches"
+  },
+  "siteThemeSso": {
+    "message": "UCSD 登录 (a5)",
+    "description": "popup.js: website appearance group label"
+  },
+  "siteThemeCampus": {
+    "message": "UCSD 网站",
+    "description": "popup.js: website appearance group label"
+  },
+  "siteThemeParking": {
+    "message": "UCSD 停车",
+    "description": "popup.js: website appearance group label"
+  },
+  "settingsTitle": {
+    "message": "设置",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsPageTitle": {
+    "message": "TritonCal 设置",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsIntro": {
+    "message": "设置界面语言、主题和各网站的外观。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "interfaceAppearance": {
+    "message": "界面外观",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "detailedSettings": {
+    "message": "详细设置",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "openSettingsError": {
+    "message": "无法打开设置，请重试。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "browserLanguageSummary": {
+    "message": "浏览器：$ARG1$",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "systemThemeSummary": {
+    "message": "系统：$ARG1$",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "appearanceSummary": {
+    "message": "$ARG1$ · $ARG2$",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "siteThemeCount": {
+    "message": "已启用 $ARG1$ / $ARG2$ 组",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "settingsAppearanceHint": {
+    "message": "调整插件界面外观；已启用的网站使用相同主题。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsLanguageHint": {
+    "message": "选择“跟随浏览器”时，使用浏览器的界面语言。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsThemeHint": {
+    "message": "选择“跟随系统”时，主题随系统设置自动切换。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsAbout": {
+    "message": "关于 TritonCal",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsAboutDescription": {
+    "message": "TSS 课表预览与网站外观设置。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsLocalNote": {
+    "message": "更改自动生效，仅保存在当前浏览器中。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsVersion": {
+    "message": "版本 $ARG1$",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteDescriptionTss": {
+    "message": "学生门户页面。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionCanvas": {
+    "message": "课程页面与学习工具。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionPodcast": {
+    "message": "课程目录与播放页面。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionSso": {
+    "message": "UCSD 登录与错误页面。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionCampus": {
+    "message": "已支持的 UCSD 信息网站。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionParking": {
+    "message": "UCSD 停车门户外观。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionPrairielearn": {
+    "message": "课程与测评页面布局。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionHdh": {
+    "message": "住宿门户与本科生住宿网站。",
+    "description": "popup.js, options.js: settings page and compact overview"
   }
 }

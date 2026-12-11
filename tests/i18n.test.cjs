@@ -168,7 +168,8 @@ test("manifest messages resolve and the helper loads before consumers", () => {
     const key = value.match(/^__MSG_(\w+)__$/)[1];
     for (const locale of ["en-US", "zh-CN"]) assert.ok(getMessage(catalogFor(locale), key));
   }
-  assert.deepEqual(manifest.content_scripts.find(script => script.world !== "MAIN").js.slice(0, 2), ["shared/locales.js", "shared/i18n.js"]);
+  const timetable = manifest.content_scripts.find(script => script.js.includes("sites/tss/content.js"));
+  assert.deepEqual(timetable.js.slice(0, 2), ["shared/locales.js", "shared/i18n.js"]);
   const popup = fs.readFileSync(path.join(root, "popup/popup.html"), "utf8");
   assert.ok(popup.indexOf('src="../shared/i18n.js"') < popup.indexOf('src="popup.js"'));
 });

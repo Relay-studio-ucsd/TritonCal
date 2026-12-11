@@ -1,0 +1,132 @@
+/* PrairieLearn appearance only; keep course colours, media and assessment behaviour. */
+@media screen and (forced-colors: none) {
+  :root[data-tritoncal-site-theme="dark"] {
+    color-scheme: dark;
+    --tc-site-canvas: #141b24;
+    --tc-site-surface: #1e2834;
+    --tc-site-raised: #273442;
+    --tc-site-field: #17212c;
+    --tc-site-text: #edf2f7;
+    --tc-site-muted: #bdcad8;
+    --tc-site-border: #52667b;
+    --tc-site-divider: #364759;
+    --tc-site-link: #9dccff;
+    --tc-site-hover: #304356;
+    --tc-site-selected: #25415f;
+    --bs-body-bg: var(--tc-site-canvas) !important;
+    --bs-body-color: var(--tc-site-text) !important;
+    --bs-body-color-rgb: 237, 242, 247 !important;
+    --bs-body-bg-rgb: 20, 27, 36 !important;
+    --bs-emphasis-color: #ffffff !important;
+    --bs-emphasis-color-rgb: 255, 255, 255 !important;
+    --bs-secondary-color: var(--tc-site-muted) !important;
+    --bs-secondary-bg: var(--tc-site-surface) !important;
+    --bs-tertiary-color: #a5b6c8 !important;
+    --bs-tertiary-bg: var(--tc-site-raised) !important;
+    --bs-heading-color: var(--tc-site-text) !important;
+    --bs-border-color: var(--tc-site-border) !important;
+    --bs-border-color-translucent: #52667b80 !important;
+    --bs-link-color: var(--tc-site-link) !important;
+    --bs-link-color-rgb: 157, 204, 255 !important;
+    --bs-link-hover-color: #c5e2ff !important;
+    --bs-link-hover-color-rgb: 197, 226, 255 !important;
+    scrollbar-color: var(--tc-site-border) var(--tc-site-canvas);
+  }
+  :root[data-tritoncal-site-theme="dark"],
+  :root[data-tritoncal-site-theme="dark"] :where(body, .app-container, main) {
+    background-color: var(--tc-site-canvas) !important;
+    color: var(--tc-site-text) !important;
+  }
+  /* Bootstrap defines these variables on the component, rather than inheriting them. */
+  :root[data-tritoncal-site-theme="dark"] .card:not(.bg-primary):not(.bg-secondary):not(.bg-success):not(.bg-danger):not(.bg-warning):not(.bg-info):not(.bg-dark):not(.text-bg-primary):not(.text-bg-secondary):not(.text-bg-success):not(.text-bg-danger):not(.text-bg-warning):not(.text-bg-info):not(.text-bg-dark) {
+    --bs-card-bg: var(--tc-site-surface) !important;
+    --bs-card-color: var(--tc-site-text) !important;
+    --bs-card-cap-bg: var(--tc-site-raised) !important;
+    --bs-card-cap-color: var(--tc-site-text) !important;
+    --bs-card-border-color: var(--tc-site-divider) !important;
+    background-color: var(--tc-site-surface) !important;
+    color: var(--tc-site-text) !important;
+    border-color: var(--tc-site-divider) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.bg-light, .bg-white, .text-bg-light, .footer) {
+    background-color: var(--tc-site-raised) !important;
+    color: var(--tc-site-text) !important;
+    border-color: var(--tc-site-divider) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.text-dark, .text-black, .text-body):not(:where(.bg-primary, .bg-secondary, .bg-success, .bg-danger, .bg-warning, .bg-info, .bg-dark, .text-bg-primary, .text-bg-secondary, .text-bg-success, .text-bg-danger, .text-bg-warning, .text-bg-info, .text-bg-dark)):not(:where(.bg-primary, .bg-secondary, .bg-success, .bg-danger, .bg-warning, .bg-info, .bg-dark, .text-bg-primary, .text-bg-secondary, .text-bg-success, .text-bg-danger, .text-bg-warning, .text-bg-info, .text-bg-dark) *) { color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.text-muted, .text-secondary, .text-body-secondary, .form-text, .page-footer-text) { color: var(--tc-site-muted) !important; }
+  :root[data-tritoncal-site-theme="dark"] .footer a:hover { color: var(--tc-site-link) !important; }
+  :root[data-tritoncal-site-theme="dark"] .navbar {
+    --bs-navbar-color: var(--tc-site-muted) !important;
+    --bs-navbar-hover-color: var(--tc-site-text) !important;
+    --bs-navbar-active-color: var(--tc-site-text) !important;
+    --bs-navbar-brand-color: var(--tc-site-text) !important;
+    --bs-navbar-brand-hover-color: #ffffff !important;
+    --bs-navbar-toggler-border-color: var(--tc-site-border) !important;
+    background-color: #17334d !important;
+    color: var(--tc-site-text) !important;
+    border-color: var(--tc-site-divider) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] .navbar :where(.nav-link:hover, .nav-link:focus-visible, .nav-link.show) {
+    background-color: var(--tc-site-hover) !important;
+    color: var(--tc-site-text) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] .dropdown-menu {
+    --bs-dropdown-bg: var(--tc-site-surface) !important;
+    --bs-dropdown-color: var(--tc-site-text) !important;
+    --bs-dropdown-border-color: var(--tc-site-divider) !important;
+    --bs-dropdown-link-color: var(--tc-site-text) !important;
+    --bs-dropdown-link-hover-color: var(--tc-site-text) !important;
+    --bs-dropdown-link-hover-bg: var(--tc-site-hover) !important;
+    --bs-dropdown-link-active-color: var(--tc-site-text) !important;
+    --bs-dropdown-link-active-bg: var(--tc-site-selected) !important;
+    --bs-dropdown-link-disabled-color: var(--tc-site-muted) !important;
+    --bs-dropdown-header-color: var(--tc-site-muted) !important;
+    background-color: var(--tc-site-surface) !important;
+    color: var(--tc-site-text) !important;
+    border-color: var(--tc-site-divider) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] .dropdown-item { color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] .dropdown-item:not(.disabled):not(:disabled):is(:hover, :focus-visible) { background-color: var(--tc-site-hover) !important; color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] .dropdown-item.active { background-color: var(--tc-site-selected) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.dropdown-header, .dropdown-item.disabled, .dropdown-item:disabled) { color: var(--tc-site-muted) !important; }
+  :root[data-tritoncal-site-theme="dark"] .dropdown-divider { border-color: var(--tc-site-divider) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.btn-light, .btn-secondary, .btn-outline-secondary) {
+    --bs-btn-color: var(--tc-site-text) !important;
+    --bs-btn-bg: var(--tc-site-raised) !important;
+    --bs-btn-border-color: var(--tc-site-border) !important;
+    --bs-btn-hover-color: var(--tc-site-text) !important;
+    --bs-btn-hover-bg: var(--tc-site-hover) !important;
+    --bs-btn-hover-border-color: var(--tc-site-link) !important;
+    --bs-btn-active-color: var(--tc-site-text) !important;
+    --bs-btn-active-bg: var(--tc-site-selected) !important;
+    --bs-btn-active-border-color: var(--tc-site-link) !important;
+    background-color: var(--tc-site-raised) !important;
+    color: var(--tc-site-text) !important;
+    border-color: var(--tc-site-border) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.btn-light, .btn-secondary, .btn-outline-secondary):not(:disabled):not(.disabled):is(:hover, :focus-visible) { background-color: var(--tc-site-hover) !important; border-color: var(--tc-site-link) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(button, a, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--tc-site-link) !important; outline-offset: 2px; }
+  /* Neutral tables have compiled white/black defaults on the live homepage. */
+  :root[data-tritoncal-site-theme="dark"] .table:not(.table-primary):not(.table-secondary):not(.table-success):not(.table-danger):not(.table-warning):not(.table-info):not(.table-dark) {
+    --bs-table-color: var(--tc-site-text) !important;
+    --bs-table-bg: var(--tc-site-surface) !important;
+    --bs-table-border-color: var(--tc-site-divider) !important;
+    --bs-table-striped-color: var(--tc-site-text) !important;
+    --bs-table-striped-bg: var(--tc-site-raised) !important;
+    --bs-table-active-color: var(--tc-site-text) !important;
+    --bs-table-active-bg: var(--tc-site-selected) !important;
+    --bs-table-hover-color: var(--tc-site-text) !important;
+    --bs-table-hover-bg: var(--tc-site-hover) !important;
+  }
+  /* pl-code has a compiled white wrapper and Pygments colours outside Bootstrap. */
+  :root[data-tritoncal-site-theme="dark"] .pl-code > .rounded {
+    background-color: var(--tc-site-field) !important;
+    color: var(--tc-site-text) !important;
+    border-color: var(--tc-site-divider) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] .pl-code :where(.highlight, .highlighttable, .linenodiv, pre) { color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] .pl-code :is([style*="color: #000;" i], [style$="color: #000" i]) { color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] .pl-code :is([style*="color: #177500;" i], [style$="color: #177500" i]) { color: #91ce82 !important; }
+  :root[data-tritoncal-site-theme="dark"] .pl-code :is([style*="color: #a90d91;" i], [style$="color: #a90d91" i]) { color: #e7a3d9 !important; }
+}

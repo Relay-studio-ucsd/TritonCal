@@ -8,7 +8,12 @@ const names = [
   "shared/locales.js", "shared/i18n.js", "shared/theme.js", "_locales/en/messages.json", "_locales/zh_CN/messages.json",
   "manifest.json", "shared/ics.js", "shared/offline.js",
   "sites/tss/capture.js", "sites/tss/parser.js", "sites/tss/plan.js", "sites/tss/week-view.js", "sites/tss/content.js",
+  "shared/site-preferences.js", "shared/site-theme.js", "sites/tss/site-theme.css",
+  "sites/canvas/site-theme.css", "sites/podcast/site-theme.css", "sites/sso/site-theme.css", "sites/campus/site-theme.css",
+  "sites/parking/site-theme.css", "sites/prairielearn/site-theme.css",
+  "sites/hdh/site-theme.css",
   "popup/popup.html", "popup/popup.js", "PRIVACY.md",
+  "options/options.html", "options/options.js",
   "icons/icon.svg", "icons/icon-16.png", "icons/icon-32.png", "icons/icon-48.png", "icons/icon-128.png"
 ];
 

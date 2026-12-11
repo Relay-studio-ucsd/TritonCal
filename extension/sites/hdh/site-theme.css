@@ -1,0 +1,76 @@
+/* Local appearance for the explicitly supported HDH hosts. */
+@media screen and (forced-colors: none) {
+  :root[data-tritoncal-site-theme="dark"] {
+    color-scheme: dark;
+    --tc-site-canvas: #141b24;
+    --tc-site-surface: #1e2834;
+    --tc-site-raised: #273442;
+    --tc-site-field: #17212c;
+    --tc-site-text: #edf2f7;
+    --tc-site-muted: #bdcad8;
+    --tc-site-border: #52667b;
+    --tc-site-divider: #364759;
+    --tc-site-link: #9dccff;
+    --tc-site-hover: #304356;
+    --tc-site-selected: #25415f;
+  }
+  :root[data-tritoncal-site-theme="dark"],
+  :root[data-tritoncal-site-theme="dark"] :where(body, .layout-main, #main-content, .main-content) {
+    background-color: var(--tc-site-canvas) !important;
+    color: var(--tc-site-text) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.layout-header, .layout-header > section, .layout-title, .navbar, .navbar-default, .navbar-header, .navbar-collapse, .navmenu, .navmenu-default, .footer) {
+    background-color: #17334d !important;
+    color: var(--tc-site-text) !important;
+    border-color: var(--tc-site-divider) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] .layout-header .container { background-color: transparent !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.title-header, .title-header-large, .title-header-short, .navbar-brand, .navmenu-brand, .navbar-default .navbar-nav > li > a, .navmenu-default .navmenu-nav > li > a, .navbar-default .navbar-text, .footer-links a) { color: var(--tc-site-text) !important; }
+  /* The portal PNG and public-site sprite are observed wordmarks, not artwork. */
+  :root[data-tritoncal-site-theme="dark"] .layout-header img[src="/ssoAD/rmsportal/Images/UCSDLogo-ResidentialServices-BlueGold.png"] { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+  :root[data-tritoncal-site-theme="dark"] .layout-header a.title-logo { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+  :root[data-tritoncal-site-theme="dark"] :where(.breadcrumb, .main-content-nav, .panel, .panel-heading, .panel-body, .panel-footer, .dropdown-menu, .drawer-wrapper, .drawer, table, th, td) {
+    background-color: var(--tc-site-surface) !important;
+    color: var(--tc-site-text) !important;
+    border-color: var(--tc-site-divider) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(h1, h2, h3, h4, h5, h6, p, li, dt, dd, label, legend, caption, .panel-title) { color: var(--tc-site-text) !important; text-shadow: none !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(a, a:visited, .dropdown-menu > li > a, .main-content-nav a) { color: var(--tc-site-link) !important; }
+  :root[data-tritoncal-site-theme="dark"] a:hover { color: #d8ebff !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(small, .help-block, .text-muted, .breadcrumb > .active, .update-date, .article_updated_at) { color: var(--tc-site-muted) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.navbar-default .navbar-nav > li > a:hover, .navbar-default .navbar-nav > li > a:focus, .navbar-default .navbar-nav > .open > a, .navmenu-default .navmenu-nav > li > a:hover, .navmenu-default .navmenu-nav > li > a:focus, .dropdown-menu > li > a:hover, .main-content-nav a:hover) { background-color: var(--tc-site-hover) !important; color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.navbar-default .navbar-nav > .active > a, .navmenu-default .navmenu-nav > .active > a, .main-content-nav .active > a, .main-content-nav a.active, .dropdown-menu > .active > a, [aria-current="page"]) { background-color: var(--tc-site-selected) !important; color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.navbar-toggle, .search-toggle, .btn, button, input[type="submit"]) { background-color: var(--tc-site-raised) !important; color: var(--tc-site-text) !important; border-color: var(--tc-site-border) !important; text-shadow: none !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.navbar-toggle, .search-toggle, .btn) { background-image: none !important; }
+  :root[data-tritoncal-site-theme="dark"] .navbar-toggle .icon-bar { background-color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.search-toggle, .btn, button, input[type="submit"]):hover { background-color: var(--tc-site-hover) !important; color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.search-scope, .form-control:not([type="password"]), input[type="search"]) { background-color: var(--tc-site-field) !important; color: var(--tc-site-text) !important; border-color: var(--tc-site-border) !important; box-shadow: none !important; }
+  :root[data-tritoncal-site-theme="dark"] input[type="search"]::placeholder { color: var(--tc-site-muted) !important; opacity: 1; }
+  :root[data-tritoncal-site-theme="dark"] :where(a, button, input, select, [tabindex]):focus-visible { outline: 2px solid var(--tc-site-link) !important; outline-offset: 2px; }
+  :root[data-tritoncal-site-theme="dark"] :where(th, .table-striped > tbody > tr:nth-of-type(odd) > td) { background-color: var(--tc-site-raised) !important; }
+  :root[data-tritoncal-site-theme="dark"] .table-highlight-default tr:first-child > th { background-color: #1d527d !important; }
+  :root[data-tritoncal-site-theme="dark"] .table-highlight-primary tr:first-child > th { background-color: #17334d !important; }
+  :root[data-tritoncal-site-theme="dark"] .table-hover > tbody > tr:hover > td { background-color: var(--tc-site-hover) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(hr, .table-bordered, .table-bordered th, .table-bordered td, .main-content-nav li, .dropdown-menu .divider) { border-color: var(--tc-site-divider) !important; }
+  :root[data-tritoncal-site-theme="dark"] .drawer.light-theme > h2 { background-color: var(--tc-site-raised) !important; border-color: var(--tc-site-divider) !important; }
+  :root[data-tritoncal-site-theme="dark"] .drawer.light-theme > h2 > a { color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] .drawer.light-theme > h2:hover,
+  :root[data-tritoncal-site-theme="dark"] .drawer.light-theme > h2 > a:hover { background-color: var(--tc-site-hover) !important; color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] .drawer.light-theme > h2.expand { background-color: var(--tc-site-selected) !important; }
+  /* The observed expand/collapse SVG is a monochrome UI glyph on this pseudo. */
+  :root[data-tritoncal-site-theme="dark"] .drawer.light-theme > h2::after { filter: brightness(0) invert(.9); }
+  /* Flat fallbacks change colour; hero photos and all image pixels remain intact. */
+  :root[data-tritoncal-site-theme="dark"] :where(.jumbotron-hero, .jumbotron-callout-content-two, .jumbotron-gray.jumbotron-news) { background-color: var(--tc-site-canvas) !important; color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] .panel-primary.bg-blue-opaque { background-color: #1d527d !important; color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] .panel-primary.bg-blue-opaque .panel-body { background-color: transparent !important; color: var(--tc-site-text) !important; }
+  /* The legacy RMS page uses its own container and inline heading colours. */
+  :root[data-tritoncal-site-theme="dark"] :where(#LiveStepContainer, .RMSLiveComponent, .web_dialog) { background-color: var(--tc-site-canvas) !important; color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.RMSContextTableStyle, .RMSContextTableStyle th, .RMSContextTableStyle td, .web_dialog) { border-color: var(--tc-site-border) !important; }
+  :root[data-tritoncal-site-theme="dark"] #LiveStepContainer :where([style*="color:#182b49;" i], [style$="color:#182b49" i], [style*="color: #182b49;" i], [style$="color: #182b49" i]) { color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] #LiveStepContainer :where([style*="color:#006a96;" i], [style$="color:#006a96" i], [style*="color: #006a96;" i], [style$="color: #006a96" i], [style*="color:#2980b9;" i], [style$="color:#2980b9" i], [style*="color: #2980b9;" i], [style$="color: #2980b9" i]) { color: var(--tc-site-link) !important; }
+  :root[data-tritoncal-site-theme="dark"] #LiveStepContainer :where([style*="color:#c0392b;" i], [style$="color:#c0392b" i], [style*="color: #c0392b;" i], [style$="color: #c0392b" i]) { color: #ffb9b5 !important; }
+  :root[data-tritoncal-site-theme="dark"] body > :where(div[style*="background-color:lightgray" i], div[style*="background-color: lightgray" i]) { background-color: var(--tc-site-raised) !important; color: var(--tc-site-text) !important; }
+  :root[data-tritoncal-site-theme="dark"] .web_dialog_overlay { background-color: #0009 !important; }
+  :root[data-tritoncal-site-theme="dark"] .BOSubLinkContainerNavButtonFinish { background-color: var(--tc-site-raised) !important; color: var(--tc-site-text) !important; border-color: var(--tc-site-border) !important; }
+  :root[data-tritoncal-site-theme="dark"] .BOSubLinkContainerNavButtonFinish:is(:hover, :focus-visible) { background-color: var(--tc-site-hover) !important; }
+}

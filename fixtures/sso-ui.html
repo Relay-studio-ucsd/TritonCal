@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Synthetic UCSD SSO controls</title>
+<style>
+  /* Invented content in the layout families observed on the public SSO error page. */
+  * { box-sizing: border-box; } body { margin: 0; background: #fff; color: #333; font: 15px/1.5 system-ui, sans-serif; }
+  .layout-header, .layout-login, .layout-title { background: #fff; } .layout-container { max-width: 1100px; margin: auto; padding: 20px; }
+  .layout-title { display: flex; justify-content: space-between; align-items: center; gap: 20px; } .title-header { color: #182b49; font-size: 25px; font-weight: 700; }
+  .title-header-short { display: none; } a.title-logo { display: inline-block; width: 130px; height: 40px; text-indent: -9999px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='40'%3E%3Ctext x='4' y='28' fill='%23182b49' font-size='24'%3ESample%3C/text%3E%3C/svg%3E") no-repeat; }
+  .navbar { background: #eee linear-gradient(#fff,#e9e9e9); border: 1px solid #ddd; } .navbar-header { display: flex; align-items: center; justify-content: space-between; }
+  .navbar-brand { font-size: 16px; } .navbar-toggle { width: 36px; padding: 7px; border: 1px solid #999; background: #fff; } .icon-bar { display: block; height: 2px; margin: 3px 0; background: #333; }
+  .nav, .dropdown-menu { padding: 0; margin: 0; list-style: none; } .navbar-nav { display: flex; gap: 8px; margin-top: 12px; } .navbar-nav > li > a { display: block; padding: 8px 12px; color: #333; }
+  .navbar-nav > .active > a, .navbar-nav > li > a:hover { background: #fff; color: #222; } .dropdown-menu { background: #fff; border: 1px solid #ccc; padding: 6px; }
+  .dropdown-menu > li > a { display: block; padding: 6px 12px; color: #333; } .dropdown-menu > li > a:hover { background: #f5f5f5; } .dropdown-menu .divider { height: 1px; background: #ddd; margin: 4px 0; }
+  .layout-main { background: #fff; min-height: 500px; } h1, h2 { color: #182b49; } h1 { margin-top: 0; } h2 { font-size: 20px; }
+  .sso-screen { background: #f5f0e6; padding: 20px; border-radius: 8px; }
+  .signing .s-type { color: #666; }
+  .fixture-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; } .panel, .well { background: #f5f5f5; color: #333; border: 1px solid #ddd; padding: 18px; border-radius: 5px; }
+  label { display: block; margin-top: 12px; } .form-control { display: block; width: 100%; padding: 10px; background: #fff; color: #333; border: 1px solid #999; font: inherit; }
+  .btn { display: inline-block; padding: 9px 16px; border: 1px solid #999; background: #eee linear-gradient(#fff,#ddd); color: #333; font: inherit; cursor: pointer; } .btn-primary { background: #00629b; color: #fff; }
+  .help-block, .text-muted { color: #777; } .alert { padding: 12px; border: 1px solid #bce8f1; background: #d9edf7; color: #31708f; margin-top: 16px; } .alert-danger { background: #f2dede; color: #a94442; border-color: #ebccd1; }
+  .alert-warning { background: #fcf8e3; color: #8a6d3b; } .has-error .form-control { border-color: #a94442; } a { color: #00629b; }
+  .footer { background: #fff; color: #555; border-top: 1px solid #ddd; } .footer-links { display: flex; gap: 18px; list-style: none; padding: 0; } .footer-links a { color: #00629b; }
+  .footer-logo, .header-logo { display: inline-block; background: #17334d; padding: 4px; } .fixture-checkbox { display: inline-flex; align-items: center; gap: 8px; }
+  @media (max-width: 700px) { .fixture-grid { grid-template-columns: 1fr; } .title-header-large { display: none; } .title-header-short { display: inline; } }
+</style></head><body>
+<header class="layout-header"><div class="layout-login"><div class="layout-container"><div class="layout-title"><span class="title-header title-header-large">Synthetic Single Sign-On</span><span class="title-header title-header-short">Synthetic SSO</span><a class="title-logo" href="#fixture-home" aria-label="Synthetic wordmark">Synthetic wordmark</a></div></div></div></header>
+<nav class="navbar navbar-default navbar-static-top" aria-label="Synthetic SSO navigation"><div class="layout-container"><div class="navbar-header"><a class="navbar-brand" href="#fixture-home">Sample SSO help</a><button class="navbar-toggle" type="button" aria-label="Sample menu"><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span></button></div><div class="navbar-collapse"><ul class="nav navbar-nav"><li class="active"><a href="#fixture-help">Sample help</a></li><li class="dropdown"><a href="#fixture-options">Sample options</a><ul class="dropdown-menu"><li><a href="#fixture-student">Sample student option</a></li><li class="divider"></li><li><a href="#fixture-staff">Sample staff option</a></li></ul></li></ul></div></div></nav>
+<main class="layout-main"><div class="layout-container"><h1>Web Login Service — Synthetic Example</h1><div class="sso-screen" id="sample-sso-screen"><h2 class="signing">Synthetic sign-in method: <span class="s-type" id="sample-sso-type">Sample directory</span></h2><div class="fixture-grid"><section><h2>Example stale-request help</h2><p>This invented error text exercises the public error-page layout. It is not a captured login response.</p><div class="alert alert-danger" role="alert"><p>Example session notice with no account or request identifiers.</p><a href="#fixture-start">Sample start-over help</a></div><div class="alert alert-warning">Example warning remains visually distinct.</div><div class="well"><h2>Sample security reminder</h2><p>All values and links on this page are synthetic.</p><a href="#fixture-support">Sample support link</a></div></section>
+<section class="panel login-form"><h2>Invented form controls</h2><form id="sample-login-form"><label for="sample-method">Sample sign-in method</label><select class="form-control" id="sample-method" name="method"><option>Sample student option</option><option>Sample staff option</option></select><label for="sample-user">Fake username</label><input class="form-control" id="sample-user" name="username" autocomplete="off" value="FAKE-example-user"><p class="help-block">A fake value used only to check styling and preservation.</p><label for="sample-password">Fake password</label><input class="form-control" id="sample-password" name="password" type="password" autocomplete="off" value="FAKE-fixture-only"><label class="fixture-checkbox"><input id="sample-remember" type="checkbox"> Sample checkbox</label><p><button class="btn btn-primary" type="submit" id="sample-submit">Submit synthetic form</button></p><p class="text-muted" id="sample-submit-status" role="status">0 synthetic submissions</p></form><div class="alert alert-info">Example information message.</div></section></div></div></div></main>
+<footer class="footer"><div class="layout-container"><ul class="footer-links"><li><a href="#fixture-terms">Sample terms link</a></li><li><a href="#fixture-feedback">Sample feedback link</a></li></ul><span class="footer-logo"><img id="sample-footer-image" alt="Synthetic white footer mark" width="110" height="30" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='30'%3E%3Ctext x='4' y='22' fill='white' font-size='20'%3ESample%3C/text%3E%3C/svg%3E"></span><p class="text-muted">Synthetic fixture; no credentials or network requests.</p></div></footer>
+<script>
+(() => {
+  let submissions = 0;
+  document.getElementById("sample-login-form").addEventListener("submit", event => {
+    event.preventDefault();
+    document.getElementById("sample-submit-status").textContent = `${++submissions} synthetic submissions`;
+  });
+})();
+</script></body></html>

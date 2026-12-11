@@ -1,42 +1,54 @@
 (() => {
-  const { t, locale, ready, onChange, setLanguage, languagePreference } = globalThis.TritonCalI18n;
+  const { t, locale, ready, onChange, languagePreference } = globalThis.TritonCalI18n;
   const theme = globalThis.TritonCalTheme;
+  const sites = globalThis.TritonCalSitePreferences;
   const themeStyle = document.createElement("style");
   themeStyle.textContent = theme.styles();
   document.head.append(themeStyle);
   const status = document.querySelector("#status");
   const openButton = document.querySelector("#open-week");
+  const optionsButton = document.querySelector("#open-options");
   let tabId = null;
   let statusKey = "loadingTab";
-  const languageSelect = document.querySelector("#language-select");
-  const themeSelect = document.querySelector("#theme-select");
-  // 主题切换只更新颜色变量和选择器，不重建界面或改变焦点。
+  let optionsError = false;
+
+  // 弹窗只展示偏好摘要；详细控件在独立设置页中保留并同步。
+  function renderSummary() {
+    const language = t(locale().startsWith("zh") ? "languageChinese" : "languageEnglish");
+    const languageSummary = languagePreference() === "auto" ? t("browserLanguageSummary", language) : language;
+    const currentTheme = t(theme.resolved() === "dark" ? "themeDark" : "themeLight");
+    const themeSummary = theme.preference() === "auto" ? t("systemThemeSummary", currentTheme) : currentTheme;
+    document.querySelector("#interface-summary").textContent = t("appearanceSummary", languageSummary, themeSummary);
+    document.querySelector("#website-summary").textContent = t("siteThemeCount", sites.ids.filter(id => sites.enabled(id)).length, sites.ids.length);
+  }
   function applyTheme() {
     document.documentElement.dataset.theme = theme.resolved();
-    themeSelect.value = theme.preference();
+    renderSummary();
   }
   theme.onChange(applyTheme);
-  themeSelect.addEventListener("change", () => theme.setPreference(themeSelect.value));
+  sites.onChange(renderSummary);
   function render() {
     document.documentElement.lang = locale();
     status.textContent = t(statusKey);
     openButton.textContent = t("openWeek");
     document.querySelector("#schedule-title").textContent = t("yourSchedule");
-    document.querySelector("#language-label").textContent = t("interfaceLanguage");
-    document.querySelector("#theme-label").textContent = t("themeLabel");
+    document.querySelector("#settings-title").textContent = t("settingsTitle");
+    document.querySelector("#interface-appearance-label").textContent = t("interfaceAppearance");
+    document.querySelector("#website-appearance-label").textContent = t("siteThemeLegend");
+    document.querySelector("#open-options-label").textContent = t("detailedSettings");
     document.querySelector("#local-note").textContent = t("localOnly");
-    for (const [value, key] of [["auto", "followBrowser"], ["en", "languageEnglish"], ["zh_CN", "languageChinese"]]) {
-      languageSelect.querySelector(`option[value="${value}"]`).textContent = t(key);
-    }
-    languageSelect.value = languagePreference();
-    for (const [value, key] of [["auto", "followSystem"], ["light", "themeLight"], ["dark", "themeDark"]]) {
-      themeSelect.querySelector(`option[value="${value}"]`).textContent = t(key);
-    }
+    document.querySelector("#options-error").hidden = !optionsError;
+    document.querySelector("#options-error").textContent = optionsError ? t("openSettingsError") : "";
     applyTheme();
   }
   function setStatus(key) { statusKey = key; render(); }
-  languageSelect.addEventListener("change", () => setLanguage(languageSelect.value));
   onChange(render);
+  optionsButton.addEventListener("click", async () => {
+    optionsError = false;
+    document.querySelector("#options-error").hidden = true;
+    try { await chrome.runtime.openOptionsPage(); }
+    catch { optionsError = true; render(); }
+  });
 
   // 工具栏只负责打开当前 TSS 标签页内的课表，避免重复显示课程列表。
   async function load() {
@@ -67,5 +79,6 @@
     }
   });
 
-  Promise.all([ready, theme.ready]).then(() => { render(); load(); });
+  render();
+  Promise.all([ready, theme.ready, sites.ready]).then(() => { render(); load(); });
 })();

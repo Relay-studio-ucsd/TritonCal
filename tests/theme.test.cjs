@@ -170,3 +170,19 @@ test("shared styles cover native controls, matching tokens and scoped automatic/
   assert.match(scoped, /:host\(\[data-theme="dark"\]\)/);
   assert.doesNotMatch(scoped, /:root/);
 });
+
+test("duplicate manifest entries reuse one theme state and one set of listeners", async () => {
+  const chrome = chromeFor();
+  let reads = 0, subscriptions = 0;
+  const get = chrome.storage.local.get, listen = chrome.storage.onChanged.addListener;
+  chrome.storage.local.get = async (...args) => { reads++; return get(...args); };
+  chrome.storage.onChanged.addListener = listener => { subscriptions++; listen(listener); };
+  const context = vm.createContext({ chrome, matchMedia: () => mediaFor() });
+  vm.runInContext(source, context);
+  const first = context.TritonCalTheme;
+  vm.runInContext(source, context);
+  assert.equal(context.TritonCalTheme, first);
+  await first.ready;
+  assert.equal(reads, 1);
+  assert.equal(subscriptions, 1);
+});

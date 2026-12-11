@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Synthetic Canvas loading stages</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; background: #fff; color: #26343f; font: 16px/1.5 system-ui; }
+#dashboard { display: flex; flex-wrap: wrap; gap: 18px; }
+.ic-DashboardCard { width: 216px; border: 1px solid #ddd; background: #fff; }
+.ic-DashboardCard__placeholder-svg { display: block; width: 214px; height: 160px; background: transparent; }
+.ic-DashboardCard__placeholder-animates > :where(path, rect, circle) { fill: #eaeded; animation: placeholder .5s linear infinite alternate; }
+@keyframes placeholder { from { opacity: .55; } to { opacity: .95; } }
+.ic-DashboardCard__header_image { height: 120px; background-color: transparent; background-size: cover; background-position: center; }
+.ic-DashboardCard__header_hero { height: 120px; }
+.ic-DashboardCard__header_content { min-height: 40px; padding: 8px; background: #fff; }
+button { margin-top: 18px; padding: 8px 12px; }
+[hidden] { display: none !important; }
+</style></head><body><h1>Synthetic dashboard startup</h1><p>Invented SVGs, course colours and artwork only.</p>
+<main id="dashboard" aria-label="Synthetic course dashboard">
+  <article class="ic-DashboardCard" data-fixture-card="0"><svg class="ic-DashboardCard__placeholder-svg" viewBox="0 0 214 160" role="img" aria-label="Loading invented card A"><g class="ic-DashboardCard__placeholder-animates"><path d="M12 12h190v84H12z"/><rect class="st0" x="12" y="108" width="132" height="12" rx="3"/><circle cx="22" cy="141" r="8"/></g></svg></article>
+  <article class="ic-DashboardCard" data-fixture-card="1"><svg class="ic-DashboardCard__placeholder-svg" viewBox="0 0 214 160" role="img" aria-label="Loading invented card B"><g class="ic-DashboardCard__placeholder-animates"><path d="M12 12h190v84H12z"/><rect class="st0" x="12" y="108" width="140" height="12" rx="3"/><circle cx="22" cy="141" r="8"/></g></svg></article>
+  <article class="ic-DashboardCard" data-fixture-card="2"><svg class="ic-DashboardCard__placeholder-svg" viewBox="0 0 214 160" role="img" aria-label="Loading invented card C"><g class="ic-DashboardCard__placeholder-animates"><path d="M12 12h190v84H12z"/><rect class="st0" x="12" y="108" width="148" height="12" rx="3"/><circle cx="22" cy="141" r="8"/></g></svg></article>
+  <article class="ic-DashboardCard" data-fixture-card="3"><svg class="ic-DashboardCard__placeholder-svg" viewBox="0 0 214 160" role="img" aria-label="Loading invented card D"><g class="ic-DashboardCard__placeholder-animates"><path d="M12 12h190v84H12z"/><rect class="st0" x="12" y="108" width="156" height="12" rx="3"/><circle cx="22" cy="141" r="8"/></g></svg></article>
+  <article class="ic-DashboardCard" data-fixture-card="4"><svg class="ic-DashboardCard__placeholder-svg" viewBox="0 0 214 160" role="img" aria-label="Loading invented card E"><g class="ic-DashboardCard__placeholder-animates"><path d="M12 12h190v84H12z"/><rect class="st0" x="12" y="108" width="164" height="12" rx="3"/><circle cx="22" cy="141" r="8"/></g></svg></article>
+</main><button id="sample-loading-action">Synthetic local action</button><output id="sample-loading-action-status">0 synthetic actions</output>
+<script>
+// 阶段由隔离测试推进；这里没有实际课程、网络请求或账户操作。
+(() => {
+  const body = document.body;
+  const cards = [...document.querySelectorAll('[data-fixture-card]')];
+  const colours = ['#7a4e9a', '#2c6b7d', '#806a35', '#4c6c4f'];
+  const artwork = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="214" height="120"><rect width="214" height="120" fill="#e6bb55"/><circle cx="154" cy="48" r="32" fill="#804c92"/></svg>');
+  let actions = 0;
+  document.getElementById('sample-loading-action').onclick = () => { document.getElementById('sample-loading-action-status').textContent = `${++actions} synthetic actions`; };
+  body.remove();
+  window.__canvasLoadingFixture = {
+    phase: 'root',
+    async advance(phase) {
+      this.phase = phase;
+      if (phase === 'skeleton') document.documentElement.append(body);
+      if (phase === 'late-css') {
+        const late = document.createElement('style');
+        late.textContent = '.ic-DashboardCard__placeholder-svg .ic-DashboardCard__placeholder-animates > path,.ic-DashboardCard__placeholder-svg .ic-DashboardCard__placeholder-animates > rect.st0,.ic-DashboardCard__placeholder-svg .ic-DashboardCard__placeholder-animates > circle{fill:rgb(234,237,237)}';
+        document.head.append(late);
+      }
+      if (phase === 'ready') cards.forEach((card, index) => {
+        const image = document.createElement('div'); image.className = 'ic-DashboardCard__header_image'; image.id = `sample-ready-image-${index}`;
+        const hero = document.createElement('div'); hero.className = 'ic-DashboardCard__header_hero'; hero.id = `sample-ready-hero-${index}`;
+        hero.style.backgroundColor = colours[index] || '#476176';
+        if (index === 4) hero.style.opacity = '.6';
+        image.append(hero);
+        const caption = document.createElement('div'); caption.className = 'ic-DashboardCard__header_content'; caption.textContent = `Invented card ${index + 1}`;
+        card.replaceChildren(image, caption);
+      });
+      if (phase === 'image') {
+        const image = new Image(); image.src = artwork; await image.decode();
+        document.getElementById('sample-ready-image-4').style.backgroundImage = `url("${artwork}")`;
+      }
+    }
+  };
+})();
+</script></body></html>

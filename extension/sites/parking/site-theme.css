@@ -1,0 +1,155 @@
+/* Local appearance for the exact UCSD AIMS Parking origin. No account data is read. */
+@media screen and (forced-colors: none) {
+  :root[data-tritoncal-site-theme="dark"] {
+    color-scheme: dark;
+    --tc-parking-canvas: #141b24;
+    --tc-parking-surface: #1e2834;
+    --tc-parking-raised: #273442;
+    --tc-parking-field: #17212c;
+    --tc-parking-text: #edf2f7;
+    --tc-parking-muted: #bdcad8;
+    --tc-parking-link: #9dccff;
+    --tc-parking-hover: #304356;
+    --tc-parking-selected: #25415f;
+    --tc-parking-border: #52667b;
+    --tc-parking-divider: #364759;
+    --bs-body-bg: var(--tc-parking-canvas);
+    --bs-body-color: var(--tc-parking-text);
+    --bs-heading-color: var(--tc-parking-text);
+    --bs-secondary-color: var(--tc-parking-muted);
+    --bs-secondary-bg: var(--tc-parking-raised);
+    --bs-tertiary-bg: var(--tc-parking-surface);
+    --bs-border-color: var(--tc-parking-divider);
+    --bs-link-color: var(--tc-parking-link);
+    --bs-link-hover-color: #d8ebff;
+    scrollbar-color: var(--tc-parking-border) var(--tc-parking-canvas);
+  }
+
+  :root[data-tritoncal-site-theme="dark"],
+  :root[data-tritoncal-site-theme="dark"] :where(body, #main_content_container, #main_content, #sub_content, #account_overview) {
+    background-color: var(--tc-parking-canvas) !important;
+    color: var(--tc-parking-text) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(#header, #upper_header, #lower_header, .footer) {
+    background-color: #17334d !important;
+    color: var(--tc-parking-text) !important;
+    border-color: var(--tc-parking-divider) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] #countdown_container {
+    background-color: var(--tc-parking-raised) !important;
+    color: var(--tc-parking-text) !important;
+  }
+  /* Only the observed public wordmark and monochrome navigation sprites are recoloured. */
+  :root[data-tritoncal-site-theme="dark"] #site_logo {
+    filter: invert(1) hue-rotate(180deg);
+    mix-blend-mode: screen;
+  }
+  :root[data-tritoncal-site-theme="dark"] #upper_header .sprite-image.icon-shopping_cart,
+  :root[data-tritoncal-site-theme="dark"] .shortcut_buttons_container .sprite-image,
+  :root[data-tritoncal-site-theme="dark"] .navbar .sprite-image.icon-account,
+  :root[data-tritoncal-site-theme="dark"] .navbar .sprite-image.icon-car,
+  :root[data-tritoncal-site-theme="dark"] .navbar .sprite-image.icon-ticket,
+  :root[data-tritoncal-site-theme="dark"] .navbar .sprite-image.icon-permit,
+  :root[data-tritoncal-site-theme="dark"] .navbar .sprite-image.icon-credit_card {
+    filter: brightness(0) invert(.9);
+  }
+
+  :root[data-tritoncal-site-theme="dark"] :where(h1, h2, h3, h4, h5, h6, label, legend, .control-label, .title_text) {
+    color: var(--tc-parking-text) !important;
+    text-shadow: none !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(a, a:visited) { color: var(--tc-parking-link) !important; }
+  :root[data-tritoncal-site-theme="dark"] a:hover { color: #d8ebff !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.small, small, .text-muted, .help-block, .form-text) { color: var(--tc-parking-muted) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.panel, .panel-body, .panel-footer, .card, .card-body, .card-footer, .well, .tab-content, .tab-pane, .modal-content, .modal-body, .list-group-item, .dropdown-menu, .collection_wizard .item_body) {
+    background-color: var(--tc-parking-surface) !important;
+    color: var(--tc-parking-text) !important;
+    border-color: var(--tc-parking-divider) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.panel-heading, .card-header, .modal-header, .modal-footer, .input-group-text, .collection_wizard .collapsed_item .panel) {
+    background-color: var(--tc-parking-raised) !important;
+    color: var(--tc-parking-text) !important;
+    border-color: var(--tc-parking-divider) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.nav-tabs, .nav-underline) { border-color: var(--tc-parking-divider) !important; }
+  :root[data-tritoncal-site-theme="dark"] .nav-link { color: var(--tc-parking-link) !important; border-color: var(--tc-parking-divider) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.nav-link:hover, .dropdown-item:hover, .dropdown-menu > li > a:hover, .list-group-item-action:hover) {
+    background-color: var(--tc-parking-hover) !important;
+    color: var(--tc-parking-text) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.nav-link.active, .nav-link[aria-selected="true"], .list-group-item.active, .dropdown-item.active, .dropdown-menu > .active > a, [aria-current="page"]) {
+    background-color: var(--tc-parking-selected) !important;
+    color: var(--tc-parking-text) !important;
+    border-color: var(--tc-parking-border) !important;
+  }
+
+  :root[data-tritoncal-site-theme="dark"] :where(button:not(.btn-close), .btn, .btn_alt, input[type="button"], input[type="submit"], input[type="reset"]) {
+    background-color: var(--tc-parking-raised) !important;
+    color: var(--tc-parking-text) !important;
+    border-color: var(--tc-parking-border) !important;
+    background-image: none !important;
+    text-shadow: none !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.btn-primary, #login_logout_link) { background-color: #1d527d !important; color: #fff !important; }
+  :root[data-tritoncal-site-theme="dark"] .btn-secondary { background-color: #503f1b !important; color: #ffe0a3 !important; }
+  :root[data-tritoncal-site-theme="dark"] .btn-danger { background-color: #6c303a !important; color: #ffdae0 !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(button:not(.btn-close), .btn, .btn_alt, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):not(.disabled):hover {
+    background-color: var(--tc-parking-hover) !important;
+    color: var(--tc-parking-text) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.shortcut_buttons_container .btn, .shortcut_buttons_container .btn:hover) :where(h4, .small, [id$="_label"], [id$="_description"]) { color: inherit !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.btn:disabled, .btn.disabled, button:disabled) { color: var(--tc-parking-muted) !important; }
+  /* AIMS gives panel buttons their own important light-mode foreground. */
+  :root[data-tritoncal-site-theme="dark"] .panel.panel-default > :where(button, .btn) {
+    background-color: transparent !important;
+    color: var(--tc-parking-text) !important;
+    border-color: transparent !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] .panel.panel-default > :where(button, .btn):not(:disabled):not(.disabled):is(:hover, :focus-visible) {
+    background-color: var(--tc-parking-hover) !important;
+    color: var(--tc-parking-text) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] .panel.panel-default > :where(button, .btn):is(:disabled, .disabled) { color: var(--tc-parking-muted) !important; }
+  /* Bootstrap's close button contains a black SVG; preserve the glyph and its opacity. */
+  :root[data-tritoncal-site-theme="dark"] .modal .btn-close {
+    background-color: transparent !important;
+    filter: invert(1);
+  }
+
+  :root[data-tritoncal-site-theme="dark"] :where(.form-control, .form-select, select, textarea, input[type="text"], input[type="email"], input[type="password"], input[type="search"], input[type="number"], input[type="tel"], input[type="date"]) {
+    background-color: var(--tc-parking-field) !important;
+    color: var(--tc-parking-text) !important;
+    border-color: var(--tc-parking-border) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(input, textarea)::placeholder { color: var(--tc-parking-muted) !important; opacity: 1; }
+  :root[data-tritoncal-site-theme="dark"] :where(input[type="checkbox"], input[type="radio"]) { accent-color: var(--tc-parking-link); }
+  :root[data-tritoncal-site-theme="dark"] :where(input, textarea):autofill {
+    -webkit-text-fill-color: var(--tc-parking-text) !important;
+    box-shadow: 0 0 0 1000px var(--tc-parking-field) inset !important;
+    caret-color: var(--tc-parking-text) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(a, button, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--tc-parking-link) !important; outline-offset: 2px; }
+  :root[data-tritoncal-site-theme="dark"] :where(.is-invalid, .has-error .form-control, [aria-invalid="true"]) { border-color: #ffb4b4 !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.invalid-feedback, .text-danger, .error_message) { color: #ffb4b4 !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.text-success, .valid-feedback) { color: #a2e2b5 !important; }
+
+  :root[data-tritoncal-site-theme="dark"] :where(.table, .table-responsive, table, th, td) {
+    background-color: var(--tc-parking-surface) !important;
+    color: var(--tc-parking-text) !important;
+    border-color: var(--tc-parking-divider) !important;
+    --bs-table-color: var(--tc-parking-text);
+    --bs-table-bg: var(--tc-parking-surface);
+    --bs-table-striped-color: var(--tc-parking-text);
+    --bs-table-striped-bg: var(--tc-parking-raised);
+    --bs-table-hover-color: var(--tc-parking-text);
+    --bs-table-hover-bg: var(--tc-parking-hover);
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(th, .table-striped > tbody > tr:nth-of-type(odd) > td) { background-color: var(--tc-parking-raised) !important; }
+  :root[data-tritoncal-site-theme="dark"] .table-hover > tbody > tr:hover > td { background-color: var(--tc-parking-hover) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.alert, .alert-info) { background-color: #223c56 !important; color: #add4ff !important; border-color: var(--tc-parking-border) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.alert-danger, .alert-error) { background-color: #43282d !important; color: #ffb4b4 !important; border-color: #98606b !important; }
+  :root[data-tritoncal-site-theme="dark"] .alert-warning { background-color: #403421 !important; color: #ffcf89 !important; border-color: #8d7446 !important; }
+  :root[data-tritoncal-site-theme="dark"] .alert-success { background-color: #213b2d !important; color: #a2e2b5 !important; border-color: #567e64 !important; }
+  :root[data-tritoncal-site-theme="dark"] .alert :where(h1, h2, h3, h4, p, a, li) { color: inherit !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(hr, .dropdown-divider, .modal-header, .modal-footer) { border-color: var(--tc-parking-divider) !important; }
+}
