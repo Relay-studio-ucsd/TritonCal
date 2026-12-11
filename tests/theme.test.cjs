@@ -186,3 +186,16 @@ test("duplicate manifest entries reuse one theme state and one set of listeners"
   assert.equal(reads, 1);
   assert.equal(subscriptions, 1);
 });
+
+test("owned shadow editors use standalone inset material while host-style canvases stay scoped", () => {
+  const theme = createTheme();
+  const editor = theme.styles(true, "standalone");
+  assert.match(editor, /:host\{[^}]*--tc-inset:/);
+  assert.match(editor, /--tc-accent:#c73572/);
+  assert.match(editor, /:host\(\[data-theme="dark"\]\)/);
+  const canvas = theme.styles(true, "host", '.scroll[data-style="fiori"]');
+  assert.match(canvas, /\.scroll\[data-style="fiori"\]\{[^}]*--tc-accent:#0070b1/);
+  assert.match(canvas, /:host\(\[data-theme="dark"\]\) \.scroll/);
+  assert.doesNotMatch(canvas, /:host\{/);
+  assert.doesNotMatch(theme.styles(true), /--tc-inset:/, "ordinary host components retain the existing default");
+});

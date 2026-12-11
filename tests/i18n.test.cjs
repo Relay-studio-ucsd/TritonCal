@@ -180,7 +180,6 @@ for (const locale of ["en-US", "zh-CN"]) {
     for (const file of ["shared/locales.js", "shared/i18n.js", "shared/theme.js", "shared/offline.js"]) vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), context);
     await context.TritonCalI18n.ready;
     assert.equal(context.TritonCalI18n.date("2026-12-07", { weekday: "short" }), locale === "en-US" ? "Mon" : "周一");
-    assert.equal(context.TritonCalI18n.t("exportNote", 13), locale === "en-US" ? "All 13 loaded events, on their real dates" : "全部 13 条已读取安排，保留真实日期");
     const html = context.TritonCalOffline.generateOfflineHtml([]);
     assert.ok(html.includes(`<html lang="${locale}" data-theme="auto">`));
     const translations = JSON.parse(html.match(/id="schedule-i18n">([^<]*)<\/script>/)[1]);

@@ -231,7 +231,7 @@ async function checkLoadingStages(browser, origin) {
     const t = (key, ...values) => getMessage(catalog, key, values);
     const output = path.join(root, "out/i18n", locale);
     fs.mkdirSync(output, { recursive: true });
-    const context = await browser.newContext({ locale, colorScheme: "light", viewport: { width: 1366, height: 900 } });
+    const context = await browser.newContext({ locale, timezoneId: "America/Los_Angeles", colorScheme: "light", viewport: { width: 1366, height: 900 } });
     const preferences = {};
     await context.exposeBinding("__getPreferences", () => ({ ...preferences }));
     await context.exposeBinding("__setPreferences", async (_, values) => {
@@ -278,9 +278,14 @@ async function checkLoadingStages(browser, origin) {
     const view = page.locator("#tritoncal-week-root");
     assert.equal(await view.locator(".language-select, .language-field").count(), 0, "export dialog has no language selector");
     assert.equal(await view.getAttribute("data-theme"), "light");
-    assert.equal(await view.locator(".theme-select").inputValue(), "global");
+    assert.equal(await view.locator(".theme-select").inputValue(), "light");
     assert.equal(preferences["tritoncal:theme"], undefined, "inferred theme is not persisted");
+    assert.equal(await view.locator(".brand").textContent(), `T${t("dialogTitle")}`);
+    assert.equal(await view.locator('[data-focus="style"]').inputValue(), "classic");
+    assert.equal(await view.locator('[data-focus="time-mode"]').inputValue(), "compact");
     assert.equal(await view.locator(".event").count(), 13);
+    await page.screenshot({ path: path.join(output, "classic-default.png") });
+    await view.locator('[data-focus="style"]').selectOption("fiori");
     await page.screenshot({ path: path.join(output, "typical-default.png") });
     // 从真正的导出按钮下载，确保当前视图筛选不会丢掉已读取的日期。
     const [calendarDownload] = await Promise.all([
@@ -299,7 +304,7 @@ async function checkLoadingStages(browser, origin) {
     const offlinePath = path.join(output, "fixture-offline.html");
     await offlineDownload.saveAs(offlinePath);
     const downloadedHtml = fs.readFileSync(offlinePath, "utf8");
-    // 系统切换即时生效；手动模式优先并同步到另一个视图，不改变 TSS 页面本身。
+    // 课表初始读取当前配色，之后是独立画面选择，不改写全局或 TSS 偏好。
     const themePopup = await context.newPage();
     await themePopup.goto(`${origin}/popup/popup.html`);
     const settings = await context.newPage();
@@ -309,7 +314,8 @@ async function checkLoadingStages(browser, origin) {
     await page.emulateMedia({ colorScheme: "dark" });
     await themePopup.emulateMedia({ colorScheme: "dark" });
     await settings.emulateMedia({ colorScheme: "dark" });
-    await page.waitForFunction(() => document.getElementById("tritoncal-week-root").dataset.theme === "dark");
+    assert.equal(await view.getAttribute("data-theme"), "light", "picture default is a snapshot, not a live Auto option");
+    await view.locator(".theme-select").selectOption("dark");
     await themePopup.waitForFunction(() => document.documentElement.dataset.theme === "dark");
     assert.equal(await view.locator(".shell").evaluate(node => getComputedStyle(node).colorScheme), "dark");
     await settings.waitForFunction(() => document.documentElement.dataset.theme === "dark");
@@ -341,28 +347,29 @@ async function checkLoadingStages(browser, origin) {
     await themePopup.locator("body").screenshot({ path: path.join(output, "popup-dark.png") });
     await settings.screenshot({ path: path.join(output, "settings-dark.png"), fullPage: true });
     await settings.locator("#theme-select").selectOption("light");
-    await page.waitForFunction(() => document.getElementById("tritoncal-week-root").dataset.theme === "light");
+    await themePopup.waitForFunction(() => document.documentElement.dataset.theme === "light");
+    assert.equal(await view.getAttribute("data-theme"), "dark", "global changes leave picture choice intact");
+    await view.locator(".theme-select").selectOption("light");
     await page.emulateMedia({ colorScheme: "light" });
     await page.emulateMedia({ colorScheme: "dark" });
     assert.equal(await view.getAttribute("data-theme"), "light", "manual light survives a dark system");
     await view.locator(".theme-select").selectOption("dark");
-    await page.waitForFunction(() => document.getElementById("tritoncal-week-root").dataset.theme === "dark");
-    assert.equal(await themePopup.locator('html').getAttribute('data-theme'),'light','site override leaves global popup appearance unchanged');
+    assert.equal(await themePopup.locator('html').getAttribute('data-theme'),'light','picture appearance leaves global popup appearance unchanged');
     await settings.reload();
     await waitForSettings(settings);
     assert.equal(await settings.locator("#theme-select").inputValue(), "light");
-    assert.equal(await settings.locator("#site-theme-tss").inputValue(), "dark");
+    assert.equal(await settings.locator("#site-theme-tss").inputValue(), "global");
     await settings.locator("#theme-select").selectOption("dark");
     await themePopup.waitForFunction(() => document.documentElement.dataset.theme === "dark");
     const manualThemeHtml = await page.evaluate(events => TritonCalOffline.generateOfflineHtml(events), fixture);
     assert.ok(manualThemeHtml.includes('data-theme="dark"'));
-    await view.locator(".theme-select").selectOption("global");
     await settings.locator("#theme-select").selectOption("auto");
-    await page.waitForFunction(() => document.getElementById("tritoncal-week-root").shadowRoot.querySelector(".theme-select").value === "global");
     await page.emulateMedia({ colorScheme: "light" });
     await themePopup.emulateMedia({ colorScheme: "light" });
     await settings.emulateMedia({ colorScheme: "light" });
-    await page.waitForFunction(() => document.getElementById("tritoncal-week-root").dataset.theme === "light");
+    await themePopup.waitForFunction(() => document.documentElement.dataset.theme === "light");
+    assert.equal(await view.getAttribute("data-theme"), "dark", "artifact never switches to automatic mode");
+    await view.locator(".theme-select").selectOption("light");
     assert.equal(preferences["tritoncal:theme"], "auto");
     await themePopup.close();
     assert.deepEqual(await view.locator(".day-title").allTextContents(), locale === "en-US" ? ["Mon", "Tue", "Wed", "Thu", "Fri"] : ["周一", "周二", "周三", "周四", "周五"]);
@@ -383,15 +390,17 @@ async function checkLoadingStages(browser, origin) {
     await page.reload();
     await capture();
     await send({ type: "tritoncal:open-week-view" });
+    await view.locator('[data-focus="style"]').selectOption("fiori");
     await view.getByRole("button", { name: t("mono"), exact: true }).click();
     assert.equal(await view.getByLabel(t("customColor")).inputValue(), "#386a59");
     assert.equal(await view.locator(".event").first().evaluate(node => node.style.borderColor), "rgb(56, 106, 89)");
     await page.screenshot({ path: path.join(output, "typical.png") });
-    await view.locator(".scroll").evaluate(node => { node.scrollTop = node.scrollHeight; });
     const last = await view.locator(".hour-label").last().boundingBox();
     const scroll = await view.locator(".scroll").boundingBox();
-    assert.ok(last.y + last.height <= scroll.y + scroll.height, "last hour must be fully visible at bottom");
+    assert.ok(last.y + last.height <= scroll.y + scroll.height, "last hour must fit without scrolling");
+    await view.locator('[data-focus="weekdays"]').selectOption("full");
     await view.getByRole("button", { name: t("final"), exact: true }).click();
+    assert.equal(await view.locator(".final-disclaimer").textContent(), t("finalReliabilityNote"));
     assert.equal(await view.locator(".event").count(), 2);
     assert.equal(await view.locator(".day-title").count(), 6);
     const dateLabel = date => new Intl.DateTimeFormat(locale, { timeZone: "UTC", year: "numeric", month: "numeric", day: "numeric" }).format(new Date(date + "T12:00:00Z"));
@@ -416,6 +425,7 @@ async function checkLoadingStages(browser, origin) {
     await settings.locator("#language-select").focus();
     await settings.locator("#language-select").selectOption(otherLocale === "en-US" ? "en" : "zh_CN");
     await view.getByRole("button", { name: otherT("typical"), exact: true }).waitFor();
+    assert.equal(await view.locator(".final-disclaimer").textContent(), otherT("finalReliabilityNote"), "reliability note follows interface language without changing source events");
     await settings.getByRole("combobox", { name: otherT("interfaceLanguage"), exact: true }).waitFor();
     assert.equal(await view.locator(".event").count(), 2);
     assert.deepEqual(await view.locator(".event").allTextContents(), sourceFinalCards, "changing interface language leaves course text untouched");
@@ -443,7 +453,7 @@ async function checkLoadingStages(browser, origin) {
     // 键盘焦点始终留在对话框内，Escape 可以退出，再次打开仍可用。
     await view.locator(".close").focus();
     await page.keyboard.press("Shift+Tab");
-    assert.equal(await view.evaluate(host => host.shadowRoot.activeElement.dataset.focus), "offline");
+    assert.equal(await view.evaluate(host => host.shadowRoot.activeElement.dataset.focus), "timezone");
     await page.keyboard.press("Tab");
     assert.equal(await view.evaluate(host => host.shadowRoot.activeElement.dataset.focus), "close");
     await page.keyboard.press("Escape");
@@ -451,10 +461,12 @@ async function checkLoadingStages(browser, origin) {
     await send({ type: "tritoncal:open-week-view" });
     // 同一套布局在窄屏下仍能读全课程文本。
     await page.setViewportSize({ width: 600, height: 800 });
+    await page.waitForFunction(() => { const host = document.getElementById("tritoncal-week-root"); const grid = host.shadowRoot.querySelector(".grid"), frame = grid.parentElement; const a = grid.getBoundingClientRect(), b = frame.getBoundingClientRect(); return a.right <= b.right + 1 && a.bottom <= b.bottom + 1 && [...grid.querySelectorAll(".event")].every(card => card.scrollHeight <= card.clientHeight + 1); });
     await view.getByRole("button", { name: t("typical"), exact: true }).click();
     assert.ok(await view.locator(".event").evaluateAll(cards => cards.every(card => card.scrollHeight <= card.clientHeight + 1)));
     await page.screenshot({ path: path.join(output, "narrow.png") });
     await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForFunction(() => { const host = document.getElementById("tritoncal-week-root"); const grid = host.shadowRoot.querySelector(".grid"), frame = grid.parentElement; const a = grid.getBoundingClientRect(), b = frame.getBoundingClientRect(); return a.right <= b.right + 1 && a.bottom <= b.bottom + 1 && [...grid.querySelectorAll(".event")].every(card => card.scrollHeight <= card.clientHeight + 1); });
     assert.ok(await view.locator(".event").evaluateAll(cards => cards.every(card => card.scrollHeight <= card.clientHeight + 1)));
     assert.ok(await view.locator("header").evaluate(node => node.scrollWidth <= node.clientWidth), "header controls fit a narrow screen");
     await page.screenshot({ path: path.join(output, "mobile.png") });
@@ -539,6 +551,7 @@ async function checkLoadingStages(browser, origin) {
       {date:"2026-12-08",start:"11:00",end:"12:00",name:"测试课-DI (002)",title:"读取的中文课名",room:"教室 · Salle 108",isExam:true}
     ];
     await capture(mixed);
+    await view.locator('[data-focus="style"]').selectOption("fiori");
     const courseText = await view.locator(".event").allTextContents();
     assert.ok(courseText.some(text => text.includes("读取的中文课名")));
     const snapshot = () => page.evaluate(() => {

@@ -64,7 +64,7 @@
     "description": "parser.js"
   },
   "dialogTitle": {
-    "message": "TritonCal 周课表",
+    "message": "课表预览与导出",
     "description": "week-view.js"
   },
   "typicalRange": {
@@ -160,7 +160,7 @@
     "description": "week-view.js, offline.js"
   },
   "exportIcs": {
-    "message": "日历 .ics · $ARG1$ 条",
+    "message": "下载 ICS · $ARG1$ 条",
     "description": "week-view.js",
     "placeholders": {
       "arg1": {
@@ -169,11 +169,11 @@
     }
   },
   "exportOffline": {
-    "message": "离线课表 .html",
+    "message": "下载 HTML",
     "description": "week-view.js"
   },
   "typicalNote": {
-    "message": "同一时段至少出现 $ARG1$ 周才列入典型周；请先让 TSS 加载完整学期。导出仍包含已读取的全部日期。",
+    "message": "同一时段至少出现 $ARG1$ 周才列入典型周。导出包含所选学期或范围内的全部实际日期。",
     "description": "week-view.js",
     "placeholders": {
       "arg1": {
@@ -215,11 +215,11 @@
     "description": "week-view.js"
   },
   "offlineTitle": {
-    "message": "TritonCal 离线课表",
+    "message": "TritonCal · 课表",
     "description": "offline.js"
   },
   "offlineHeading": {
-    "message": "离线周课表",
+    "message": "课表",
     "description": "offline.js"
   },
   "previousWeek": {
@@ -305,7 +305,7 @@
     "description": "popup.js, week-view.js: interface labels and language preferences"
   },
   "exportGroup": {
-    "message": "导出课表",
+    "message": "下载",
     "description": "popup.js, week-view.js: interface labels and language preferences"
   },
   "pacificTime": {
@@ -315,15 +315,6 @@
   "localOnly": {
     "message": "课表仅在本机处理",
     "description": "popup.js, week-view.js: interface labels and language preferences"
-  },
-  "exportNote": {
-    "message": "全部 $ARG1$ 条已读取安排，保留真实日期",
-    "description": "week-view.js: exports include every loaded event",
-    "placeholders": {
-      "arg1": {
-        "content": "$1"
-      }
-    }
   },
   "themeLabel": {
     "message": "主题",
@@ -657,5 +648,275 @@
   },
   "otherWebsites": {
     "message": "其他网站"
+  },
+  "finalReliabilityNote": {
+    "message": "考试标记和期末周筛选可能漏标或误判，请以课程实际考试安排为准。",
+    "description": "Small-print reliability note in the Final view"
+  },
+  "quarterLabel": {
+    "message": "学期",
+    "description": "Export quarter selection"
+  },
+  "quarterUnknown": {
+    "message": "未归属的安排",
+    "description": "Export quarter selection"
+  },
+  "quarterLoading": {
+    "message": "正在读取学期信息…",
+    "description": "Export quarter selection"
+  },
+  "quarterLoadError": {
+    "message": "暂时无法读取学期信息。",
+    "description": "Export quarter selection"
+  },
+  "quarterCalendarHint": {
+    "message": "当前按校历日期划分学期。",
+    "description": "Export quarter selection"
+  },
+  "quarterUnassignedHint": {
+    "message": "部分安排尚无法确定所属学期。",
+    "description": "Export quarter selection"
+  },
+  "quarterRetry": {
+    "message": "重试",
+    "description": "Export quarter selection"
+  },
+  "customDateRange": {
+    "message": "自定义日期范围",
+    "description": "Export date range selection"
+  },
+  "dateRangeStart": {
+    "message": "开始日期",
+    "description": "Export date range selection"
+  },
+  "dateRangeEnd": {
+    "message": "结束日期",
+    "description": "Export date range selection"
+  },
+  "applyDateRange": {
+    "message": "应用日期",
+    "description": "Export date range selection"
+  },
+  "invalidDateRange": {
+    "message": "请输入有效日期，开始日期不能晚于结束日期。",
+    "description": "Export date range selection"
+  },
+  "appliedDateRange": {
+    "message": "已应用：$ARG1$ – $ARG2$",
+    "description": "Export date range selection",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "dateRangeEmpty": {
+    "message": "所选日期范围内没有已读取的安排。",
+    "description": "Export date range selection"
+  },
+  "typicalMultiQuarterRange": {
+    "message": "$ARG2$ 个学期共 $ARG1$ 个固定时段",
+    "description": "Export date range selection",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "typicalMultiQuarterNote": {
+    "message": "固定时段在每个学期内分别计算。导出包含当前选择内的全部实际日期。",
+    "description": "Export date range selection"
+  },
+  "composition": {
+    "message": "画面范围",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "weekdayRange": {
+    "message": "星期范围",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "weekdaysOnly": {
+    "message": "周一至周五",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "wholeWeek": {
+    "message": "周一至周日",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "fitClasses": {
+    "message": "按有课星期收紧",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "manualRange": {
+    "message": "手动选择星期",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "rangeFrom": {
+    "message": "从",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "rangeThrough": {
+    "message": "至（含）",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "rangeUntil": {
+    "message": "至",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "timeArrangement": {
+    "message": "时间排列",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "fitTime": {
+    "message": "自适应时间轴",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "allHours": {
+    "message": "全天 · 00:00–24:00",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "manualTime": {
+    "message": "手动时间范围",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "compactTime": {
+    "message": "紧凑排列 · 不留空闲时段",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "scheduleStyle": {
+    "message": "课表风格",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "styleFiori": {
+    "message": "Fiori",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "styleNeumorphism": {
+    "message": "新拟态",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "styleClassic": {
+    "message": "TritonLink Classic",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "pictureColorScheme": {
+    "message": "明暗配色",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "exportPng": {
+    "message": "下载 PNG",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "exportSvg": {
+    "message": "下载 SVG",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "imageExportError": {
+    "message": "图片导出失败，请重试。",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "displayRangeHint": {
+    "message": "$ARG1$ 个时段位于画面范围外 · $ARG2$ 个时段在时间边界处截取",
+    "description": "week-view.js: timetable composition and image export",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultWeekdays": {
+    "message": "默认 · 五天或七天",
+    "description": "week-view.js: Mon–Fri minimum, expand to Mon–Sun for weekend classes"
+  },
+  "specificWeek": {
+    "message": "具体周",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "weekNumber": {
+    "message": "第几周",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "goToWeek": {
+    "message": "前往",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "weekCount": {
+    "message": "共 $ARG1$ 周 · 第 1 周从 $ARG2$ 开始",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "specificWeekRange": {
+    "message": "第 $ARG1$ 周 · $ARG2$–$ARG3$ · $ARG4$ 次课程",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "specificWeekCaption": {
+    "message": "第 $ARG1$ 周 · $ARG2$–$ARG3$",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "specificWeekNote": {
+    "message": "按实际日期显示这一周已读取的课程，不使用频次筛选。导出按本周日期范围处理。",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "specificWeekEmpty": {
+    "message": "这一周没有已读取的课程。",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "displayTimezone": {
+    "message": "显示时区",
+    "description": "week-view.js: local display timezone; source calendar timezone remains unchanged"
+  },
+  "systemTimezone": {
+    "message": "系统 · $ARG1$",
+    "description": "week-view.js: local display timezone; source calendar timezone remains unchanged",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "timezoneError": {
+    "message": "无法完成时区换算，当前显示美西时间。",
+    "description": "week-view.js: local display timezone; source calendar timezone remains unchanged"
   }
 }

@@ -64,7 +64,7 @@
     "description": "parser.js"
   },
   "dialogTitle": {
-    "message": "TritonCal weekly schedule",
+    "message": "Timetable preview & export",
     "description": "week-view.js"
   },
   "typicalRange": {
@@ -160,7 +160,7 @@
     "description": "week-view.js, offline.js"
   },
   "exportIcs": {
-    "message": "Calendar .ics · $ARG1$ events",
+    "message": "Download ICS · $ARG1$ events",
     "description": "week-view.js",
     "placeholders": {
       "arg1": {
@@ -169,11 +169,11 @@
     }
   },
   "exportOffline": {
-    "message": "Offline timetable .html",
+    "message": "Download HTML",
     "description": "week-view.js"
   },
   "typicalNote": {
-    "message": "A slot must occur in at least $ARG1$ weeks to appear here. Let TSS load the full term. Exports include all loaded dates.",
+    "message": "A slot must occur in at least $ARG1$ weeks to appear here. Exports include all actual dates in the selected quarter or range.",
     "description": "week-view.js",
     "placeholders": {
       "arg1": {
@@ -215,11 +215,11 @@
     "description": "week-view.js"
   },
   "offlineTitle": {
-    "message": "TritonCal offline schedule",
+    "message": "TritonCal · Timetable",
     "description": "offline.js"
   },
   "offlineHeading": {
-    "message": "Offline weekly schedule",
+    "message": "Timetable",
     "description": "offline.js"
   },
   "previousWeek": {
@@ -293,11 +293,11 @@
     "description": "popup.js, week-view.js: interface labels and language preferences"
   },
   "scheduleSettings": {
-    "message": "Schedule settings",
+    "message": "Timetable settings",
     "description": "popup.js, week-view.js: interface labels and language preferences"
   },
   "viewGroup": {
-    "message": "Schedule view",
+    "message": "Timetable view",
     "description": "popup.js, week-view.js: interface labels and language preferences"
   },
   "appearance": {
@@ -305,7 +305,7 @@
     "description": "popup.js, week-view.js: interface labels and language preferences"
   },
   "exportGroup": {
-    "message": "Export schedule",
+    "message": "Downloads",
     "description": "popup.js, week-view.js: interface labels and language preferences"
   },
   "pacificTime": {
@@ -315,15 +315,6 @@
   "localOnly": {
     "message": "Your schedule stays on this device",
     "description": "popup.js, week-view.js: interface labels and language preferences"
-  },
-  "exportNote": {
-    "message": "All $ARG1$ loaded events, on their real dates",
-    "description": "week-view.js: exports include every loaded event",
-    "placeholders": {
-      "arg1": {
-        "content": "$1"
-      }
-    }
   },
   "themeLabel": {
     "message": "Theme",
@@ -657,5 +648,275 @@
   },
   "otherWebsites": {
     "message": "Other websites"
+  },
+  "finalReliabilityNote": {
+    "message": "Exam flags and finals-period filtering may be incomplete or inaccurate. Follow the course’s actual exam schedule.",
+    "description": "Small-print reliability note in the Final view"
+  },
+  "quarterLabel": {
+    "message": "Quarter",
+    "description": "Export quarter selection"
+  },
+  "quarterUnknown": {
+    "message": "Unassigned events",
+    "description": "Export quarter selection"
+  },
+  "quarterLoading": {
+    "message": "Loading quarter information…",
+    "description": "Export quarter selection"
+  },
+  "quarterLoadError": {
+    "message": "Could not load quarter information.",
+    "description": "Export quarter selection"
+  },
+  "quarterCalendarHint": {
+    "message": "Quarter grouped using calendar dates.",
+    "description": "Export quarter selection"
+  },
+  "quarterUnassignedHint": {
+    "message": "Some events could not be assigned to a quarter.",
+    "description": "Export quarter selection"
+  },
+  "quarterRetry": {
+    "message": "Retry",
+    "description": "Export quarter selection"
+  },
+  "customDateRange": {
+    "message": "Custom date range",
+    "description": "Export date range selection"
+  },
+  "dateRangeStart": {
+    "message": "Start date",
+    "description": "Export date range selection"
+  },
+  "dateRangeEnd": {
+    "message": "End date",
+    "description": "Export date range selection"
+  },
+  "applyDateRange": {
+    "message": "Apply dates",
+    "description": "Export date range selection"
+  },
+  "invalidDateRange": {
+    "message": "Enter valid dates with the start on or before the end.",
+    "description": "Export date range selection"
+  },
+  "appliedDateRange": {
+    "message": "Applied: $ARG1$ – $ARG2$",
+    "description": "Export date range selection",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "dateRangeEmpty": {
+    "message": "No loaded events in the selected date range.",
+    "description": "Export date range selection"
+  },
+  "typicalMultiQuarterRange": {
+    "message": "$ARG1$ regular slots across $ARG2$ quarters",
+    "description": "Export date range selection",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "typicalMultiQuarterNote": {
+    "message": "Recurring slots are calculated separately within each quarter. Exports include all actual dates in this selection.",
+    "description": "Export date range selection"
+  },
+  "composition": {
+    "message": "Composition",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "weekdayRange": {
+    "message": "Weekdays",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "weekdaysOnly": {
+    "message": "Mon–Fri",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "wholeWeek": {
+    "message": "Mon–Sun",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "fitClasses": {
+    "message": "Fit to classes",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "manualRange": {
+    "message": "Choose weekdays",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "rangeFrom": {
+    "message": "From",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "rangeThrough": {
+    "message": "Through",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "rangeUntil": {
+    "message": "Until",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "timeArrangement": {
+    "message": "Time arrangement",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "fitTime": {
+    "message": "Fit time axis to classes",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "allHours": {
+    "message": "Full day · 00:00–24:00",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "manualTime": {
+    "message": "Choose time range",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "compactTime": {
+    "message": "Compact · no idle gaps",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "scheduleStyle": {
+    "message": "Timetable style",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "styleFiori": {
+    "message": "Fiori",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "styleNeumorphism": {
+    "message": "Neumorphism",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "styleClassic": {
+    "message": "TritonLink Classic",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "pictureColorScheme": {
+    "message": "Light / dark",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "exportPng": {
+    "message": "Download PNG",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "exportSvg": {
+    "message": "Download SVG",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "imageExportError": {
+    "message": "Image export failed. Please try again.",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "displayRangeHint": {
+    "message": "$ARG1$ slots outside this view · $ARG2$ clipped at the time boundary",
+    "description": "week-view.js: timetable composition and image export",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultWeekdays": {
+    "message": "Default · 5 or 7 days",
+    "description": "week-view.js: Mon–Fri minimum, expand to Mon–Sun for weekend classes"
+  },
+  "specificWeek": {
+    "message": "Specific week",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "weekNumber": {
+    "message": "Week number",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "goToWeek": {
+    "message": "Go",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "weekCount": {
+    "message": "$ARG1$ weeks · Week 1 starts $ARG2$",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "specificWeekRange": {
+    "message": "Week $ARG1$ · $ARG2$–$ARG3$ · $ARG4$ meetings",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "specificWeekCaption": {
+    "message": "Week $ARG1$ · $ARG2$–$ARG3$",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "specificWeekNote": {
+    "message": "Shows the actual meetings loaded for this week, without a frequency filter. Downloads use this week’s dates.",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "specificWeekEmpty": {
+    "message": "No meetings loaded for this week.",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "displayTimezone": {
+    "message": "Display time zone",
+    "description": "week-view.js: local display timezone; source calendar timezone remains unchanged"
+  },
+  "systemTimezone": {
+    "message": "System · $ARG1$",
+    "description": "week-view.js: local display timezone; source calendar timezone remains unchanged",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "timezoneError": {
+    "message": "Time conversion is unavailable; showing America/Los_Angeles.",
+    "description": "week-view.js: local display timezone; source calendar timezone remains unchanged"
   }
 }

@@ -3,7 +3,7 @@
   const theme = globalThis.TritonCalTheme;
   const sites = globalThis.TritonCalSitePreferences;
   const t = (...args) => i18n.t(...args);
-  const { planTypicalWeek, planFinal } = globalThis.TritonCalPlan;
+  const { planTypicalWeek, planTypicalRange, planFinal, groupQuarters, defaultQuarter, validDateRange, eventsInRange, displayWeekdays, displayHours, planSpecificWeek, eventsInTimezone, rangeInTimezone, todayInDisplayZone, utcOffsetZone } = globalThis.TritonCalPlan;
   const ics = globalThis.TritonCalIcs;
   const offline = globalThis.TritonCalOffline;
   const colors = [
@@ -27,7 +27,7 @@
 
   function dayLabel(date, mode) {
     return new Intl.DateTimeFormat(i18n.locale(), {
-      timeZone: "UTC", weekday: "short", ...(mode === "final" ? { month: "numeric", day: "numeric" } : {})
+      timeZone: "UTC", weekday: "short", ...(mode === "typical" ? {} : { month: "numeric", day: "numeric" })
     }).format(new Date(`${date}T12:00:00Z`));
   }
 
@@ -57,7 +57,7 @@
     host.dataset.theme = sites.resolvedTheme("tss");
     host.style.display = "none";
     const shadow = host.attachShadow({ mode: "closed" });
-    const style = element("style", theme.styles(true) + `
+    const style = element("style", theme.styles(true, "standalone") + theme.styles(true, "host", '.scroll[data-style="fiori"]') + `
       :host { all: initial; color-scheme: var(--tc-scheme); position: fixed; inset: 0; z-index: 2147483647; color: var(--tc-text); font: 14px/1.5 "72", "72full", Arial, sans-serif; }
       * { box-sizing: border-box; } button, select, input { font: inherit; } button, select { cursor: pointer; }
       :is(button, select, input):focus-visible { outline: 2px solid var(--tc-focus); outline-offset: 3px; }
@@ -75,26 +75,56 @@
       .workspace { display: flex; flex: 1; min-height: 0; }
       .controls { width: 240px; flex-shrink: 0; padding: 24px 18px; border-right: 1px solid var(--tc-divider); background: var(--tc-canvas); overflow: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 26px; }
       .setting-group h2 { font-size: 12px; font-weight: 600; color: var(--tc-muted); margin: 0 0 10px; }
+      .quarter-label { display: block; color: var(--tc-muted); font-size: 12px; font-weight: 600; }
+      .quarter-select, .setting-select { display: block; width: 100%; margin-top: 8px; border: 1px solid var(--tc-border); border-radius: 4px; color: var(--tc-text); background: var(--tc-surface); padding: 8px; font-size: 12px; font-weight: 400; }
+      .quarter-hint { margin: 7px 0 0; font-size: 11px; color: var(--tc-muted); }
+      .quarter-retry { border: 0; padding: 4px 0; background: transparent; color: var(--tc-accent-text); font-size: 11px; }
+      .date-range { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+      .date-range label { color: var(--tc-muted); font-size: 11px; }
+      .date-range input { display: block; width: 100%; min-width: 0; margin-top: 4px; padding: 6px; border: 1px solid var(--tc-border); border-radius: 4px; background: var(--tc-surface); color: var(--tc-text); font-size: 12px; }
+      .date-range button { padding: 7px; border: 1px solid var(--tc-border); border-radius: 4px; background: var(--tc-surface); color: var(--tc-accent-text); font-size: 12px; }
+      .date-range button:hover { background: var(--tc-hover); }
+      .date-error { color: var(--tc-note-text); font-size: 11px; margin: 0; }
       .segmented { display: flex; padding: 4px; gap: 3px; border-radius: 4px; background: var(--tc-segment); }
       .segmented button { flex: 1; border: 0; border-radius: 3px; background: transparent; color: var(--tc-muted); padding: 8px 4px; font-size: 12px; line-height: 1.3; }
       .segmented button.selected { background: var(--tc-surface); color: var(--tc-accent-text); font-weight: 650; box-shadow: inset 0 0 0 1px var(--tc-accent-text); }
       .segmented button:hover { color: var(--tc-accent-text); }
       .export-group { margin-top: auto; }
-      .export-note { font-size: 11px; color: var(--tc-subtle); margin: -2px 0 12px; }
       .export-button { display: block; width: 100%; padding: 11px 10px; border: 1px solid var(--tc-border); border-radius: 4px; color: var(--tc-muted); background: var(--tc-surface); font-size: 12px; font-weight: 550; text-align: center; }
       .export-button + .export-button { margin-top: 8px; }
       .export-button:hover { background: var(--tc-hover); }
       .export-button.primary { background: var(--tc-accent); color: var(--tc-on-accent); border-color: var(--tc-accent); }
       .export-button.primary:hover { background: var(--tc-accent-hover); }
-      .local-note { font-size: 10px; text-align: center; color: var(--tc-subtle); margin: 12px 0 0; }
       .main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
       .view-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 24px 26px 12px; }
       h1 { font-size: 25px; line-height: 1.3; letter-spacing: -.7px; margin: 0; }
       .range { color: var(--tc-muted); margin: 6px 0 0; font-size: 12px; }
-      .timezone { flex-shrink: 0; border: 1px solid var(--tc-divider); border-radius: 6px; color: var(--tc-subtle); font-size: 10px; padding: 4px 8px; }
+      .timezone { position: relative; flex-shrink: 0; max-width: 220px; border: 1px solid var(--tc-divider); border-radius: 6px; color: var(--tc-subtle); font-size: 10px; padding: 4px 8px; }
+      .timezone-value { display: block; max-width: min(190px, 40vw); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 12px; }
+      .timezone::after { content: "▾"; position: absolute; right: 6px; top: 4px; }
+      .timezone:focus-within { outline: 2px solid var(--tc-focus); outline-offset: 3px; }
+      .timezone select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
       .note { color: var(--tc-note-text); background: var(--tc-note); border-radius: 4px; font-size: 11px; margin: 0 26px 18px; padding: 10px 12px; }
-      .scroll { overflow: auto; overscroll-behavior: contain; flex: 1; min-height: 0; background: var(--tc-surface); border: 1px solid var(--tc-border); border-radius: 4px; margin: 0 26px 24px; scrollbar-width: thin; }
-      .grid { display: grid; }
+      .final-disclaimer { color: var(--tc-muted); font-size: 11px; margin: -8px 26px 14px; }
+      .scroll { position: relative; overflow: clip; overscroll-behavior: contain; flex: 1; min-height: 0; background: var(--tc-surface); border: 1px solid var(--tc-border); border-radius: 4px; margin: 0 26px 24px; scrollbar-width: thin; }
+      .grid { position: absolute; display: grid; width: 100%; transform-origin: top left; font-family: Arial, sans-serif; }
+      .picture-canvas { position: absolute; inset: 0; background: inherit; overflow: clip; font-family: Arial, sans-serif; }
+      .picture-heading { position: absolute; left: 24px; right: 24px; top: 20px; color: var(--tc-text); }
+      .picture-title { font: 600 24px/1.25 Arial, sans-serif; margin: 0; overflow-wrap: anywhere; }
+      .picture-caption { font: 13px/1.5 Arial, sans-serif; margin: 6px 0 0; overflow-wrap: anywhere; }
+      .grid[data-fitted] .event strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .grid[data-fitted] .event[data-density="medium"] { padding: 4px 6px; font-size: 10px; line-height: 1.25; }
+      .grid[data-fitted] .event[data-density="medium"] strong { font-size: 11px; }
+      .grid[data-fitted] .event[data-density="medium"] .event-title { display: none; }
+      .grid[data-fitted] .event[data-density="medium"] .event-time { padding: 1px 4px; margin-top: 2px; }
+      .grid[data-fitted] .event[data-density="short"] { padding: 2px 4px; font-size: 10px; line-height: 1.15; }
+      .grid[data-fitted] .event[data-density="short"] strong { font-size: 10px; }
+      .grid[data-fitted] .event[data-density="short"] :is(.event-title, .event-room) { display: none; }
+      .grid[data-fitted] .event[data-density="short"] .event-time { display: block; padding: 0; margin-top: 1px; box-shadow: none; background: none; }
+      .grid[data-fitted] .event[data-density="mini"] { padding: 1px 3px; font-size: 9px; line-height: 10px; }
+      .grid[data-fitted] .event[data-density="mini"] strong { font-size: 9px; line-height: 10px; }
+      .grid[data-fitted] .event[data-density="mini"] > :not(strong) { display: none; }
+
       .corner, .day-title { position: sticky; top: 0; z-index: 3; background: var(--tc-grid-head); border-bottom: 1px solid var(--tc-divider); height: 48px; }
       .corner { left: 0; z-index: 4; }
       .day-title { padding: 14px 10px; text-align: center; font-size: 12px; font-weight: 600; color: var(--tc-muted); border-left: 1px solid var(--tc-divider); }
@@ -116,9 +146,10 @@
         .workspace { flex-direction: column; } .controls { width: 100%; flex-direction: row; flex-wrap: wrap; gap: 14px; padding: 14px 16px; border-right: 0; border-bottom: 1px solid var(--tc-divider); max-height: 38%; }
         .setting-group { flex: 1; min-width: 165px; } .setting-group h2 { margin-bottom: 6px; }
         .export-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; width: 100%; }
-        .export-group h2, .export-note, .local-note { display: none; } .export-button { width: auto; flex: 1; } .export-button + .export-button { margin: 0; }
-        .view-heading { padding: 16px 16px 10px; } h1 { font-size: 21px; } .timezone { display: none; }
+        .export-group h2 { display: none; } .export-button { width: auto; flex: 1; } .export-button + .export-button { margin: 0; }
+        .view-heading { padding: 16px 16px 10px; } h1 { font-size: 21px; } .view-heading { flex-wrap: wrap; }
         .note { margin: 0 16px 12px; } .scroll { margin: 0 16px 16px; }
+        .final-disclaimer { margin: -4px 16px 12px; }
       }
       @media (max-width: 500px) {
         .shell { inset: 0; border-radius: 0; }
@@ -128,13 +159,68 @@
       .theme-field { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--tc-muted); margin-bottom: 16px; }
       .theme-select { max-width: 150px; }
       .color-label { font-size: 11px; font-weight: 500; color: var(--tc-muted); margin: 0 0 8px; }
+      .composition-field { margin-bottom: 12px; }
+      .week-navigation { display: flex; gap: 8px; margin-top: 10px; }
+      .week-picker { display: flex; align-items: end; gap: 8px; margin-top: 12px; }
+      .week-picker label { flex: 1; min-width: 0; margin: 0; }
+      .week-picker button { padding: 7px; border: 1px solid var(--tc-border); border-radius: 4px; background: var(--tc-surface); color: var(--tc-text); font-size: 12px; }
+      .week-navigation button { flex: 1; padding: 3px; border: 1px solid var(--tc-border); border-radius: 4px; color: var(--tc-text); background: var(--tc-surface); font-size: 20px; }
+      .week-navigation button:hover:not(:disabled) { background: var(--tc-hover); }
+      .composition-field input[type="number"] { display: block; width: 100%; min-width: 0; margin-top: 8px; padding: 7px; color: var(--tc-text); background: var(--tc-surface); border: 1px solid var(--tc-border); border-radius: 4px; }
+      .display-hint { margin: -4px 26px 12px; color: var(--tc-muted); font-size: 11px; }
+      .scroll[data-layout="compact"] .grid { align-items: stretch; }
+      .scroll[data-layout="compact"] .day { padding: 4px; display: flex; flex-direction: column; gap: 6px; }
+      .scroll[data-layout="compact"] .event { position: relative; flex-shrink: 0; min-height: 90px; }
+      .scroll[data-style="classic"] { background: #e6f5fd; --tc-grid-head: #e6f5fd; --tc-muted: #317b8e; --tc-text: #133651; --tc-divider: transparent; --tc-grid-line: #cbdfea; }
+      :host([data-theme="dark"]) .scroll[data-style="classic"] { background: #142b3b; --tc-grid-head: #142b3b; --tc-muted: #9bd3de; --tc-text: #e2f0fa; --tc-grid-line: #2c485b; }
+      .scroll[data-style="classic"] .event { border: 0; border-radius: 0; padding: 8px; font: 14px/1.35 Arial, sans-serif; }
+      .scroll[data-style="classic"] .event strong { font-size: inherit; font-weight: 400; }
+      .scroll[data-style="classic"] .event span { margin: 0; }
+      .scroll[data-style="classic"] .classic-room { text-decoration: underline; }
+      .scroll[data-style="classic"] .day-title { text-align: left; font-size: 17px; font-weight: 400; }
+      .scroll[data-style="classic"][data-layout="compact"] .day { gap: 5px; padding: 0 3px 3px; }
+      .scroll[data-style="classic"][data-layout="compact"] .event { min-height: 0; }
+      .scroll[data-style="neumorphism"] { background: #e9e7ed; --tc-grid-head: #e9e7ed; --tc-event-surface: 70%; --tc-surface: #e9e7ed; --tc-event-text: #292637; --tc-divider: #d1cbd9; --tc-grid-line: #d8d3df; --tc-shadow-dark: #c8c3d0; --tc-shadow-light: #ffffff; --tc-inset: inset 4px 4px 9px var(--tc-shadow-dark), inset -4px -4px 9px var(--tc-shadow-light); }
+      :host([data-theme="dark"]) .scroll[data-style="neumorphism"] { background: #282530; --tc-grid-head: #282530; --tc-event-surface: 82%; --tc-surface: #282530; --tc-event-text: #f0eaf5; --tc-divider: #392f44; --tc-grid-line: #3b3246; --tc-shadow-dark: #17141e; --tc-shadow-light: #393541; }
+      .scroll[data-style="neumorphism"] .event { border: 0; border-radius: 12px; padding: 11px 12px; box-shadow: var(--tc-inset); }
+      .scroll[data-style="neumorphism"] .day-title { box-shadow: var(--tc-inset); border: 0; border-radius: 8px; }
+      .scroll[data-style="neumorphism"][data-layout="compact"] .day { padding: 10px; gap: 12px; }
+      .shell { border-color: var(--tc-divider); border-radius: 20px; }
+      .brand { letter-spacing: -.3px; line-height: 1.3; }
+      .brand-mark { flex: 0 0 34px; border-radius: 10px; background: var(--tc-surface); box-shadow: var(--tc-inset-small); }
+      .close { background: var(--tc-surface); border: 1px solid var(--tc-divider); border-radius: 9px; box-shadow: var(--tc-inset-small); }
+      .controls { border: 0; border-radius: 14px; margin: 16px 0 16px 16px; background: var(--tc-surface); box-shadow: var(--tc-inset); }
+      .quarter-select, .setting-select, .theme-select, .date-range input, .composition-field input[type="number"], input[type="color"] { border-color: var(--tc-divider); border-radius: 9px; background: var(--tc-surface); box-shadow: var(--tc-inset-small); }
+      .segmented { border-radius: 11px; background: var(--tc-surface); box-shadow: var(--tc-inset-small); }
+      .segmented button { border: 1px solid transparent; border-radius: 8px; }
+      .segmented button.selected { background: var(--tc-soft); border-color: var(--tc-accent-text); box-shadow: var(--tc-inset-pressed); }
+      .export-button, .date-range button, .week-picker button, .week-navigation button { border-color: var(--tc-divider); border-radius: 9px; box-shadow: var(--tc-inset-small); }
+      .export-button.primary { border-color: var(--tc-accent); box-shadow: var(--tc-inset-accent); }
+      .note, .timezone { background: var(--tc-surface); border: 1px solid var(--tc-divider); border-radius: 9px; box-shadow: var(--tc-inset-small); }
+      .scroll { border: 1px solid var(--tc-divider); border-radius: 12px; box-shadow: var(--tc-inset); }
+      .close:active, .controls button:active:not(:disabled) { box-shadow: var(--tc-inset-pressed); }
+      @media (max-width: 850px) { .controls { width: auto; margin: 12px; } .shell { border-radius: 14px; } }
+      @media (max-width: 500px) { .shell { border-radius: 0; } .brand-mark { flex-basis: 28px; } .brand { font-size: 16px; } }
+      @media (forced-colors: active) {
+        * { box-shadow: none !important; }
+        .shell, .controls, .note, .timezone, .export-button, .quarter-select, .setting-select, .theme-select { border: 1px solid CanvasText; }
+        .segmented button.selected { border-color: Highlight; }
+      }
+
+
+
     `);
     shadow.append(style);
     document.body.append(host);
     let events = [];
-    let viewMode = "typical";
+    let courses = [], selectedQuarter = null, quarterAnchor = null, quarterState = "idle", quarterLoader = null;
+    let appliedRange = null, dateDraft = { start: "", end: "" }, dateError = false;
+    let viewMode = "typical", selectedWeekStart = null, timezoneChoice = "system";
+    let pictureTheme = null, scheduleStyle = "classic", timeMode = null;
+    let weekdayMode = "default", weekdayStart = 0, weekdayEnd = 5, hourStart = 8, hourEnd = 22;
     let colorMode = "course";
     let returnFocus = null;
+    const cardEvents = new WeakMap();
     let monoColor = "#7893a9";
     const colorKey = "tritoncal:mono-color";
     try {
@@ -142,22 +228,66 @@
       if (/^#[0-9a-f]{6}$/i.test(saved)) monoColor = saved.toLowerCase();
     } catch { /* 禁用存储时仍可正常选色。 */ }
 
+    // 同一套课程配色供首次渲染和原生取色器实时更新，避免重建取色控件。
+    function paintCard(card, event) {
+      const [background, border] = colorMode === "mono"
+        ? [`${monoColor}18`, monoColor]
+        : event.isExam ? ["#fff0df", "#b97831"] : courseColor(event);
+      card.style.background = `color-mix(in srgb, ${background}, var(--tc-surface) var(--tc-event-surface))`;
+      card.style.borderColor = border;
+      if (scheduleStyle === "neumorphism" && host.dataset.theme === "dark") {
+        card.style.background = `color-mix(in srgb, ${border} 18%, var(--tc-surface))`;
+      }
+      if (scheduleStyle === "classic") {
+        const palette = ["#2d5a83", "#e6bb24", "#081a32", "#976825", "#0b8196"];
+        let hash = 0;
+        for (const character of event.code || event.name || "") hash = (hash * 31 + character.charCodeAt(0)) >>> 0;
+        card.style.background = colorMode === "mono" ? monoColor : palette[hash % palette.length];
+        // 浅色课程块改用深色文字，保留参考图的色块而维持可读性。
+        const rgb = card.style.background.match(/\d+/g)?.slice(0, 3).map(Number) || [0, 0, 0];
+        const luminance = rgb.map(value => { const n = value / 255; return n <= .04045 ? n / 12.92 : ((n + .055) / 1.055) ** 2.4; })
+          .reduce((sum, value, index) => sum + value * [.2126, .7152, .0722][index], 0);
+        card.style.color = luminance > .179 ? "#000000" : "#ffffff";
+      }
+    }
+
     function setMonoColor(color) {
       monoColor = color;
       try { localStorage.setItem(colorKey, color); } catch { /* 存储不可用时仅保留本次选择。 */ }
       shadow.querySelectorAll(".swatch").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.color === color)));
-      if (colorMode === "mono") {
-        shadow.querySelectorAll(".event").forEach(card => {
-          card.style.borderColor = color;
-          card.style.background = `color-mix(in srgb, ${color}18, var(--tc-surface) var(--tc-event-surface))`;
-        });
-      }
+      if (colorMode === "mono") shadow.querySelectorAll(".event").forEach(card => paintCard(card, cardEvents.get(card)));
     }
 
     function close() { if (host.style.display === "none") return; host.style.display = "none"; shadow.replaceChildren(style); returnFocus?.focus(); }
-    function render(focusLabel = null, pixelsPerMinute = 1.7) {
+    function render(focusLabel = null) {
+      const pixelsPerMinute = 1.7;
       host.lang = i18n.locale();
-      const plan = viewMode === "typical" ? planTypicalWeek(events) : planFinal(events);
+      const quarters = groupQuarters(events, courses);
+      const eventKey = event => JSON.stringify([event.id, event.date, event.start, event.moduleId]);
+      const custom = selectedQuarter === "custom";
+      const quarter = custom ? null : quarters.find(group => group.id === selectedQuarter)
+        || (quarterAnchor && quarters.find(group => group.events.some(event => eventKey(event) === quarterAnchor)))
+        || quarters.find(group => group.id === defaultQuarter(quarters));
+      if (!custom) {
+        selectedQuarter = quarter?.id || null;
+        quarterAnchor = quarter?.events[0] ? eventKey(quarter.events[0]) : null;
+      }
+      const sourceEvents = custom ? events : quarter?.events || [];
+      const systemZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+      let displayZone = timezoneChoice === "system" ? systemZone : utcOffsetZone(timezoneChoice === "utc" ? 0 : Number(timezoneChoice.slice(4))), timezoneError = false, projectedEvents;
+      try { projectedEvents = eventsInTimezone(sourceEvents, displayZone); }
+      catch { displayZone = "America/Los_Angeles"; timezoneError = true; projectedEvents = sourceEvents.map(event => ({ ...event, sourceEvent: event })); }
+      const selectedEvents = custom ? eventsInRange(projectedEvents, appliedRange?.start, appliedRange?.end) : projectedEvents;
+      const sourceScope = planSpecificWeek(sourceEvents);
+      const weekBounds = custom ? appliedRange : rangeInTimezone(sourceScope.scopeStart, sourceScope.scopeEnd, displayZone);
+      const specificWeek = viewMode === "week" ? planSpecificWeek(selectedEvents, { range: weekBounds, weekStart: selectedWeekStart, today: todayInDisplayZone(displayZone) }) : null;
+      if (specificWeek) selectedWeekStart = specificWeek.weekStart;
+      const downloadEvents = [...new Set((specificWeek ? eventsInRange(selectedEvents, specificWeek.rangeStart, specificWeek.rangeEnd) : selectedEvents).map(event => event.sourceEvent || event))];
+      const sourcePlan = specificWeek || (viewMode === "typical" ? (custom ? planTypicalRange(selectedEvents, courses) : planTypicalWeek(selectedEvents)) : planFinal(selectedEvents));
+      const effectiveTimeMode = timeMode || (scheduleStyle === "classic" ? "compact" : "auto");
+      const compact = effectiveTimeMode === "compact";
+      const plan = displayHours(displayWeekdays(sourcePlan, weekdayMode, weekdayStart, weekdayEnd), effectiveTimeMode, hourStart, hourEnd);
+      host.dataset.theme = pictureTheme || sites.resolvedTheme("tss");
       shadow.replaceChildren(style);
       const backdrop = element("div", null, "backdrop");
       backdrop.addEventListener("click", close);
@@ -170,10 +300,11 @@
       const header = element("header");
       const heading = element("div", null, "heading");
       const title = element("div");
-      const range = viewMode === "typical"
-        ? t("typicalRange", plan.count, plan.weeks)
+      const viewKey = viewMode === "week" ? "specificWeek" : viewMode === "typical" ? "typical" : "final";
+      const range = specificWeek ? t("specificWeekRange", specificWeek.weekNumber, i18n.date(specificWeek.rangeStart), i18n.date(specificWeek.rangeEnd), downloadEvents.length) : viewMode === "typical"
+        ? custom && plan.quarterCount > 1 ? t("typicalMultiQuarterRange", plan.count, plan.quarterCount) : t("typicalRange", plan.count, plan.weeks)
         : plan.count ? t("finalRange", i18n.date(plan.firstDate), i18n.date(plan.lastDate), plan.count) : t("noFinalLoaded");
-      title.append(element("h1", t(viewMode === "typical" ? "typical" : "final")), element("p", range, "range"));
+      title.append(element("h1", t(viewKey)), element("p", range, "range"));
       const closeButton = element("button", "×", "close");
       closeButton.type = "button";
       closeButton.setAttribute("aria-label", t("closeWeek"));
@@ -184,19 +315,69 @@
       const brand = element("div", null, "brand");
       const mark = element("span", "T", "brand-mark");
       mark.setAttribute("aria-hidden", "true");
-      brand.append(mark, element("span", "TritonCal"));
+      brand.append(mark, element("span", t("dialogTitle")));
       heading.append(brand, headingActions);
       header.append(heading);
       shell.append(header);
       const workspace = element("div", null, "workspace");
       const controls = element("aside", null, "controls");
       controls.setAttribute("aria-label", t("scheduleSettings"));
+      {
+        const quarterGroup = element("section", null, "setting-group");
+        const quarterLabel = element("label", t("quarterLabel"), "quarter-label");
+        const quarterSelect = element("select", null, "quarter-select");
+        quarterSelect.dataset.focus = "quarter";
+        for (const group of quarters) {
+          const option = element("option", group.name || t("quarterUnknown"));
+          option.value = group.id; quarterSelect.append(option);
+        }
+        if (!quarters.length) { const empty = element("option", t("quarterUnknown")); empty.value = ""; quarterSelect.append(empty); }
+        const customOption = element("option", t("customDateRange")); customOption.value = "custom"; quarterSelect.append(customOption);
+        quarterSelect.value = selectedQuarter || "";
+        quarterSelect.addEventListener("change", () => {
+          if (quarterSelect.value === "custom" && !appliedRange) {
+            const dates = (quarter?.events || events).map(event => event.date).sort();
+            const today = globalThis.TritonCalParser.todayInTimezone();
+            appliedRange = { start: dates[0] || today, end: dates.at(-1) || today };
+            dateDraft = { ...appliedRange };
+          }
+          selectedQuarter = quarterSelect.value; selectedWeekStart = null; render("quarter");
+        });
+        quarterLabel.append(quarterSelect); quarterGroup.append(quarterLabel);
+        if (custom) {
+          const form = element("form", null, "date-range");
+          for (const [key, labelKey] of [["start", "dateRangeStart"], ["end", "dateRangeEnd"]]) {
+            const label = element("label", t(labelKey));
+            const input = element("input"); input.type = "date"; input.required = true; input.value = dateDraft[key]; input.dataset.focus = `date-${key}`;
+            input.setAttribute("aria-invalid", String(dateError));
+            input.addEventListener("input", () => { dateDraft[key] = input.value; });
+            label.append(input); form.append(label);
+          }
+          const apply = element("button", t("applyDateRange")); apply.type = "submit"; apply.dataset.focus = "date-apply"; form.append(apply);
+          form.addEventListener("submit", event => {
+            event.preventDefault(); dateError = !validDateRange(dateDraft.start, dateDraft.end);
+            if (!dateError) { appliedRange = { ...dateDraft }; selectedWeekStart = null; }
+            render("date-apply");
+          });
+          if (dateError) { const error = element("p", t("invalidDateRange"), "date-error"); error.setAttribute("role", "alert"); form.append(error); }
+          form.append(element("p", t("appliedDateRange", i18n.date(appliedRange.start), i18n.date(appliedRange.end)), "quarter-hint"));
+          quarterGroup.append(form);
+        }
+        const hint = quarterState === "loading" ? "quarterLoading" : quarterState === "error" ? "quarterLoadError"
+          : quarter?.source === "calendar" ? "quarterCalendarHint" : quarter?.source === "unassigned" ? "quarterUnassignedHint" : null;
+        if (hint) quarterGroup.append(element("p", t(hint), "quarter-hint"));
+        if (quarterState === "error" && quarterLoader) {
+          const retry = element("button", t("quarterRetry"), "quarter-retry"); retry.type = "button"; retry.dataset.focus = "quarter-retry";
+          retry.addEventListener("click", () => quarterLoader()); quarterGroup.append(retry);
+        }
+        controls.append(quarterGroup);
+      }
       const viewGroup = element("section", null, "setting-group");
       viewGroup.append(element("h2", t("viewGroup")));
       const views = element("div", null, "segmented");
       views.setAttribute("role", "group");
       views.setAttribute("aria-label", t("viewGroup"));
-      for (const [label, mode] of [[t("typical"), "typical"], [t("final"), "final"]]) {
+      for (const [label, mode] of [[t("typical"), "typical"], [t("specificWeek"), "week"], [t("final"), "final"]]) {
         const button = element("button", label, viewMode === mode ? "selected" : "");
         button.type = "button";
         button.setAttribute("aria-pressed", String(viewMode === mode));
@@ -208,22 +389,72 @@
         views.append(button);
       }
       viewGroup.append(views);
+      if (specificWeek) {
+        const label = element("label", t("weekNumber"), "quarter-label composition-field");
+        const navigation = element("div", null, "week-navigation");
+        const input = element("input"); input.type = "number"; input.min = "1"; input.max = String(specificWeek.weekCount); input.step = "1"; input.value = String(specificWeek.weekNumber); input.dataset.focus = "week-number";
+        function chooseWeek(number, focus) {
+          if (!Number.isInteger(number) || number < 1 || number > specificWeek.weekCount) { input.value = String(specificWeek.weekNumber); return; }
+          selectedWeekStart = globalThis.TritonCalParser.addDays(specificWeek.anchor, (number - 1) * 7); render(focus);
+        }
+        const picker = element("form", null, "week-picker");
+        const apply = element("button", t("goToWeek")); apply.type = "submit"; apply.dataset.focus = "week-apply";
+        picker.addEventListener("submit", event => { event.preventDefault(); chooseWeek(Number(input.value), "week-number"); });
+        label.append(input); picker.append(label, apply);
+        for (const [delta, key, symbol] of [[-1, "previousWeek", "‹"], [1, "nextWeek", "›"]]) {
+          const button = element("button", symbol); button.type = "button"; button.dataset.focus = key; button.setAttribute("aria-label", t(key));
+          button.disabled = specificWeek.weekNumber + delta < 1 || specificWeek.weekNumber + delta > specificWeek.weekCount;
+          button.addEventListener("click", () => chooseWeek(specificWeek.weekNumber + delta, key)); navigation.append(button);
+        }
+        viewGroup.append(picker, element("p", t("weekCount", specificWeek.weekCount, i18n.date(specificWeek.anchor)), "quarter-hint"), navigation);
+      }
       controls.append(viewGroup);
+      const composition = element("section", null, "setting-group");
+      composition.append(element("h2", t("composition")));
+      function selectField(key, focus, choices, value, changed) {
+        const label = element("label", t(key), "quarter-label composition-field");
+        const select = element("select", null, "setting-select"); select.dataset.focus = focus;
+        for (const [value, text] of choices) { const option = element("option", text); option.value = value; select.append(option); }
+        select.value = String(value);
+        select.addEventListener("change", () => { changed(select.value); render(focus); });
+        label.append(select); composition.append(label);
+      }
+      const weekdays = Array.from({ length: 7 }, (_, day) => dayLabel(globalThis.TritonCalParser.addDays("2026-01-05", day), "typical"));
+      selectField("weekdayRange", "weekdays", [["default", t("defaultWeekdays")], ["weekdays", t("weekdaysOnly")], ["full", t("wholeWeek")], ["auto", t("fitClasses")], ["custom", t("manualRange")]], weekdayMode, value => { weekdayMode = value; });
+      if (weekdayMode === "custom") {
+        selectField("rangeFrom", "weekday-start", weekdays.map((name, day) => [day, name]), weekdayStart, value => { weekdayStart = Number(value); if (weekdayEnd <= weekdayStart) weekdayEnd = weekdayStart + 1; });
+        selectField("rangeThrough", "weekday-end", weekdays.slice(weekdayStart).map((name, index) => [weekdayStart + index + 1, name]), weekdayEnd, value => { weekdayEnd = Number(value); });
+      }
+      selectField("timeArrangement", "time-mode", [["auto", t("fitTime")], ["full", t("allHours")], ["custom", t("manualTime")], ["compact", t("compactTime")]], effectiveTimeMode, value => { timeMode = value; });
+      if (effectiveTimeMode === "custom") {
+        const hours = Array.from({ length: 25 }, (_, hour) => [hour, `${String(hour).padStart(2, "0")}:00`]);
+        selectField("rangeFrom", "hour-start", hours.slice(0, 24), hourStart, value => { hourStart = Number(value); if (hourEnd <= hourStart) hourEnd = hourStart + 1; });
+        selectField("rangeUntil", "hour-end", hours.slice(hourStart + 1), hourEnd, value => { hourEnd = Number(value); });
+      }
+      controls.append(composition);
       const appearance = element("section", null, "setting-group");
       appearance.append(element("h2", t("appearance")));
       const themeField = element("label", null, "theme-field");
-      themeField.append(element("span", t("themeLabel")));
+      themeField.append(element("span", t("pictureColorScheme")));
       const themeSelect = element("select", null, "theme-select");
       themeSelect.dataset.focus = "theme";
-      for (const [value, key] of [["global", "followGlobal"], ["auto", "followSystem"], ["light", "themeLight"], ["dark", "themeDark"]]) {
+      for (const [value, key] of [["light", "themeLight"], ["dark", "themeDark"]]) {
         const option = element("option", t(key));
         option.value = value;
         themeSelect.append(option);
       }
-      themeSelect.value = sites.themePreference("tss");
-      themeSelect.addEventListener("change", () => sites.setThemePreference("tss", themeSelect.value));
+      themeSelect.value = host.dataset.theme;
+      themeSelect.addEventListener("change", () => { pictureTheme = themeSelect.value; render("theme"); });
       themeField.append(themeSelect);
-      appearance.append(themeField, element("h3", t("colorSettings"), "color-label"));
+      const styleField = element("label", t("scheduleStyle"), "quarter-label composition-field");
+      const styleSelect = element("select", null, "setting-select"); styleSelect.dataset.focus = "style";
+      for (const [value, key] of [["fiori", "styleFiori"], ["neumorphism", "styleNeumorphism"], ["classic", "styleClassic"]]) {
+        const option = element("option", t(key)); option.value = value; styleSelect.append(option);
+      }
+      styleSelect.value = scheduleStyle;
+      styleSelect.addEventListener("change", () => { scheduleStyle = styleSelect.value; render("style"); });
+      styleField.append(styleSelect);
+      appearance.append(themeField, styleField, element("h3", t("colorSettings"), "color-label"));
       const colorControls = element("div", null, "segmented");
       colorControls.setAttribute("role", "group");
       colorControls.setAttribute("aria-label", t("colorSettings"));
@@ -264,35 +495,74 @@
       if (colorMode === "mono") appearance.append(palette);
       controls.append(appearance);
       const exports = element("section", null, "setting-group export-group");
-      exports.append(element("h2", t("exportGroup")), element("p", t("exportNote", events.length), "export-note"));
-      const exportButton = element("button", t("exportIcs", events.length), "export-button primary");
+      exports.append(element("h2", t("exportGroup")));
+      const exportButton = element("button", t("exportIcs", downloadEvents.length), "export-button");
       exportButton.type = "button";
       exportButton.dataset.focus = "ics";
-      exportButton.disabled = events.length === 0;
-      exportButton.addEventListener("click", () => downloadCalendar(events));
+      exportButton.disabled = downloadEvents.length === 0;
+      exportButton.addEventListener("click", () => downloadCalendar(downloadEvents));
       exports.append(exportButton);
       const offlineButton = element("button", t("exportOffline"), "export-button");
       offlineButton.type = "button";
       offlineButton.dataset.focus = "offline";
-      offlineButton.disabled = events.length === 0;
-      offlineButton.addEventListener("click", () => downloadOffline(events));
-      exports.append(offlineButton, element("p", t("localOnly"), "local-note"));
+      offlineButton.disabled = downloadEvents.length === 0;
+      offlineButton.addEventListener("click", () => downloadOffline(downloadEvents));
+      exports.append(offlineButton);
+      const imageError = element("p", "", "date-error"); imageError.setAttribute("role", "alert"); imageError.hidden = true;
+      for (const format of ["png", "svg"]) {
+        const button = element("button", t(format === "png" ? "exportPng" : "exportSvg"), `export-button${format === "png" ? " primary" : ""}`);
+        button.type = "button"; button.dataset.focus = format; button.disabled = !plan.count;
+        button.addEventListener("click", async () => {
+          button.disabled = true; imageError.hidden = true;
+          try {
+            await document.fonts.ready;
+            if (!grid.isConnected || host.style.display === "none") return;
+            const image = globalThis.TritonCalTimetableImage;
+            const scene = image.capture(picture);
+            const vector = image.svg(scene);
+            if (format === "svg") downloadFile(vector, "image/svg+xml;charset=utf-8", "tritoncal-timetable.svg");
+            else downloadFile(await image.png(vector, scene.width, scene.height), "image/png", "tritoncal-timetable.png");
+          } catch { imageError.textContent = t("imageExportError"); imageError.hidden = false; }
+          finally { button.disabled = !plan.count; }
+        });
+        exports.insertBefore(button, exportButton);
+      }
+      exports.append(imageError);
       controls.append(exports);
       const main = element("section", null, "main");
       const viewHeading = element("div", null, "view-heading");
-      viewHeading.append(title, element("span", t("pacificTime"), "timezone"));
-      main.append(viewHeading, element("p", viewMode === "typical"
-        ? t("typicalNote", plan.threshold || 1)
+      const timezone = element("span", null, "timezone");
+      timezone.append(element("span", displayZone, "timezone-value"));
+      const zoneSelect = element("select"); zoneSelect.dataset.focus = "timezone"; zoneSelect.setAttribute("aria-label", t("displayTimezone"));
+      const systemOption = element("option", t("systemTimezone", systemZone)); systemOption.value = "system"; zoneSelect.append(systemOption);
+      for (let hour = -12; hour <= 14; hour++) {
+        const option = element("option", utcOffsetZone(hour * 60)); option.value = hour ? `utc:${hour * 60}` : "utc"; zoneSelect.append(option);
+      }
+      zoneSelect.value = timezoneChoice;
+      zoneSelect.addEventListener("change", () => { timezoneChoice = zoneSelect.value; render("timezone"); });
+      timezone.append(zoneSelect); timezone.title = timezoneError ? t("timezoneError") : t("displayTimezone");
+      viewHeading.append(title, timezone);
+      main.append(viewHeading, element("p", specificWeek ? t("specificWeekNote") : viewMode === "typical"
+        ? custom && plan.quarterCount > 1 ? t("typicalMultiQuarterNote") : t("typicalNote", plan.threshold || 1)
         : [t("finalNote"), plan.unmarkedCount ? t("unmarkedNote", plan.unmarkedCount) : "", plan.unknownTermCount ? t("unknownTermNote") : ""].filter(Boolean).join(" "), "note"));
+      if (viewMode === "final") main.append(element("p", t("finalReliabilityNote"), "final-disclaimer"));
       workspace.append(controls, main);
       shell.append(workspace);
 
+      if (plan.hiddenCount || plan.clippedCount) main.append(element("p", t("displayRangeHint", plan.hiddenCount, plan.clippedCount), "display-hint"));
       const scroll = element("div", null, "scroll");
-      if (!plan.count) scroll.append(element("p", t(viewMode === "typical" ? "typicalEmpty" : "finalEmpty"), "empty"));
+      scroll.dataset.style = scheduleStyle; scroll.dataset.layout = compact ? "compact" : "timeline";
+      const picture = element("div", null, "picture-canvas");
+      const pictureHeading = element("div", null, "picture-heading");
+      const scope = custom ? `${appliedRange.start} – ${appliedRange.end}` : quarter?.name || t("quarterUnknown");
+      const caption = `${specificWeek ? t("specificWeekCaption", specificWeek.weekNumber, i18n.date(specificWeek.rangeStart), i18n.date(specificWeek.rangeEnd)) : t(viewKey)} · ${displayZone}`;
+      pictureHeading.append(element("h2", scope, "picture-title"), element("p", caption, "picture-caption"));
+      picture.append(pictureHeading);
+      if (!sourcePlan.count || !plan.count) scroll.append(element("p", t(custom && !selectedEvents.length ? "dateRangeEmpty" : viewMode === "week" ? "specificWeekEmpty" : viewMode === "typical" ? "typicalEmpty" : "finalEmpty"), "empty"));
       const grid = element("div", null, "grid");
-      grid.style.gridTemplateColumns = `58px repeat(${plan.days.length}, minmax(150px, 1fr))`;
-      grid.style.minWidth = `${58 + plan.days.length * 150}px`;
-      grid.append(element("div", null, "corner"));
+      grid.style.gridTemplateColumns = `${compact ? "" : "58px "}repeat(${plan.days.length}, minmax(${compact ? 190 : 150}px, 1fr))`;
+      grid.style.minWidth = `${(compact ? 0 : 58) + plan.days.length * (compact ? 190 : 150)}px`;
+      if (!compact) grid.append(element("div", null, "corner"));
       for (const day of plan.days) grid.append(element("div", dayLabel(day.date, viewMode), "day-title"));
       const height = (plan.endHour - plan.startHour) * 60 * pixelsPerMinute;
       const timeInset = 12;
@@ -303,46 +573,87 @@
         label.style.top = `${timeInset + (hour - plan.startHour) * 60 * pixelsPerMinute}px`;
         hours.append(label);
       }
-      grid.append(hours);
+      if (!compact) grid.append(hours);
       const cards = [];
       for (const day of plan.days) {
         const column = element("div", null, "day");
-        column.style.height = `${height + timeInset * 2}px`;
-        for (let hour = plan.startHour; hour <= plan.endHour; hour++) {
+        if (!compact) column.style.height = `${height + timeInset * 2}px`;
+        for (let hour = plan.startHour; !compact && hour <= plan.endHour; hour++) {
           const rule = element("div", null, "rule");
           rule.style.top = `${timeInset + (hour - plan.startHour) * 60 * pixelsPerMinute}px`;
           column.append(rule);
         }
         for (const item of day.events) {
           const card = element("div", null, "event");
-          const [background, border] = colorMode === "mono"
-            ? [`${monoColor}18`, monoColor]
-            : item.event.isExam ? ["#fff0df", "#b97831"] : courseColor(item.event);
-          card.style.background = `color-mix(in srgb, ${background}, var(--tc-surface) var(--tc-event-surface))`;
-          card.style.borderColor = border;
-          card.style.top = `${timeInset + (item.start - plan.startHour * 60) * pixelsPerMinute + 2}px`;
-          card.style.height = `${(item.end - item.start) * pixelsPerMinute - 4}px`;
-          card.style.left = `calc(${item.column * 100 / item.columns}% + 2px)`;
-          card.style.width = `calc(${100 / item.columns}% - 4px)`;
+          cardEvents.set(card, item.event);
+          paintCard(card, item.event);
+          if (!compact) {
+            card.style.top = `${timeInset + (item.start - plan.startHour * 60) * pixelsPerMinute + 2}px`;
+            card.style.height = `${(item.end - item.start) * pixelsPerMinute - 4}px`;
+            card.style.left = `calc(${item.column * 100 / item.columns}% + 2px)`;
+            card.style.width = `calc(${100 / item.columns}% - 4px)`;
+          }
           card.title = `${item.event.name || "—"} · ${item.event.title || "—"} · ${item.event.start}–${item.event.end} · ${item.event.room || "—"}`;
           // 课程字段保留读取时的文字，不用界面翻译替换考试或课程类型。
           const kind = item.event.type;
-          card.append(element("strong", `${item.event.code || item.event.name || "—"}${kind ? ` · ${kind}` : ""}`));
-          card.append(element("span", item.event.title || "—"));
-          card.append(element("span", `${item.event.start}–${item.event.end}`));
-          card.append(element("span", item.event.room || "—"));
+          const course = `${item.event.code || item.event.name || "—"}${kind ? ` · ${kind}` : ""}`;
+          if (scheduleStyle === "classic") {
+            card.append(element("span", `${item.event.start}–${item.event.end}`, "event-time"), element("strong", course), element("span", item.event.room || "—", "classic-room event-room"));
+          } else {
+            card.append(element("strong", course), element("span", item.event.title || "—", "event-title"), element("span", `${item.event.start}–${item.event.end}`, "event-time"), element("span", item.event.room || "—", "event-room"));
+          }
           column.append(card);
           cards.push(card);
         }
         grid.append(column);
       }
-      if (plan.days.length) scroll.append(grid);
+      if (plan.count && plan.days.length) { picture.append(grid); scroll.append(picture); }
       main.append(scroll);
-      // 按实际折行高度拉开时间轴，保证代码、课名、时间、教室都完整可见。
-      const overflow = Math.max(1, ...cards.map(card => card.scrollHeight / Math.max(1, card.clientHeight)));
-      if (overflow > 1.02 && pixelsPerMinute < 8) {
-        render(focusLabel, Math.min(8, pixelsPerMinute * overflow + 0.1));
-        return;
+      // 预览和导出只使用这一张画布；尺寸适配与字段密度都在这里统一计算。
+      if (plan.count && grid.offsetWidth && grid.offsetHeight) {
+        const areaWidth = Math.max(1, picture.clientWidth - 48);
+        const areaTop = 20 + pictureHeading.offsetHeight + 16;
+        const areaHeight = Math.max(1, picture.clientHeight - areaTop - 24);
+        grid.style.width = `${areaWidth}px`;
+        if (compact) {
+          const scale = Math.min(1, areaWidth / grid.offsetWidth, areaHeight / grid.offsetHeight);
+          grid.style.transform = `scale(${scale})`;
+          grid.style.left = `${24 + Math.max(0, (areaWidth - grid.offsetWidth * scale) / 2)}px`;
+          grid.style.top = `${areaTop + Math.max(0, (areaHeight - grid.offsetHeight * scale) / 2)}px`;
+        } else {
+          grid.dataset.fitted = "true";
+          grid.style.minWidth = "0";
+          grid.style.left = "24px"; grid.style.top = `${areaTop}px`;
+          grid.style.gridTemplateColumns = `58px repeat(${plan.days.length}, minmax(0, 1fr))`;
+          grid.querySelectorAll(".day-title").forEach(label => {
+            label.style.fontSize = `${Math.max(8, Math.min(12, (areaWidth - 58) / plan.days.length / 7))}px`;
+            label.style.padding = "12px 2px";
+          });
+          const bodyHeight = Math.max(1, areaHeight - 48);
+          const ppm = Math.max(0, (bodyHeight - timeInset * 2) / ((plan.endHour - plan.startHour) * 60));
+          hours.style.height = `${bodyHeight}px`;
+          const labelStep = Math.max(1, Math.ceil(14 / Math.max(1, ppm * 60)));
+          hours.querySelectorAll(".hour-label").forEach((label, index) => {
+            label.style.top = `${timeInset + index * 60 * ppm}px`;
+            if (index % labelStep && index !== plan.endHour - plan.startHour) label.style.display = "none";
+          });
+          grid.querySelectorAll(".day").forEach(column => {
+            column.style.height = `${bodyHeight}px`;
+            column.querySelectorAll(".rule").forEach((rule, index) => { rule.style.top = `${timeInset + index * 60 * ppm}px`; });
+          });
+          const ordered = plan.days.flatMap(day => day.events);
+          cards.forEach((card, index) => {
+            const item = ordered[index];
+            const height = Math.max(12, (item.end - item.start) * ppm - 2);
+            const top = Math.min(bodyHeight - height, timeInset + (item.start - plan.startHour * 60) * ppm + 1);
+            card.style.top = `${Math.max(0, top)}px`; card.style.height = `${height}px`;
+            const levels = ["full", "medium", "short", "mini"];
+            let density = height < 32 ? 3 : height < 64 ? 2 : height < 110 ? 1 : 0;
+            card.dataset.density = levels[density];
+            while (card.scrollHeight > card.clientHeight + 1 && density < 3) card.dataset.density = levels[++density];
+          });
+        }
+        scroll.scrollTo(0, 0);
       }
       const focusedControl = Array.from(shadow.querySelectorAll("[data-focus]")).find(control => control.dataset.focus === focusLabel);
       (focusedControl || closeButton).focus();
@@ -360,9 +671,11 @@
     }
     i18n.onChange(refresh);
     function applyTheme() {
-      host.dataset.theme = sites.resolvedTheme("tss");
-      const select = shadow.querySelector(".theme-select");
-      if (select) select.value = sites.themePreference("tss");
+      if (!pictureTheme) {
+        host.dataset.theme = sites.resolvedTheme("tss");
+        const select = shadow.querySelector(".theme-select");
+        if (select) select.value = host.dataset.theme;
+      }
     }
     theme.onChange(applyTheme);
     sites.onChange(applyTheme);
@@ -380,9 +693,12 @@
     });
     return {
       close,
+      setQuarterLoader(loader) { quarterLoader = loader; },
+      setCourses(nextCourses, state = "ready") { courses = nextCourses; quarterState = state; refresh(); },
       open(nextEvents) {
         if (host.style.display === "none") returnFocus = document.activeElement;
         events = nextEvents;
+        if (!pictureTheme) pictureTheme = sites.resolvedTheme("tss");
         host.style.display = "block";
         render();
       },

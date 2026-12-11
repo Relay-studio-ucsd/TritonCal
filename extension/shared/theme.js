@@ -98,14 +98,14 @@
     note: "#203448", "note-text": "#c1d8ec", "grid-head": "#273442", "grid-line": "#364759", axis: "#b5c5d5", "event-text": "#edf2f7"
   };
 
-  // 离线文件保留媒体查询；阴影只交给独立界面，注入组件不导入内凹材质。
-  function styles(shadow = false) {
-    const root = shadow ? ":host" : ":root";
-    const forcedDark = shadow ? ':host([data-theme="dark"])' : ':root[data-theme="dark"]';
-    const automatic = shadow ? ':host(:not([data-theme="light"]):not([data-theme="dark"]))' : ':root:not([data-theme="light"]):not([data-theme="dark"])';
+  // 编辑器虽在影子根中，仍可使用自身材质；课表风格可单独作用于画布。
+  function styles(shadow = false, profile = shadow ? "host" : "standalone", selector = null) {
+    const root = selector || (shadow ? ":host" : ":root");
+    const forcedDark = selector ? `:host([data-theme="dark"]) ${selector}` : shadow ? ':host([data-theme="dark"])' : ':root[data-theme="dark"]';
+    const automatic = selector ? `:host(:not([data-theme="light"]):not([data-theme="dark"])) ${selector}` : shadow ? ':host(:not([data-theme="light"]):not([data-theme="dark"]))' : ':root:not([data-theme="light"]):not([data-theme="dark"])';
     const declarations = tokens => Object.entries(tokens).map(([key, value]) => `--tc-${key}:${value};`).join("") + "color-scheme:var(--tc-scheme);";
-    const lightTokens = shadow ? tssLight : { ...light, ...material.light };
-    const darkTokens = shadow ? tssDark : { ...dark, ...material.dark };
+    const lightTokens = profile === "host" ? tssLight : { ...light, ...material.light };
+    const darkTokens = profile === "host" ? tssDark : { ...dark, ...material.dark };
     const switches = shadow ? "" : `
       input.tc-switch { appearance:none; flex:0 0 34px; width:34px; height:20px; margin:0; border:1px solid var(--tc-border); border-radius:12px; background:var(--tc-surface); box-shadow:var(--tc-inset-small); cursor:pointer; }
       input.tc-switch::before { content:""; display:block; width:12px; height:12px; margin:3px; border-radius:50%; background:var(--tc-muted); }

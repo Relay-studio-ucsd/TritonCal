@@ -9,6 +9,13 @@ const context = vm.createContext({ Date, Intl, JSON, Number, String, Set });
 vm.runInContext(source, context);
 const parser = context.TritonCalParser;
 
+test("学期解析保留来源名称与学年，不泄露额外字段或接受不完整分页", () => {
+  const row = { SmObjid: "00042", AcademicYear: "2026", AcademicSession: "003", AcademicYearText: "2026/2027", AcademicSessionText: "Winter Quarter", ScObjid: "PRIVATE", ModregId: "PRIVATE" };
+  const courses = parser.parseBookedModules(JSON.stringify({ d: { results: [row, row, { SmObjid: "missing-term" }] } }));
+  assert.deepEqual(JSON.parse(JSON.stringify(courses)), [{ moduleId: "00042", academicYear: "2026", academicSession: "003", yearText: "2026/2027", sessionText: "Winter Quarter" }]);
+  assert.throws(() => parser.parseBookedModules(JSON.stringify({ d: { results: [row], __next: "next-page" } })), /Incomplete/);
+});
+
 test("把真实响应格式的日期和时间转换为课表字段", () => {
   const date = Date.parse("2026-09-24T00:00:00Z");
   const response = JSON.stringify({ d: { results: [{

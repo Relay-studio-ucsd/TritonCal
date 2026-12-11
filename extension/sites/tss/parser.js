@@ -76,5 +76,27 @@
     return addDays(ymd, -((day + 6) % 7));
   }
 
-  globalThis.TritonCalParser = { parseDate, parseTime, parseTimetable, todayInTimezone, addDays, mondayOf };
+  // 仅保留学期关联字段，不把学号、booking GUID 或完整课程响应带入视图。
+  function parseBookedModules(body) {
+    const data = JSON.parse(body)?.d;
+    const rows = data?.results;
+    if (!Array.isArray(rows)) throw new Error("Expected booked ModuleSet results");
+    if (data.__next) throw new Error("Incomplete booked ModuleSet response");
+    const seen = new Set(), courses = [];
+    for (const row of rows) {
+      const moduleId = String(row.SmObjid ?? "").trim();
+      const academicYear = String(row.AcademicYear ?? "").trim();
+      const academicSession = String(row.AcademicSession ?? "").trim();
+      if (!moduleId || !academicYear || !academicSession) continue;
+      const key = JSON.stringify([moduleId.replace(/^0+(?=\d)/, ""), academicYear, academicSession]);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      courses.push({ moduleId, academicYear, academicSession,
+        yearText: String(row.AcademicYearText ?? "").trim() || academicYear,
+        sessionText: String(row.AcademicSessionText ?? "").trim() || academicSession });
+    }
+    return courses;
+  }
+
+  globalThis.TritonCalParser = { parseDate, parseTime, parseTimetable, parseBookedModules, todayInTimezone, addDays, mondayOf };
 })();
