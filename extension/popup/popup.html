@@ -14,18 +14,12 @@
     .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: var(--tc-surface); color: var(--tc-accent-text); box-shadow: var(--tc-inset-small); font: 700 24px/1 Georgia, serif; }
     .brand { font-size: 18px; letter-spacing: -.5px; }
     .site { margin-left: auto; border: 1px solid var(--tc-border); border-radius: 6px; padding: 3px 8px; color: var(--tc-muted); font-size: 11px; font-weight: 600; }
-    .page-card, .schedule-card { background: var(--tc-surface); border: 1px solid var(--tc-divider); border-radius: 14px; padding: 16px; box-shadow: var(--tc-inset); }
-    .schedule-card { margin-top: 10px; }
+    .page-card { background: var(--tc-surface); border: 1px solid var(--tc-divider); border-radius: 14px; padding: 16px; box-shadow: var(--tc-inset); }
     h1 { margin: 0 0 8px; font-size: 20px; letter-spacing: -.5px; }
     #page-host { margin-bottom: 8px; color: var(--tc-muted); font-size: 12px; overflow-wrap: anywhere; }
     #site-status { font-size: 14px; }
     #page-hint { margin-top: 6px; color: var(--tc-muted); font-size: 12px; }
-    #schedule-title { margin: 0 0 6px; font-size: 16px; }
-    #status { color: var(--tc-muted); font-size: 13px; overflow-wrap: anywhere; }
     .retry { margin-top: 10px; padding: 7px 10px; background: var(--tc-surface); color: var(--tc-text); border: 1px solid var(--tc-border); border-radius: 9px; box-shadow: var(--tc-inset-small); font: inherit; font-size: 12px; cursor: pointer; }
-    #open-week { margin-top: 14px; width: 100%; font: inherit; font-weight: 600; padding: 10px 16px; border: 0; border-radius: 9px; background: var(--tc-accent); color: var(--tc-on-accent); box-shadow: var(--tc-inset-accent); cursor: pointer; transition: background .15s; }
-    #open-week:hover { background: var(--tc-accent-hover); }
-    #open-week:disabled { opacity: .5; cursor: default; }
     .settings-overview { margin: 12px 0 10px; }
     .settings-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
     .settings-overview h2 { margin: 0; color: var(--tc-muted); font-size: 12px; font-weight: 600; }
@@ -41,8 +35,13 @@
     #open-options { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border: 1px solid var(--tc-divider); border-radius: 8px; background: var(--tc-surface); box-shadow: var(--tc-inset-small); color: var(--tc-muted); font: inherit; font-size: 12px; cursor: pointer; }
     #open-options:hover { background: var(--tc-soft); }
     #options-error { margin-top: 8px; color: var(--tc-muted); font-size: 12px; }
-    :is(button, a):focus-visible { outline: 2px solid var(--tc-focus); outline-offset: 3px; }
-    @media (forced-colors: active) { .page-card, .schedule-card, .overview-row, .brand-mark, button { box-shadow: none !important; border: 1px solid CanvasText !important; } }
+    #page-controls { margin-top: 14px; border-top: 1px solid var(--tc-divider); padding-top: 12px; }
+    .feature-toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .feature-toggle input { width: 18px; height: 18px; accent-color: var(--tc-accent); }
+    .layout-toggle { margin-top: 12px; }
+    #schedule-export-control { margin-top: 12px; }
+    :is(button, a, input):focus-visible { outline: 2px solid var(--tc-focus); outline-offset: 3px; }
+    @media (forced-colors: active) { .page-card, .overview-row, .brand-mark, button { box-shadow: none !important; border: 1px solid CanvasText !important; } }
   </style>
 </head>
 <body>
@@ -55,13 +54,9 @@
       <p id="site-status" role="status" aria-live="polite"></p>
       <p id="page-hint" hidden></p>
       <button id="check-page" class="retry" type="button" hidden></button>
+      <div id="page-controls" hidden><label class="feature-toggle"><span id="page-appearance-label"></span><input id="page-appearance-toggle" type="checkbox" role="switch" class="tc-switch" checked></label><div id="schedule-export-control" hidden><label class="feature-toggle"><span id="schedule-export-label"></span><input id="schedule-export" type="checkbox" role="switch" class="tc-switch" checked></label><label class="feature-toggle layout-toggle"><span id="smart-layout-label"></span><input id="smart-layout" type="checkbox" role="switch" class="tc-switch" checked></label></div></div>
     </section>
-    <section class="schedule-card" id="schedule-card" aria-labelledby="schedule-title" hidden>
-      <h2 id="schedule-title"></h2>
-      <p id="status" role="status" aria-live="polite"></p>
-      <button id="open-week" type="button" hidden></button>
-      <button id="check-schedule" class="retry" type="button" hidden></button>
-    </section>
+
   </main>
   <section class="settings-overview" aria-labelledby="settings-title">
     <div class="settings-heading"><h2 id="settings-title"></h2><button id="open-options" type="button"><span id="open-options-label"></span><span aria-hidden="true">↗</span></button></div>
@@ -73,6 +68,7 @@
   <script src="../shared/locales.js"></script>
   <script src="../shared/i18n.js"></script>
   <script src="../shared/theme.js"></script>
+  <script src="../shared/features.js"></script>
   <script src="../shared/site-preferences.js"></script>
   <script src="popup.js"></script>
 </body>

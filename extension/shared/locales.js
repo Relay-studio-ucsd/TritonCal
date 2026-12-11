@@ -78,7 +78,7 @@ globalThis.TritonCalMessages = {
     "siteThemeParking": "UCSD Parking",
     "settingsTitle": "Settings",
     "settingsPageTitle": "TritonCal settings",
-    "settingsIntro": "Choose your language, theme and website appearance.",
+    "settingsIntro": "Manage page features, language, theme and website appearance.",
     "interfaceAppearance": "Interface appearance",
     "detailedSettings": "Detailed settings",
     "openSettingsError": "Couldn't open settings. Try again.",
@@ -119,7 +119,16 @@ globalThis.TritonCalMessages = {
     "popupScheduleChecking": "Checking whether your schedule is ready…",
     "popupScheduleUnavailable": "Timetable unavailable. Refresh the TSS home page, then check again.",
     "popupScheduleOpenError": "Could not open the timetable. Check its status and try again.",
-    "popupScheduleReady": "Timetable ready."
+    "popupScheduleReady": "Timetable ready.",
+    "featureSettings": "Page features",
+    "scheduleExportFeature": "Schedule export",
+    "scheduleExportFeatureHint": "Add Export next to More in TSS Upcoming Classes.",
+    "exportEntry": "Export",
+    "exportEntryHint": "Preview and export schedule",
+    "exportEntryWaiting": "Waiting for TSS to load your schedule.",
+    "pageAppearanceToggle": "Dark appearance",
+    "smartLayoutFeature": "Smart card layout",
+    "smartLayoutFeatureHint": "Arrange TSS cards for the available width and content height."
   },
   "zh_CN": {
     "name": "TritonCal · 课表实验版",
@@ -199,7 +208,7 @@ globalThis.TritonCalMessages = {
     "siteThemeParking": "UCSD 停车",
     "settingsTitle": "设置",
     "settingsPageTitle": "TritonCal 设置",
-    "settingsIntro": "设置界面语言、主题和各网站的外观。",
+    "settingsIntro": "管理页面功能、界面语言、主题和各网站的外观。",
     "interfaceAppearance": "界面外观",
     "detailedSettings": "详细设置",
     "openSettingsError": "无法打开设置，请重试。",
@@ -240,6 +249,15 @@ globalThis.TritonCalMessages = {
     "popupScheduleChecking": "正在确认课表是否就绪…",
     "popupScheduleUnavailable": "无法连接课表，请刷新 TSS 首页后重新检查。",
     "popupScheduleOpenError": "未能打开课表，请重新检查状态后重试。",
-    "popupScheduleReady": "课表已就绪。"
+    "popupScheduleReady": "课表已就绪。",
+    "featureSettings": "页面功能",
+    "scheduleExportFeature": "课表导出",
+    "scheduleExportFeatureHint": "在 TSS Upcoming Classes 卡片的 More 旁添加导出入口。",
+    "exportEntry": "导出",
+    "exportEntryHint": "预览并导出课表",
+    "exportEntryWaiting": "等待 TSS 加载课表。",
+    "pageAppearanceToggle": "深色适配",
+    "smartLayoutFeature": "智能卡片布局",
+    "smartLayoutFeatureHint": "根据可用窗口宽度和内容高度自动编排 TSS 卡片。"
   }
 };

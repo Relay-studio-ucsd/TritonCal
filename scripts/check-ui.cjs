@@ -276,7 +276,7 @@ async function checkLoadingStages(browser, origin) {
     assert.deepEqual(await send({ type: "tritoncal:get-schedule-status" }), { ready: true }, "readiness returns only a boolean after capture");
     assert.deepEqual(await send({ type: "tritoncal:open-week-view" }), { opened: true });
     const view = page.locator("#tritoncal-week-root");
-    assert.equal(await view.locator(".language-select").inputValue(), "auto");
+    assert.equal(await view.locator(".language-select, .language-field").count(), 0, "export dialog has no language selector");
     assert.equal(await view.getAttribute("data-theme"), "light");
     assert.equal(await view.locator(".theme-select").inputValue(), "auto");
     assert.equal(preferences["tritoncal:theme"], undefined, "inferred theme is not persisted");
@@ -392,12 +392,13 @@ async function checkLoadingStages(browser, origin) {
     assert.equal(await view.locator(".day-title").count(), 6);
     const dateLabel = date => new Intl.DateTimeFormat(locale, { timeZone: "UTC", year: "numeric", month: "numeric", day: "numeric" }).format(new Date(date + "T12:00:00Z"));
     assert.equal(await view.locator(".range").textContent(), t("finalRange", dateLabel("2026-12-07"), dateLabel("2026-12-12"), 2));
-    assert.ok((await view.locator(".event strong").allTextContents()).every(text => text.includes(t("exam"))));
+    const sourceFinalCards = await view.locator(".event").allTextContents();
+    assert.deepEqual(await view.locator(".event strong").allTextContents(), ["CSE-101 Final", "TEST-999 Final"]);
     await page.screenshot({ path: path.join(output, "final.png") });
     // 回归真实故障：日期与时间已存在，但 TSS 将期末的考试标记写成 false。
     await capture(fixture.map(event => ({ ...event, isExam: false })));
     assert.equal(await view.locator(".event").count(), 2);
-    assert.ok((await view.locator(".event strong").allTextContents()).every(text => text.includes(t("finalEvent"))));
+    assert.deepEqual(await view.locator(".event").allTextContents(), sourceFinalCards, "exam flags affect metadata and notes, not source course wording");
     assert.ok((await view.locator(".note").textContent()).includes(t("unmarkedNote", 2)));
     assert.ok(await view.locator(".event").evaluateAll(cards => cards.every(card => card.scrollHeight <= card.clientHeight + 1)));
     await page.screenshot({ path: path.join(output, "final-unmarked.png") });
@@ -413,9 +414,10 @@ async function checkLoadingStages(browser, origin) {
     await view.getByRole("button", { name: otherT("typical"), exact: true }).waitFor();
     await settings.getByRole("combobox", { name: otherT("interfaceLanguage"), exact: true }).waitFor();
     assert.equal(await view.locator(".event").count(), 2);
+    assert.deepEqual(await view.locator(".event").allTextContents(), sourceFinalCards, "changing interface language leaves course text untouched");
     assert.equal(await settings.locator("#language-select").evaluate(select => document.activeElement === select), true);
     assert.equal(await languagePopup.locator("#site-status").textContent(), otherT("popupSiteUnsupported"));
-    assert.equal(await languagePopup.locator("#schedule-card").isVisible(), false);
+    assert.equal(await languagePopup.locator("#schedule-export-control").isVisible(), false);
     assert.equal(await view.locator(".event").first().evaluate(node => node.style.borderColor), "rgb(56, 106, 89)");
     const switchedHtml = await page.evaluate(events => TritonCalOffline.generateOfflineHtml(events), fixture);
     assert.ok(switchedHtml.includes(`<html lang="${otherLocale}"`));
@@ -426,7 +428,7 @@ async function checkLoadingStages(browser, origin) {
     assert.equal(await settings.locator("#language-select").inputValue(), otherLocale === "en-US" ? "en" : "zh_CN");
     await settings.locator("#language-select").selectOption("auto");
     await view.getByRole("button", { name: t("typical"), exact: true }).waitFor();
-    assert.equal(await view.locator(".language-select").inputValue(), "auto");
+    assert.equal(await view.locator(".language-select, .language-field").count(), 0, "export dialog has no language selector");
     assert.equal(preferences["tritoncal:language"], "auto");
     await settings.reload();
     await waitForSettings(settings);
@@ -435,11 +437,11 @@ async function checkLoadingStages(browser, origin) {
     await languagePopup.close();
     await settings.close();
     // 键盘焦点始终留在对话框内，Escape 可以退出，再次打开仍可用。
-    await view.locator(".language-select").focus();
+    await view.locator(".close").focus();
     await page.keyboard.press("Shift+Tab");
     assert.equal(await view.evaluate(host => host.shadowRoot.activeElement.dataset.focus), "offline");
     await page.keyboard.press("Tab");
-    assert.equal(await view.evaluate(host => host.shadowRoot.activeElement.dataset.focus), "language");
+    assert.equal(await view.evaluate(host => host.shadowRoot.activeElement.dataset.focus), "close");
     await page.keyboard.press("Escape");
     assert.equal(await view.isVisible(), false);
     await send({ type: "tritoncal:open-week-view" });
@@ -452,36 +454,24 @@ async function checkLoadingStages(browser, origin) {
     assert.ok(await view.locator(".event").evaluateAll(cards => cards.every(card => card.scrollHeight <= card.clientHeight + 1)));
     assert.ok(await view.locator("header").evaluate(node => node.scrollWidth <= node.clientWidth), "header controls fit a narrow screen");
     await page.screenshot({ path: path.join(output, "mobile.png") });
-    // 集成覆盖就绪、等待、非TSS和连接失败；完整状态矩阵见check-popup.cjs。
+    // 弹窗只控制功能开关，不再请求或执行课表操作。
     const popup = await context.newPage();
     await popup.goto(`${origin}/popup/popup.html`);
     await popup.waitForFunction(() => document.documentElement.dataset.popupReady === "true");
-    await popup.getByText(t("popupScheduleReady"), { exact: true }).waitFor();
-    assert.ok(await popup.locator("body").evaluate(node => node.getBoundingClientRect().height <= 600), "popup overview fits the native popup height");
+    assert.equal(await popup.locator("#schedule-export").isChecked(), true);
+    await popup.locator("#schedule-export").uncheck();
+    assert.equal(preferences["tritoncal:feature:scheduleExport"], false);
+    await popup.locator("#schedule-export").check();
+    assert.equal(preferences["tritoncal:feature:scheduleExport"], true);
+    assert.deepEqual(await popup.evaluate(() => window.__messages), [{ type: "tritoncal:get-site-status" }]);
+    assert.equal(await popup.locator("#schedule-card, #open-week").count(), 0);
+    assert.ok(await popup.locator("body").evaluate(node => node.scrollHeight <= 600));
     await popup.locator("body").screenshot({ path: path.join(output, "popup-ready.png") });
-    await popup.getByRole("button", { name: t("openWeek") }).click();
-    assert.deepEqual(await popup.evaluate(() => window.__messages), [{ type: "tritoncal:get-site-status" }, { type: "tritoncal:get-schedule-status" }, { type: "tritoncal:open-week-view" }]);
-    assert.equal(await popup.evaluate(() => window.__popupCalls.every(call => call.options?.frameId === 0)), true, "popup always addresses the top frame");
-    assert.equal(await popup.evaluate(() => window.__closed), true);
-    await popup.reload();
-    await popup.evaluate(() => { window.__popupResponse = { waiting: true }; });
-    await popup.getByRole("button", { name: t("openWeek") }).click();
-    assert.equal(await popup.locator("#status").textContent(), t("waitingRetry"));
-    assert.ok(await popup.locator("body").evaluate(node => node.getBoundingClientRect().height <= 600), "waiting message and overview fit the native popup height");
-    await popup.screenshot({ path: path.join(output, "popup.png") });
-    await popup.locator("body").screenshot({ path: path.join(output, "popup-card.png") });
-    assert.equal(await popup.evaluate(() => Boolean(window.__closed)), false);
     await popup.goto(`${origin}/popup/popup.html?tab=https://example.com`);
-    assert.equal(await popup.locator("#open-week").isVisible(), false);
-    assert.equal(await popup.locator("#site-status").textContent(), t("popupSiteUnsupported"));
-    assert.equal(await popup.locator("#schedule-card").isVisible(), false);
-    await popup.goto(`${origin}/popup/popup.html`);
     await popup.waitForFunction(() => document.documentElement.dataset.popupReady === "true");
-    await popup.evaluate(() => { window.__popupMock.openError = true; });
-    await popup.getByRole("button", { name: t("openWeek") }).click();
-    assert.equal(await popup.locator("#status").textContent(), t("popupScheduleUnavailable"));
-    assert.deepEqual(await popup.evaluate(() => window.__forbiddenTabActions), [], "popup never refreshes or drives the page");
-    assert.ok(await popup.locator("body").evaluate(node => node.getBoundingClientRect().height <= 600), "error message and overview fit the native popup height");
+    assert.equal(await popup.locator("#page-controls").isVisible(), false);
+    assert.equal(await popup.locator("#site-status").textContent(), t("popupSiteUnsupported"));
+    assert.deepEqual(await popup.evaluate(() => window.__forbiddenTabActions), []);
     // 导出的文件在没有扩展 API、禁止网络的浏览器环境中独立运行。
     const html = downloadedHtml;
     const offlineContext = await browser.newContext({ locale: locale === "en-US" ? "zh-CN" : "en-US", colorScheme: "dark" });
@@ -539,6 +529,34 @@ async function checkLoadingStages(browser, origin) {
     assert.deepEqual(await send({ type: "tritoncal:get-schedule-status" }), { ready: true }, "a valid empty capture remains ready without returning courses");
     assert.equal(await view.locator(".event").count(), 0);
     assert.equal(await view.locator(".day-title").count(), 0);
+    // 同一份中英混合源数据在两种界面语言下生成完全相同的课程内容。
+    const mixed = [
+      {date:"2026-12-07",start:"10:00",end:"11:00",name:"TEST-ENG-LE (001)",title:"Original English title",room:"Example room",isExam:true},
+      {date:"2026-12-08",start:"11:00",end:"12:00",name:"测试课-DI (002)",title:"读取的中文课名",room:"教室 · Salle 108",isExam:true}
+    ];
+    await capture(mixed);
+    const courseText = await view.locator(".event").allTextContents();
+    assert.ok(courseText.some(text => text.includes("读取的中文课名")));
+    const snapshot = () => page.evaluate(() => {
+      let latest; window.__listeners[0]({type:"tritoncal:get-timetable"},{},value => {latest=value;});
+      return {ics:TritonCalIcs.generateCalendar(latest.events,{now:new Date("2026-12-11T00:00:00Z")}),html:TritonCalOffline.generateOfflineHtml(latest.events)};
+    });
+    const before = await snapshot();
+    await page.evaluate(value => TritonCalI18n.setLanguage(value), locale === "en-US" ? "zh_CN" : "en");
+    assert.deepEqual(await view.locator(".event").allTextContents(), courseText);
+    const after = await snapshot();
+    assert.equal(after.ics, before.ics, "the generated calendar is independent of the interface language");
+    const mixedOffline = await browser.newContext(); await mixedOffline.route("**/*", route => route.abort());
+    const document = await mixedOffline.newPage();
+    const cardTexts = [];
+    for (const html of [before.html, after.html]) {
+      await document.setContent(html);
+      cardTexts.push(await document.locator(".event").allTextContents());
+    }
+    assert.deepEqual(cardTexts[0], cardTexts[1]);
+    assert.ok(cardTexts[0].some(text => text.includes("教室 · Salle 108")));
+    await mixedOffline.close();
+    await page.screenshot({path:path.join(output,"source-language.png")});
     assert.deepEqual(errors, []);
     console.log(`${locale} UI checks passed: system/light/dark themes, live system changes, manual overrides, dark contrast, language sync, keyboard navigation, responsive layouts, exports and popup paths.`);
     await context.close();

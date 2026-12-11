@@ -104,7 +104,15 @@
     const declarations = tokens => Object.entries(tokens).map(([key, value]) => `--tc-${key}:${value};`).join("") + "color-scheme:var(--tc-scheme);";
     const lightTokens = shadow ? tssLight : { ...light, ...material.light };
     const darkTokens = shadow ? tssDark : { ...dark, ...material.dark };
-    return `${root}{${declarations(lightTokens)}}\n${forcedDark}{${declarations(darkTokens)}}\n@media(prefers-color-scheme:dark){${automatic}{${declarations(darkTokens)}}}\n`;
+    const switches = shadow ? "" : `
+      input.tc-switch { appearance:none; flex:0 0 34px; width:34px; height:20px; margin:0; border:1px solid var(--tc-border); border-radius:12px; background:var(--tc-surface); box-shadow:var(--tc-inset-small); cursor:pointer; }
+      input.tc-switch::before { content:""; display:block; width:12px; height:12px; margin:3px; border-radius:50%; background:var(--tc-muted); }
+      input.tc-switch:checked { background:var(--tc-accent); border-color:var(--tc-accent); box-shadow:var(--tc-inset-accent); }
+      input.tc-switch:checked::before { background:var(--tc-on-accent); transform:translateX(14px); }
+      input.tc-switch:disabled { opacity:.5; cursor:default; }
+      @media(forced-colors:active) { input.tc-switch { box-shadow:none; border-color:ButtonText; } input.tc-switch:checked { background:Highlight; } input.tc-switch::before { background:ButtonText; } input.tc-switch:checked::before { background:HighlightText; } }
+    `;
+    return `${root}{${declarations(lightTokens)}}\n${forcedDark}{${declarations(darkTokens)}}\n@media(prefers-color-scheme:dark){${automatic}{${declarations(darkTokens)}}}\n${switches}`;
   }
 
   globalThis.TritonCalTheme = { ready, preference, resolved, setPreference, onChange, styles };

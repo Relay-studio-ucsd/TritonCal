@@ -8,7 +8,8 @@ const source = fs.readFileSync(path.join(__dirname, "../extension/sites/tss/cont
 // 使用虚构课表和最小文档接口，验证状态消息不传课程或读取页面。
 function setup({ body = {}, pending = false, events = [{ title: "Invented lesson" }] } = {}) {
   const pageListeners = new Map(), documentListeners = new Map(), messageListeners = [];
-  const opened = [], updated = [];
+  const opened = [], updated = [], closed = [], featureListeners = [];
+  let featureEnabled = true;
   let resolvePreferences;
   const ready = pending ? new Promise(resolve => { resolvePreferences = resolve; }) : Promise.resolve();
   const document = { body, addEventListener: (type, listener) => documentListeners.set(type, listener) };
@@ -17,14 +18,18 @@ function setup({ body = {}, pending = false, events = [{ title: "Invented lesson
     URL, Date, document, window: page, location: { origin: "https://tss.ucsd.edu" },
     chrome: { runtime: { onMessage: { addListener: listener => messageListeners.push(listener) } } },
     TritonCalI18n: { ready }, TritonCalTheme: { ready },
+    TritonCalFeatures: { ready, scheduleExport: () => featureEnabled, onChange: fn => featureListeners.push(fn) },
+    TritonCalDashboard: { start() {} },
+    TritonCalExportEntry: { create: () => ({ sync() {}, update() {} }) },
     TritonCalParser: { parseTimetable: () => ({ events, syntheticOnly: "must not appear in status" }) },
-    TritonCalWeekView: { create: () => ({ open: value => opened.push(value), update: value => updated.push(value) }) },
+    TritonCalWeekView: { create: () => ({ open: value => opened.push(value), update: value => updated.push(value), close: () => closed.push(true) }) },
     fetch() { throw Error("Content status must never issue requests"); },
     XMLHttpRequest: class { constructor() { throw Error("Content status must never issue requests"); } }
   });
   vm.runInContext(source, context);
   return {
-    context, document, opened, updated, messageListeners, documentListeners,
+    context, document, opened, updated, closed, messageListeners, documentListeners,
+    setFeature(value) { featureEnabled = value; featureListeners.forEach(fn => fn()); },
     ready: Promise.all([ready, ready]).then(() => new Promise(resolve => setImmediate(resolve))), resolvePreferences,
     request: message => { const responses = []; for (const listener of messageListeners) listener(message, {}, value => responses.push(JSON.parse(JSON.stringify(value)))); return responses; },
     capture: (overrides = {}) => pageListeners.get("message")({ source: page, origin: "https://tss.ucsd.edu", data: { channel: "tritoncal:timetable:v1", url: "https://tss.ucsd.edu/sap/opu/odata/FAKE/EVENT_TIMETABLE_SRV/EventListSet", body: "invented response" }, ...overrides })
@@ -80,4 +85,16 @@ test("foreign messages cannot make schedule status ready", async () => {
   assert.deepEqual(state.request({ type: "tritoncal:get-schedule-status" }), [{ ready: false }]);
   assert.deepEqual(state.opened, []);
   assert.deepEqual(state.updated, []);
+});
+
+test("disabling schedule export closes its dialog and gates opening without discarding passive data", async () => {
+  const state = setup(); await state.ready; state.capture();
+  state.request({ type: "tritoncal:open-week-view" }); assert.equal(state.opened.length, 1);
+  state.setFeature(false); assert.equal(state.closed.length, 1);
+  assert.deepEqual(state.request({ type: "tritoncal:get-schedule-status" }), [{ ready: false }]);
+  assert.deepEqual(state.request({ type: "tritoncal:open-week-view" }), [{ waiting: true }]);
+  assert.equal(state.opened.length, 1);
+  state.setFeature(true);
+  assert.deepEqual(state.request({ type: "tritoncal:get-schedule-status" }), [{ ready: true }]);
+  assert.deepEqual(state.request({ type: "tritoncal:open-week-view" }), [{ opened: true }]);
 });

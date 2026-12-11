@@ -5,7 +5,8 @@
   const themeStyle = document.createElement("style");
   themeStyle.textContent = theme.styles();
   document.head.append(themeStyle);
-  const openButton = document.querySelector("#open-week");
+  const features = globalThis.TritonCalFeatures;
+  const exportToggle = document.querySelector("#schedule-export");
   const optionsButton = document.querySelector("#open-options");
   let tabId = null;
   let site = null;
@@ -15,15 +16,11 @@
   let sitePreference = "auto";
   let excluded = false;
   let scheduleEligible = false;
-  let scheduleState = "hidden";
   let pageCheckingRetry = false;
-  let scheduleCheckingRetry = false;
   let checkingPage = false;
-  let opening = false;
   let optionsError = false;
   let pageRevision = 0;
   let siteRevision = 0;
-  let scheduleRevision = 0;
   const names = { tss: "TSS", canvas: "Canvas", podcast: "UCSD Podcasts", prairielearn: "PrairieLearn", hdh: "UCSD HDH" };
   const nameKeys = { sso: "siteThemeSso", campus: "siteThemeCampus", parking: "siteThemeParking" };
 
@@ -62,28 +59,21 @@
     const appearanceState = pageState === "known" ? (!site ? (hostname ? "unsupported" : "browser") : excluded ? "excluded" : siteState) : pageState;
     document.querySelector("#page-card").dataset.state = appearanceState;
     document.querySelector("#site-status").dataset.state = appearanceState;
-    const scheduleExplainsRecovery = scheduleEligible && ["waiting", "unavailable", "error"].includes(scheduleState);
-    const hint = site && !excluded && siteState === "unavailable" && !scheduleExplainsRecovery ? "popupSiteUnavailableHint" : site && !excluded && siteState === "loading" ? "popupSiteLoadingHint" : null;
+    const hint = site && !excluded && siteState === "unavailable" ? "popupSiteUnavailableHint" : site && !excluded && siteState === "loading" ? "popupSiteLoadingHint" : null;
     document.querySelector("#page-hint").textContent = hint ? t(hint) : "";
     document.querySelector("#page-hint").hidden = !hint;
     const checkPage = document.querySelector("#check-page");
     checkPage.textContent = t("popupCheckAgain");
     checkPage.hidden = !(pageState === "loading" && pageCheckingRetry) && pageState !== "unavailable" && (!site || excluded || !["unavailable", "loading"].includes(siteState));
     checkPage.disabled = checkingPage;
-    const showSchedule = scheduleEligible && siteState !== "excluded";
-    document.querySelector("#schedule-card").hidden = !showSchedule;
-    document.querySelector("#schedule-card").dataset.state = scheduleState;
-    const scheduleKey = { checking: "popupScheduleChecking", ready: "popupScheduleReady", waiting: "waitingRetry", unavailable: "popupScheduleUnavailable", error: "popupScheduleOpenError" }[scheduleState];
-    document.querySelector("#status").textContent = scheduleKey ? t(scheduleKey) : "";
-    document.querySelector("#status").dataset.state = scheduleState;
-    openButton.textContent = t("openWeek");
-    openButton.hidden = scheduleState !== "ready";
-    openButton.disabled = opening;
-    const checkSchedule = document.querySelector("#check-schedule");
-    checkSchedule.textContent = t("popupCheckAgain");
-    checkSchedule.hidden = !["waiting", "unavailable", "error"].includes(scheduleState) && !(scheduleState === "checking" && scheduleCheckingRetry);
-    checkSchedule.disabled = scheduleState === "checking";
-    document.querySelector("#schedule-title").textContent = t("yourSchedule");
+    document.querySelector("#page-controls").hidden = !site || excluded || siteState === "excluded";
+    document.querySelector("#schedule-export-control").hidden = !scheduleEligible || siteState === "excluded";
+    document.querySelector("#page-appearance-label").textContent = t("pageAppearanceToggle");
+    document.querySelector("#page-appearance-toggle").checked = sites.enabled(site);
+    exportToggle.checked = features.scheduleExport();
+    document.querySelector("#smart-layout").checked = features.smartLayout();
+    document.querySelector("#smart-layout-label").textContent = t("smartLayoutFeature");
+    document.querySelector("#schedule-export-label").textContent = t("scheduleExportFeature");
     document.querySelector("#settings-title").textContent = t("settingsTitle");
     document.querySelector("#interface-appearance-label").textContent = t("interfaceAppearance");
     document.querySelector("#website-appearance-label").textContent = t("siteThemeLegend");
@@ -118,26 +108,6 @@
     } catch { if (revision === siteRevision) siteState = "unavailable"; }
     if (revision === siteRevision) render();
   }
-  // 只确认课表是否就绪，不把课程或原始响应复制到弹窗。
-  async function refreshSchedule() {
-    if (tabId === null || !scheduleEligible || opening) return;
-    const retry = document.querySelector("#check-schedule");
-    const focusRequested = document.activeElement === retry;
-    scheduleCheckingRetry = ["waiting", "unavailable", "error"].includes(scheduleState);
-    const revision = ++scheduleRevision;
-    scheduleState = "checking";
-    render();
-    try {
-      const response = await chrome.tabs.sendMessage(tabId, { type: "tritoncal:get-schedule-status" }, { frameId: 0 });
-      if (revision !== scheduleRevision) return;
-      if (typeof response?.ready !== "boolean") throw new Error("Invalid schedule status");
-      scheduleState = response.ready ? "ready" : "waiting";
-    } catch { if (revision === scheduleRevision) scheduleState = "unavailable"; }
-    if (revision === scheduleRevision) {
-      render();
-      restoreFocus(retry, scheduleState === "ready" ? openButton : retry, focusRequested);
-    }
-  }
   // 当前页只保留域名用于显示；不读取页面内容、URL 参数或表单。
   async function load() {
     const retry = document.querySelector("#check-page");
@@ -146,7 +116,6 @@
     checkingPage = true;
     const revision = ++pageRevision;
     siteRevision++;
-    scheduleRevision++;
     tabId = null;
     site = null;
     hostname = "";
@@ -154,7 +123,6 @@
     scheduleEligible = false;
     pageState = "loading";
     siteState = "loading";
-    scheduleState = "hidden";
     document.documentElement.dataset.popupReady = "false";
     render();
     try {
@@ -170,7 +138,7 @@
       pageState = "known";
       siteState = excluded ? "excluded" : "loading";
       render();
-      await Promise.all([refreshAppearance(), refreshSchedule()]);
+      await refreshAppearance();
     } catch { if (revision === pageRevision) { pageState = "unavailable"; render(); } }
     finally {
       if (revision === pageRevision) {
@@ -182,26 +150,11 @@
     }
   }
   document.querySelector("#check-page").addEventListener("click", load);
-  document.querySelector("#check-schedule").addEventListener("click", refreshSchedule);
-
-  openButton.addEventListener("click", async () => {
-    if (opening || scheduleState !== "ready") return;
-    const focusRequested = document.activeElement === openButton;
-    opening = true;
-    scheduleRevision++;
-    render();
-    try {
-      const response = await chrome.tabs.sendMessage(tabId, { type: "tritoncal:open-week-view" }, { frameId: 0 });
-      if (response?.opened === true) window.close();
-      else scheduleState = response?.waiting === true ? "waiting" : "error";
-    } catch { scheduleState = "unavailable"; }
-    finally {
-      opening = false;
-      render();
-      if (scheduleState !== "ready") restoreFocus(openButton, document.querySelector("#check-schedule"), focusRequested);
-    }
-  });
+  exportToggle.addEventListener("change", () => features.setScheduleExport(exportToggle.checked));
+  document.querySelector("#page-appearance-toggle").addEventListener("change", event => { if (site) sites.setEnabled(site, event.target.checked); });
+  document.querySelector("#smart-layout").addEventListener("change", event => features.setSmartLayout(event.target.checked));
+  features.onChange(render);
 
   render();
-  Promise.all([ready, theme.ready, sites.ready]).then(() => { render(); load(); });
+  Promise.all([ready, theme.ready, sites.ready, features.ready]).then(() => { render(); load(); });
 })();

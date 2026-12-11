@@ -49,10 +49,10 @@
     {
       "matches": ["https://tss.ucsd.edu/*"],
       "js": [
-        "shared/locales.js", "shared/i18n.js", "shared/theme.js",
+        "shared/locales.js", "shared/i18n.js", "shared/theme.js", "shared/features.js", "shared/site-preferences.js",
         "sites/tss/parser.js", "sites/tss/plan.js",
         "shared/ics.js", "shared/offline.js",
-        "sites/tss/week-view.js", "sites/tss/content.js"
+        "sites/tss/week-view.js", "sites/tss/export-entry.js", "sites/tss/dashboard.js", "sites/tss/content.js"
       ],
       "run_at": "document_start"
     },

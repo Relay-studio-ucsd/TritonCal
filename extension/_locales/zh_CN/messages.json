@@ -374,7 +374,7 @@
     "description": "popup.js, options.js: settings page and compact overview"
   },
   "settingsIntro": {
-    "message": "设置界面语言、主题和各网站的外观。",
+    "message": "管理页面功能、界面语言、主题和各网站的外观。",
     "description": "popup.js, options.js: settings page and compact overview"
   },
   "interfaceAppearance": {
@@ -571,5 +571,32 @@
   "popupScheduleReady": {
     "message": "课表已就绪。",
     "description": "popup.js"
+  },
+  "featureSettings": {
+    "message": "页面功能"
+  },
+  "scheduleExportFeature": {
+    "message": "课表导出"
+  },
+  "scheduleExportFeatureHint": {
+    "message": "在 TSS Upcoming Classes 卡片的 More 旁添加导出入口。"
+  },
+  "exportEntry": {
+    "message": "导出"
+  },
+  "exportEntryHint": {
+    "message": "预览并导出课表"
+  },
+  "exportEntryWaiting": {
+    "message": "等待 TSS 加载课表。"
+  },
+  "pageAppearanceToggle": {
+    "message": "深色适配"
+  },
+  "smartLayoutFeature": {
+    "message": "智能卡片布局"
+  },
+  "smartLayoutFeatureHint": {
+    "message": "根据可用窗口宽度和内容高度自动编排 TSS 卡片。"
   }
 }

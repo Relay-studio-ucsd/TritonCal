@@ -29,6 +29,8 @@
     select:hover:not(:disabled) { border-color: var(--tc-focus); }
     select:disabled { opacity: .6; cursor: default; }
     :is(button, select, input):focus-visible { outline: 2px solid var(--tc-focus); outline-offset: 3px; }
+    .layout-toggle { margin-top: 12px; }
+    .feature-site { margin: 10px 0; color: var(--tc-muted); font-size: 13px; }
     #site-theme-count { color: var(--tc-muted); font-size: 12px; }
     .site-toggle-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
     .site-toggle { display: flex; align-items: flex-start; gap: 12px; padding: 18px; min-width: 0; border: 1px solid var(--tc-border); border-radius: 14px; background: var(--tc-surface); box-shadow: var(--tc-inset-small); cursor: pointer; }
@@ -71,6 +73,13 @@
         </div>
       </fieldset>
     </section>
+    <section class="settings-card" aria-labelledby="features-title">
+      <div class="section-heading"><h2 id="features-title"></h2></div>
+      <fieldset id="feature-settings" disabled><legend class="visually-hidden" id="features-legend"></legend><h3 class="feature-site">TSS</h3>
+        <label class="site-toggle"><input id="schedule-export" type="checkbox" role="switch" class="tc-switch" checked aria-labelledby="schedule-export-label" aria-describedby="schedule-export-hint"><span class="site-copy"><span class="site-name" id="schedule-export-label"></span><span class="site-description" id="schedule-export-hint"></span></span></label>
+        <label class="site-toggle layout-toggle"><input id="smart-layout" type="checkbox" role="switch" class="tc-switch" checked aria-labelledby="smart-layout-label" aria-describedby="smart-layout-hint"><span class="site-copy"><span class="site-name" id="smart-layout-label"></span><span class="site-description" id="smart-layout-hint"></span></span></label>
+      </fieldset>
+    </section>
     <section class="settings-card" aria-labelledby="site-section-title">
       <div class="section-heading"><h2 id="site-section-title"></h2><span id="site-theme-count" role="status" aria-live="polite"></span></div>
       <fieldset id="site-theme-settings" class="site-settings" disabled aria-describedby="site-theme-hint">
@@ -93,6 +102,7 @@
   <script src="../shared/locales.js"></script>
   <script src="../shared/i18n.js"></script>
   <script src="../shared/theme.js"></script>
+  <script src="../shared/features.js"></script>
   <script src="../shared/site-preferences.js"></script>
   <script src="options.js"></script>
 </body>

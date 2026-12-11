@@ -124,6 +124,11 @@
     color: var(--tritoncal-tss-text) !important;
     background-blend-mode: multiply !important;
   }
+  /* Keep the chosen shell image visible through the overview, with a dark canvas underneath. */
+  :root[data-tritoncal-site-theme="dark"]:has(.sapUiShellBackgroundImage.sapUiGlobalBackgroundImageForce) :is(.sapUiShellBackgroundImage.sapUiGlobalBackgroundImageForce, #canvas, [id="application-YStudent-Overview-component---host"], [id="application-YStudent-Overview-component---mainView--ovpMain"], [id="application-YStudent-Overview-component---mainView--ovpMain-content"], [id="application-YStudent-Overview-component---mainView--ovpMain-contentFitContainer"]) {
+    background-color: transparent !important;
+    background-blend-mode: normal !important;
+  }
   :root[data-tritoncal-site-theme="dark"] :where(.sapMPanel, .sapMPanelContent, .sapMPanelWrappingDiv, .sapMPanelWrappingDivTb, .sapFCard, .sapFCardContent, .sapFCardHeader, .sapMGT, .sapMGTContent, .sapMGTInnerHdrContent, .sapMCustomTile, .sapMStdTile, .sapUshellTile, .sapUshellTileInner, .sapMList, .sapMListUl, .sapMLIB, .sapMListTbl, .sapMListTblCell, .sapUiTable, .sapUiTableCnt, .sapUiTableCCnt, .sapUiTableCtrlCnt, .sapUiTableCell, .sapUiTableRowHdr, .sapUiTableRowAction, .sapTntSideNavigation, .sapTntNavLI, .sapTntNavLIGroup, .sapTntNavLIItem, .sapMITBContent, .sapMITBContainerContent, .sapMITBHead, .sapMITH, .sapMBar, .sapMTB, .sapMOTB, .sapFDynamicPageTitle, .sapFDynamicPageHeader, .sapUxAPObjectPageHeader, .sapUxAPObjectPageHeaderContent, .sapUxAPAnchorBar, .sapMOH, .sapMPageHeader, .sapMPageFooter, .sapMDialog, .sapMDialogSection, .sapMDialogScrollCont, .sapMDialogTitleGroup, .sapMDialogFooter, .sapMPopover, .sapMPopoverCont, .sapMPopoverHeader, .sapMQuickView, .sapMMenu, .sapUiMnu, .sapUiTooltip, .sapThemeBaseBG, .sapThemeBaseBG-asBackgroundColor, table, td) {
     background-color: var(--tritoncal-tss-surface) !important;
     color: var(--tritoncal-tss-text) !important;

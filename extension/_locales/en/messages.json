@@ -374,7 +374,7 @@
     "description": "popup.js, options.js: settings page and compact overview"
   },
   "settingsIntro": {
-    "message": "Choose your language, theme and website appearance.",
+    "message": "Manage page features, language, theme and website appearance.",
     "description": "popup.js, options.js: settings page and compact overview"
   },
   "interfaceAppearance": {
@@ -571,5 +571,32 @@
   "popupScheduleReady": {
     "message": "Timetable ready.",
     "description": "popup.js"
+  },
+  "featureSettings": {
+    "message": "Page features"
+  },
+  "scheduleExportFeature": {
+    "message": "Schedule export"
+  },
+  "scheduleExportFeatureHint": {
+    "message": "Add Export next to More in TSS Upcoming Classes."
+  },
+  "exportEntry": {
+    "message": "Export"
+  },
+  "exportEntryHint": {
+    "message": "Preview and export schedule"
+  },
+  "exportEntryWaiting": {
+    "message": "Waiting for TSS to load your schedule."
+  },
+  "pageAppearanceToggle": {
+    "message": "Dark appearance"
+  },
+  "smartLayoutFeature": {
+    "message": "Smart card layout"
+  },
+  "smartLayoutFeatureHint": {
+    "message": "Arrange TSS cards for the available width and content height."
   }
 }

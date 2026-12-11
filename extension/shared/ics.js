@@ -93,10 +93,10 @@
       const eventUid = uid(event);
       if (seen.has(eventUid)) continue;
       seen.add(eventUid);
-      const code = event.code || event.name || "Unnamed course";
-      const kind = event.isExam === true ? "Exam" : ({ LE: "Lecture", DI: "Discussion", LA: "Laboratory", SE: "Seminar" }[event.type] || event.type || "Course");
-      const summary = `${code} · ${kind}${event.title ? ` · ${event.title}` : ""}`;
-      const description = [event.name, event.section ? `Section: ${event.section}` : null].filter(Boolean).join("\n");
+      // 使用源事件名（含原有类型和 section）及课名，不扩写或翻译标签。
+      const name = event.name || [event.code, event.type].filter(Boolean).join(" · ");
+      const summary = [name, event.title].filter((value, index, values) => value && values.indexOf(value) === index).join(" · ") || "—";
+      const description = event.name || "";
       lines.push(
         "BEGIN:VEVENT",
         `UID:${eventUid}`,
@@ -106,6 +106,7 @@
         `SUMMARY:${escapeText(summary)}`,
         `DESCRIPTION:${escapeText(description)}`
       );
+      if (event.isExam === true) lines.push("CATEGORIES:EXAM");
       if (event.room) lines.push(`LOCATION:${escapeText(event.room)}`);
       lines.push("END:VEVENT");
     }

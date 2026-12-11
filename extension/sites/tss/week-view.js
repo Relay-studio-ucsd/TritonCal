@@ -64,12 +64,11 @@
       .backdrop { position: absolute; inset: 0; background: var(--tc-backdrop); }
       .shell { position: absolute; inset: 28px; display: flex; flex-direction: column; background: var(--tc-surface); border: 1px solid var(--tc-border); border-radius: 8px; overflow: hidden; box-shadow: 0 24px 100px var(--tc-shadow); }
       header { padding: 16px 24px; border-bottom: 1px solid var(--tc-divider); background: var(--tc-surface); }
-      .heading, .heading-actions, .brand, .language-field { display: flex; align-items: center; gap: 12px; }
+      .heading, .heading-actions, .brand { display: flex; align-items: center; gap: 12px; }
       .heading { justify-content: space-between; }
       .brand { font-size: 19px; font-weight: 700; letter-spacing: -.5px; }
       .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 4px; background: var(--tc-accent-soft); color: var(--tc-accent-text); font: 700 23px/1 Georgia, serif; }
-      .language-field { gap: 8px; color: var(--tc-muted); font-size: 12px; }
-      .language-select, .theme-select { max-width: 200px; border: 1px solid var(--tc-border); border-radius: 4px; color: var(--tc-text); background: var(--tc-surface); padding: 7px 10px; font-size: 12px; }
+      .theme-select { max-width: 200px; border: 1px solid var(--tc-border); border-radius: 4px; color: var(--tc-text); background: var(--tc-surface); padding: 7px 10px; font-size: 12px; }
       .close { border: 0; background: var(--tc-soft); color: var(--tc-muted); border-radius: 4px; width: 32px; height: 32px; font-size: 22px; line-height: 1; }
       .close:hover { background: var(--tc-hover); }
       .workspace { display: flex; flex: 1; min-height: 0; }
@@ -121,9 +120,9 @@
         .note { margin: 0 16px 12px; } .scroll { margin: 0 16px 16px; }
       }
       @media (max-width: 500px) {
-        .shell { inset: 0; border-radius: 0; } .language-field > span { display: none; }
+        .shell { inset: 0; border-radius: 0; }
+        .close { width: 28px; height: 28px; }
         .heading, .heading-actions { gap: 8px; } .brand { font-size: 16px; gap: 7px; } .brand-mark { width: 28px; height: 28px; font-size: 20px; }
-        .language-select { max-width: 145px; padding: 6px; font-size: 11px; } .close { width: 28px; height: 28px; }
       }
       .theme-field { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--tc-muted); margin-bottom: 16px; }
       .theme-select { max-width: 150px; }
@@ -154,7 +153,7 @@
       }
     }
 
-    function close() { host.style.display = "none"; shadow.replaceChildren(style); returnFocus?.focus(); }
+    function close() { if (host.style.display === "none") return; host.style.display = "none"; shadow.replaceChildren(style); returnFocus?.focus(); }
     function render(focusLabel = null, pixelsPerMinute = 1.7) {
       host.lang = i18n.locale();
       const plan = viewMode === "typical" ? planTypicalWeek(events) : planFinal(events);
@@ -179,21 +178,8 @@
       closeButton.setAttribute("aria-label", t("closeWeek"));
       closeButton.dataset.focus = "close";
       closeButton.addEventListener("click", close);
-      const languageField = element("label", null, "language-field");
-      languageField.append(element("span", t("interfaceLanguage")));
-      const languageSelect = element("select", null, "language-select");
-      languageSelect.dataset.focus = "language";
-      languageSelect.setAttribute("aria-label", t("interfaceLanguage"));
-      for (const [value, key] of [["auto", "followBrowser"], ["en", "languageEnglish"], ["zh_CN", "languageChinese"]]) {
-        const option = element("option", t(key));
-        option.value = value;
-        languageSelect.append(option);
-      }
-      languageSelect.value = i18n.languagePreference();
-      languageSelect.addEventListener("change", () => i18n.setLanguage(languageSelect.value));
-      languageField.append(languageSelect);
       const headingActions = element("div", null, "heading-actions");
-      headingActions.append(languageField, closeButton);
+      headingActions.append(closeButton);
       const brand = element("div", null, "brand");
       const mark = element("span", "T", "brand-mark");
       mark.setAttribute("aria-hidden", "true");
@@ -337,12 +323,13 @@
           card.style.height = `${(item.end - item.start) * pixelsPerMinute - 4}px`;
           card.style.left = `calc(${item.column * 100 / item.columns}% + 2px)`;
           card.style.width = `calc(${100 / item.columns}% - 4px)`;
-          card.title = `${item.event.name || t("unnamedCourse")} · ${item.event.title || t("titleUnknown")} · ${item.event.start}–${item.event.end} · ${item.event.room || t("roomUnknown")}`;
-          const kind = item.event.isExam === true ? t("exam") : viewMode === "final" ? t("finalEvent") : item.event.type;
-          card.append(element("strong", `${item.event.code || item.event.name || t("unnamedCourse")}${kind ? ` · ${kind}` : ""}`));
-          card.append(element("span", item.event.title || t("titleUnknown")));
+          card.title = `${item.event.name || "—"} · ${item.event.title || "—"} · ${item.event.start}–${item.event.end} · ${item.event.room || "—"}`;
+          // 课程字段保留读取时的文字，不用界面翻译替换考试或课程类型。
+          const kind = item.event.type;
+          card.append(element("strong", `${item.event.code || item.event.name || "—"}${kind ? ` · ${kind}` : ""}`));
+          card.append(element("span", item.event.title || "—"));
           card.append(element("span", `${item.event.start}–${item.event.end}`));
-          card.append(element("span", item.event.room || t("roomUnknown")));
+          card.append(element("span", item.event.room || "—"));
           column.append(card);
           cards.push(card);
         }
@@ -389,6 +376,7 @@
       }
     });
     return {
+      close,
       open(nextEvents) {
         if (host.style.display === "none") returnFocus = document.activeElement;
         events = nextEvents;

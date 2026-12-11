@@ -15,7 +15,8 @@ const canvas = { id: 1, url: "https://canvas.ucsd.edu/courses/FAKE?private=FAKE_
 // 每个状态都量测真实DOM；重试只允许查询顶层固定协议。
 async function checkContract(page) {
   const audit = await page.evaluate(() => ({ calls: window.__popupCalls, queries: window.__popupQueries, forbidden: window.__forbiddenTabActions }));
-  const types = ["tritoncal:get-site-status", "tritoncal:get-schedule-status", "tritoncal:open-week-view"];
+  const types = ["tritoncal:get-site-status"];
+  assert.equal(await page.locator("#schedule-card, #open-week").count(), 0, "popup contains only controls, never schedule actions");
   for (const call of audit.calls) {
     assert.equal(call.tabId, 1);
     assert.deepEqual(call.options, { frameId: 0 }, "every popup message targets only the top frame");
@@ -51,19 +52,16 @@ async function runCase(browser, origin, locale, item) {
     await page.goto(`${origin}/extension/popup/popup.html`);
     await page.waitForFunction(() => document.documentElement.dataset.popupReady === "true");
     await waitState(page, item.appearance);
-    assert.equal(await page.locator("#schedule-card").isVisible(), Boolean(item.schedule));
-    if (item.schedule) await page.waitForFunction(expected => document.querySelector("#status")?.dataset.state === expected, item.schedule);
+    assert.equal(await page.locator("#schedule-export-control").isVisible(), Boolean(item.feature));
+    if (item.feature) assert.equal(await page.locator("#schedule-export").isChecked(), item.saved?.["tritoncal:feature:scheduleExport"] !== false);
     const t = (key, ...values) => getMessage(catalogFor(locale), key, values);
     const appearanceKeys = { unsupported: "popupSiteUnsupported", browser: "popupBrowserPage", excluded: "popupSiteExcluded", disabled: "popupSiteDisabled", loading: "popupSiteLoading" };
     const preference = item.mock.siteReply?.preference ?? item.saved?.["tritoncal:theme"] ?? "auto";
     const appearanceKey = appearanceKeys[item.appearance] ?? (item.appearance === "unavailable" ? (item.mock.queryError || item.mock.tab === null || item.invalidTab ? "popupTabUnavailable" : "popupSiteUnavailable") : `popupSite${item.appearance === "dark" ? "Dark" : "Original"}${preference === "auto" ? "Auto" : ""}`);
     assert.equal(await page.locator("#site-status").textContent(), t(appearanceKey), "state text is translated, rather than just its test marker");
-    if (item.schedule) assert.equal(await page.locator("#status").textContent(), t({ ready: "popupScheduleReady", waiting: "waitingRetry", unavailable: "popupScheduleUnavailable" }[item.schedule]));
     if (item.host) assert.equal(await page.locator("#page-host").textContent(), item.host);
     if (item.name || item.nameKey) assert.equal(await page.locator("#page-title").textContent(), item.name ?? t(item.nameKey));
     assert.equal((await page.evaluate(() => window.__messages)).some(message => message.type === "tritoncal:open-week-view"), false, "opening a popup does not automatically open the schedule");
-    if (item.schedule === "ready") assert.equal(await page.locator("#open-week").isEnabled(), true, "an empty but valid received schedule is ready");
-    if (item.schedule && item.schedule !== "ready") assert.equal(await page.locator("#open-week").isVisible(), false);
     if (item.noMessages) assert.deepEqual((await checkContract(page)).calls, []);
     await checkContract(page);
     if (item.preview) {
@@ -79,31 +77,21 @@ async function runCase(browser, origin, locale, item) {
 
 // 延迟状态回复，检查重试不会丢失键盘焦点或抢回已移走的焦点。
 async function checkPendingFocus(browser, origin, locale) {
-  for (const [kind, moveFocus] of [["schedule", false], ["schedule", true], ["site", false], ["site", true], ["open", true]]) {
-    const mock = kind === "site" ? { tab: canvas, siteError: true } : { tab: tss, scheduleReply: { ready: kind === "open" } };
+  for (const moveFocus of [false, true]) {
     const { context, errors, foreignRequests } = await createThemeContext(browser, origin,
-      { locale, colorScheme: "dark", viewport: { width: 360, height: 600 } }, mock);
+      { locale, colorScheme: "dark", viewport: { width: 360, height: 600 } }, { tab: canvas, siteError: true });
     try {
       const page = await context.newPage(); page.on("pageerror", error => errors.push(error.message));
-      await page.goto(`${origin}/extension/popup/popup.html`); await page.waitForFunction(() => document.documentElement.dataset.popupReady === "true");
-      await page.evaluate(kind => {
-        window.__popupMock[`defer${kind[0].toUpperCase()}${kind.slice(1)}`] = true;
-        window.__popupMock.siteError = false;
-        window.__popupMock.scheduleReply = { ready: true };
-        window.__popupMock.openError = kind === "open";
-      }, kind);
-      const action = page.locator(kind === "site" ? "#check-page" : kind === "schedule" ? "#check-schedule" : "#open-week");
-      await action.focus(); await page.keyboard.press("Enter");
-      await page.waitForFunction(kind => window.__popupPending[kind].length === 1, kind);
-      if (kind !== "open") { assert.equal(await action.isVisible(), true, "the focused retry remains represented while querying"); assert.equal(await action.isDisabled(), true); }
+      await page.goto(`${origin}/extension/popup/popup.html`);
+      await page.waitForFunction(() => document.documentElement.dataset.popupReady === "true");
+      await page.evaluate(() => { window.__popupMock.deferSite = true; window.__popupMock.siteError = false; });
+      const action = page.locator("#check-page"); await action.focus(); await page.keyboard.press("Enter");
+      await page.waitForFunction(() => window.__popupPending.site.length === 1);
+      assert.equal(await action.isVisible(), true); assert.equal(await action.isDisabled(), true);
       if (moveFocus) await page.locator("#open-interface-settings").focus();
-      await page.evaluate(kind => { window.__popupMock[`defer${kind[0].toUpperCase()}${kind.slice(1)}`] = false; window.__popupPending[kind].splice(0).forEach(resolve => resolve()); }, kind);
-      if (kind === "site") await waitState(page, "dark");
-      else await page.waitForFunction(expected => document.querySelector("#status").dataset.state === expected, kind === "open" ? "unavailable" : "ready");
-      await page.waitForFunction(({kind, moveFocus}) => {
-        const expected = moveFocus ? "open-interface-settings" : kind === "site" ? "page-title" : "open-week";
-        return document.activeElement.id === expected;
-      }, { kind, moveFocus });
+      await page.evaluate(() => { window.__popupMock.deferSite = false; window.__popupPending.site.splice(0).forEach(resolve => resolve()); });
+      await waitState(page, "dark");
+      await page.waitForFunction(moveFocus => document.activeElement.id === (moveFocus ? "open-interface-settings" : "page-title"), moveFocus);
       await checkContract(page); assert.deepEqual(errors, []); assert.deepEqual(foreignRequests, []);
     } finally { await context.close(); }
   }
@@ -117,7 +105,7 @@ async function checkPendingHash(browser, origin, locale) {
   try {
     const page = await context.newPage(); page.on("pageerror", error => errors.push(error.message));
     await page.goto(`${origin}/extension/options/options.html#appearance-settings`);
-    await page.waitForFunction(() => window.__storagePending.length === 3);
+    await page.waitForFunction(() => window.__storagePending.length === 4);
     assert.equal(await page.locator("#language-select").isDisabled(), true);
     assert.equal(await page.locator("#appearance-settings").evaluate(node => node.disabled), true);
     assert.notEqual(await page.locator("html").getAttribute("data-settings-ready"), "true");
@@ -235,30 +223,11 @@ async function checkSynchronization(browser, origin, locale) {
       { id: "appearance-invalid", mock: { tab: canvas, siteReply: { site: "parking", state: "dark", preference: "auto" } }, appearance: "unavailable" },
       { id: "appearance-invalid-preference", mock: { tab: canvas, siteReply: { site: "canvas", state: "dark", preference: "invented" } }, appearance: "unavailable" },
       { id: "appearance-unknown-state", mock: { tab: canvas, siteReply: { site: "canvas", state: "invented", preference: "auto" } }, appearance: "unavailable" },
-      { id: "tss-ready", mock: { tab: tss, scheduleReply: { ready: true } }, appearance: "dark", schedule: "ready", host: "tss.ucsd.edu", name: "TSS", preview: true, exercise: async page => {
-        await page.locator("#open-week").click(); assert.equal(await page.evaluate(() => window.__closed), true);
-      } },
-      { id: "tss-waiting", mock: { tab: tss, scheduleReply: { ready: false } }, appearance: "dark", schedule: "waiting", preview: true, exercise: async page => {
-        const before = (await checkContract(page)).calls.length;
-        await page.evaluate(() => { window.__popupMock.scheduleReply = { ready: true }; }); await page.locator("#check-schedule").click();
-        await page.waitForFunction(() => document.querySelector("#status").dataset.state === "ready");
-        assert.equal((await checkContract(page)).calls.length, before + 1, "schedule retry makes one readiness query only");
-      } },
-      { id: "tss-unavailable", mock: { tab: tss, scheduleError: true }, appearance: "dark", schedule: "unavailable", preview: true, exercise: async page => {
-        await page.evaluate(() => { window.__popupMock.scheduleError = false; window.__popupMock.scheduleReply = { ready: false }; });
-        await page.locator("#check-schedule").click(); await page.waitForFunction(() => document.querySelector("#status").dataset.state === "waiting");
-      } },
-      { id: "tss-both-unavailable", mock: { tab: tss, siteError: true, scheduleError: true }, appearance: "unavailable", schedule: "unavailable", preview: true },
-      { id: "tss-invalid", mock: { tab: tss, scheduleReply: { ready: "true" } }, appearance: "dark", schedule: "unavailable" },
-      { id: "tss-open-waiting", mock: { tab: tss, openReply: { waiting: true } }, appearance: "dark", schedule: "ready", exercise: async page => {
-        await page.locator("#open-week").click(); assert.equal(await page.locator("#status").getAttribute("data-state"), "waiting"); assert.equal(await page.locator("#open-week").isVisible(), false); assert.equal(await page.evaluate(() => Boolean(window.__closed)), false);
-      } },
-      { id: "tss-open-error", mock: { tab: tss, openError: true }, appearance: "dark", schedule: "ready", exercise: async page => {
-        await page.locator("#open-week").click(); assert.equal(await page.locator("#status").getAttribute("data-state"), "unavailable"); assert.equal(await page.evaluate(() => document.activeElement.id), "check-schedule", "failed opening moves keyboard focus to the available retry"); assert.equal(await page.evaluate(() => Boolean(window.__closed)), false);
-      } },
-      { id: "tss-open-invalid", mock: { tab: tss, openReply: { opened: "yes" } }, appearance: "dark", schedule: "ready", exercise: async page => {
-        await page.locator("#open-week").click(); assert.equal(await page.locator("#status").getAttribute("data-state"), "error"); assert.equal(await page.evaluate(() => document.activeElement.id), "check-schedule"); assert.equal(await page.evaluate(() => Boolean(window.__closed)), false);
-      } }
+      { id: "tss-enabled", mock: { tab: tss }, appearance: "dark", feature: true, host: "tss.ucsd.edu", name: "TSS", preview: true },
+      { id: "tss-feature-off", mock: { tab: tss }, saved: { "tritoncal:feature:scheduleExport": false }, appearance: "dark", feature: true, preview: true },
+      { id: "tss-original", mock: { tab: tss }, saved: { "tritoncal:siteTheme:tss": false }, appearance: "disabled", feature: true, preview: true },
+      { id: "tss-unavailable", mock: { tab: tss, siteError: true }, appearance: "unavailable", feature: true, preview: true }
+
     ];
     for (const locale of ["en-US", "zh-CN"]) {
       for (const item of cases) { try { await runCase(browser, origin, locale, item); } catch (error) { console.error(`Failed synthetic popup case: ${locale}/${item.id}`); throw error; } }

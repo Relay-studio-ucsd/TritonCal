@@ -2,6 +2,12 @@
   const { t, locale, ready, onChange, setLanguage, languagePreference } = globalThis.TritonCalI18n;
   const theme = globalThis.TritonCalTheme;
   const sites = globalThis.TritonCalSitePreferences;
+  const features = globalThis.TritonCalFeatures;
+  const exportToggle = document.querySelector("#schedule-export");
+  exportToggle.addEventListener("change", () => features.setScheduleExport(exportToggle.checked));
+  const layoutToggle = document.querySelector("#smart-layout");
+  layoutToggle.addEventListener("change", () => features.setSmartLayout(layoutToggle.checked));
+  features.onChange(() => { exportToggle.checked = features.scheduleExport(); layoutToggle.checked = features.smartLayout(); });
   const themeStyle = document.createElement("style");
   themeStyle.textContent = theme.styles();
   document.head.append(themeStyle);
@@ -13,6 +19,7 @@
   function focusHashSection() {
     if (!settingsReady) return;
     const destinations = {
+      "#feature-settings": ["feature-settings", "schedule-export"],
       "#appearance-settings": ["appearance-settings", "language-select"],
       "#site-theme-settings": ["site-theme-settings", "site-tss"]
     };
@@ -77,6 +84,9 @@
     document.documentElement.lang = locale();
     document.title = t("settingsPageTitle");
     for (const [id, key] of [
+      ["smart-layout-label", "smartLayoutFeature"], ["smart-layout-hint", "smartLayoutFeatureHint"],
+      ["features-title", "featureSettings"], ["features-legend", "featureSettings"],
+      ["schedule-export-label", "scheduleExportFeature"], ["schedule-export-hint", "scheduleExportFeatureHint"],
       ["options-title", "settingsTitle"], ["options-intro", "settingsIntro"],
       ["appearance-title", "interfaceAppearance"], ["appearance-legend", "interfaceAppearance"],
       ["appearance-hint", "settingsAppearanceHint"], ["language-label", "interfaceLanguage"],
@@ -98,6 +108,8 @@
     const versionLabel = document.querySelector("#extension-version");
     versionLabel.hidden = !version;
     versionLabel.textContent = version ? t("settingsVersion", version) : "";
+    exportToggle.checked = features.scheduleExport();
+    layoutToggle.checked = features.smartLayout();
     applyTheme();
     applySitePreferences();
   }
@@ -109,8 +121,9 @@
     if (document.readyState === "complete") resolve();
     else window.addEventListener("load", resolve, { once: true });
   });
-  Promise.all([ready, theme.ready, sites.ready, documentLoaded]).then(() => {
+  Promise.all([ready, theme.ready, sites.ready, features.ready, documentLoaded]).then(() => {
     render();
+    document.querySelector("#feature-settings").disabled = false;
     document.querySelector("#appearance-settings").disabled = false;
     document.querySelector("#site-theme-settings").disabled = false;
     settingsReady = true;

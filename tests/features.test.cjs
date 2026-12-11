@@ -1,0 +1,45 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const { chromeFor } = require('./helpers/i18n.cjs');
+const source = fs.readFileSync(`${__dirname}/../extension/shared/features.js`, 'utf8');
+const key = 'tritoncal:feature:scheduleExport';
+function create(chrome) { const context = vm.createContext({ chrome }); vm.runInContext(source, context); return context.TritonCalFeatures; }
+test('schedule export defaults on without persisting a default, and synchronizes independently of appearance', async () => {
+ const chrome = chromeFor(), a = create(chrome), b = create(chrome);
+ await Promise.all([a.ready,b.ready]); assert.equal(a.scheduleExport(),true); assert.deepEqual(await chrome.storage.local.get(),{});
+ await chrome.storage.local.set({'tritoncal:siteTheme:tss':false});
+ await a.setScheduleExport(false); assert.equal(b.scheduleExport(),false);
+ const reopened=create(chrome); await reopened.ready; assert.equal(reopened.scheduleExport(),false);
+ await a.setScheduleExport(true); assert.equal(b.scheduleExport(),true);
+ assert.deepEqual(await chrome.storage.local.get(),{'tritoncal:siteTheme:tss':false,[key]:true});
+});
+test('removed and invalid feature preferences restore enabled, invalid setters are ignored', async () => {
+ const chrome=chromeFor(), features=create(chrome); await features.ready;
+ await features.setScheduleExport(false); await features.setScheduleExport('true'); assert.equal(features.scheduleExport(),false);
+ await chrome.storage.local.set({[key]:undefined}); assert.equal(features.scheduleExport(),true);
+ await features.setScheduleExport(false); await chrome.storage.local.set({[key]:'invalid'}); assert.equal(features.scheduleExport(),true);
+});
+test('slow initial feature reads cannot overwrite a newer local or remote choice', async () => {
+ for (const remote of [false,true]) {
+  const chrome=chromeFor(); let finish; chrome.storage.local.get=()=>new Promise(resolve=>{finish=resolve;});
+  const features=create(chrome);
+  if(remote) await chrome.storage.local.set({[key]:false}); else await features.setScheduleExport(false);
+  finish({[key]:true}); await features.ready; assert.equal(features.scheduleExport(),false);
+ }
+});
+test('storage failures leave a working session switch, and repeated injection is idempotent', async () => {
+ const chrome=chromeFor(); chrome.storage.local.get=async()=>{throw Error('Unavailable');}; chrome.storage.local.set=async()=>{throw Error('Unavailable');};
+ const context=vm.createContext({chrome}); vm.runInContext(source,context); const features=context.TritonCalFeatures; await features.ready;
+ let calls=0; const stop=features.onChange(()=>calls++); await features.setScheduleExport(false); assert.equal(calls,1); stop(); await features.setScheduleExport(true); assert.equal(calls,1);
+ vm.runInContext(source,context); assert.equal(context.TritonCalFeatures,features);
+});
+test('smart layout is default-on and its changes cannot overwrite schedule export or appearance',async()=>{
+ const chrome=chromeFor(),a=create(chrome),b=create(chrome);await Promise.all([a.ready,b.ready]);
+ assert.equal(a.smartLayout(),true);
+ await a.setScheduleExport(false);await b.setSmartLayout(false);
+ assert.equal(a.smartLayout(),false);assert.equal(b.scheduleExport(),false);
+ await a.setSmartLayout(true);assert.equal(b.smartLayout(),true);assert.equal(a.scheduleExport(),false);
+ assert.deepEqual(await chrome.storage.local.get(),{'tritoncal:feature:scheduleExport':false,'tritoncal:feature:smartLayout':true});
+});

@@ -8,7 +8,7 @@ const names = [
   "shared/locales.js", "shared/i18n.js", "shared/theme.js", "_locales/en/messages.json", "_locales/zh_CN/messages.json",
   "manifest.json", "shared/ics.js", "shared/offline.js",
   "sites/tss/capture.js", "sites/tss/parser.js", "sites/tss/plan.js", "sites/tss/week-view.js", "sites/tss/content.js",
-  "shared/site-preferences.js", "shared/site-theme.js", "sites/tss/site-theme.css",
+  "shared/features.js", "sites/tss/export-entry.js", "sites/tss/dashboard.js", "shared/site-preferences.js", "shared/site-theme.js", "sites/tss/site-theme.css",
   "sites/canvas/site-theme.css", "sites/podcast/site-theme.css", "sites/sso/site-theme.css", "sites/campus/site-theme.css",
   "sites/sso/duo-theme.css",
   "sites/parking/site-theme.css", "sites/prairielearn/site-theme.css",

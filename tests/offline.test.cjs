@@ -55,3 +55,16 @@ test("offline HTML retains automatic or manual theme preferences without browser
   assert.match(manual, /<html[^>]*data-theme="dark"/);
   assert.doesNotMatch(manual, /chrome\.storage|matchMedia\(|<script src=/);
 });
+
+test("interface language never rewrites source schedule fields or adds translated exam labels", async () => {
+  const event = {date:"2026-12-07",start:"11:00",end:"12:00",name:"测试课-DI (001)",code:"测试课",type:"DI",title:"Original title / 原始标题",room:"教室 · Salle 108",isExam:true};
+  const payloads = [];
+  for (const language of ["en", "zh_CN"]) {
+    await context.TritonCalI18n.setLanguage(language);
+    const html = generateOfflineHtml([event]);
+    payloads.push(JSON.parse(html.match(/id="schedule-data">([^<]*)<\/script>/)[1]));
+    assert.doesNotMatch(html, /t\("exam"\)|t\("roomUnknown"\)|t\("titleUnknown"\)/);
+  }
+  assert.deepEqual(payloads[0], payloads[1]);
+  assert.deepEqual(payloads[0], [event]);
+});
