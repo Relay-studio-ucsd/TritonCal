@@ -69,12 +69,14 @@
   // 独立界面用同色材质和内凹阴影；页内组件使用宿主的 Fiori 视觉语言。
   const material = {
     light: {
+      raised: "5px 5px 12px #c8c3d0, -5px -5px 12px #ffffff",
       inset: "inset 5px 5px 12px #c8c3d0, inset -5px -5px 12px #ffffff",
       "inset-small": "inset 2px 2px 5px #c4becd, inset -2px -2px 5px #ffffff",
       "inset-pressed": "inset 3px 3px 7px #bdb5c8, inset -3px -3px 7px #ffffff",
       "inset-accent": "inset 2px 2px 5px #650f3c66, inset -2px -2px 5px #ffffff30"
     },
     dark: {
+      raised: "5px 5px 12px #17141e, -5px -5px 12px #393541",
       inset: "inset 5px 5px 12px #17141e, inset -5px -5px 12px #393541",
       "inset-small": "inset 2px 2px 5px #15121b, inset -2px -2px 5px #403b49",
       "inset-pressed": "inset 3px 3px 7px #100e17, inset -3px -3px 7px #484151",

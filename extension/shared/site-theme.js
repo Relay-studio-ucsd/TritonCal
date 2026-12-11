@@ -52,7 +52,7 @@
   function status() {
     const { site, excluded } = currentSite();
     const root = document.documentElement;
-    const result = { site, state: "loading", preference: theme.preference() };
+    const result = { site, state: "loading", preference: sites.themePreference(site) };
     if (!preferencesReady || !root) return result;
     if (excluded) result.state = "excluded";
     else if (!sites.enabled(site)) result.state = "disabled";
@@ -73,8 +73,8 @@
       if (!root) return;
       const { site, excluded, earlyCanvas } = currentSite();
       if (excluded || !sites.enabled(site)) root.removeAttribute(attribute);
-      else root.setAttribute(attribute, theme.resolved());
-      canvasWanted = Boolean(earlyCanvas && !excluded && sites.enabled(site) && theme.resolved() === "dark");
+      else root.setAttribute(attribute, sites.resolvedTheme(site));
+      canvasWanted = Boolean(earlyCanvas && !excluded && sites.enabled(site) && sites.resolvedTheme(site) === "dark");
       syncProxyCanvas();
     };
     theme.onChange(apply);

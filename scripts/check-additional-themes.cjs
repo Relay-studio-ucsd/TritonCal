@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { chromium } = require("playwright");
-const { createFixtureServer, createThemeContext, contrast } = require("./site-theme-fixtures.cjs");
+const { createFixtureServer, createThemeContext, contrast, settingsPanel } = require("./site-theme-fixtures.cjs");
 
 const configs = {
   sso: { host: "tssproxy.ucsd.edu", surfaces: ["#sample-sso-screen", ".panel", "#sample-user", "#sample-password", "#sample-proxy-navmenu"], text: ["#sample-sso-type", "label", ".help-block", "#sample-proxy-nav-link", "#sample-proxy-yellow"], preserved: ["#sample-footer-image", "#sample-proxy-yellow"] },
@@ -66,11 +66,11 @@ async function paints(page, config) {
     await popup.waitForFunction(() => document.documentElement.dataset.popupReady === "true");
     assert.equal(await popup.locator("#page-title").textContent(), "TSS", "the current-page heading identifies the actual group");
     assert.equal(await popup.locator("#site-status").getAttribute("data-state"), "original", "initial system-light appearance is confirmed independently of schedule readiness");
-    assert.equal(await popup.locator("#status").getAttribute("data-state"), "ready");
+    assert.equal(await popup.locator("#schedule-export").isChecked(), true);
     assert.equal(await popup.evaluate(() => window.__popupCalls.every(call => call.options?.frameId === 0 && Object.keys(call.message).length === 1)), true, "state queries target only the top frame and contain no page data");
-    assert.equal(await popup.locator('.site-settings input[type="checkbox"]').count(), 0, "popup contains category summaries, not detailed site switches");
+    assert.equal(await popup.locator('#site-theme-settings input[id^="site-"]').count(), 0, "popup contains category summaries, not detailed site switches");
     assert.equal(await popup.locator("#language-select").count(), 0, "detailed interface controls live on the options page");
-    for (const [id, section] of [["open-interface-settings", "appearance-settings"], ["open-website-settings", "site-theme-settings"]]) {
+    for (const [id, section] of [["open-interface-settings", "global"], ["open-website-settings", "tss"]]) {
       assert.equal(await popup.locator(`#${id}`).getAttribute("href"), `../options/options.html#${section}`);
       assert.equal(await popup.locator(`#${id}`).getAttribute("target"), "_blank");
     }
@@ -81,12 +81,12 @@ async function paints(page, config) {
     await settings.goto(`${origin}/extension/options/options.html`);
     await settings.waitForFunction(() => document.documentElement.dataset.settingsReady === "true");
     assert.deepEqual(preferences, {}, "automatic defaults must not be saved as inferred manual choices");
-    assert.equal(await settings.locator('.site-settings input[type="checkbox"]').count(), 8);
+    assert.equal(await settings.locator('#site-theme-settings input[id^="site-"]').count(), 8);
     const housingDomains = await settings.locator("#site-hdh-domains").textContent();
     assert.ok(["hdh-web.ucsd.edu", "hdhughousing.ucsd.edu", "pavo.ucsd.edu"].every(host => housingDomains.includes(host)), "one HDH category lists all three exact housing hosts");
     for (const locale of ["en", "zh_CN"]) {
       await settings.locator("#language-select").selectOption(locale);
-      assert.equal(await settings.locator("#site-parking-label").textContent(), locale === "en" ? "UCSD Parking" : "UCSD 停车");
+      assert.equal(await settings.locator("#site-parking-appearance-title").textContent(), locale === "en" ? "UCSD Parking" : "UCSD 停车");
       assert.equal(await popup.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, `${locale}: settings must not overflow horizontally`);
       await Promise.all([popup, settings].map(page => page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))));
       await popup.locator("body").screenshot({ path: path.join(output, `popup-${locale}.png`) });
@@ -159,6 +159,7 @@ async function paints(page, config) {
         assert.equal(await page.locator("#sample-submit-status").textContent(), "1 synthetic submissions");
       }
       await page.screenshot({ path: path.join(output, `${id}-dark.png`), fullPage: true });
+      await settingsPanel(settings,id);
       await settings.locator(`#site-${id}`).uncheck();
       await page.waitForFunction(() => !document.documentElement.hasAttribute("data-tritoncal-site-theme"));
       assert.equal(Number((await popup.locator("#website-summary").textContent()).match(/\d+/)?.[0]), 7, "popup summary follows detailed settings without reopening");
@@ -180,6 +181,7 @@ async function paints(page, config) {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.screenshot({ path: path.join(output, `${id}-narrow.png`), fullPage: true });
     }
+    await settingsPanel(settings,"global");
     await settings.locator("#theme-select").selectOption("light");
     for (const id of requested) {
       await pages[id].waitForFunction(() => document.documentElement.dataset.tritoncalSiteTheme === "light");
@@ -187,12 +189,14 @@ async function paints(page, config) {
       assert.deepEqual(await paints(pages[id], configs[id]), original[id], `${id}: manual Light restores the original site even when the system is dark`);
     }
     await settings.locator("#theme-select").focus();
+    await settingsPanel(settings,"global");
     await settings.locator("#theme-select").selectOption("dark");
     assert.equal(await settings.locator("#theme-select").evaluate(node => document.activeElement === node), true, "synchronized settings updates preserve the focused control");
     for (const page of Object.values(pages)) {
       await page.emulateMedia({ colorScheme: "light" });
       await page.waitForFunction(() => document.documentElement.dataset.tritoncalSiteTheme === "dark");
     }
+    await settingsPanel(settings,"global");
     await settings.locator("#theme-select").selectOption("auto");
     for (const page of Object.values(pages)) {
       await page.waitForFunction(() => document.documentElement.dataset.tritoncalSiteTheme === "light");

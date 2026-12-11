@@ -5,64 +5,85 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TritonCal</title>
   <style>
-    html { background: var(--tc-canvas); }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--tc-canvas); color: var(--tc-text); font: 15px/1.55 system-ui, sans-serif; }
-    p { margin: 0; }
-    .page { max-width: 940px; margin: 0 auto; padding: 42px 28px 32px; }
-    .page-header { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
-    .brand-mark { display: grid; place-items: center; flex: 0 0 48px; height: 48px; border-radius: 15px; background: var(--tc-surface); color: var(--tc-accent-text); box-shadow: var(--tc-inset-small); font: 700 32px/1 Georgia, serif; }
-    .brand { color: var(--tc-muted); font-size: 13px; font-weight: 600; }
-    h1 { margin: 0; font-size: 29px; line-height: 1.25; letter-spacing: -.7px; }
-    #options-intro { margin-bottom: 28px; color: var(--tc-muted); }
-    .settings-card { scroll-margin-top: 24px; margin: 0 0 22px; padding: 28px; border: 1px solid var(--tc-divider); border-radius: 20px; background: var(--tc-surface); box-shadow: var(--tc-inset); }
-    .section-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 8px; }
-    h2 { margin: 0; font-size: 18px; letter-spacing: -.3px; }
-    .hint { color: var(--tc-muted); font-size: 13px; line-height: 1.55; }
-    .section-hint { margin-bottom: 10px; }
-    fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
-    .preference-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px 0; }
-    .preference-row + .preference-row { border-top: 1px solid var(--tc-divider); }
-    .preference-copy { min-width: 0; }
-    .preference-copy label { display: block; margin-bottom: 3px; font-weight: 600; }
-    select { flex: 0 0 220px; width: 220px; max-width: 100%; padding: 10px 12px; border: 1px solid var(--tc-border); border-radius: 10px; background: var(--tc-surface); box-shadow: var(--tc-inset-small); color: var(--tc-text); font: inherit; font-size: 14px; cursor: pointer; }
-    select:hover:not(:disabled) { border-color: var(--tc-focus); }
-    select:disabled { opacity: .6; cursor: default; }
-    :is(button, select, input):focus-visible { outline: 2px solid var(--tc-focus); outline-offset: 3px; }
-    .layout-toggle { margin-top: 12px; }
-    .feature-site { margin: 10px 0; color: var(--tc-muted); font-size: 13px; }
-    #site-theme-count { color: var(--tc-muted); font-size: 12px; }
-    .site-toggle-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
-    .site-toggle { display: flex; align-items: flex-start; gap: 12px; padding: 18px; min-width: 0; border: 1px solid var(--tc-border); border-radius: 14px; background: var(--tc-surface); box-shadow: var(--tc-inset-small); cursor: pointer; }
-    .site-toggle:hover { background: var(--tc-soft); }
-    .site-toggle:focus-within { border-color: var(--tc-focus); }
-    .site-toggle:has(input:checked) { border-color: var(--tc-accent-text); }
-    .site-toggle:active { box-shadow: var(--tc-inset-pressed); }
-    .site-toggle:has(input:disabled) { opacity: .6; cursor: default; }
-    .site-toggle input { flex: 0 0 18px; width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--tc-accent); }
-    .site-copy { display: grid; gap: 5px; min-width: 0; }
-    .site-name { font-weight: 650; }
-    .site-description, .site-domains { color: var(--tc-muted); font-size: 12px; line-height: 1.5; }
-    .site-domains { overflow-wrap: anywhere; }
-    #site-theme-hint { margin-top: 16px; color: var(--tc-muted); font-size: 13px; }
-    .about { padding: 2px 3px; color: var(--tc-muted); font-size: 13px; }
-    .about-heading { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
-    .about h2 { font-size: 14px; color: var(--tc-text); }
-    #local-note { margin-top: 5px; }
-    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-    @media (max-width: 680px) { .page { padding: 26px 18px; } .settings-card { padding: 20px; } .site-toggle-grid { grid-template-columns: minmax(0, 1fr); } }
-    @media (max-width: 480px) { .preference-row { align-items: stretch; flex-direction: column; gap: 10px; } select { flex-basis: auto; width: 100%; } .settings-card { padding: 18px; } h1 { font-size: 26px; } }
-    @media (forced-colors: active) { .settings-card, .site-toggle, .brand-mark, select { box-shadow: none; border: 1px solid CanvasText; } .site-toggle:has(input:checked) { border-color: Highlight; } }
+    * { box-sizing:border-box; }
+    [hidden] { display:none!important; }
+    :root { --settings-scroll-offset:32px; }
+    html,body { margin:0; background:var(--tc-canvas); color:var(--tc-text); }
+    body { font:15px/1.55 system-ui,sans-serif; }
+    p,h1,h2,h3 { margin:0; }
+    .settings-shell { display:grid; grid-template-columns:224px minmax(0,1fr); gap:40px; max-width:1160px; margin:0 auto; padding:32px; align-items:start; }
+    .sidebar { position:sticky; top:32px; padding:20px 14px; border:1px solid var(--tc-divider); border-radius:22px; background:var(--tc-surface); box-shadow:var(--tc-raised); }
+    .brand { display:flex; gap:12px; align-items:center; padding:4px 10px 24px; }
+    .brand-mark { display:grid; place-items:center; flex:0 0 40px; height:40px; border-radius:13px; color:var(--tc-accent-text); box-shadow:var(--tc-inset-small); font:700 28px/1 Georgia,serif; }
+    .brand-name { font-size:16px; font-weight:700; }
+    #settings-label { color:var(--tc-muted); font-size:12px; }
+    .nav-group+.nav-group { margin-top:18px; }
+    .nav-heading { padding:0 12px 7px; color:var(--tc-muted); font-size:11px; font-weight:650; letter-spacing:.06em; }
+    .nav-link { display:block; padding:10px 12px; margin:3px 0; border:1px solid transparent; border-radius:11px; color:var(--tc-muted); text-decoration:none; font-size:14px; }
+    .nav-link:hover { background:var(--tc-soft); color:var(--tc-text); }
+    .nav-link[aria-current="location"] { background:var(--tc-surface); color:var(--tc-accent-text); box-shadow:var(--tc-inset-small); font-weight:650; }
+    .mobile-nav { display:none; }
+    main { min-width:0; padding:4px 0 32px; }
+    .settings-section { scroll-margin-top:var(--settings-scroll-offset); margin-bottom:42px; }
+    #panel-other { min-height:calc(100vh - var(--settings-scroll-offset)); }
+    .other-sites-card { padding:0 26px; }
+    .site-subsection { display:grid; grid-template-columns:minmax(0,1fr) 180px auto; align-items:center; gap:6px 20px; padding:20px 0; scroll-margin-top:var(--settings-scroll-offset); }
+    .site-subsection+.site-subsection { border-top:1px solid var(--tc-divider); }
+    .site-subsection h3 { font-size:14px; }
+    .site-subsection .hint { margin-top:2px; }
+    .site-subsection select { width:180px; font-size:13px; }
+    .site-subsection details { grid-column:1/-1; margin:0; padding:0; border:0; }
+    .detail-section-heading { margin:0 0 16px; }
+    .detail-section-heading h2 { font-size:22px; letter-spacing:-.3px; }
+    .detail-section-heading .hint { margin-top:5px; font-size:13px; }
+    .detail-header { margin:0 0 24px; }
+    h1 { font-size:30px; line-height:1.3; letter-spacing:-.6px; }
+    :is(h1,h2,h3)[tabindex="-1"]:focus { outline:none; }
+    #options-intro { margin-top:8px; color:var(--tc-muted); font-size:14px; }
+    .settings-card { scroll-margin-top:var(--settings-scroll-offset); padding:10px 26px; margin-bottom:22px; border:1px solid var(--tc-divider); border-radius:20px; background:var(--tc-surface); box-shadow:var(--tc-inset); }
+    .section-heading { padding:12px 0 5px; }
+    h2,h3 { font-size:16px; font-weight:650; }
+    fieldset { min-width:0; padding:0; margin:0; border:0; }
+    .preference-row { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:21px 0; }
+    .preference-row+.preference-row { border-top:1px solid var(--tc-divider); }
+    .preference-copy,.site-copy { display:block; min-width:0; }
+    .preference-copy label,.site-name { display:block; font-size:14px; font-weight:650; }
+    .hint,.site-description { display:block; margin-top:4px; color:var(--tc-muted); font-size:12px; line-height:1.6; }
+    .toggle-row { cursor:pointer; }
+    .toggle-row input { order:2; }
+    select { flex:0 0 200px; width:200px; max-width:100%; padding:10px 12px; border:1px solid var(--tc-border); border-radius:10px; background:var(--tc-surface); box-shadow:var(--tc-inset-small); color:var(--tc-text); font:inherit; font-size:14px; cursor:pointer; }
+    select:hover:not(:disabled) { border-color:var(--tc-focus); }
+    fieldset:disabled { opacity:.6; }
+    :is(a,button,select,input,summary):focus-visible { outline:2px solid var(--tc-focus); outline-offset:3px; }
+    details { margin-top:8px; padding:13px 0 6px; color:var(--tc-muted); border-top:1px solid var(--tc-divider); font-size:12px; }
+    summary { width:fit-content; cursor:pointer; padding:4px 0; }
+    .site-domains { padding-left:18px; margin:8px 0; overflow-wrap:anywhere; line-height:1.9; }
+    .about-row { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:18px 0; }
+    .about-copy { padding:4px 0 20px; color:var(--tc-muted); font-size:14px; }
+    .about-links { display:flex; flex-wrap:wrap; gap:20px; padding:16px 0; border-top:1px solid var(--tc-divider); }
+    .about-links a { color:var(--tc-accent-text); font-size:13px; }
+    #extension-version { color:var(--tc-muted); font-size:13px; }
+    .visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+    @media (max-height:520px) { .sidebar { position:static; } }
+    @media (max-width:760px) { :root { --settings-scroll-offset:190px; } .settings-shell { display:block; padding:22px; } .sidebar { position:sticky; top:12px; z-index:2; padding:16px; margin-bottom:28px; } .brand { padding:0 0 14px; } .desktop-nav { display:none; } .mobile-nav { display:block; } #section-select { width:100%; } main { padding:0; } }
+    @media (max-width:600px) { .site-subsection { grid-template-columns:minmax(0,1fr) auto; gap:10px 16px; padding:18px 0; } .site-subsection select { grid-column:1/-1; grid-row:2; width:100%; } .site-subsection .tc-switch { grid-column:2; grid-row:1; } }
+    @media (max-width:480px) { .settings-shell { padding:18px; gap:26px; } h1 { font-size:26px; } .settings-card { padding:6px 18px; } .preference-row:not(.toggle-row) { flex-direction:column; align-items:stretch; gap:12px; } select { flex-basis:auto; width:100%; } .toggle-row { gap:16px; } }
+    @media (forced-colors:active) { .sidebar,.settings-card,.brand-mark,select { box-shadow:none; border:1px solid CanvasText; } .nav-link[aria-current="location"] { box-shadow:none; border-color:Highlight; color:LinkText; } }
   </style>
 </head>
 <body>
-  <main class="page">
-    <header class="page-header"><span class="brand-mark" aria-hidden="true">T</span><div><p class="brand">TritonCal</p><h1 id="options-title"></h1></div></header>
-    <p id="options-intro"></p>
-    <section class="settings-card" aria-labelledby="appearance-title">
-      <div class="section-heading"><h2 id="appearance-title"></h2></div>
-      <p id="appearance-hint" class="hint section-hint"></p>
-      <fieldset id="appearance-settings" disabled aria-describedby="appearance-hint"><legend id="appearance-legend" class="visually-hidden"></legend>
+  <div class="settings-shell">
+    <aside class="sidebar">
+      <header class="brand"><span class="brand-mark" aria-hidden="true">T</span><div><p class="brand-name">TritonCal</p><p id="settings-label"></p></div></header>
+      <nav class="desktop-nav" aria-label="Settings" id="settings-navigation">
+        <div class="nav-group"><p id="nav-global-heading" class="nav-heading"></p><a id="nav-global" class="nav-link" href="#global"></a><a id="nav-about" class="nav-link" href="#about"></a></div>
+        <div class="nav-group"><p id="site-section-title" class="nav-heading"></p><div id="site-navigation"></div></div>
+      </nav>
+      <label class="mobile-nav"><span class="visually-hidden" id="section-select-label"></span><select id="section-select" aria-labelledby="section-select-label"><optgroup id="mobile-global"><option value="global"></option><option value="about"></option></optgroup><optgroup id="mobile-sites"></optgroup></select></label>
+    </aside>
+    <main id="settings-main">
+      <header class="detail-header"><h1 id="options-title" tabindex="-1"></h1><p id="options-intro"></p></header>
+      <section data-panel="global" data-nav-section="global" class="settings-section" id="panel-global" aria-labelledby="global-title"><header class="detail-section-heading"><h2 id="global-title" tabindex="-1"></h2></header><div class="settings-card"><fieldset id="appearance-settings" disabled><legend id="appearance-legend" class="visually-hidden"></legend>
         <div class="preference-row">
           <div class="preference-copy"><label for="language-select" id="language-label"></label><p id="language-hint" class="hint"></p></div>
           <select id="language-select" aria-describedby="language-hint"><option value="auto"></option><option value="en"></option><option value="zh_CN"></option></select>
@@ -71,34 +92,17 @@
           <div class="preference-copy"><label for="theme-select" id="theme-label"></label><p id="theme-hint" class="hint"></p></div>
           <select id="theme-select" aria-describedby="theme-hint"><option value="auto"></option><option value="light"></option><option value="dark"></option></select>
         </div>
-      </fieldset>
-    </section>
-    <section class="settings-card" aria-labelledby="features-title">
-      <div class="section-heading"><h2 id="features-title"></h2></div>
-      <fieldset id="feature-settings" disabled><legend class="visually-hidden" id="features-legend"></legend><h3 class="feature-site">TSS</h3>
-        <label class="site-toggle"><input id="schedule-export" type="checkbox" role="switch" class="tc-switch" checked aria-labelledby="schedule-export-label" aria-describedby="schedule-export-hint"><span class="site-copy"><span class="site-name" id="schedule-export-label"></span><span class="site-description" id="schedule-export-hint"></span></span></label>
-        <label class="site-toggle layout-toggle"><input id="smart-layout" type="checkbox" role="switch" class="tc-switch" checked aria-labelledby="smart-layout-label" aria-describedby="smart-layout-hint"><span class="site-copy"><span class="site-name" id="smart-layout-label"></span><span class="site-description" id="smart-layout-hint"></span></span></label>
-      </fieldset>
-    </section>
-    <section class="settings-card" aria-labelledby="site-section-title">
-      <div class="section-heading"><h2 id="site-section-title"></h2><span id="site-theme-count" role="status" aria-live="polite"></span></div>
-      <fieldset id="site-theme-settings" class="site-settings" disabled aria-describedby="site-theme-hint">
-        <legend id="site-theme-legend" class="visually-hidden"></legend>
-        <div class="site-toggle-grid">
-          <label class="site-toggle"><input id="site-tss" type="checkbox" checked><span>TSS</span></label>
-          <label class="site-toggle"><input id="site-canvas" type="checkbox" checked><span>Canvas</span></label>
-          <label class="site-toggle"><input id="site-podcast" type="checkbox" checked><span>UCSD Podcasts</span></label>
-          <label class="site-toggle"><input id="site-sso" type="checkbox" checked><span id="site-sso-label">UCSD SSO</span></label>
-          <label class="site-toggle"><input id="site-campus" type="checkbox" checked><span id="site-campus-label">UCSD websites</span></label>
-          <label class="site-toggle"><input id="site-parking" type="checkbox" checked><span id="site-parking-label">UCSD Parking</span></label>
-          <label class="site-toggle"><input id="site-prairielearn" type="checkbox" checked><span>PrairieLearn</span></label>
-          <label class="site-toggle"><input id="site-hdh" type="checkbox" checked><span>UCSD HDH</span></label>
-        </div>
-        <p id="site-theme-hint"></p>
-      </fieldset>
-    </section>
-    <footer class="about" aria-labelledby="about-title"><div class="about-heading"><h2 id="about-title"></h2><span id="extension-version"></span></div><p id="about-description"></p><p id="local-note"></p></footer>
-  </main>
+      </fieldset></div></section>
+      <section data-panel="about" data-nav-section="about" class="settings-section" id="panel-about" aria-labelledby="about-title"><header class="detail-section-heading"><h2 id="about-title" tabindex="-1"></h2></header><div class="settings-card"><div class="about-row"><h3>TritonCal</h3><span id="extension-version"></span></div><p id="about-description" class="about-copy"></p><div class="about-links"><a href="https://github.com/Relay-studio-ucsd/TritonCal" target="_blank" rel="noopener noreferrer" id="project-link"></a><a href="https://github.com/Relay-studio-ucsd/TritonCal/blob/main/extension/PRIVACY.md" target="_blank" rel="noopener noreferrer" id="privacy-link"></a></div></div></section>
+      <fieldset id="site-theme-settings" disabled><legend id="site-theme-legend" class="visually-hidden"></legend><div id="site-panels">
+        <section data-panel="tss" data-nav-section="tss" class="settings-section" id="panel-tss" aria-labelledby="section-tss-title"><div class="settings-card"><div class="section-heading"><h3 id="features-title"></h3></div><fieldset id="feature-settings" disabled><legend class="visually-hidden" id="features-legend"></legend>
+        <label class="preference-row toggle-row"><input id="schedule-export" type="checkbox" role="switch" class="tc-switch" checked aria-labelledby="schedule-export-label" aria-describedby="schedule-export-hint"><span class="site-copy"><span class="site-name" id="schedule-export-label"></span><span class="site-description" id="schedule-export-hint"></span></span></label>
+        <label class="preference-row toggle-row"><input id="smart-layout" type="checkbox" role="switch" class="tc-switch" checked aria-labelledby="smart-layout-label" aria-describedby="smart-layout-hint"><span class="site-copy"><span class="site-name" id="smart-layout-label"></span><span class="site-description" id="smart-layout-hint"></span></span></label>
+      </fieldset></div></section>
+      </div></fieldset>
+
+    </main>
+  </div>
   <script src="../shared/locales.js"></script>
   <script src="../shared/i18n.js"></script>
   <script src="../shared/theme.js"></script>

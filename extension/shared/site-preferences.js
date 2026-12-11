@@ -12,9 +12,19 @@
   };
   const ids = Object.freeze(Object.keys(hosts));
   const keyFor = id => `tritoncal:siteTheme:${id}`;
+  const modeKeyFor = id => `tritoncal:siteThemeMode:${id}`;
+  const validMode = value => ["global", "auto", "light", "dark"].includes(value);
   const choices = Object.fromEntries(ids.map(id => [id, true]));
   const revisions = Object.fromEntries(ids.map(id => [id, 0]));
+  const modes = Object.fromEntries(ids.map(id => [id, "global"]));
+  const modeRevisions = Object.fromEntries(ids.map(id => [id, 0]));
   const listeners = new Set();
+  let media = null;
+  try { media = globalThis.matchMedia?.("(prefers-color-scheme: dark)") ?? null; }
+  catch { /* 无系统偏好 API 时，站点自动模式回退为浅色。 */ }
+  media?.addEventListener?.("change", () => {
+    if (ids.some(id => modes[id] === "auto")) listeners.forEach(listener => listener());
+  });
 
   // 仅放行已确认的 TSS 认证接收页，不读取或处理断言、参数和表单。
   function isTssRelay(href) {
@@ -47,19 +57,26 @@
     choices[id] = next;
     listeners.forEach(listener => listener());
   }
+  function applyMode(id, value) {
+    const next = validMode(value) ? value : "global";
+    if (modes[id] === next) return;
+    modes[id] = next;
+    listeners.forEach(listener => listener());
+  }
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== "local") return;
     for (const id of ids) {
-      if (!Object.hasOwn(changes, keyFor(id))) continue;
-      revisions[id]++;
-      apply(id, changes[keyFor(id)].newValue);
+      if (Object.hasOwn(changes, keyFor(id))) { revisions[id]++; apply(id, changes[keyFor(id)].newValue); }
+      if (Object.hasOwn(changes, modeKeyFor(id))) { modeRevisions[id]++; applyMode(id, changes[modeKeyFor(id)].newValue); }
     }
   });
   const ready = (async () => {
     const initialRevisions = { ...revisions };
+    const initialModeRevisions = { ...modeRevisions };
     try {
-      const saved = await chrome.storage.local.get(ids.map(keyFor));
+      const saved = await chrome.storage.local.get([...ids.map(keyFor), ...ids.map(modeKeyFor)]);
       for (const id of ids) if (revisions[id] === initialRevisions[id]) apply(id, saved[keyFor(id)]);
+      for (const id of ids) if (modeRevisions[id] === initialModeRevisions[id]) applyMode(id, saved[modeKeyFor(id)]);
     } catch { /* 存储不可用时默认启用，当前会话仍可切换。 */ }
   })();
 
@@ -72,8 +89,22 @@
     catch { /* 保留本次会话的选择。 */ }
   }
   function enabled(id) { return ids.includes(id) && choices[id]; }
+  function themePreference(id) { return modes[id] ?? "global"; }
+  // 跟随全局继承全局解析结果；自动模式直接跟随系统，互不覆盖已保存的选择。
+  function resolvedTheme(id) {
+    const mode = themePreference(id);
+    if (mode === "global") return globalThis.TritonCalTheme?.resolved() ?? (media?.matches ? "dark" : "light");
+    return mode === "auto" ? (media?.matches ? "dark" : "light") : mode;
+  }
+  async function setThemePreference(id, value) {
+    if (!ids.includes(id) || !validMode(value)) return;
+    modeRevisions[id]++;
+    applyMode(id, value);
+    try { await chrome.storage.local.set({ [modeKeyFor(id)]: value }); }
+    catch { /* 保留本次会话的站点选择。 */ }
+  }
   // 设置页只接收域名副本，不能通过修改显示列表扩大运行范围。
   function hostsFor(id) { return [...(hosts[id] ?? [])]; }
   function onChange(listener) { listeners.add(listener); return () => listeners.delete(listener); }
-  globalThis.TritonCalSitePreferences = { ids, ready, forUrl, hostsFor, isTssRelay, excludedRoute, enabled, setEnabled, onChange };
+  globalThis.TritonCalSitePreferences = { ids, ready, forUrl, hostsFor, isTssRelay, excludedRoute, enabled, setEnabled, themePreference, resolvedTheme, setThemePreference, onChange };
 })();

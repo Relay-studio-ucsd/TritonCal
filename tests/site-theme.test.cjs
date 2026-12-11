@@ -44,7 +44,7 @@ function setup({ href = "https://tss.ucsd.edu/fiori#YStudent-Overview", present 
   const document = { documentElement: present ? root : null };
   const listeners = new Map();
   const runtimeListeners = [];
-  let colour = "dark", preference = "auto", themeChanged, sitesChanged, rootChanged, observation;
+  let colour = "dark", preference = "global", themeChanged, sitesChanged, rootChanged, observation;
   const enabled = Object.fromEntries(Object.keys(siteOrigins).map(id => [id, true]));
   const context = vm.createContext({
     URL, location: { href }, document,
@@ -55,7 +55,7 @@ function setup({ href = "https://tss.ucsd.edu/fiori#YStudent-Overview", present 
       observe(target, options) { observation = { target, options }; }
     },
     TritonCalTheme: { ready: themeReady, resolved: () => colour, preference: () => preference, onChange: listener => { themeChanged = listener; } },
-    TritonCalSitePreferences: { ready: sitesReady, excludedRoute, enabled: id => enabled[id], forUrl: href => {
+    TritonCalSitePreferences: { ready: sitesReady, excludedRoute, themePreference: () => preference, resolvedTheme: () => ["light", "dark"].includes(preference) ? preference : colour, enabled: id => enabled[id], forUrl: href => {
       try { return siteForOrigin[new URL(href).origin] ?? null; }
       catch { return null; }
     }, onChange: listener => { sitesChanged = listener; } },
@@ -138,7 +138,7 @@ test("the exact TSS ACS relay follows TSS appearance while other authentication 
   const state = setup({ href: relay });
   await state.ready;
   assert.equal(state.attributes.get(attribute), "dark");
-  assert.deepEqual(state.request({ type: "tritoncal:get-site-status" }), [{ site: "tss", state: "dark", preference: "auto" }]);
+  assert.deepEqual(state.request({ type: "tritoncal:get-site-status" }), [{ site: "tss", state: "dark", preference: "global" }]);
   state.change("light");
   assert.equal(state.attributes.get(attribute), "light");
   state.enable("tss", false);
@@ -180,13 +180,13 @@ test("site status waits for both preferences and a root, then reads only its own
   const sitesReady = new Promise(resolve => { resolveSites = resolve; });
   const state = setup({ href: "https://canvas.ucsd.edu/", themeReady, sitesReady });
   const request = () => state.request({ type: "tritoncal:get-site-status" });
-  assert.deepEqual(request(), [{ site: "canvas", state: "loading", preference: "auto" }]);
+  assert.deepEqual(request(), [{ site: "canvas", state: "loading", preference: "global" }]);
   resolveTheme();
   await Promise.resolve();
   assert.equal(request()[0].state, "loading", "site preferences are still pending");
   resolveSites();
   await state.ready;
-  assert.deepEqual(request(), [{ site: "canvas", state: "dark", preference: "auto" }]);
+  assert.deepEqual(request(), [{ site: "canvas", state: "dark", preference: "global" }]);
   state.attributes.set(attribute, "light");
   assert.equal(request()[0].state, "original", "reports the actual owned marker, not the dark system preference");
   state.attributes.delete(attribute);
@@ -206,7 +206,7 @@ test("site status preserves policy and reason priority across supported origins 
   for (const [site, origins] of Object.entries(siteOrigins)) for (const origin of origins) {
     const state = setup({ href: `${origin}/login` });
     await state.ready;
-    assert.deepEqual(state.request({ type: "tritoncal:get-site-status" }), [{ site, state: site === "sso" ? "dark" : "excluded", preference: "auto" }]);
+    assert.deepEqual(state.request({ type: "tritoncal:get-site-status" }), [{ site, state: site === "sso" ? "dark" : "excluded", preference: "global" }]);
     state.enable(site, false);
     assert.equal(state.request({ type: "tritoncal:get-site-status" })[0].state, site === "sso" ? "disabled" : "excluded", "route exclusion takes precedence over a disabled group");
     state.context.location.href = `${origin}/normal`;
@@ -217,12 +217,12 @@ test("site status preserves policy and reason priority across supported origins 
     for (const [parentHref, site, expected] of [["https://canvas.ucsd.edu/login", "canvas", "excluded"], ["https://a5.ucsd.edu/login", "sso", "dark"], ["https://tssproxy.ucsd.edu/synthetic/SAML2/POST/SSO", "sso", "dark"], ["https://pavo.ucsd.edu/normal", "hdh", "dark"]]) {
       const state = setup({ href, parentHref });
       await state.ready;
-      assert.deepEqual(state.request({ type: "tritoncal:get-site-status" }), [{ site, state: expected, preference: "auto" }]);
+      assert.deepEqual(state.request({ type: "tritoncal:get-site-status" }), [{ site, state: expected, preference: "global" }]);
     }
   }
   const unsupported = setup({ href: "https://unknown.ucsd.edu/" });
   await unsupported.ready;
-  assert.deepEqual(unsupported.request({ type: "tritoncal:get-site-status" }), [{ site: null, state: "excluded", preference: "auto" }]);
+  assert.deepEqual(unsupported.request({ type: "tritoncal:get-site-status" }), [{ site: null, state: "excluded", preference: "global" }]);
 });
 
 test("site status ignores unrelated messages, responds once and requires no page content APIs", async () => {
@@ -233,7 +233,7 @@ test("site status ignores unrelated messages, responds once and requires no page
   vm.runInContext(source, state.context);
   state.context.TritonCalSiteTheme.start();
   assert.equal(state.runtimeListeners.length, 1);
-  assert.deepEqual(state.request({ type: "tritoncal:get-site-status" }), [{ site: "tss", state: "dark", preference: "auto" }]);
+  assert.deepEqual(state.request({ type: "tritoncal:get-site-status" }), [{ site: "tss", state: "dark", preference: "global" }]);
   const withoutRuntime = setup({ runtime: false });
   await withoutRuntime.ready;
   assert.equal(withoutRuntime.attributes.get(attribute), "dark", "appearance still runs in harnesses without runtime messaging");

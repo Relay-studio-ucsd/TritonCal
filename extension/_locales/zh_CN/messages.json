@@ -598,5 +598,64 @@
   },
   "smartLayoutFeatureHint": {
     "message": "根据可用窗口宽度和内容高度自动编排 TSS 卡片。"
+  },
+  "globalSettings": {
+    "message": "全局设置"
+  },
+  "globalSettingsHint": {
+    "message": "设置 TritonCal 的默认偏好。"
+  },
+  "settingsGeneral": {
+    "message": "常规"
+  },
+  "siteSettings": {
+    "message": "网站设置"
+  },
+  "settingsNavigation": {
+    "message": "设置导航"
+  },
+  "globalTheme": {
+    "message": "全局主题"
+  },
+  "globalThemeHint": {
+    "message": "用于插件界面，以及选择“跟随全局”的网站。"
+  },
+  "followGlobal": {
+    "message": "跟随全局"
+  },
+  "siteAppearanceEnabled": {
+    "message": "外观适配"
+  },
+  "siteAppearanceEnabledHint": {
+    "message": "关闭后使用网站原有外观。"
+  },
+  "siteResolvedTheme": {
+    "message": "当前：$THEME$",
+    "placeholders": {
+      "theme": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOriginalAppearance": {
+    "message": "当前使用网站原有外观。"
+  },
+  "coveredWebsites": {
+    "message": "适用网站"
+  },
+  "projectLink": {
+    "message": "GitHub 项目"
+  },
+  "privacyLink": {
+    "message": "隐私政策"
+  },
+  "popupSiteDarkGlobal": {
+    "message": "深色 · 跟随全局"
+  },
+  "popupSiteOriginalGlobal": {
+    "message": "原始外观 · 跟随全局"
+  },
+  "otherWebsites": {
+    "message": "其他网站"
   }
 }

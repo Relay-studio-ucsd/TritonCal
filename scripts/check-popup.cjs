@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { chromium } = require("playwright");
 const { catalogFor, getMessage } = require("../tests/helpers/i18n.cjs");
-const { createFixtureServer, createThemeContext } = require("./site-theme-fixtures.cjs");
+const { createFixtureServer, createThemeContext, settingsPanel } = require("./site-theme-fixtures.cjs");
 
 const { server } = createFixtureServer({ tss: "tss.ucsd.edu" });
 const output = path.join(__dirname, "../out/popup");
@@ -56,8 +56,8 @@ async function runCase(browser, origin, locale, item) {
     if (item.feature) assert.equal(await page.locator("#schedule-export").isChecked(), item.saved?.["tritoncal:feature:scheduleExport"] !== false);
     const t = (key, ...values) => getMessage(catalogFor(locale), key, values);
     const appearanceKeys = { unsupported: "popupSiteUnsupported", browser: "popupBrowserPage", excluded: "popupSiteExcluded", disabled: "popupSiteDisabled", loading: "popupSiteLoading" };
-    const preference = item.mock.siteReply?.preference ?? item.saved?.["tritoncal:theme"] ?? "auto";
-    const appearanceKey = appearanceKeys[item.appearance] ?? (item.appearance === "unavailable" ? (item.mock.queryError || item.mock.tab === null || item.invalidTab ? "popupTabUnavailable" : "popupSiteUnavailable") : `popupSite${item.appearance === "dark" ? "Dark" : "Original"}${preference === "auto" ? "Auto" : ""}`);
+    const preference = item.mock.siteReply?.preference ?? item.preference ?? "global";
+    const appearanceKey = appearanceKeys[item.appearance] ?? (item.appearance === "unavailable" ? (item.mock.queryError || item.mock.tab === null || item.invalidTab ? "popupTabUnavailable" : "popupSiteUnavailable") : `popupSite${item.appearance === "dark" ? "Dark" : "Original"}${preference === "global" ? "Global" : preference === "auto" ? "Auto" : ""}`);
     assert.equal(await page.locator("#site-status").textContent(), t(appearanceKey), "state text is translated, rather than just its test marker");
     if (item.host) assert.equal(await page.locator("#page-host").textContent(), item.host);
     if (item.name || item.nameKey) assert.equal(await page.locator("#page-title").textContent(), item.name ?? t(item.nameKey));
@@ -114,6 +114,7 @@ async function checkPendingHash(browser, origin, locale) {
     await page.waitForFunction(() => document.documentElement.dataset.settingsReady === "true");
     assert.equal(await page.evaluate(() => document.readyState), "complete", "native fragment processing precedes the ready guarantee");
     assert.equal(await page.evaluate(() => document.activeElement.id), "site-tss", "a pre-ready hash change wins over the original URL hash");
+    await settingsPanel(page,"canvas");
     await page.locator("#site-canvas").focus();
     await page.evaluate(() => chrome.storage.local.set({ "tritoncal:theme": "light", "tritoncal:siteTheme:parking": false }));
     assert.equal(await page.evaluate(() => document.activeElement.id), "site-canvas", "ordinary preference broadcasts do not steal focus back to the hash target");
@@ -133,7 +134,7 @@ async function checkSynchronization(browser, origin, locale) {
     await page.emulateMedia({ colorScheme: "dark" }); await waitState(page, "dark");
     assert.notEqual(await page.locator("#site-status").textContent(), initialText);
     assert.deepEqual(preferences, {}, "a live system change remains automatic");
-    for (const [id, hash, control] of [["open-interface-settings", "appearance-settings", "language-select"], ["open-website-settings", "site-theme-settings", "site-tss"]]) {
+    for (const [id, hash, control] of [["open-interface-settings", "global", "global-title"], ["open-website-settings", "canvas", "section-canvas-title"]]) {
       const link = page.locator(`#${id}`);
       assert.equal(await link.getAttribute("href"), `../options/options.html#${hash}`);
       assert.equal(await link.getAttribute("target"), "_blank");
@@ -151,16 +152,16 @@ async function checkSynchronization(browser, origin, locale) {
         await settings.locator("#theme-select").selectOption("light"); await waitState(page, "original");
         assert.equal(await settings.evaluate(() => document.activeElement.id), "theme-select", "theme broadcasts preserve the control currently being edited");
         const t = key => getMessage(catalogFor(locale), key, []);
-        assert.equal(await page.locator("#site-status").textContent(), t("popupSiteOriginal"), "manual Light is distinguished from automatic original styling");
+        assert.equal(await page.locator("#site-status").textContent(), t("popupSiteOriginalGlobal"), "manual Light is distinguished from automatic original styling");
         await settings.locator("#theme-select").selectOption("dark"); await waitState(page, "dark");
         await page.emulateMedia({ colorScheme: "light" }); await waitState(page, "dark");
-        assert.equal(await page.locator("#site-status").textContent(), t("popupSiteDark"), "manual Dark survives a system change");
+        assert.equal(await page.locator("#site-status").textContent(), t("popupSiteDarkGlobal"), "manual Dark survives a system change");
         const other = locale === "en-US" ? "zh_CN" : "en";
         await settings.locator("#language-select").focus();
         await settings.locator("#language-select").selectOption(other);
         assert.equal(await settings.evaluate(() => document.activeElement.id), "language-select", "translation updates do not reapply the initial hash focus");
         await page.waitForFunction(expected => document.documentElement.lang === expected, other === "en" ? "en-US" : "zh-CN");
-        assert.equal(await page.locator("#site-status").textContent(), getMessage(catalogFor(other === "en" ? "en-US" : "zh-CN"), "popupSiteDark", []));
+        assert.equal(await page.locator("#site-status").textContent(), getMessage(catalogFor(other === "en" ? "en-US" : "zh-CN"), "popupSiteDarkGlobal", []));
         await settings.locator("#language-select").selectOption("auto");
         await page.waitForFunction(expected => document.documentElement.lang === expected, locale);
         await settings.locator("#theme-select").selectOption("auto"); await waitState(page, "original");
@@ -203,6 +204,8 @@ async function checkSynchronization(browser, origin, locale) {
         ["hdh", "pavo.ucsd.edu", "UCSD HDH"]
       ].map(([id, host, name, nameKey]) => ({ id: `group-${id}`, mock: { tab: { id: 1, url: `https://${host}/sample?private=FAKE_SECRET` } }, appearance: "dark", host, name, nameKey })),
       { id: "manual-light", mock: { tab: canvas }, saved: { "tritoncal:theme": "light" }, appearance: "original", host: "canvas.ucsd.edu", preview: true },
+      { id: "site-manual-light", mock: { tab: canvas }, saved: { "tritoncal:theme":"dark", "tritoncal:siteThemeMode:canvas":"light" }, preference:"light", appearance:"original", preview:true },
+      { id: "site-system", mock: { tab: canvas }, saved: { "tritoncal:theme":"light", "tritoncal:siteThemeMode:canvas":"auto" }, preference:"auto", appearance:"dark", preview:true },
       { id: "disabled", mock: { tab: canvas }, saved: { "tritoncal:siteTheme:canvas": false }, appearance: "disabled", host: "canvas.ucsd.edu", preview: true },
       { id: "excluded", mock: { tab: { id: 1, url: "https://tss.ucsd.edu/login?private=FAKE_SECRET" }, siteReply: { site: "tss", state: "excluded", preference: "auto" } }, appearance: "excluded", noMessages: true, preview: true },
       { id: "sso-auth", mock: { tab: { id: 1, url: "https://a5.ucsd.edu/tritON/profile/SAML2/Redirect/SSO?private=FAKE_SECRET" } }, appearance: "dark", host: "a5.ucsd.edu", nameKey: "siteThemeSso" },

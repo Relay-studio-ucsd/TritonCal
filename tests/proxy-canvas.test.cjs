@@ -9,7 +9,7 @@ const source = fs.readFileSync(path.join(__dirname, "../extension/shared/site-th
 function setup({ href = "https://tssproxy.ucsd.edu/idp/profile/SAML2/POST/SSO", head = true, root = true } = {}) {
   const observers = [], created = [];
   const native = { name: "color-scheme", content: "light" };
-  const state = { colour: "dark", enabled: true };
+  const state = { colour: "dark", mode: "global", enabled: true };
   const newRoot = () => {
     const attributes = new Map();
     return {
@@ -82,6 +82,7 @@ function setup({ href = "https://tssproxy.ucsd.edu/idp/profile/SAML2/POST/SSO", 
         } catch { return null; }
       },
       excludedRoute: () => false, enabled: () => state.enabled, ready: Promise.resolve(),
+      themePreference: () => state.mode, resolvedTheme: () => state.mode === "global" ? state.colour : state.mode,
       onChange: callback => { sitesChanged = callback; }
     },
     fetch() { throw Error("Must not request anything"); }
@@ -91,6 +92,7 @@ function setup({ href = "https://tssproxy.ucsd.edu/idp/profile/SAML2/POST/SSO", 
     state, native, created, observers, context, newRoot, newHead, document,
     notify(target) { for (const observer of [...observers]) if (observer.active && observer.target === target) observer.callback(); },
     colour(value) { state.colour = value; themeChanged(); },
+    mode(value) { state.mode = value; sitesChanged(); },
     enabled(value) { state.enabled = value; sitesChanged(); },
     environment(value) { media.matches = value; media.change(); },
     hint() { return state.head?.children.find(node => node !== native); }
@@ -154,4 +156,12 @@ test("repeated installation and application do not duplicate the hint", () => {
   assert.equal(state.hint(), first);
   assert.equal(state.state.head.children.length, 2);
   assert.equal(state.observers.length, count);
+});
+
+test("early Proxy canvas follows the site override independently of global theme",()=>{
+ const state=setup();state.mode('light');assert.equal(state.hint(),undefined);
+ state.colour('light');state.mode('dark');assert.equal(state.hint().content,'dark');
+ state.colour('dark');state.mode('light');assert.equal(state.hint(),undefined);
+ state.colour('light');state.mode('global');assert.equal(state.hint(),undefined);
+ assert.equal(state.state.head.children[0],state.native);
 });

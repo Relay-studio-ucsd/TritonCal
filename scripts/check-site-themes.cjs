@@ -6,7 +6,7 @@ const { chromium } = require("playwright");
 
 const root = path.join(__dirname, "..");
 const tssOnly = process.argv.includes("--tss-only");
-const { createFixtureServer, contrast, createThemeContext } = require("./site-theme-fixtures.cjs");
+const { createFixtureServer, contrast, createThemeContext, settingsPanel } = require("./site-theme-fixtures.cjs");
 const { server, htmlFor } = createFixtureServer({ tss: "tss.ucsd.edu", canvas: "canvas.ucsd.edu", podcast: "podcast.ucsd.edu", sso: "a5.ucsd.edu", campus: "students.ucsd.edu" });
 
 (async () => {
@@ -424,6 +424,7 @@ const { server, htmlFor } = createFixtureServer({ tss: "tss.ucsd.edu", canvas: "
     await settings.goto(`${origin}/extension/options/options.html`);
     await settings.waitForFunction(() => document.documentElement.dataset.settingsReady === "true");
     await settings.locator("#theme-select").waitFor();
+    await settingsPanel(settings,"global");
     await settings.locator("#theme-select").selectOption("light");
     await page.waitForFunction(() => document.documentElement.getAttribute("data-tritoncal-site-theme") === "light");
     await frame.waitForFunction(() => document.documentElement.getAttribute("data-tritoncal-site-theme") === "light");
@@ -454,10 +455,12 @@ const { server, htmlFor } = createFixtureServer({ tss: "tss.ucsd.edu", canvas: "
     await assertTssForm();
     assert.deepEqual(await swatches(), ["rgb(213, 130, 21)", "rgb(17, 147, 162)"]);
     await page.screenshot({ path: path.join(output, "original-light.png"), fullPage: true });
+    await settingsPanel(settings,"global");
     await settings.locator("#theme-select").selectOption("dark");
     await page.waitForFunction(() => document.documentElement.getAttribute("data-tritoncal-site-theme") === "dark");
     await page.emulateMedia({ colorScheme: "light" });
     assert.equal(await page.locator("html").getAttribute("data-tritoncal-site-theme"), "dark");
+    await settingsPanel(settings,"global");
     await settings.locator("#theme-select").selectOption("auto");
     await page.waitForFunction(() => document.documentElement.getAttribute("data-tritoncal-site-theme") === "light");
     await page.emulateMedia({ colorScheme: "dark" });
@@ -465,6 +468,7 @@ const { server, htmlFor } = createFixtureServer({ tss: "tss.ucsd.edu", canvas: "
     await frame.waitForFunction(() => document.documentElement.getAttribute("data-tritoncal-site-theme") === "dark");
     await blankFrame.waitForFunction(() => document.documentElement.getAttribute("data-tritoncal-site-theme") === "dark");
     if (tssOnly) {
+      await settingsPanel(settings,"tss");
       await settings.locator("#site-tss").uncheck();
       await page.waitForFunction(() => !document.documentElement.hasAttribute("data-tritoncal-site-theme"));
       await assertOriginalTssControls();
@@ -665,6 +669,7 @@ const { server, htmlFor } = createFixtureServer({ tss: "tss.ucsd.edu", canvas: "
     assert.equal(await campusPage.locator("#sample-campus-event-card").evaluate(node => getComputedStyle(node).backgroundColor), "rgb(33, 81, 93)");
     for (const child of ["h3", "p", "a"]) assert.ok(await contrast(campusPage.locator(`#sample-campus-event-card ${child}`)) >= 4.5, `event card ${child}: hover text contrast`);
     for (const id of Object.keys(sitePages)) {
+      await settingsPanel(settings,id);
       await settings.locator(`#site-${id}`).uncheck();
       await sitePages[id].waitForFunction(() => !document.documentElement.hasAttribute("data-tritoncal-site-theme"));
       if (id === "podcast") await podcastFrame.waitForFunction(() => !document.documentElement.hasAttribute("data-tritoncal-site-theme"));
@@ -710,6 +715,7 @@ const { server, htmlFor } = createFixtureServer({ tss: "tss.ucsd.edu", canvas: "
     assert.equal(await podcastFrame.locator("#LiveSearchInputBox").inputValue(), "Synthetic edited filter");
     await assertTssForm();
     await assertSsoForm(); await assertCampusForm();
+    await settingsPanel(settings,"global");
     await settings.locator("#theme-select").selectOption("light");
     for (const current of Object.values(sitePages)) await current.waitForFunction(() => document.documentElement.getAttribute("data-tritoncal-site-theme") === "light");
     assert.equal(await canvasPage.locator(".ic-DashboardCard").first().evaluate(node => getComputedStyle(node).backgroundColor), "rgb(255, 255, 255)");
@@ -730,6 +736,7 @@ const { server, htmlFor } = createFixtureServer({ tss: "tss.ucsd.edu", canvas: "
     assert.equal(await campusPage.locator("#sample-campus-event-card").evaluate(node => getComputedStyle(node).backgroundColor), "rgb(0, 198, 215)");
     await assertCampusArtwork();
     await assertSsoForm(); await assertCampusForm();
+    await settingsPanel(settings,"global");
     await settings.locator("#theme-select").selectOption("dark");
     for (const current of Object.values(sitePages)) {
       await current.emulateMedia({ colorScheme: "light" });
@@ -738,6 +745,7 @@ const { server, htmlFor } = createFixtureServer({ tss: "tss.ucsd.edu", canvas: "
     for (const related of Object.values(relatedFrames)) await related.waitForFunction(() => document.documentElement.getAttribute("data-tritoncal-site-theme") === "dark");
     assert.equal(await ssoPage.locator("#sample-password").evaluate(node => getComputedStyle(node).backgroundColor), "rgb(23, 33, 44)");
     assert.equal(await campusPage.locator(".panel").first().evaluate(node => getComputedStyle(node).backgroundColor), "rgb(30, 40, 52)");
+    await settingsPanel(settings,"global");
     await settings.locator("#theme-select").selectOption("auto");
     for (const current of Object.values(sitePages)) {
       await current.emulateMedia({ colorScheme: "light" });

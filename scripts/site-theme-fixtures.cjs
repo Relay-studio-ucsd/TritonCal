@@ -110,8 +110,8 @@ function installFixtureChrome({ version, locale = "en-US", openShadow = false, p
         if (message.type === "tritoncal:get-site-status") {
           if (mock.siteError) throw Error("Synthetic missing appearance receiver");
           const site = globalThis.TritonCalSitePreferences?.forUrl(activeTab()?.url);
-          const preference = globalThis.TritonCalTheme?.preference() ?? "auto";
-          const state = !globalThis.TritonCalSitePreferences?.enabled(site) ? "disabled" : globalThis.TritonCalTheme?.resolved() === "dark" ? "dark" : "original";
+          const preference = globalThis.TritonCalSitePreferences?.themePreference(site) ?? "global";
+          const state = !globalThis.TritonCalSitePreferences?.enabled(site) ? "disabled" : globalThis.TritonCalSitePreferences?.resolvedTheme(site) === "dark" ? "dark" : "original";
           return reply("siteReply", { site, state, preference });
         }
         if (message.type === "tritoncal:get-schedule-status") {
@@ -160,4 +160,14 @@ async function createThemeContext(browser, origin, options = { colorScheme: "dar
   return { context, preferences, errors, foreignRequests };
 }
 
-module.exports = { createFixtureServer, contrast, createThemeContext, installFixtureChrome };
+// 本地回归定位到连续设置章节，等待 hash 处理完成再编辑控件。
+async function settingsPanel(page, panel) {
+  if (new URL(page.url()).hash === `#${panel}`) {
+    await page.locator(`#panel-${panel}`).scrollIntoViewIfNeeded();
+    return;
+  }
+  await page.evaluate(panel => { location.hash = panel; }, panel);
+  const heading = panel === "global" ? "global-title" : panel === "about" ? "about-title" : panel === "other" ? "other-title" : ["tss","canvas","podcast"].includes(panel) ? `section-${panel}-title` : `site-${panel}-appearance-title`;
+  await page.waitForFunction(heading => document.activeElement.id === heading, heading);
+}
+module.exports = { createFixtureServer, contrast, createThemeContext, installFixtureChrome, settingsPanel };

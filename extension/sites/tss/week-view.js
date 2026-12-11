@@ -1,6 +1,7 @@
 (() => {
   const i18n = globalThis.TritonCalI18n;
   const theme = globalThis.TritonCalTheme;
+  const sites = globalThis.TritonCalSitePreferences;
   const t = (...args) => i18n.t(...args);
   const { planTypicalWeek, planFinal } = globalThis.TritonCalPlan;
   const ics = globalThis.TritonCalIcs;
@@ -53,7 +54,7 @@
     const host = element("div");
     host.id = "tritoncal-week-root";
     host.lang = i18n.locale();
-    host.dataset.theme = theme.resolved();
+    host.dataset.theme = sites.resolvedTheme("tss");
     host.style.display = "none";
     const shadow = host.attachShadow({ mode: "closed" });
     const style = element("style", theme.styles(true) + `
@@ -214,13 +215,13 @@
       themeField.append(element("span", t("themeLabel")));
       const themeSelect = element("select", null, "theme-select");
       themeSelect.dataset.focus = "theme";
-      for (const [value, key] of [["auto", "followSystem"], ["light", "themeLight"], ["dark", "themeDark"]]) {
+      for (const [value, key] of [["global", "followGlobal"], ["auto", "followSystem"], ["light", "themeLight"], ["dark", "themeDark"]]) {
         const option = element("option", t(key));
         option.value = value;
         themeSelect.append(option);
       }
-      themeSelect.value = theme.preference();
-      themeSelect.addEventListener("change", () => theme.setPreference(themeSelect.value));
+      themeSelect.value = sites.themePreference("tss");
+      themeSelect.addEventListener("change", () => sites.setThemePreference("tss", themeSelect.value));
       themeField.append(themeSelect);
       appearance.append(themeField, element("h3", t("colorSettings"), "color-label"));
       const colorControls = element("div", null, "segmented");
@@ -358,11 +359,13 @@
       shadow.querySelector(".scroll").scrollTo(position);
     }
     i18n.onChange(refresh);
-    theme.onChange(() => {
-      host.dataset.theme = theme.resolved();
+    function applyTheme() {
+      host.dataset.theme = sites.resolvedTheme("tss");
       const select = shadow.querySelector(".theme-select");
-      if (select) select.value = theme.preference();
-    });
+      if (select) select.value = sites.themePreference("tss");
+    }
+    theme.onChange(applyTheme);
+    sites.onChange(applyTheme);
     window.addEventListener("resize", refresh);
     window.addEventListener("keydown", event => {
       if (host.style.display === "none") return;

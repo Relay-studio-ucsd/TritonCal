@@ -598,5 +598,64 @@
   },
   "smartLayoutFeatureHint": {
     "message": "Arrange TSS cards for the available width and content height."
+  },
+  "globalSettings": {
+    "message": "Global settings"
+  },
+  "globalSettingsHint": {
+    "message": "Customize TritonCal’s defaults."
+  },
+  "settingsGeneral": {
+    "message": "General"
+  },
+  "siteSettings": {
+    "message": "Website settings"
+  },
+  "settingsNavigation": {
+    "message": "Settings navigation"
+  },
+  "globalTheme": {
+    "message": "Global theme"
+  },
+  "globalThemeHint": {
+    "message": "Used by TritonCal and websites set to Follow global."
+  },
+  "followGlobal": {
+    "message": "Follow global"
+  },
+  "siteAppearanceEnabled": {
+    "message": "Appearance adaptation"
+  },
+  "siteAppearanceEnabledHint": {
+    "message": "Turn off to use the website’s original appearance."
+  },
+  "siteResolvedTheme": {
+    "message": "Currently: $THEME$",
+    "placeholders": {
+      "theme": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOriginalAppearance": {
+    "message": "Using the website’s original appearance."
+  },
+  "coveredWebsites": {
+    "message": "Covered websites"
+  },
+  "projectLink": {
+    "message": "Project on GitHub"
+  },
+  "privacyLink": {
+    "message": "Privacy policy"
+  },
+  "popupSiteDarkGlobal": {
+    "message": "Dark · Following global"
+  },
+  "popupSiteOriginalGlobal": {
+    "message": "Original appearance · Following global"
+  },
+  "otherWebsites": {
+    "message": "Other websites"
   }
 }

@@ -13,7 +13,7 @@
   let hostname = "";
   let pageState = "loading";
   let siteState = "loading";
-  let sitePreference = "auto";
+  let sitePreference = "global";
   let excluded = false;
   let scheduleEligible = false;
   let pageCheckingRetry = false;
@@ -44,8 +44,8 @@
     if (pageState === "unavailable") return "popupTabUnavailable";
     if (!site) return hostname ? "popupSiteUnsupported" : "popupBrowserPage";
     if (excluded || siteState === "excluded") return "popupSiteExcluded";
-    if (siteState === "dark") return sitePreference === "auto" ? "popupSiteDarkAuto" : "popupSiteDark";
-    if (siteState === "original") return sitePreference === "auto" ? "popupSiteOriginalAuto" : "popupSiteOriginal";
+    if (siteState === "dark") return sitePreference === "global" ? "popupSiteDarkGlobal" : sitePreference === "auto" ? "popupSiteDarkAuto" : "popupSiteDark";
+    if (siteState === "original") return sitePreference === "global" ? "popupSiteOriginalGlobal" : sitePreference === "auto" ? "popupSiteOriginalAuto" : "popupSiteOriginal";
     return { disabled: "popupSiteDisabled", loading: "popupSiteLoading", unavailable: "popupSiteUnavailable" }[siteState];
   }
   function render() {
@@ -75,9 +75,11 @@
     document.querySelector("#smart-layout-label").textContent = t("smartLayoutFeature");
     document.querySelector("#schedule-export-label").textContent = t("scheduleExportFeature");
     document.querySelector("#settings-title").textContent = t("settingsTitle");
-    document.querySelector("#interface-appearance-label").textContent = t("interfaceAppearance");
-    document.querySelector("#website-appearance-label").textContent = t("siteThemeLegend");
+    document.querySelector("#interface-appearance-label").textContent = t("globalSettings");
+    document.querySelector("#website-appearance-label").textContent = t("siteSettings");
     document.querySelector("#open-options-label").textContent = t("detailedSettings");
+    document.querySelector("#open-interface-settings").href = "../options/options.html#global";
+    document.querySelector("#open-website-settings").href = `../options/options.html#${site || "tss"}`;
     document.querySelector("#options-error").hidden = !optionsError;
     document.querySelector("#options-error").textContent = optionsError ? t("openSettingsError") : "";
     renderSummary();
@@ -102,7 +104,7 @@
       const response = await chrome.tabs.sendMessage(tabId, { type: "tritoncal:get-site-status" }, { frameId: 0 });
       if (revision !== siteRevision) return;
       if (response?.site !== site || !["dark", "original", "disabled", "excluded", "loading"].includes(response.state)
-        || !["auto", "light", "dark"].includes(response.preference)) throw new Error("Invalid site status");
+        || !["global", "auto", "light", "dark"].includes(response.preference)) throw new Error("Invalid site status");
       siteState = response.state;
       sitePreference = response.preference;
     } catch { if (revision === siteRevision) siteState = "unavailable"; }

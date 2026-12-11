@@ -6,10 +6,14 @@ const vm = require("node:vm");
 const { chromeFor } = require("./helpers/i18n.cjs");
 const source = fs.readFileSync(path.join(__dirname, "../extension/shared/site-preferences.js"), "utf8");
 const key = id => `tritoncal:siteTheme:${id}`;
-function setup(chrome = chromeFor()) {
-  const context = vm.createContext({ chrome, URL });
+function setup(chrome = chromeFor(), { dark = false, colour = "light" } = {}) {
+  const listeners = new Set();
+  const media = { matches:dark, addEventListener: (_event, listener) => listeners.add(listener) };
+  const context = vm.createContext({ chrome, URL, matchMedia: () => media, TritonCalTheme:{ resolved:() => colour } });
   vm.runInContext(source, context);
-  return { chrome, context, sites: context.TritonCalSitePreferences };
+  return { chrome, context, sites: context.TritonCalSitePreferences,
+    system: value => { media.matches = value; listeners.forEach(listener => listener()); },
+    global: value => { colour = value; } };
 }
 
 test("site appearance defaults to enabled without saving inferred or default preferences", async () => {
@@ -161,4 +165,48 @@ test("repeated manifest injection reuses one preferences object and one subscrip
   assert.equal(context.TritonCalSitePreferences, sites);
   assert.equal(reads, 1);
   assert.equal(subscriptions, 1);
+});
+
+const modeKey = id => `tritoncal:siteThemeMode:${id}`;
+test("existing enable choices survive and absent site themes follow global without inferred writes", async () => {
+  const chrome=chromeFor();await chrome.storage.local.set({[key('canvas')]:false});
+  const state=setup(chrome,{dark:false,colour:'dark'});await state.sites.ready;
+  for(const id of state.sites.ids){assert.equal(state.sites.themePreference(id),'global');assert.equal(state.sites.resolvedTheme(id),'dark');}
+  assert.equal(state.sites.enabled('canvas'),false);
+  assert.deepEqual(await chrome.storage.local.get(),{[key('canvas')]:false});
+});
+
+test("site global, manual and system modes resolve independently and react to system changes", async () => {
+  const state=setup(chromeFor(),{dark:false,colour:'dark'}),s=state.sites;await s.ready;
+  await s.setThemePreference('canvas','auto');await s.setThemePreference('tss','light');
+  assert.equal(s.resolvedTheme('canvas'),'light');assert.equal(s.resolvedTheme('tss'),'light');assert.equal(s.resolvedTheme('podcast'),'dark');
+  let changes=0;s.onChange(()=>changes++);state.system(true);
+  assert.equal(s.resolvedTheme('canvas'),'dark');assert.equal(s.resolvedTheme('tss'),'light');assert.equal(changes,1);
+  state.global('light');assert.equal(s.resolvedTheme('podcast'),'light');assert.equal(s.resolvedTheme('canvas'),'dark');
+  await s.setThemePreference('canvas','global');assert.equal(s.resolvedTheme('canvas'),'light');
+});
+
+test("site theme modes persist and synchronize without overwriting other sites, switches or global preferences", async () => {
+  const chrome=chromeFor();await chrome.storage.local.set({'tritoncal:theme':'light'});
+  const first=setup(chrome).sites,second=setup(chrome).sites;await Promise.all([first.ready,second.ready]);
+  await Promise.all([first.setThemePreference('tss','dark'),second.setThemePreference('canvas','light'),first.setEnabled('tss',false)]);
+  for(const s of [first,second]){assert.equal(s.themePreference('tss'),'dark');assert.equal(s.themePreference('canvas'),'light');assert.equal(s.enabled('tss'),false);}
+  assert.equal((await chrome.storage.local.get())['tritoncal:theme'],'light');
+  const reopened=setup(chrome).sites;await reopened.ready;assert.equal(reopened.themePreference('tss'),'dark');
+  await reopened.setEnabled('tss',true);assert.equal(reopened.themePreference('tss'),'dark');
+});
+
+test("late reads cannot overwrite newer site modes and switch revisions do not discard untouched modes", async () => {
+  const chrome=chromeFor();let resolveRead;chrome.storage.local.get=()=>new Promise(resolve=>{resolveRead=resolve});
+  const {sites}=setup(chrome);await sites.setThemePreference('tss','dark');await sites.setEnabled('canvas',false);
+  resolveRead({[modeKey('tss')]:'light',[modeKey('canvas')]:'auto',[key('tss')]:false});await sites.ready;
+  assert.equal(sites.themePreference('tss'),'dark');assert.equal(sites.themePreference('canvas'),'auto');assert.equal(sites.enabled('canvas'),false);assert.equal(sites.enabled('tss'),false);
+});
+
+test("invalid or removed site modes follow global, while invalid setters and storage failure remain safe", async () => {
+  const state=setup(),s=state.sites;await s.ready;await s.setThemePreference('tss','dark');
+  await state.chrome.storage.local.set({[modeKey('tss')]:undefined});assert.equal(s.themePreference('tss'),'global');
+  await state.chrome.storage.local.set({[modeKey('tss')]:'invented'});assert.equal(s.themePreference('tss'),'global');
+  const before=await state.chrome.storage.local.get();await s.setThemePreference('unknown','dark');await s.setThemePreference('tss','off');assert.deepEqual(await state.chrome.storage.local.get(),before);
+  state.chrome.storage.local.set=async()=>{throw Error('Unavailable')};await s.setThemePreference('tss','dark');assert.equal(s.themePreference('tss'),'dark');
 });
