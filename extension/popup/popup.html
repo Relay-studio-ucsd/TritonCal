@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TritonCal</title>
   <style>
-    html { background: var(--tc-surface); }
+    html { background: var(--tc-canvas); }
     * { box-sizing: border-box; }
     body { width: 360px; margin: 0; padding: 4px; background: var(--tc-surface); color: var(--tc-text); font: 14px/1.5 system-ui, sans-serif; }
     .popup-shell { padding: 12px; border: 1px solid var(--tc-divider); border-radius: 18px; overflow: hidden; background: var(--tc-canvas); }
     p { margin: 0; }
     header { display: flex; align-items: center; gap: 10px; padding: 2px 0 12px; }
-    .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: var(--tc-accent-soft); color: var(--tc-accent-text); font: 700 24px/1 Georgia, serif; }
+    .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: var(--tc-surface); color: var(--tc-accent-text); box-shadow: var(--tc-inset-small); font: 700 24px/1 Georgia, serif; }
     .brand { font-size: 18px; letter-spacing: -.5px; }
     .site { margin-left: auto; border: 1px solid var(--tc-border); border-radius: 6px; padding: 3px 8px; color: var(--tc-muted); font-size: 11px; font-weight: 600; }
-    .page-card, .schedule-card { background: var(--tc-surface); border: 1px solid var(--tc-divider); border-radius: 14px; padding: 14px; box-shadow: 0 3px 10px var(--tc-shadow); }
+    .page-card, .schedule-card { background: var(--tc-surface); border: 1px solid var(--tc-divider); border-radius: 14px; padding: 16px; box-shadow: var(--tc-inset); }
     .schedule-card { margin-top: 10px; }
     h1 { margin: 0 0 8px; font-size: 20px; letter-spacing: -.5px; }
     #page-host { margin-bottom: 8px; color: var(--tc-muted); font-size: 12px; overflow-wrap: anywhere; }
@@ -22,25 +22,27 @@
     #page-hint { margin-top: 6px; color: var(--tc-muted); font-size: 12px; }
     #schedule-title { margin: 0 0 6px; font-size: 16px; }
     #status { color: var(--tc-muted); font-size: 13px; overflow-wrap: anywhere; }
-    .retry { margin-top: 10px; padding: 7px 10px; background: var(--tc-soft); color: var(--tc-text); border: 1px solid var(--tc-border); border-radius: 7px; font: inherit; font-size: 12px; cursor: pointer; }
-    #open-week { margin-top: 14px; width: 100%; font: inherit; font-weight: 600; padding: 10px 16px; border: 0; border-radius: 9px; background: var(--tc-accent); color: var(--tc-on-accent); cursor: pointer; transition: background .15s; }
+    .retry { margin-top: 10px; padding: 7px 10px; background: var(--tc-surface); color: var(--tc-text); border: 1px solid var(--tc-border); border-radius: 9px; box-shadow: var(--tc-inset-small); font: inherit; font-size: 12px; cursor: pointer; }
+    #open-week { margin-top: 14px; width: 100%; font: inherit; font-weight: 600; padding: 10px 16px; border: 0; border-radius: 9px; background: var(--tc-accent); color: var(--tc-on-accent); box-shadow: var(--tc-inset-accent); cursor: pointer; transition: background .15s; }
     #open-week:hover { background: var(--tc-accent-hover); }
     #open-week:disabled { opacity: .5; cursor: default; }
     .settings-overview { margin: 12px 0 10px; }
     .settings-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
     .settings-overview h2 { margin: 0; color: var(--tc-muted); font-size: 12px; font-weight: 600; }
-    .overview-row { display: flex; align-items: center; gap: 11px; padding: 8px 6px; margin: 0 -6px; color: inherit; text-decoration: none; border-radius: 9px; }
-    .overview-row:hover { background: var(--tc-soft); }
+    .overview-row { display: flex; align-items: center; gap: 11px; padding: 10px; margin-top: 8px; border: 1px solid var(--tc-divider); background: var(--tc-surface); box-shadow: var(--tc-inset-small); color: inherit; text-decoration: none; border-radius: 12px; }
+    .overview-row:hover, .retry:hover { background: var(--tc-soft); }
+    .overview-row:active, .retry:active { box-shadow: var(--tc-inset-pressed); }
     .overview-row > div { min-width: 0; flex: 1; }
     .category-arrow { color: var(--tc-muted); }
-    .category-icon { display: grid; place-items: center; flex: 0 0 32px; height: 32px; border-radius: 9px; background: var(--tc-accent-soft); color: var(--tc-accent-text); }
+    .category-icon { display: grid; place-items: center; flex: 0 0 28px; height: 28px; color: var(--tc-accent-text); }
     .category-icon svg { width: 20px; height: 20px; }
     .overview-row h3 { margin: 0; font-size: 13px; font-weight: 600; }
     .overview-row p { margin-top: 2px; color: var(--tc-muted); font-size: 11px; line-height: 1.45; overflow-wrap: anywhere; }
-    #open-options { display: inline-flex; align-items: center; gap: 5px; padding: 2px 0; border: 0; border-radius: 3px; background: transparent; color: var(--tc-muted); font: inherit; font-size: 12px; cursor: pointer; }
+    #open-options { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border: 1px solid var(--tc-divider); border-radius: 8px; background: var(--tc-surface); box-shadow: var(--tc-inset-small); color: var(--tc-muted); font: inherit; font-size: 12px; cursor: pointer; }
     #open-options:hover { background: var(--tc-soft); }
     #options-error { margin-top: 8px; color: var(--tc-muted); font-size: 12px; }
     :is(button, a):focus-visible { outline: 2px solid var(--tc-focus); outline-offset: 3px; }
+    @media (forced-colors: active) { .page-card, .schedule-card, .overview-row, .brand-mark, button { box-shadow: none !important; border: 1px solid CanvasText !important; } }
   </style>
 </head>
 <body>

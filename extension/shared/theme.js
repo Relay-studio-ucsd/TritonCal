@@ -46,17 +46,17 @@
   function onChange(listener) { listeners.add(listener); return () => listeners.delete(listener); }
 
   const light = {
-    scheme: "light", canvas: "#faf9fc", surface: "#ffffff", text: "#292637",
-    muted: "#71677d", subtle: "#82758e", border: "#e5dfea", divider: "#eee9f1",
-    soft: "#f5f2f7", hover: "#eee5f0", segment: "#ede9f1",
-    accent: "#d93d7c", "accent-hover": "#c22b68", "accent-text": "#b9316b",
+    scheme: "light", canvas: "#e9e7ed", surface: "#e9e7ed", text: "#292637",
+    muted: "#655b70", subtle: "#71637e", border: "#b7adbf", divider: "#d1cbd9",
+    soft: "#e2dfe8", hover: "#ded8e4", segment: "#e2dfe8",
+    accent: "#c73572", "accent-hover": "#ad245e", "accent-text": "#b9316b",
     "accent-soft": "#fce8f1", "on-accent": "#ffffff", focus: "#b74781",
     note: "#fdf5f9", "note-text": "#745b73", "grid-head": "#fcfbfd",
     "grid-line": "#f2eef5", axis: "#897a95", "event-text": "#3f3c50",
     "event-surface": "0%", backdrop: "#24202f66", shadow: "#24102f30", success: "#73947a"
   };
   const dark = {
-    scheme: "dark", canvas: "#19161f", surface: "#241f2c", text: "#f0eaf5",
+    scheme: "dark", canvas: "#282530", surface: "#282530", text: "#f0eaf5",
     muted: "#c2b6ce", subtle: "#b6a7c4", border: "#4e425b", divider: "#392f44",
     soft: "#322939", hover: "#413345", segment: "#392e42",
     accent: "#c32f70", "accent-hover": "#b22663", "accent-text": "#f4a5cb",
@@ -66,13 +66,45 @@
     "event-surface": "82%", backdrop: "#07050aaa", shadow: "#00000080", success: "#92be9b"
   };
 
-  // 三处界面共用颜色变量；离线文件保留媒体查询，自动模式跟随打开文件的设备。
+  // 独立界面用同色材质和内凹阴影；页内组件使用宿主的 Fiori 视觉语言。
+  const material = {
+    light: {
+      inset: "inset 5px 5px 12px #c8c3d0, inset -5px -5px 12px #ffffff",
+      "inset-small": "inset 2px 2px 5px #c4becd, inset -2px -2px 5px #ffffff",
+      "inset-pressed": "inset 3px 3px 7px #bdb5c8, inset -3px -3px 7px #ffffff",
+      "inset-accent": "inset 2px 2px 5px #650f3c66, inset -2px -2px 5px #ffffff30"
+    },
+    dark: {
+      inset: "inset 5px 5px 12px #17141e, inset -5px -5px 12px #393541",
+      "inset-small": "inset 2px 2px 5px #15121b, inset -2px -2px 5px #403b49",
+      "inset-pressed": "inset 3px 3px 7px #100e17, inset -3px -3px 7px #484151",
+      "inset-accent": "inset 2px 2px 5px #490b2a99, inset -2px -2px 5px #ffb6d326"
+    }
+  };
+  const tssLight = {
+    ...light, canvas: "#f5f6f7", surface: "#ffffff", text: "#32363a", muted: "#515c66", subtle: "#596773",
+    border: "#8996a2", divider: "#d9dfe4", soft: "#edf2f5", hover: "#e4eef5", segment: "#edf2f5",
+    accent: "#0070b1", "accent-hover": "#005d94", "accent-text": "#0065a0", "accent-soft": "#e5f2fa", focus: "#005d94",
+    note: "#edf4f8", "note-text": "#405d70", "grid-head": "#f5f6f7", "grid-line": "#e5e9ed", axis: "#596773", "event-text": "#32363a"
+  };
+  const tssDark = {
+    ...dark, canvas: "var(--tritoncal-tss-canvas,#141b24)", surface: "var(--tritoncal-tss-surface,#1e2834)",
+    text: "var(--tritoncal-tss-text,#edf2f7)", muted: "var(--tritoncal-tss-muted,#bdcad8)", subtle: "#b5c5d5",
+    border: "var(--tritoncal-tss-border,#52667b)", divider: "var(--tritoncal-tss-divider,#364759)",
+    soft: "#273442", hover: "var(--tritoncal-tss-hover,#304356)", segment: "#17212c",
+    accent: "#0b67a3", "accent-hover": "#085787", "accent-text": "#9dccff", "accent-soft": "#25415f", focus: "#9dccff",
+    note: "#203448", "note-text": "#c1d8ec", "grid-head": "#273442", "grid-line": "#364759", axis: "#b5c5d5", "event-text": "#edf2f7"
+  };
+
+  // 离线文件保留媒体查询；阴影只交给独立界面，注入组件不导入内凹材质。
   function styles(shadow = false) {
     const root = shadow ? ":host" : ":root";
     const forcedDark = shadow ? ':host([data-theme="dark"])' : ':root[data-theme="dark"]';
     const automatic = shadow ? ':host(:not([data-theme="light"]):not([data-theme="dark"]))' : ':root:not([data-theme="light"]):not([data-theme="dark"])';
     const declarations = tokens => Object.entries(tokens).map(([key, value]) => `--tc-${key}:${value};`).join("") + "color-scheme:var(--tc-scheme);";
-    return `${root}{${declarations(light)}}\n${forcedDark}{${declarations(dark)}}\n@media(prefers-color-scheme:dark){${automatic}{${declarations(dark)}}}\n`;
+    const lightTokens = shadow ? tssLight : { ...light, ...material.light };
+    const darkTokens = shadow ? tssDark : { ...dark, ...material.dark };
+    return `${root}{${declarations(lightTokens)}}\n${forcedDark}{${declarations(darkTokens)}}\n@media(prefers-color-scheme:dark){${automatic}{${declarations(darkTokens)}}}\n`;
   }
 
   globalThis.TritonCalTheme = { ready, preference, resolved, setPreference, onChange, styles };
