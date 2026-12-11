@@ -28,7 +28,7 @@ The 0.8.0 and 0.9.0 documentation updates were written by GPT-6 (Codex), credite
 
 TritonCal is a Chrome Manifest V3 browser extension (used in Chrome and Arc on desktop). It passively reads the courses a UCSD student has booked in **TSS** (Triton Student System, `tss.ucsd.edu`), shows them as a typical, specific-week or finals timetable inside the TSS page, and exports an ICS calendar file, a standalone offline HTML timetable, or a PNG/SVG image of the selected view. It is an independent student project, not affiliated with or endorsed by UC San Diego.
 
-Current source version: **1.0.0**, prepared for public distribution on 2026-12-11 at zizha's request. It also offers system-following dark themes for eight independently controlled groups on sixteen exact hosts: TSS, Canvas, UCSD Podcasts, UCSD SSO, selected UCSD campus websites, UCSD Parking, PrairieLearn and UCSD HDH. Only TSS processes timetable data; the other seven groups receive appearance changes only. The toolbar popup summarizes settings and opens a dedicated Settings page for language, theme and site switches. The release and Chrome Web Store preparation status are recorded in §10.
+Current source version: **1.0.0**, released for public distribution on 2026-12-11 at zizha's request. It also offers system-following dark themes for eight independently controlled groups on sixteen exact hosts: TSS, Canvas, UCSD Podcasts, UCSD SSO, selected UCSD campus websites, UCSD Parking, PrairieLearn and UCSD HDH. Only TSS processes timetable data; the other seven groups receive appearance changes only. The toolbar popup summarizes settings and opens a dedicated Settings page for language, theme and site switches. The release and Chrome Web Store preparation status are recorded in §10.
 
 ### 1.2 Planned scope
 
@@ -1106,7 +1106,10 @@ Release record updated on 2026-12-11 (documentation by GPT-6 (Codex)):
   - All 114 unit tests passed before packaging. The only attached asset is `tritoncal-extension-preview-0.10.0.zip`, containing 37 allowlisted files, each verified against that commit; SHA-256 `08de398054a7e5886af626342d30e95e84fca5fba0212dfe02b0691ad30fc8ea`. The store-candidate ZIP was built but not published.
   - The release tag, latest-release entry, asset digest, install instructions and versioned privacy link were verified. The manual acceptance items below remain open; publishing this desktop preview does not establish every live-site workflow.
 
-**v1.0.0 is prepared for release** from the quarter-aware editor feature commit `752674d` and the following version/store-preparation commit. Both extension archives contain 38 allowlisted files; the release assets and publication status will be verified after upload.
+- **v1.0.0 is released** ([release page](https://github.com/Relay-studio-ucsd/TritonCal/releases/tag/v1.0.0)), published on 2026-12-11 from `e9111a1` after the quarter-aware editor feature commit `752674d`. It is the latest GitHub release, neither a draft nor a prerelease. Chrome Web Store submission and approval remain pending.
+  - All 133 unit tests and the complete bilingual UI/loading, quarter/date/week/timezone and image checks passed. The image run exercised 48 PNG/SVG downloads across languages, schemes, styles and layouts, plus four narrow SVG downloads. Store generation passed with ten 1280×800 screenshots, bundled icon, localized descriptions, permission/privacy fields and reviewer notes; representative screenshots were visually inspected.
+  - Both installable archives have 38 allowlisted files. Downloaded GitHub assets were checked against `SHA256SUMS.txt`; every extension file in both ZIPs was compared byte-for-byte with tag `v1.0.0`. The tag, latest-release status and tagged privacy URL were verified.
+  - Published SHA-256: preview `f9b984dca1bd74b781550b32952572613baba985d2202cb26bc51e544d0dcb73`; store candidate `da1264aa5b905f7827b67740e281312fbd0542d799ad20480bc129ca8cdeb4ea`; store materials `76b3ad28d8be0f929570935f5a40bbf28bb2e3e93099689f908685388361e0c7`. The separately attached materials ZIP is not an extension package.
 
 Release procedure:
 

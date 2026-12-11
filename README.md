@@ -4,7 +4,7 @@ English | [简体中文](README.zh-CN.md)
 
 TritonCal is a desktop browser extension for Chrome and Arc. It takes the classes the UCSD TSS home page has already loaded and shows them as a typical week, a specific dated week and a finals view, with full course codes, titles, times and rooms. It can export a calendar file (.ics), a standalone offline HTML timetable, or PNG/SVG images. TritonCal is an independent student project, not affiliated with or endorsed by UC San Diego.
 
-Current version: **[1.0.0](https://github.com/Relay-studio-ucsd/TritonCal/releases/tag/v1.0.0)**. This release adds quarter and date selection, actual-week views, timezone controls, and matching PNG/SVG exports. It includes eight independent website appearance groups, an adaptive TSS dashboard and detailed Settings. Chrome Web Store publication is being prepared; until a listing is approved, install from the GitHub release below.
+Latest release: **[v1.0.0](https://github.com/Relay-studio-ucsd/TritonCal/releases/tag/v1.0.0)**, published on 2026-12-11. This release adds quarter and date selection, actual-week views, timezone controls, and matching PNG/SVG exports. It includes eight independent website appearance groups, an adaptive TSS dashboard and detailed Settings. Chrome Web Store publication is being prepared; until a listing is approved, install from the GitHub release below.
 
 ## Install
 
