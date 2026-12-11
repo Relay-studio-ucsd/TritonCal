@@ -73,8 +73,16 @@
       "run_at": "document_start"
     },
     {
-      "matches": ["https://a5.ucsd.edu/*"],
+      "matches": ["https://a5.ucsd.edu/*", "https://tssproxy.ucsd.edu/*"],
       "css": ["sites/sso/site-theme.css"],
+      "js": ["shared/theme.js", "shared/site-preferences.js", "shared/site-theme.js"],
+      "all_frames": true,
+      "match_about_blank": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://api-ce13a1a7.duosecurity.com/*"],
+      "css": ["sites/sso/duo-theme.css"],
       "js": ["shared/theme.js", "shared/site-preferences.js", "shared/site-theme.js"],
       "all_frames": true,
       "match_about_blank": true,

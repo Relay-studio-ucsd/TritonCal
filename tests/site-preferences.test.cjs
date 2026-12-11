@@ -23,7 +23,7 @@ test("site appearance defaults to enabled without saving inferred or default pre
 test("site resolution accepts only explicitly supported HTTPS origins and groups campus hosts", () => {
   const { sites } = setup();
   const hosts = {
-    tss: ["tss.ucsd.edu"], canvas: ["canvas.ucsd.edu"], podcast: ["podcast.ucsd.edu"], sso: ["a5.ucsd.edu"],
+    tss: ["tss.ucsd.edu"], canvas: ["canvas.ucsd.edu"], podcast: ["podcast.ucsd.edu"], sso: ["a5.ucsd.edu", "tssproxy.ucsd.edu", "api-ce13a1a7.duosecurity.com"],
     campus: ["students.ucsd.edu", "blink.ucsd.edu", "catalog.ucsd.edu", "www.ucsd.edu", "ucsd.edu"],
     parking: ["ucsd.aimsparking.com"], prairielearn: ["us.prairielearn.com"], hdh: ["hdh-web.ucsd.edu", "hdhughousing.ucsd.edu", "pavo.ucsd.edu"]
   };
@@ -36,7 +36,21 @@ test("site resolution accepts only explicitly supported HTTPS origins and groups
   displayedHosts.push("untrusted.example");
   assert.equal(sites.forUrl("https://untrusted.example/"), null, "editing a settings-page copy cannot expand the origin registry");
   assert.deepEqual(Array.from(sites.hostsFor("unknown")), []);
-  for (const href of ["https://unknown.ucsd.edu/", "https://sub.pavo.ucsd.edu/", "https://hdhdining.ucsd.edu/", "https://sub.students.ucsd.edu/", "https://ucsd.edu.evil.test/", "https://sso.ucsd.edu/", "https://campus.ucsd.edu/", "about:blank", "invalid"]) assert.equal(sites.forUrl(href), null, href);
+  for (const href of ["https://unknown.ucsd.edu/", "https://another.duosecurity.com/", "https://sub.api-ce13a1a7.duosecurity.com/", "https://sub.tssproxy.ucsd.edu/", "https://sub.pavo.ucsd.edu/", "https://hdhdining.ucsd.edu/", "https://sub.students.ucsd.edu/", "https://ucsd.edu.evil.test/", "https://sso.ucsd.edu/", "https://campus.ucsd.edu/", "about:blank", "invalid"]) assert.equal(sites.forUrl(href), null, href);
+});
+
+test("shared authentication route policy keeps existing path, hash and invalid-URL decisions", () => {
+  const { sites } = setup();
+  for (const route of ["/", "/fiori#YStudent-Overview", "/fiori#YSchedule-view", "/sap/bc/ui5_ui5/example/index.html", "/any/nested/path?course=FAKE", "/ssoAD/rmsportal/home/index/U"]) {
+    assert.equal(sites.excludedRoute(`https://tss.ucsd.edu${route}`), false, route);
+  }
+  for (const route of ["/login", "/Login.aspx", "/login/saml", "/logon", "/fiori#login", "/oauth2/authorize", "/sap/bc/sec/saml2", "/logout"]) {
+    assert.equal(sites.excludedRoute(`https://tss.ucsd.edu${route}`), true, route);
+  }
+  for (const host of ["a5.ucsd.edu", "tssproxy.ucsd.edu", "api-ce13a1a7.duosecurity.com"]) {
+    assert.equal(sites.excludedRoute(`https://${host}/login`), true, "the exact SSO-group exemption is applied by consumers, not by changing the shared route policy");
+  }
+  assert.equal(sites.excludedRoute("not a URL"), true);
 });
 
 test("switches persist and synchronize independently without altering theme or language", async () => {
@@ -58,6 +72,25 @@ test("switches persist and synchronize independently without altering theme or l
   const reopened = setup(chrome).sites;
   await reopened.ready;
   for (const id of reopened.ids) assert.equal(reopened.enabled(id), id === "canvas");
+});
+
+test("only the exact TSS ACS client route is an appearance relay exception", () => {
+  const { sites } = setup();
+  const relay = "https://tss.ucsd.edu/sap/saml2/sp/acs/500";
+  for (const href of [relay, relay + "/", relay + "?synthetic=1#handoff"]) {
+    assert.equal(sites.isTssRelay(href), true);
+    assert.equal(sites.excludedRoute(href), false);
+    assert.equal(sites.forUrl(href), "tss");
+  }
+  for (const href of [
+    "http://tss.ucsd.edu/sap/saml2/sp/acs/500", "https://tss.ucsd.edu:444/sap/saml2/sp/acs/500",
+    "https://tss.ucsd.edu.evil.test/sap/saml2/sp/acs/500", "https://a5.ucsd.edu/sap/saml2/sp/acs/500",
+    relay + "0", relay + "/other", relay.replace("500", "501"),
+    "https://tss.ucsd.edu/login", "https://tss.ucsd.edu/sap/bc/sec/saml2", "not a URL"
+  ]) {
+    assert.equal(sites.isTssRelay(href), false, href);
+    assert.equal(sites.excludedRoute(href), true, href);
+  }
 });
 
 test("removed and invalid site values restore enabled defaults; invalid setters do nothing", async () => {

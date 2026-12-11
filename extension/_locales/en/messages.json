@@ -8,7 +8,7 @@
     "description": "manifest.json"
   },
   "actionTitle": {
-    "message": "View schedule",
+    "message": "Open TritonCal",
     "description": "manifest.json"
   },
   "schedule": {
@@ -354,7 +354,7 @@
     "description": "options.js: independent website theme switches"
   },
   "siteThemeSso": {
-    "message": "UCSD login (a5)",
+    "message": "UCSD SSO",
     "description": "popup.js: website appearance group label"
   },
   "siteThemeCampus": {
@@ -495,5 +495,81 @@
   "siteDescriptionHdh": {
     "message": "Housing portal and undergraduate housing website.",
     "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "popupCurrentPage": {
+    "message": "Current page",
+    "description": "popup.js"
+  },
+  "popupBrowserPage": {
+    "message": "Website appearance is unavailable on this browser page.",
+    "description": "popup.js"
+  },
+  "popupTabUnavailable": {
+    "message": "Could not identify the current page. Check again.",
+    "description": "popup.js"
+  },
+  "popupSiteUnsupported": {
+    "message": "Website appearance is not supported on this site.",
+    "description": "popup.js"
+  },
+  "popupSiteDark": {
+    "message": "Dark appearance applied",
+    "description": "popup.js"
+  },
+  "popupSiteDarkAuto": {
+    "message": "Dark appearance · following system",
+    "description": "popup.js"
+  },
+  "popupSiteOriginal": {
+    "message": "Original website appearance",
+    "description": "popup.js"
+  },
+  "popupSiteOriginalAuto": {
+    "message": "Original website appearance · following system",
+    "description": "popup.js"
+  },
+  "popupSiteDisabled": {
+    "message": "Appearance is turned off for this website group.",
+    "description": "popup.js"
+  },
+  "popupSiteExcluded": {
+    "message": "This sign-in page keeps its original appearance.",
+    "description": "popup.js"
+  },
+  "popupSiteLoading": {
+    "message": "Waiting for website appearance…",
+    "description": "popup.js"
+  },
+  "popupSiteUnavailable": {
+    "message": "Could not confirm website appearance.",
+    "description": "popup.js"
+  },
+  "popupSiteLoadingHint": {
+    "message": "Let the page finish loading, then check again.",
+    "description": "popup.js"
+  },
+  "popupSiteUnavailableHint": {
+    "message": "After updating the extension, refresh this page to reconnect.",
+    "description": "popup.js"
+  },
+  "popupCheckAgain": {
+    "message": "Check again",
+    "description": "popup.js"
+  },
+  "popupScheduleChecking": {
+    "message": "Checking whether your schedule is ready…",
+    "description": "popup.js"
+  },
+  "popupScheduleUnavailable": {
+    "message": "Timetable unavailable. Refresh the TSS home page, then check again.",
+    "description": "popup.js"
+  },
+  "popupScheduleOpenError": {
+    "message": "Could not open the timetable. Check its status and try again.",
+    "description": "popup.js"
+  },
+  "popupScheduleReady": {
+    "message": "Timetable ready.",
+    "description": "popup.js"
   }
 }

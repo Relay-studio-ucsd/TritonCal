@@ -10,6 +10,7 @@ const names = [
   "sites/tss/capture.js", "sites/tss/parser.js", "sites/tss/plan.js", "sites/tss/week-view.js", "sites/tss/content.js",
   "shared/site-preferences.js", "shared/site-theme.js", "sites/tss/site-theme.css",
   "sites/canvas/site-theme.css", "sites/podcast/site-theme.css", "sites/sso/site-theme.css", "sites/campus/site-theme.css",
+  "sites/sso/duo-theme.css",
   "sites/parking/site-theme.css", "sites/prairielearn/site-theme.css",
   "sites/hdh/site-theme.css",
   "popup/popup.html", "popup/popup.js", "PRIVACY.md",

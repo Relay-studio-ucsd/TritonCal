@@ -19,7 +19,7 @@
     background-color: var(--tc-site-canvas) !important;
     color: var(--tc-site-text) !important;
   }
-  :root[data-tritoncal-site-theme="dark"] :where(.layout-header, .layout-login, .layout-title, .navbar, .navbar-default, .navbar-header, .navbar-collapse, .footer) {
+  :root[data-tritoncal-site-theme="dark"] :where(.layout-header, .layout-login, .layout-title, .navbar, .navbar-default, .navbar-header, .navbar-collapse, .navmenu, .navmenu-default, .footer) {
     background-color: #17334d !important;
     color: var(--tc-site-text) !important;
     border-color: var(--tc-site-divider) !important;
@@ -28,6 +28,11 @@
   :root[data-tritoncal-site-theme="dark"] :where(.title-header, .title-header-large, .title-header-short, .footer-links, .footer-links a, .navbar-brand, .navbar-default .navbar-nav > li > a, .navbar-default .navbar-text) { color: var(--tc-site-text) !important; }
   /* Only the blue sprite wordmark needs conversion; other header/footer logos stay intact. */
   :root[data-tritoncal-site-theme="dark"] a.title-logo { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+  /* Exact public wordmarks in the TSS proxy choice page, not ordinary images. */
+  :root[data-tritoncal-site-theme="dark"] #main-content img[src="https://tssproxy.ucsd.edu/UCSanDiegoExtendedStudies.svg"],
+  :root[data-tritoncal-site-theme="dark"] #main-content img[src="https://a5.ucsd.edu/ucsd_incommon_logo.png"] { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+  :root[data-tritoncal-site-theme="dark"] .navmenu-default .navmenu-nav > li > a { color: var(--tc-site-link) !important; }
+  :root[data-tritoncal-site-theme="dark"] .navmenu-default .navmenu-nav > li > a:is(:hover, :focus) { background-color: var(--tc-site-hover) !important; color: var(--tc-site-text) !important; }
   :root[data-tritoncal-site-theme="dark"] :where(.login, .login-form, .layout-form, .panel, .panel-heading, .panel-body, .panel-footer, .well, fieldset, .dropdown-menu, .modal-content, .modal-header, .modal-footer, [role="dialog"], [role="menu"], table, th, td, pre, code, blockquote) {
     background-color: var(--tc-site-surface) !important;
     color: var(--tc-site-text) !important;
@@ -68,6 +73,9 @@
     text-shadow: none !important;
   }
   :root[data-tritoncal-site-theme="dark"] :where(.btn-primary, button[type="submit"], input[type="submit"]) { background-color: #1d527d !important; color: #fff !important; }
+  /* The proxy's yellow option identifies a different sign-in provider. */
+  :root[data-tritoncal-site-theme="dark"] .btn.styled-yellow { background-color: #ffcd00 !important; color: #484949 !important; border-color: #484949 !important; }
+  :root[data-tritoncal-site-theme="dark"] .btn.styled-yellow:hover { background-color: #e6b800 !important; color: #484949 !important; }
   :root[data-tritoncal-site-theme="dark"] :where(button, .btn, input[type="button"], input[type="submit"], input[type="reset"]):hover { background-color: var(--tc-site-hover) !important; color: var(--tc-site-text) !important; }
   :root[data-tritoncal-site-theme="dark"] :where(button, a, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--tc-site-link) !important; outline-offset: 2px; }
   :root[data-tritoncal-site-theme="dark"] :where(.alert, .alert-info, .message, .notice) { background-color: #223c56 !important; color: #add4ff !important; border-color: #52667b !important; }

@@ -30,6 +30,10 @@
   });
 
   chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+    if (message?.type === "tritoncal:get-schedule-status") {
+      sendResponse({ ready: Boolean(latest && weekView) });
+      return;
+    }
     if (message?.type === "tritoncal:open-week-view") {
       if (!latest || !weekView) {
         sendResponse({ waiting: true });

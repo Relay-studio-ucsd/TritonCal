@@ -4,7 +4,7 @@
     tss: ["tss.ucsd.edu"],
     canvas: ["canvas.ucsd.edu"],
     podcast: ["podcast.ucsd.edu"],
-    sso: ["a5.ucsd.edu"],
+    sso: ["a5.ucsd.edu", "tssproxy.ucsd.edu", "api-ce13a1a7.duosecurity.com"],
     campus: ["students.ucsd.edu", "blink.ucsd.edu", "catalog.ucsd.edu", "www.ucsd.edu", "ucsd.edu"],
     parking: ["ucsd.aimsparking.com"],
     prairielearn: ["us.prairielearn.com"],
@@ -15,6 +15,24 @@
   const choices = Object.fromEntries(ids.map(id => [id, true]));
   const revisions = Object.fromEntries(ids.map(id => [id, 0]));
   const listeners = new Set();
+
+  // 仅放行已确认的 TSS 认证接收页，不读取或处理断言、参数和表单。
+  function isTssRelay(href) {
+    try {
+      const url = new URL(href);
+      return url.origin === "https://tss.ucsd.edu" && /^\/sap\/saml2\/sp\/acs\/500\/?$/i.test(url.pathname);
+    } catch { return false; }
+  }
+
+  // 除明确支持的接收页与 SSO 分组外，认证页面保持原样。
+  function excludedRoute(href) {
+    try {
+      const url = new URL(href);
+      if (isTssRelay(href)) return false;
+      return /(?:^|[\/#])(?:login|logon|logout|logoff|signin|sign-in|saml2?|oauth2?|authorize)(?:\.[a-z\d]+)?(?:[\/#?=-]|$)/i.test(`${url.pathname}${url.hash}`)
+        || /^\/sap\/bc\/sec(?:\/|$)/i.test(url.pathname);
+    } catch { return true; }
+  }
 
   // 只允许明确支持的 HTTPS 站点；不读取页面或账户数据。
   function forUrl(href) {
@@ -57,5 +75,5 @@
   // 设置页只接收域名副本，不能通过修改显示列表扩大运行范围。
   function hostsFor(id) { return [...(hosts[id] ?? [])]; }
   function onChange(listener) { listeners.add(listener); return () => listeners.delete(listener); }
-  globalThis.TritonCalSitePreferences = { ids, ready, forUrl, hostsFor, enabled, setEnabled, onChange };
+  globalThis.TritonCalSitePreferences = { ids, ready, forUrl, hostsFor, isTssRelay, excludedRoute, enabled, setEnabled, onChange };
 })();

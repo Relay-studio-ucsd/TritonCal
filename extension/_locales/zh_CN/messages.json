@@ -8,7 +8,7 @@
     "description": "manifest.json"
   },
   "actionTitle": {
-    "message": "查看课表",
+    "message": "打开 TritonCal",
     "description": "manifest.json"
   },
   "schedule": {
@@ -354,7 +354,7 @@
     "description": "options.js: independent website theme switches"
   },
   "siteThemeSso": {
-    "message": "UCSD 登录 (a5)",
+    "message": "UCSD 统一登录",
     "description": "popup.js: website appearance group label"
   },
   "siteThemeCampus": {
@@ -495,5 +495,81 @@
   "siteDescriptionHdh": {
     "message": "住宿门户与本科生住宿网站。",
     "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "popupCurrentPage": {
+    "message": "当前页面",
+    "description": "popup.js"
+  },
+  "popupBrowserPage": {
+    "message": "浏览器内部页面不支持网站外观适配。",
+    "description": "popup.js"
+  },
+  "popupTabUnavailable": {
+    "message": "无法识别当前页面，请重新检查。",
+    "description": "popup.js"
+  },
+  "popupSiteUnsupported": {
+    "message": "当前网站尚未支持外观适配。",
+    "description": "popup.js"
+  },
+  "popupSiteDark": {
+    "message": "已应用深色适配",
+    "description": "popup.js"
+  },
+  "popupSiteDarkAuto": {
+    "message": "深色适配 · 跟随系统",
+    "description": "popup.js"
+  },
+  "popupSiteOriginal": {
+    "message": "保留网站原始外观",
+    "description": "popup.js"
+  },
+  "popupSiteOriginalAuto": {
+    "message": "网站原始外观 · 跟随系统",
+    "description": "popup.js"
+  },
+  "popupSiteDisabled": {
+    "message": "此网站分组的外观适配已关闭。",
+    "description": "popup.js"
+  },
+  "popupSiteExcluded": {
+    "message": "此登录页面保留原始外观。",
+    "description": "popup.js"
+  },
+  "popupSiteLoading": {
+    "message": "正在等待网站外观就绪…",
+    "description": "popup.js"
+  },
+  "popupSiteUnavailable": {
+    "message": "暂时无法确认网站外观状态。",
+    "description": "popup.js"
+  },
+  "popupSiteLoadingHint": {
+    "message": "请等待页面加载完成后重新检查。",
+    "description": "popup.js"
+  },
+  "popupSiteUnavailableHint": {
+    "message": "更新扩展后，请刷新此页面以重新连接。",
+    "description": "popup.js"
+  },
+  "popupCheckAgain": {
+    "message": "重新检查",
+    "description": "popup.js"
+  },
+  "popupScheduleChecking": {
+    "message": "正在确认课表是否就绪…",
+    "description": "popup.js"
+  },
+  "popupScheduleUnavailable": {
+    "message": "无法连接课表，请刷新 TSS 首页后重新检查。",
+    "description": "popup.js"
+  },
+  "popupScheduleOpenError": {
+    "message": "未能打开课表，请重新检查状态后重试。",
+    "description": "popup.js"
+  },
+  "popupScheduleReady": {
+    "message": "课表已就绪。",
+    "description": "popup.js"
   }
 }

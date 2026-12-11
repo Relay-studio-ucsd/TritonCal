@@ -3,37 +3,89 @@
   const theme = globalThis.TritonCalTheme;
   const sites = globalThis.TritonCalSitePreferences;
   const attribute = "data-tritoncal-site-theme";
+  const excludedRoute = sites.excludedRoute;
   let started = false;
+  let preferencesReady = false;
+  let canvasMeta = null, canvasRoot = null, canvasObserver = null, canvasWanted = false;
+  let canvasMedia = null;
+  try { canvasMedia = globalThis.matchMedia?.("screen and (forced-colors: none)") ?? null; }
+  catch { /* 无法确认屏幕模式时不添加早期配色声明。 */ }
 
-  // 非 a5 站点的登录和认证跳转不做适配；只检查 URL，不读取表单或凭据。
-  function excludedRoute(href) {
-    try {
-      const url = new URL(href);
-      return /(?:^|[\/#])(?:login|logon|logout|logoff|signin|sign-in|saml2?|oauth2?|authorize)(?:\.[a-z\d]+)?(?:[\/#?=-]|$)/i.test(`${url.pathname}${url.hash}`)
-        || /^\/sap\/bc\/sec(?:\/|$)/i.test(url.pathname);
-    } catch { return true; }
+  // 仅管理本扩展的 Proxy 配色声明，不读取或改动页面已有元信息和认证内容。
+  function syncProxyCanvas() {
+    const root = document.documentElement;
+    if (!canvasWanted || !canvasMedia?.matches || !root || typeof document.createElement !== "function") {
+      canvasMeta?.remove(); canvasMeta = null;
+      canvasObserver?.disconnect(); canvasObserver = null; canvasRoot = null;
+      return;
+    }
+    if (canvasRoot !== root) {
+      canvasObserver?.disconnect();
+      canvasRoot = root;
+      if (typeof MutationObserver === "function") {
+        canvasObserver = new MutationObserver(syncProxyCanvas);
+        canvasObserver.observe(root, { childList: true });
+      }
+    }
+    const head = document.head;
+    if (!head || canvasMeta?.parentNode === head) return;
+    canvasMeta?.remove();
+    canvasMeta = document.createElement("meta");
+    canvasMeta.name = "color-scheme";
+    canvasMeta.content = "dark";
+    canvasMeta.setAttribute("data-tritoncal-proxy-canvas", "");
+    head.prepend(canvasMeta);
   }
 
-  // 只写根节点主题标记；CSS 自动覆盖后续渲染的页面、控件与弹层。
+  // 关联空白框架沿用父页面策略，不读取框架内容。
+  function currentSite() {
+    let href = location.href;
+    if (/^about:(?:blank|srcdoc)(?:[?#]|$)/i.test(href)) {
+      try { href = window.parent.location.href; }
+      catch { return { site: null, excluded: true }; }
+    }
+    const site = sites.forUrl(href);
+    return { site, excluded: !site || (site !== "sso" && excludedRoute(href)), earlyCanvas: site === "sso" && new URL(href).origin === "https://tssproxy.ucsd.edu" };
+  }
+
+  // 弹窗只获取偏好与本扩展根标记，不扫描页面或返回内容。
+  function status() {
+    const { site, excluded } = currentSite();
+    const root = document.documentElement;
+    const result = { site, state: "loading", preference: theme.preference() };
+    if (!preferencesReady || !root) return result;
+    if (excluded) result.state = "excluded";
+    else if (!sites.enabled(site)) result.state = "disabled";
+    else {
+      const marker = root.getAttribute(attribute);
+      if (marker === "dark") result.state = "dark";
+      else if (marker === "light") result.state = "original";
+    }
+    return result;
+  }
+
+  // 主题只管理根标记与自有配色声明；CSS 覆盖后续渲染的界面。
   function start() {
     if (started) return;
     started = true;
     const apply = () => {
       const root = document.documentElement;
       if (!root) return;
-      let href = location.href;
-      if (/^about:(?:blank|srcdoc)(?:[?#]|$)/i.test(href)) {
-        try { href = window.parent.location.href; }
-        catch { root.removeAttribute(attribute); return; }
-      }
-      const site = sites.forUrl(href);
-      if (!site || !sites.enabled(site) || (site !== "sso" && excludedRoute(href))) root.removeAttribute(attribute);
+      const { site, excluded, earlyCanvas } = currentSite();
+      if (excluded || !sites.enabled(site)) root.removeAttribute(attribute);
       else root.setAttribute(attribute, theme.resolved());
+      canvasWanted = Boolean(earlyCanvas && !excluded && sites.enabled(site) && theme.resolved() === "dark");
+      syncProxyCanvas();
     };
     theme.onChange(apply);
     sites.onChange(apply);
+    canvasMedia?.addEventListener?.("change", apply);
     apply();
-    Promise.all([theme.ready, sites.ready]).then(apply);
+    Promise.all([theme.ready, sites.ready]).then(() => { preferencesReady = true; apply(); });
+    globalThis.chrome?.runtime?.onMessage?.addListener((message, _sender, sendResponse) => {
+      if (message?.type !== "tritoncal:get-site-status") return;
+      sendResponse(status());
+    });
     window.addEventListener("hashchange", apply);
     window.addEventListener("popstate", apply);
     // 仅观察文档根节点的出现/替换，不扫描页面内容或监听表单。

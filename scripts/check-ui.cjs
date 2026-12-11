@@ -5,6 +5,7 @@ const path = require("node:path");
 const http = require("node:http");
 const { chromium } = require("playwright");
 const { catalogFor, getMessage } = require("../tests/helpers/i18n.cjs");
+const { installFixtureChrome } = require("./site-theme-fixtures.cjs");
 const root = path.join(__dirname, "..");
 const fixture = JSON.parse(fs.readFileSync(path.join(root, "fixtures/term-events.json"), "utf8"));
 const manifest = JSON.parse(fs.readFileSync(path.join(root, "extension/manifest.json"), "utf8"));
@@ -41,8 +42,10 @@ async function checkLoadingStages(browser, origin) {
   const timetableIndex = manifest.content_scripts.findIndex(entry => entry.js.includes("sites/tss/content.js"));
   assert.ok(captureIndex < themeIndex && themeIndex < timetableIndex, "the root theme starts before the timetable UI");
   const layerIds = ["navigationBar-shellArea", "sample-loading-block", "sample-fe-placeholder", "sample-fe-header", "sample-fe-content", "sample-fe-card", "sample-fe-text", "sample-fe-action", "sample-fe-vertical", "sample-fe-avatar", "sample-fe-donut", "sample-fe-chart-vert", "sample-fe-chart-hor"];
-  const shimmerIds = ["sample-fe-text", "sample-fe-action", "sample-fe-vertical", "sample-fe-avatar", "sample-fe-donut"];
-  const chartPseudos = [["sample-fe-chart-vert", "before"], ["sample-fe-chart-hor", "after"]];
+  const productHomeIds = ["sample-php-placeholder", "sample-php-header", "sample-php-content", "sample-php-card-1", "sample-php-card-2", "sample-php-card-3", "sample-php-card-4", "sample-php-card-header", "sample-php-text", "sample-php-action", "sample-php-vertical", "sample-php-avatar", "sample-php-donut", "sample-php-chart-vert", "sample-php-chart-hor"];
+  layerIds.push(...productHomeIds);
+  const shimmerIds = ["sample-fe-text", "sample-fe-action", "sample-fe-vertical", "sample-fe-avatar", "sample-fe-donut", "sample-php-text", "sample-php-action", "sample-php-vertical", "sample-php-avatar", "sample-php-donut"];
+  const chartPseudos = [["sample-fe-chart-vert", "before"], ["sample-fe-chart-hor", "after"], ["sample-php-chart-vert", "before"], ["sample-php-chart-hor", "after"]];
   const rgb = value => { const channels = value.match(/[\d.]+/g)?.map(Number); return channels?.length >= 3 ? [...channels.slice(0, 3), channels[3] ?? 1] : null; };
   const over = (front, back) => front.slice(0, 3).map((channel, i) => channel * front[3] + back[i] * (1 - front[3]));
   const luminance = channels => channels.slice(0, 3).map(channel => { const n = channel / 255; return n <= .04045 ? n / 12.92 : ((n + .055) / 1.055) ** 2.4; }).reduce((total, value, i) => total + value * [.2126, .7152, .0722][i], 0);
@@ -61,7 +64,7 @@ async function checkLoadingStages(browser, origin) {
     for (const id of required) {
       const layer = frame.layers[id];
       assert.ok(layer, `${label}: original layer ${id} remains present`);
-      const expected = id === "sample-loading-block" ? "rgba(245, 246, 247, 0.72)" : shimmerIds.includes(id) ? "rgb(204, 204, 204)" : id.includes("chart-") ? "rgba(0, 0, 0, 0)" : "rgb(255, 255, 255)";
+      const expected = id === "sample-loading-block" ? "rgba(245, 246, 247, 0.72)" : shimmerIds.includes(id) ? "rgb(204, 204, 204)" : id.includes("chart-") ? "rgba(0, 0, 0, 0)" : id === "sample-php-card-header" ? "rgb(234, 236, 238)" : id === "sample-php-placeholder" && !["late-css", "resolved", "ready"].includes(frame.phase) ? "rgb(245, 247, 250)" : "rgb(255, 255, 255)";
       assert.equal(layer.background, expected, `${label}: original ${id} colour is restored`);
     }
     for (const [id, pseudo] of chartPseudos) {
@@ -79,6 +82,7 @@ async function checkLoadingStages(browser, origin) {
   }
   const cases = [
     { id: "auto-dark", system: "dark", saved: {}, marker: "dark" },
+    { id: "auto-dark-no-php-root", system: "dark", saved: {}, marker: "dark", standaloneHome: true },
     { id: "manual-light", system: "dark", saved: { "tritoncal:theme": "light" }, marker: "light" },
     { id: "manual-dark", system: "light", saved: { "tritoncal:theme": "dark" }, marker: "dark" },
     { id: "site-off", system: "dark", saved: { "tritoncal:siteTheme:tss": false }, marker: null }
@@ -131,7 +135,7 @@ async function checkLoadingStages(browser, origin) {
       }, { saved: item.saved, css: themeCss, sources: siteThemeEntry.js.map(readScript), ids: layerIds });
       const page = await context.newPage();
       page.on("pageerror", error => errors.push(error.message));
-      await page.goto(`${origin}/fixtures/tss-ui.html?loading-fixture`, { waitUntil: "domcontentloaded" });
+      await page.goto(`${origin}/fixtures/tss-ui.html?loading-fixture${item.standaloneHome ? "&loading-no-php-root" : ""}`, { waitUntil: "domcontentloaded" });
       await page.waitForFunction(() => window.__loadingSamples?.length >= 3 && window.__tssLoadingFixture);
       const first = await page.evaluate(() => window.__loadingSamples.slice(0, 3));
       assert.equal(first[0].marker, item.system, `${item.id}: first observed frame follows the available system preference`);
@@ -139,16 +143,17 @@ async function checkLoadingStages(browser, origin) {
       assert.ok(first.some(frame => !frame.bodyPresent), `${item.id}: body is deliberately delayed`);
       if (item.system === "dark") assert.ok(first.every(frame => frame.rootBackground === "rgb(20, 27, 36)"), `${item.id}: initial root is dark`);
       await page.screenshot({ path: path.join(output, `${item.id}-root.png`) });
-      for (const phase of ["body", "navigation", "placeholder", "late-css"]) {
+      for (const phase of ["body", "navigation", "placeholder", "product-home", "late-css"]) {
         await page.evaluate(phase => window.__tssLoadingFixture.advance(phase), phase);
         await page.waitForFunction(phase => window.__loadingSamples.filter(frame => frame.phase === phase).length >= 3, phase);
         const frames = await page.evaluate(phase => window.__loadingSamples.filter(frame => frame.phase === phase), phase);
-        const required = phase === "placeholder" || phase === "late-css" ? layerIds.slice(1) : layerIds;
+        const placeholderPhase = ["placeholder", "product-home", "late-css"].includes(phase);
+        const required = placeholderPhase ? layerIds.slice(1) : layerIds;
         assert.ok(frames.every(frame => frame.pendingReads === 2), `${item.id}: ${phase} precedes preference reads`);
         if (item.system === "dark") for (const frame of frames) assertDarkLayers(frame, required, `${item.id}/${phase}/frame${frame.time}`);
         else for (const frame of frames) assertOriginalLayers(frame, required, `${item.id}/${phase}`);
         if (phase === "body") await page.evaluate(ids => { window.__loadingOriginalNodes = Object.fromEntries(ids.map(id => [id, document.getElementById(id)])); }, layerIds);
-        if (phase === "placeholder" || phase === "late-css") {
+        if (placeholderPhase) {
           for (const id of shimmerIds) {
             const states = frames.map(frame => frame.layers[id]);
             assert.ok(states.every(state => state.layout.animationName === "fixturePlaceholderShift" && state.layout.animationDuration === "1.8s" && state.layout.animationIterationCount === "infinite"), `${id}: shimmer keeps its animation`);
@@ -206,7 +211,7 @@ async function checkLoadingStages(browser, origin) {
       assert.deepEqual(errors, []); assert.deepEqual(requests, []);
     } finally { await context.close(); }
   }
-  console.log("TSS loading-phase checks passed: delayed shell navigation, block/placeholder/header/content/card layers, animated skeletons and chart pseudos, late SAP CSS, stored light/dark/site-off restoration, original print/forced-colour paints, and unchanged layout/animation. Phase screenshots and frame samples: out/i18n/loading/.");
+  console.log("TSS loading-phase checks passed: delayed shell navigation, Fiori Elements and Product Home placeholder families, four home card variants, animated skeletons/chart pseudos, late SAP CSS, stored light/dark/site-off restoration, original print/forced-colour paints, and unchanged layout/animation. Phase screenshots and frame samples: out/i18n/loading/.");
 }
 
 (async () => {
@@ -239,30 +244,8 @@ async function checkLoadingStages(browser, origin) {
         window.__storageListeners?.forEach(listener => listener(changes, "local"));
       }, changes)));
     });
-    // 仅测试环境打开 Shadow DOM 以量测布局；发行代码保留 closed。
-    await context.addInitScript(({ locale, catalog, version }) => {
-      const attach = Element.prototype.attachShadow;
-      Element.prototype.attachShadow = function (options) { return attach.call(this, { ...options, mode: "open" }); };
-      window.__listeners = [];
-      window.__messages = [];
-      window.__storageListeners = [];
-      window.chrome = { i18n: {
-        getUILanguage: () => locale,
-        getMessage: (key, values = []) => catalog[key]?.message.replace(/\$([a-z0-9_]+)\$/gi, (_, name) =>
-          (catalog[key].placeholders?.[name.toLowerCase()]?.content ?? "").replace(/\$([1-9])/g, (_, index) => String(values[Number(index) - 1] ?? ""))) ?? ""
-      }, storage: {
-        local: { get: () => window.__getPreferences(), set: values => window.__setPreferences(values) },
-        onChanged: { addListener: listener => window.__storageListeners.push(listener) }
-      }, runtime: {
-        onMessage: { addListener(fn) { window.__listeners.push(fn); } },
-        getManifest: () => ({ version }),
-        async openOptionsPage() { window.__optionsOpenCount = (window.__optionsOpenCount || 0) + 1; }
-      }, tabs: {
-        async query() { return [{ id: 1, url: new URLSearchParams(location.search).get("tab") || "https://tss.ucsd.edu/fiori" }]; },
-        async sendMessage(id, message) { window.__messages.push(message); return window.__popupResponse ?? { opened: true }; }
-      } };
-      window.close = () => { window.__closed = true; };
-    }, { locale, catalog, version: manifest.version });
+    // 仅测试环境打开 Shadow DOM；弹窗使用无页面内容的顶层状态协议。
+    await context.addInitScript(installFixtureChrome, { locale, version: manifest.version, openShadow: true });
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
@@ -272,6 +255,7 @@ async function checkLoadingStages(browser, origin) {
     assert.equal(await page.evaluate(() => TritonCalI18n.locale()), locale, "default language follows the browser");
     const send = message => page.evaluate(message => new Promise(resolve => window.__listeners[0](message, {}, resolve)), message);
     assert.deepEqual(await send({ type: "tritoncal:open-week-view" }), { waiting: true });
+    assert.deepEqual(await send({ type: "tritoncal:get-schedule-status" }), { ready: false }, "readiness exposes no timetable content before passive capture");
     async function capture(events = fixture) {
       await page.evaluate(events => {
         const results = events.map((event, index) => ({
@@ -289,6 +273,7 @@ async function checkLoadingStages(browser, origin) {
       }, events.length);
     }
     await capture();
+    assert.deepEqual(await send({ type: "tritoncal:get-schedule-status" }), { ready: true }, "readiness returns only a boolean after capture");
     assert.deepEqual(await send({ type: "tritoncal:open-week-view" }), { opened: true });
     const view = page.locator("#tritoncal-week-root");
     assert.equal(await view.locator(".language-select").inputValue(), "auto");
@@ -429,7 +414,8 @@ async function checkLoadingStages(browser, origin) {
     await settings.getByRole("combobox", { name: otherT("interfaceLanguage"), exact: true }).waitFor();
     assert.equal(await view.locator(".event").count(), 2);
     assert.equal(await settings.locator("#language-select").evaluate(select => document.activeElement === select), true);
-    assert.equal(await languagePopup.locator("#status").textContent(), otherT("openTss"));
+    assert.equal(await languagePopup.locator("#site-status").textContent(), otherT("popupSiteUnsupported"));
+    assert.equal(await languagePopup.locator("#schedule-card").isVisible(), false);
     assert.equal(await view.locator(".event").first().evaluate(node => node.style.borderColor), "rgb(56, 106, 89)");
     const switchedHtml = await page.evaluate(events => TritonCalOffline.generateOfflineHtml(events), fixture);
     assert.ok(switchedHtml.includes(`<html lang="${otherLocale}"`));
@@ -466,14 +452,16 @@ async function checkLoadingStages(browser, origin) {
     assert.ok(await view.locator(".event").evaluateAll(cards => cards.every(card => card.scrollHeight <= card.clientHeight + 1)));
     assert.ok(await view.locator("header").evaluate(node => node.scrollWidth <= node.clientWidth), "header controls fit a narrow screen");
     await page.screenshot({ path: path.join(output, "mobile.png") });
-    // 弹窗覆盖成功、等待数据、非 TSS 与连接失败四条用户路径。
+    // 集成覆盖就绪、等待、非TSS和连接失败；完整状态矩阵见check-popup.cjs。
     const popup = await context.newPage();
     await popup.goto(`${origin}/popup/popup.html`);
-    await popup.getByText(t("popupHint"), { exact: true }).waitFor();
+    await popup.waitForFunction(() => document.documentElement.dataset.popupReady === "true");
+    await popup.getByText(t("popupScheduleReady"), { exact: true }).waitFor();
     assert.ok(await popup.locator("body").evaluate(node => node.getBoundingClientRect().height <= 600), "popup overview fits the native popup height");
     await popup.locator("body").screenshot({ path: path.join(output, "popup-ready.png") });
     await popup.getByRole("button", { name: t("openWeek") }).click();
-    assert.deepEqual(await popup.evaluate(() => window.__messages), [{ type: "tritoncal:open-week-view" }]);
+    assert.deepEqual(await popup.evaluate(() => window.__messages), [{ type: "tritoncal:get-site-status" }, { type: "tritoncal:get-schedule-status" }, { type: "tritoncal:open-week-view" }]);
+    assert.equal(await popup.evaluate(() => window.__popupCalls.every(call => call.options?.frameId === 0)), true, "popup always addresses the top frame");
     assert.equal(await popup.evaluate(() => window.__closed), true);
     await popup.reload();
     await popup.evaluate(() => { window.__popupResponse = { waiting: true }; });
@@ -485,11 +473,14 @@ async function checkLoadingStages(browser, origin) {
     assert.equal(await popup.evaluate(() => Boolean(window.__closed)), false);
     await popup.goto(`${origin}/popup/popup.html?tab=https://example.com`);
     assert.equal(await popup.locator("#open-week").isVisible(), false);
-    assert.equal(await popup.locator("#status").textContent(), t("openTss"));
+    assert.equal(await popup.locator("#site-status").textContent(), t("popupSiteUnsupported"));
+    assert.equal(await popup.locator("#schedule-card").isVisible(), false);
     await popup.goto(`${origin}/popup/popup.html`);
-    await popup.evaluate(() => { chrome.tabs.sendMessage = async () => { throw Error("No receiver"); }; });
+    await popup.waitForFunction(() => document.documentElement.dataset.popupReady === "true");
+    await popup.evaluate(() => { window.__popupMock.openError = true; });
     await popup.getByRole("button", { name: t("openWeek") }).click();
-    assert.equal(await popup.locator("#status").textContent(), t("openError"));
+    assert.equal(await popup.locator("#status").textContent(), t("popupScheduleUnavailable"));
+    assert.deepEqual(await popup.evaluate(() => window.__forbiddenTabActions), [], "popup never refreshes or drives the page");
     assert.ok(await popup.locator("body").evaluate(node => node.getBoundingClientRect().height <= 600), "error message and overview fit the native popup height");
     // 导出的文件在没有扩展 API、禁止网络的浏览器环境中独立运行。
     const html = downloadedHtml;
@@ -545,6 +536,7 @@ async function checkLoadingStages(browser, origin) {
     await page.evaluate(() => window.postMessage({ channel: "tritoncal:timetable:v1", url: `${location.origin}/sap/opu/odata/ited/EVENT_TIMETABLE_SRV/EventListSet`, body: JSON.stringify({ d: { results: [] } }) }, location.origin));
     await view.getByRole("button", { name: t("final"), exact: true }).click();
     await view.getByText(t("finalEmpty"), { exact: true }).waitFor();
+    assert.deepEqual(await send({ type: "tritoncal:get-schedule-status" }), { ready: true }, "a valid empty capture remains ready without returning courses");
     assert.equal(await view.locator(".event").count(), 0);
     assert.equal(await view.locator(".day-title").count(), 0);
     assert.deepEqual(errors, []);

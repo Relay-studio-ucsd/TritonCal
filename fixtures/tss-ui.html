@@ -169,6 +169,19 @@
   .sapFeVerticalBar { width: 10px; height: 44px; } .sapFeAvatar { width: 40px; height: 40px; border-radius: 50%; } .sapFeDonutChart { width: 56px; height: 56px; border-radius: 50%; }
   .sapFeChartVertMeasure::before { content: ""; width: 18px; height: 44px; } .sapFeChartHorMeasure::after { content: ""; width: 80px; height: 10px; }
   @keyframes fixturePlaceholderShift { to { background-position: -200% 0; } }
+  /* Separate Product Home placeholder family from the loaded placeHolder.css. */
+  .plPHP,.fixture-home-root{--sapUiTileBackground:#fff;--sapUiTileBorderColor:#ccc;--Shimmer1:#ccc;--Shimmer2:#999;background:var(--sapBackgroundColor,#fff);padding:20px}
+  .plContent,.plHeader{background:#fff}
+  .plContent{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .plPHPCardVersion1,.plPHPCardVersion2,.plPHPCardVersion4,.plPHPCardVersion3 .plHorizontalLayout>*{background:var(--sapUiTileBackground);border:1px solid var(--sapUiTileBorderColor);border-radius:8px;min-height:130px;padding:16px}
+  .plPHPCardVersion2{grid-column:span 2}
+  .plPHPCardVersion2 .plPHPCardHeader{height:65px;background:#eaecee;margin:-16px -16px 16px}
+  .plPHPCardVersion3 .plHorizontalLayout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .plPHPCardVersion3 .plHorizontalLayout>*{min-height:70px;padding:8px}
+  .plPHPCardVersion4{grid-column:1/-1}
+  .plText,.plAction,.plVerticalBar,.plAvatar,.plDonutChart,.plChartVertMeasure::before,.plChartHorMeasure::after{display:inline-block;background:#ccc linear-gradient(90deg,#ccc,#999,#ccc);background-size:200% 100%;background-repeat:no-repeat;animation:fixturePlaceholderShift 1.8s linear infinite}
+  .plText{width:85%;height:12px;margin:6px 0;border-radius:3px}.plAction{width:60px;height:22px}.plVerticalBar{width:10px;height:34px}.plAvatar{width:24px;height:24px;border-radius:4px}.plDonutChart{width:44px;height:44px;border-radius:50%}
+  .plChartVertMeasure::before{content:"";width:12px;height:30px}.plChartHorMeasure::after{content:"";width:60px;height:8px}
   .sapMSFF { background: #fff; padding: 3px; border: 1px solid #ccc; }
   .sapUiCalItem:hover .sapUiCalItemText { background: #fff; color: #111; }
   .SearchFieldGroup > .sapMFlexBox { background: #eff1f2 linear-gradient(0deg, #556b81, #556b81); border: 1px solid #fff; border-radius: 8px; padding: 4px; }
@@ -334,6 +347,20 @@
       </div>
     </div></div>
   </section>
+  <section class="sapMPanel wide" data-page="overview" id="sample-home-loading-shell">
+    <h2 class="sapMTitle">Synthetic Product Home startup</h2>
+    <div id="sample-home-loading-preview"><div class="plPHP" id="sample-php-placeholder">
+      <div class="plHeader" id="sample-php-header"><span class="plText" id="sample-php-text"></span></div>
+      <div class="plContent" id="sample-php-content">
+        <div class="plPHPCardVersion1" id="sample-php-card-1"><span class="plText"></span><span class="plText"></span></div>
+        <div class="plPHPCardVersion1"><span class="plText"></span><span class="plText"></span></div>
+        <div class="plPHPCardVersion1"><span class="plText"></span><span class="plText"></span></div>
+        <div class="plPHPCardVersion2" id="sample-php-card-2"><div class="plPHPCardHeader" id="sample-php-card-header"></div><span class="plText"></span><span class="plAction" id="sample-php-action"></span><span class="plVerticalBar" id="sample-php-vertical"></span><span class="plDonutChart" id="sample-php-donut"></span></div>
+        <div class="plPHPCardVersion3"><div class="plHorizontalLayout"><div id="sample-php-card-3"><span class="plAvatar" id="sample-php-avatar"></span><span class="plText"></span></div><div><span class="plAvatar"></span><span class="plText"></span></div></div></div>
+        <div class="plPHPCardVersion4" id="sample-php-card-4"><span class="plText"></span><span class="plChartVertMeasure" id="sample-php-chart-vert"></span><span class="plChartHorMeasure" id="sample-php-chart-hor"></span></div>
+      </div>
+    </div></div>
+  </section>
   <section class="sapMPanel" data-page="custom">
     <h2 class="sapMTitle">Custom content and charts</h2>
     <div id="custom-white" style="background-color: #fff; color: #333; padding: 12px">Custom neutral inline styles</div>
@@ -414,6 +441,9 @@
   const navigation = document.getElementById("navigationBar-shellArea");
   const placeholder = document.getElementById("sample-loading-block");
   const preview = document.getElementById("sample-loading-preview");
+  const home = document.getElementById("sample-php-placeholder");
+  const homePreview = document.getElementById("sample-home-loading-preview");
+  if (new URLSearchParams(location.search).has("loading-no-php-root")) home.className = "fixture-home-root";
   const surface = document.createElement("section");
   surface.id = "fixture-loading-surface";
   surface.className = "sapMPage";
@@ -428,12 +458,16 @@
       if (phase === "body") document.documentElement.append(body);
       if (phase === "navigation") { surface.style.display = "block"; surface.replaceChildren(navigation); }
       if (phase === "placeholder") { surface.style.display = "block"; surface.replaceChildren(placeholder); }
+      if (phase === "product-home") { preview.append(placeholder); surface.replaceChildren(home); }
       if (phase === "late-css") {
         const legacy = document.createElement("style");
         legacy.textContent = 'body.sapUiBody { background-color:#fff; color:#333; } #fixture-loading-surface { background-color:#fff; color:#333; } #navigationBar-shellArea { background-color:#fff; color:#333; } .sapUiBlockLayer { background-color:rgba(245,246,247,.72); } .sapFePlaceholderContainer,.sapFeHeader,.sapFeOVPHeader,.sapFeContent,.sapFeOVPCard { background-color:#fff; } .sapFeText,.sapFeAction,.sapFeVerticalBar,.sapFeAvatar,.sapFeDonutChart,.sapFeChartVertMeasure::before,.sapFeChartHorMeasure::after { background-color:#ccc; background-image:linear-gradient(90deg,#ccc 0%,#999 50%,#ccc 100%); }';
         document.head.append(legacy);
+        const homeLegacy = document.createElement("style");
+        homeLegacy.textContent = '.plPHP,.plPHP .plHeader,.plPHP .plContent{background-color:#fff}.plPHPCardVersion1,.plPHPCardVersion2,.plPHPCardVersion4,.plPHPCardVersion3 .plHorizontalLayout>*{background-color:#fff;border-color:#ccc}.plPHPCardHeader{background-color:#eaecee}.plText,.plAction,.plVerticalBar,.plAvatar,.plDonutChart,.plChartVertMeasure::before,.plChartHorMeasure::after{background-color:#ccc;background-image:linear-gradient(90deg,#ccc,#999,#ccc)}';
+        document.head.append(homeLegacy);
       }
-      if (phase === "ready") { preview.before(navigation); preview.append(placeholder); surface.remove(); }
+      if (phase === "ready") { preview.before(navigation); preview.append(placeholder); homePreview.append(home); surface.remove(); }
     }
   };
 })();

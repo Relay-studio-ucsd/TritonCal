@@ -4,7 +4,7 @@
 
 TritonCal 是电脑端 Chrome / Arc 浏览器扩展。它读取 UCSD TSS 首页已经加载的课程，显示典型周和 Final 视图，完整显示课程代码、课名、时间和教室，并可导出日历文件（.ics）或独立的离线 HTML 课表。这是独立学生项目，与 UC San Diego 官方没有隶属或背书关系。
 
-文档记录的最新发布为 **v0.6.0**，在 [GitHub Releases](https://github.com/Relay-studio-ucsd/TritonCal/releases) 下载。当前源码版本为 **0.10.0**，该源码版本尚未发布：新增 TSS、Canvas、UCSD Podcasts、UCSD SSO（a5）、部分 UCSD 校园网站、UCSD Parking、PrairieLearn 和 UCSD HDH 的深色样式，八组可独立开关，默认跟随系统。新版弹窗和课表以浏览器工具栏为入口。以下说明对应当前源码，v0.6.0 仍使用旧界面。Chrome 应用商店因开发者注册需付费，暂不上架，需要手动加载。
+文档记录的最新发布为 **v0.6.0**，在 [GitHub Releases](https://github.com/Relay-studio-ucsd/TritonCal/releases) 下载。当前源码版本为 **0.10.0**，该源码版本尚未发布：新增 TSS、Canvas、UCSD Podcasts、UCSD SSO、部分 UCSD 校园网站、UCSD Parking、PrairieLearn 和 UCSD HDH 的深色样式，八组可独立开关，默认跟随系统。新版弹窗和课表以浏览器工具栏为入口。以下说明对应当前源码，v0.6.0 仍使用旧界面。Chrome 应用商店因开发者注册需付费，暂不上架，需要手动加载。
 
 ## 安装
 
@@ -15,17 +15,19 @@ TritonCal 是电脑端 Chrome / Arc 浏览器扩展。它读取 UCSD TSS 首页�
 3. 打开页面右上角的 **开发者模式 / Developer mode**。
 4. 点击 **加载已解压的扩展程序 / Load unpacked**，选择解压出来的 `extension` 文件夹；选中的文件夹里应直接有 `manifest.json`。
 5. 自己登录 [TSS 官网](https://tss.ucsd.edu/fiori/)，回到首页，**整页刷新一次**（Mac 按 `⌘R`，Windows 按 `Ctrl+R`）。
-6. 在浏览器扩展菜单中点击 TritonCal，再点 **打开课表**；可将图标固定到工具栏。也可以按 `Ctrl+Shift+K`（Mac 为 `⌘⇧K`）打开工具栏弹窗。
+6. 在 TSS 页面中打开浏览器扩展菜单并点击 TritonCal；弹窗显示课表已就绪后，点击 **打开课表**。可将图标固定到工具栏，也可按 `Ctrl+Shift+K`（Mac 为 `⌘⇧K`）打开弹窗。
 
-界面默认跟随浏览器界面语言：中文环境显示简体中文，其他语言显示英文。在工具栏弹窗中点击 **详细设置** 可打开独立设置页，使用 **界面语言** 选择 **跟随浏览器 / English / 简体中文**，修改后自动保存；课表内也保留语言菜单，此前手动选择会保留。浏览器会提示此扩展可在下方适配列表中的十四个明确主机运行，不覆盖其他子域名或第三方来源。只有 TSS 读取已加载的课表响应，其余站点仅调整外观。
+界面默认跟随浏览器界面语言：中文环境显示简体中文，其他语言显示英文。在工具栏弹窗中点击设置分类可直接进入对应区域，或点击 **详细设置** 打开完整设置页，使用 **界面语言** 选择 **跟随浏览器 / English / 简体中文**，修改后自动保存；课表内也保留语言菜单，此前手动选择会保留。浏览器会提示此扩展可在下方适配列表中的十六个明确主机运行，不覆盖其他子域名或第三方来源。只有 TSS 读取已加载的课表响应，其余站点仅调整外观。
 
 ## 功能
+
+弹窗随当前页面变化：TSS 显示课表是否就绪，其他页面显示当前域名及网页报告的外观状态；页面无法响应时会明确显示状态不可用。本次 0.10.0 维护补丁完善了弹窗状态和登录加载外观。原有 SSO 开关包含 TSS Proxy 和明确的 UCSD Duo 主机，Duo 适配加载界面及已检查的安全密钥提示与失败页，包括标题、按钮、复选框、页脚和插图；已确认的 TSS ACS 中转页使用 TSS 开关且不显示课表操作。当前共十六个主机，版本仍为 0.10.0。重载扩展并刷新相关页面后生效。
 
 - **典型周** 归并每周固定时段；**期末** 显示受支持的 UCSD 期末周内已读取的安排。
 - 按课上色或单色（7 个预设色或自定义颜色）；每个课块完整显示课名、时间和教室。
 - 独立设置页和课表内都有 **界面语言** 控件；自动或手动选择会保存并同步，弹窗显示当前摘要，日期和星期随之切换。扩展管理页中的名称由浏览器决定。
 - **主题** 默认 **跟随系统**，系统颜色偏好变化时会立即更新；可在独立设置页或课表的 **外观** 中手动选择 **浅色 / 深色**，也可恢复自动模式。修改后自动保存，并同步到弹窗摘要、已启用的网站、匹配的子框架和课表。
-- 独立设置页中的 **网站外观** 提供 **TSS、Canvas、UCSD Podcasts、UCSD SSO（a5）、UCSD 校园网站、UCSD Parking、PrairieLearn、UCSD HDH** 八组开关，默认均开启，并列出各组的明确域名。校园网站组有五个主机，HDH 组包含住宿门户、本科住房公开官网和 Pavo 住宿信息主机，取消某组只恢复该组的原样。弹窗仅显示设置分类摘要，通过 **详细设置** 进入设置页。样式覆盖导航、卡片、表格、表单、悬停和弹层，**浅色** 恢复原样。a5 登录和错误页仅做外观适配，密码框可通过 CSS 着色，JavaScript 不读取输入内容或执行认证；其他组仍排除认证路径。未列出的来源、打印和系统强制色模式不做适配。图片和媒体保留原色，部分页眉字标和精确指定的导航、展开收起图标单独适配深色背景。
+- 独立设置页中的 **网站外观** 提供 **TSS、Canvas、UCSD Podcasts、UCSD SSO、UCSD 校园网站、UCSD Parking、PrairieLearn、UCSD HDH** 八组开关，默认均开启，并列出各组的明确域名。校园网站组有五个主机，HDH 组包含住宿门户、本科住房公开官网和 Pavo 住宿信息主机，取消某组只恢复该组的原样。弹窗仅显示设置分类摘要，通过 **详细设置** 进入设置页。样式覆盖导航、卡片、表格、表单、悬停和弹层，**浅色** 恢复原样。两个 UCSD SSO 网站适配登录与错误页外观，列出的 Duo 主机适配加载界面、安全密钥提示与失败页及校名字标。TSS 另外覆盖已确认的 ACS 中转页，其他认证路径保持排除；JavaScript 不读取输入内容或执行认证。未列出的来源、打印和系统强制色模式不做适配。图片和媒体保留原色，部分页眉字标和精确指定的导航、展开收起和 Duo 安全密钥图标单独适配深色背景。
 - **日历 .ics** 导出当前 TSS 标签页实际收到的全部上课日期，按钮显示总条数。ICS 的固定标签统一为英文（如 Lecture、Exam），课程名和教室保留学校原文。
 - **离线课表 .html** 生成独立网页（见下节）。
 
@@ -35,10 +37,10 @@ TritonCal 是电脑端 Chrome / Arc 浏览器扩展。它读取 UCSD TSS 首页�
 
 | 设置分组 | 支持的主机与公共入口 | 适配区域 |
 |---|---|---|
-| TSS | [tss.ucsd.edu](https://tss.ucsd.edu/) | 页眉与导航、加载占位层、概览卡片、课程详情表格、表单、日历和弹窗 |
+| TSS | [tss.ucsd.edu](https://tss.ucsd.edu/) | 页眉与导航、Fiori Elements 与 Product Home 两套加载骨架、概览卡片、课程详情表格、表单、日历和弹窗 |
 | Canvas | [canvas.ucsd.edu](https://canvas.ucsd.edu/) | 首页课程卡片与加载占位图、课程导航、内容面板、日历、菜单和编辑器控件 |
 | UCSD Podcasts | [podcast.ucsd.edu](https://podcast.ucsd.edu/) | 页眉、侧栏、目录与搜索表格、标签页、播放器和详情页框架 |
-| UCSD SSO（a5） | [a5.ucsd.edu](https://a5.ucsd.edu/) | 登录与错误页布局、公共页眉页脚和表单颜色；不参与认证 |
+| UCSD SSO | [a5.ucsd.edu](https://a5.ucsd.edu/)、[tssproxy.ucsd.edu](https://tssproxy.ucsd.edu/)、[api-ce13a1a7.duosecurity.com](https://api-ce13a1a7.duosecurity.com/) | UCSD 登录与错误页布局、Proxy 初始配色声明，以及 Duo 加载界面、安全密钥提示及失败页；不参与认证 |
 | UCSD 校园网站 | [students.ucsd.edu](https://students.ucsd.edu/)、[blink.ucsd.edu](https://blink.ucsd.edu/)、[catalog.ucsd.edu](https://catalog.ucsd.edu/)、[www.ucsd.edu](https://www.ucsd.edu/)、[ucsd.edu](https://ucsd.edu/) | 校园网站通用页眉、导航、卡片、表格、表单和公开折叠内容 |
 | UCSD Parking | [ucsd.aimsparking.com](https://ucsd.aimsparking.com/) | 门户导航、面板、表格、提示和停车许可类别按钮 |
 | PrairieLearn | [us.prairielearn.com](https://us.prairielearn.com/) | 导航、课程与表格框架、控件、代码块背景和语法颜色 |
@@ -79,7 +81,7 @@ TritonCal 是电脑端 Chrome / Arc 浏览器扩展。它读取 UCSD TSS 首页�
 - 界面语言是否默认跟随浏览器，能否在设置页手动选择、同步到课表并更新弹窗摘要，还能恢复“跟随浏览器”？
 - 主题是否默认跟随系统并即时更新，能否在设置页或课表中保存、同步手动浅色/深色选择并恢复“跟随系统”？
 - 检查常用 TSS 子页的导航、课程表格、表单、日期选择器、弹层和内嵌 TSS 视图是否可读，浅色模式能否恢复原样且不清空输入。
-- 八组网站（含匹配的内嵌视图）能否跟随同一主题，每项开关是否只恢复对应分组的原样；检查 a5 时不要分享或记录凭据。
+- 八组网站（含匹配的内嵌视图）能否跟随同一主题，每项开关是否只恢复对应分组的原样；检查任一 SSO 主机时不要分享或记录凭据。
 - 典型周中每个固定时段是否只出现一次；Final 是否包含官网确认的期末，未标记项目是否注明“期末周安排”。
 - 任意两门课的时间、课程名称和教室是否正确且完整显示。
 - “按课上色”和“单色”能否切换；单色预设和自定义颜色是否立即生效、刷新后是否保留。
@@ -90,7 +92,7 @@ TritonCal 是电脑端 Chrome / Arc 浏览器扩展。它读取 UCSD TSS 首页�
 
 ## 数据与限制
 
-插件只被动读取 TSS 页面已经收到的课表响应：不主动请求、不重放、不轮询 TSS，不自动点击，不参与登录，也不上传课表。Canvas、Podcasts、a5、受支持的校园网站、UCSD Parking、PrairieLearn 和三个 HDH 主机仅应用内置 CSS 和文档根节点主题标记，不处理页面内容或表单输入；没有服务器、统计或在线翻译。课程只保存在当前标签页内存中，只有单色选择（存于 TSS 的本地存储）以及语言、主题和各站开关（存于扩展自身存储）保存在本地。导出的文件包含个人课表，请勿随意分享。详见 [隐私说明（英文）](extension/PRIVACY.md)。
+插件只被动读取 TSS 页面已经收到的课表响应：不主动请求、不重放、不轮询 TSS，不自动点击，不参与登录，也不上传课表。Canvas、Podcasts、三个 SSO 主机、受支持的校园网站、UCSD Parking、PrairieLearn 和三个 HDH 主机仅应用内置 CSS 和文档根节点主题标记，不处理页面内容或表单输入；没有服务器、统计或在线翻译。课程只保存在当前标签页内存中，只有单色选择（存于 TSS 的本地存储）以及语言、主题和各站开关（存于扩展自身存储）保存在本地。导出的文件包含个人课表，请勿随意分享。详见 [隐私说明（英文）](extension/PRIVACY.md)。
 
 - 只有 TSS 的 `Room` 有值时才显示教室；`Location` 可能只是校园名，插件不会把它当作教室。
 - TSS 加载的数据不完整时，课表也不完整。典型周按“课程代码 + 类型 + section + 星期 + 起止时间 + 教室”归并，出现次数达到已读取周数一半（向上取整）才显示，考试不计入；目前没有学期筛选。
@@ -112,6 +114,6 @@ npm run package
 
 需要 Node.js ≥ 20，无 npm 依赖。`npm run package` 重新生成内置翻译，并按白名单在 `out/` 生成预览包和商店候选包。
 
-`scripts/check-site-themes.cjs` 保留最初五站的合成页面，此前五组完整通过属于历史结果。当前 TSS 定向检查（`--tss-only`）、新增的 a5/Parking/PrairieLearn/HDH 检查 `scripts/check-additional-themes.cjs`，以及完整中英 `scripts/check-ui.cjs` 均已通过。新增检查用假数据覆盖简洁弹窗、详细设置入口、八组开关/域名、默认值、同步、恢复、对比度及图片保留。所有浏览器检查使用独立无头浏览器和本地服务，不访问真实站点或个人浏览器资料。两个 ZIP 均包含 33 个白名单文件。命令和准确范围见 [MAINDOC.md §8](MAINDOC.md#8-fixtures-and-tests)；合成截图不代表已完成全站视觉验收。
+`scripts/check-site-themes.cjs` 保留最初五站的合成页面，此前五组完整通过属于历史结果。当前 TSS 定向检查（`--tss-only`）、新增的 a5/Parking/PrairieLearn/HDH 检查 `scripts/check-additional-themes.cjs`，以及完整中英 `scripts/check-ui.cjs` 均已通过。新增检查用假数据覆盖简洁弹窗、详细设置入口、八组开关/域名、默认值、同步、恢复、对比度及图片保留。所有浏览器检查使用独立无头浏览器和本地服务，不访问真实站点或个人浏览器资料。两个 ZIP 均包含 34 个白名单文件，其中包含独立的 Duo 加载界面样式。命令和准确范围见 [MAINDOC.md §8](MAINDOC.md#8-fixtures-and-tests)；合成截图不代表已完成全站视觉验收。
 
 全部技术文档（英文）见 [MAINDOC.md](MAINDOC.md)，AI 助手从 [AGENTS.md](AGENTS.md) 开始。个人抓取数据放在被忽略的 `input/`，生成物放在被忽略的 `out/`。

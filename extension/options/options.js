@@ -7,6 +7,24 @@
   document.head.append(themeStyle);
   const languageSelect = document.querySelector("#language-select");
   const themeSelect = document.querySelector("#theme-select");
+  let settingsReady = false;
+
+  // 分类链接仅定位已知区域；等偏好加载完才聚焦，不修改任何设置。
+  function focusHashSection() {
+    if (!settingsReady) return;
+    const destinations = {
+      "#appearance-settings": ["appearance-settings", "language-select"],
+      "#site-theme-settings": ["site-theme-settings", "site-tss"]
+    };
+    const destination = destinations[location.hash];
+    if (!destination) return;
+    const section = document.getElementById(destination[0]);
+    const control = document.getElementById(destination[1]);
+    if (section.disabled || control.disabled) return;
+    section.closest(".settings-card").scrollIntoView({ block: "start" });
+    control.focus({ preventScroll: true });
+  }
+  window.addEventListener("hashchange", focusHashSection);
   enhanceSiteRows();
   // 主题切换只更新颜色变量和选择器，不重建界面或改变焦点。
   function applyTheme() {
@@ -86,10 +104,17 @@
   languageSelect.addEventListener("change", () => setLanguage(languageSelect.value));
   onChange(render);
   render();
-  Promise.all([ready, theme.ready, sites.ready]).then(() => {
+  // 原生片段导航会在解析结束后重新定位焦点；初次定位必须等页面加载完成。
+  const documentLoaded = new Promise(resolve => {
+    if (document.readyState === "complete") resolve();
+    else window.addEventListener("load", resolve, { once: true });
+  });
+  Promise.all([ready, theme.ready, sites.ready, documentLoaded]).then(() => {
     render();
     document.querySelector("#appearance-settings").disabled = false;
     document.querySelector("#site-theme-settings").disabled = false;
+    settingsReady = true;
+    focusHashSection();
     document.documentElement.dataset.settingsReady = "true";
   });
 })();

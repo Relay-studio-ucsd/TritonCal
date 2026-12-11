@@ -61,8 +61,80 @@ async function contrast(locator) {
   });
 }
 
+// 弹窗只模拟固定形状的顶层状态回复，不复制课程内容或驱动网站。
+function installFixtureChrome({ version, locale = "en-US", openShadow = false, popupMock = {} }) {
+  if (openShadow) {
+    const attach = Element.prototype.attachShadow;
+    Element.prototype.attachShadow = function (options) { return attach.call(this, { ...options, mode: "open" }); };
+  }
+  window.__listeners = [];
+  window.__storageListeners = [];
+  window.__storagePending = [];
+  window.__messages = [];
+  window.__popupCalls = [];
+  window.__popupQueries = [];
+  window.__popupPending = { site: [], schedule: [], open: [] };
+  window.__forbiddenTabActions = [];
+  window.__popupMock = popupMock;
+  const reply = (name, fallback) => Object.hasOwn(window.__popupMock, name) ? window.__popupMock[name] : fallback;
+  const activeTab = () => Object.hasOwn(window.__popupMock, "tab") ? window.__popupMock.tab : { id: 1, url: new URLSearchParams(location.search).get("tab") || "https://tss.ucsd.edu/fiori" };
+  window.chrome = {
+    i18n: { getUILanguage: () => locale },
+    storage: { local: { get: async () => {
+      if (window.__popupMock.deferPreferences) await new Promise(resolve => window.__storagePending.push(resolve));
+      return window.__getPreferences();
+    }, set: values => window.__setPreferences(values) },
+      onChanged: { addListener: listener => window.__storageListeners.push(listener) } },
+    runtime: {
+      onMessage: { addListener: listener => window.__listeners.push(listener) },
+      getManifest: () => ({ version }),
+      getURL: file => new URL(`/extension/${file}`, location.origin).href,
+      openOptionsPage: async () => {
+        if (window.__popupMock.optionsError) throw Error("Synthetic options error");
+        window.__optionsOpenCount = (window.__optionsOpenCount ?? 0) + 1;
+      }
+    },
+    tabs: {
+      query: async options => {
+        window.__popupQueries.push(options);
+        if (window.__popupMock.queryError) throw Error("Synthetic tab query error");
+        const tab = activeTab();
+        return tab === null ? [] : [tab];
+      },
+      sendMessage: async (tabId, message, options) => {
+        window.__messages.push(message);
+        window.__popupCalls.push({ tabId, message, options });
+        const mock = window.__popupMock;
+        const pending = { "tritoncal:get-site-status": "site", "tritoncal:get-schedule-status": "schedule", "tritoncal:open-week-view": "open" }[message.type];
+        if (pending && mock[`defer${pending[0].toUpperCase()}${pending.slice(1)}`]) await new Promise(resolve => window.__popupPending[pending].push(resolve));
+        if (message.type === "tritoncal:get-site-status") {
+          if (mock.siteError) throw Error("Synthetic missing appearance receiver");
+          const site = globalThis.TritonCalSitePreferences?.forUrl(activeTab()?.url);
+          const preference = globalThis.TritonCalTheme?.preference() ?? "auto";
+          const state = !globalThis.TritonCalSitePreferences?.enabled(site) ? "disabled" : globalThis.TritonCalTheme?.resolved() === "dark" ? "dark" : "original";
+          return reply("siteReply", { site, state, preference });
+        }
+        if (message.type === "tritoncal:get-schedule-status") {
+          if (mock.scheduleError) throw Error("Synthetic missing schedule receiver");
+          return reply("scheduleReply", { ready: true });
+        }
+        if (message.type === "tritoncal:open-week-view") {
+          if (mock.openError) throw Error("Synthetic open error");
+          return reply("openReply", window.__popupResponse ?? { opened: true });
+        }
+        throw Error("Unexpected synthetic popup message");
+      }
+    }
+  };
+  for (const method of ["reload", "update", "create", "executeScript"]) chrome.tabs[method] = async (...args) => {
+    window.__forbiddenTabActions.push({ method, args });
+    throw Error("Popup must not drive or refresh a page");
+  };
+  window.close = () => { window.__closed = true; };
+}
+
 // 模拟扩展本地偏好广播；网络仅允许本地fixture源，绝不连接用户浏览器。
-async function createThemeContext(browser, origin, options = { colorScheme: "dark", viewport: { width: 1440, height: 1050 } }) {
+async function createThemeContext(browser, origin, options = { colorScheme: "dark", viewport: { width: 1440, height: 1050 } }, popupMock = {}) {
   const context = await browser.newContext(options);
   const preferences = {};
   const errors = [], foreignRequests = [];
@@ -81,17 +153,11 @@ async function createThemeContext(browser, origin, options = { colorScheme: "dar
       window.__storageListeners?.forEach(listener => listener(changes, "local"));
     }, changes))));
   });
-  await context.addInitScript(version => {
-    window.__storageListeners = [];
-    window.chrome = {
-      i18n: { getUILanguage: () => "en-US" },
-      storage: { local: { get: () => window.__getPreferences(), set: values => window.__setPreferences(values) },
-        onChanged: { addListener: listener => window.__storageListeners.push(listener) } },
-      runtime: { onMessage: { addListener() {} }, getManifest: () => ({ version }), openOptionsPage: async () => { window.__optionsOpenCount = (window.__optionsOpenCount ?? 0) + 1; } },
-      tabs: { query: async () => [{ id: 1, url: "https://tss.ucsd.edu/fiori" }], sendMessage: async () => ({ waiting: true }) }
-    };
-  }, JSON.parse(fs.readFileSync(path.join(root, "extension/manifest.json"), "utf8")).version);
+  await context.addInitScript(installFixtureChrome, {
+    version: JSON.parse(fs.readFileSync(path.join(root, "extension/manifest.json"), "utf8")).version,
+    locale: options.locale ?? "en-US", popupMock
+  });
   return { context, preferences, errors, foreignRequests };
 }
 
-module.exports = { createFixtureServer, contrast, createThemeContext };
+module.exports = { createFixtureServer, contrast, createThemeContext, installFixtureChrome };

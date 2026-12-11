@@ -1,0 +1,65 @@
+/* Observed Duo loading, security-key and error views on UCSD's exact tenant. */
+@media screen and (forced-colors: none) {
+  :root[data-tritoncal-site-theme="dark"] { color-scheme: dark; }
+  :root[data-tritoncal-site-theme="dark"],
+  :root[data-tritoncal-site-theme="dark"] body {
+    background-color: #141b24 !important;
+    color: #edf2f7 !important;
+  }
+
+  /* Duo paints these opaque layers over the already-dark document canvas. */
+  :root[data-tritoncal-site-theme="dark"] #pwl-prompt-root {
+    --color-font-base: #edf2f7;
+    --color-font-link: #75b7e5;
+    --svg-theme-high-contrast-200: #bcc9d8;
+    background: #141b24 !important;
+    color: #edf2f7 !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] #pwl-prompt-root .card--white-label__prompt {
+    background-color: #1b2532 !important;
+    color: #edf2f7 !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] #pwl-prompt-root .logo--white-label img {
+    filter: brightness(0) invert(1);
+  }
+  :root[data-tritoncal-site-theme="dark"] #pwl-prompt-root .Card__SecondaryButton:hover,
+  :root[data-tritoncal-site-theme="dark"] #pwl-prompt-root .Card__SecondaryButton:active {
+    color: #9ac5ea !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] #pwl-prompt-root .c--primary {
+    background: #263442 !important;
+    color: #edf2f7 !important;
+    border-color: #70869a !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] #pwl-prompt-root .c--primary:hover:not(:disabled) {
+    background: #354a5f !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] #pwl-prompt-root .c--primary:active:not(:disabled) {
+    background: #22303e !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] #pwl-prompt-root .c--primary:disabled {
+    background: #24313f !important;
+    color: #bcc9d8 !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] #pwl-prompt-root .Card__Footer__link,
+  :root[data-tritoncal-site-theme="dark"] #pwl-prompt-root .event_id_copy_button {
+    color: #75b7e5 !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] #pwl-prompt-root .Card__Footer__link:hover,
+  :root[data-tritoncal-site-theme="dark"] #pwl-prompt-root .Card__Footer__link:active,
+  :root[data-tritoncal-site-theme="dark"] #pwl-prompt-root .event_id_copy_button:hover,
+  :root[data-tritoncal-site-theme="dark"] #pwl-prompt-root .event_id_copy_button:active {
+    color: #9ac5ea !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] #pwl-prompt-root .event_id_container {
+    background-color: #22303e !important;
+    color: #bcc9d8 !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] #pwl-prompt-root .event_id_copy_button {
+    background: transparent !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] #pwl-prompt-root .checkbox--accessible:not(:checked) {
+    background: #263442 !important;
+    border-color: #70869a !important;
+  }
+}

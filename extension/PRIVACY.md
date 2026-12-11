@@ -1,19 +1,19 @@
 # TritonCal Privacy Policy
 
-Applies to the 0.10.0 preview. Last updated: 2026-12-10.
+Applies to the 0.10.0 preview. Last updated: 2026-12-11.
 
 TritonCal is an independent student project. It is not affiliated with or endorsed by UC San Diego.
 
 ## Where it runs
 
-The extension runs automatically on the exact HTTPS hosts in these eight appearance groups (fourteen exact hosts):
+The extension runs automatically on the exact HTTPS hosts in these eight appearance groups (sixteen exact hosts):
 
 | Group | Hosts |
 |---|---|
 | TSS | `tss.ucsd.edu` |
 | Canvas | `canvas.ucsd.edu` |
 | UCSD Podcasts | `podcast.ucsd.edu` |
-| UCSD SSO | `a5.ucsd.edu` |
+| UCSD SSO | `a5.ucsd.edu`, `tssproxy.ucsd.edu`, `api-ce13a1a7.duosecurity.com` |
 | UCSD campus websites | `students.ucsd.edu`, `blink.ucsd.edu`, `catalog.ucsd.edu`, `www.ucsd.edu`, `ucsd.edu` |
 | UCSD Parking | `ucsd.aimsparking.com` |
 | PrairieLearn | `us.prairielearn.com` |
@@ -37,7 +37,9 @@ The English and Chinese translations are bundled with the extension; no online t
 
 The Settings page, popup, timetable and enabled websites follow the system's light/dark preference by default, as reported by the browser's `prefers-color-scheme` media query. You can choose light or dark explicitly, or return to Follow system. This choice (`auto`, `light` or `dark`) is stored in the extension's `chrome.storage.local`, under `tritoncal:theme`; the inferred system theme is not stored or transmitted. The popup shows category summaries and opens the dedicated Settings page through **Detailed settings**. That page offers Language, Theme and independent switches for all eight groups above, all enabled by default; each group lists its exact hosts. Changes save automatically, without a separate Save action. Explicit group choices are booleans under `tritoncal:siteTheme:tss`, `tritoncal:siteTheme:canvas`, `tritoncal:siteTheme:podcast`, `tritoncal:siteTheme:sso`, `tritoncal:siteTheme:campus`, `tritoncal:siteTheme:parking`, `tritoncal:siteTheme:prairielearn` and `tritoncal:siteTheme:hdh`. The campus switch controls its five listed hosts, and the HDH switch controls its three listed hosts. These preferences contain no identity or schedule data, use no cloud sync, and are deleted when the extension is removed.
 
-Site theming changes a theme marker on the document root and applies bundled CSS. It does not read page content, inspect form values, change system settings, invoke SAP theme-loading APIs, or request resources from the websites. Known authentication paths remain excluded outside the exact `a5.ucsd.edu` SSO host. On a5, CSS can change the colours of login/error screens and password fields; JavaScript never reads the fields or their values, collects credentials, submits forms or takes part in authentication. Turning a group's switch off or selecting Light restores its original styles; print and forced-colour accessibility modes use the original site/browser styling. Offline HTML embeds the theme preference at download: automatic mode follows the device opening the file, while manual mode keeps that choice. You can also change the offline file's theme for the current session without extension APIs, persistent storage or network access.
+Site theming changes a theme marker on the document root and applies bundled CSS. On the exact TSS Proxy host, enabled dark mode also prepends an extension-owned `color-scheme` hint to the document head to set the early browser canvas. It checks only root/head availability and its own node, preserves existing metadata, and removes its hint for Light, site-off, print and forced-colour modes. It does not read page content, inspect form values, change system settings, invoke SAP theme-loading APIs, or request resources from the websites. Authentication appearance is limited to the two UCSD SSO hosts, the exact listed Duo tenant, and `https://tss.ucsd.edu/sap/saml2/sp/acs/500` (with an optional trailing slash). The TSS handoff uses the TSS switch; other TSS authentication routes remain excluded. The two UCSD SSO hosts receive login/error and password-field colours. Duo receives document, full-screen prompt and card colours, native colour-scheme styling, a filter scoped to the university wordmark, and colour changes for the observed security-key title, options link/button, illustration outline, primary actions, footer help link and diagnostic strip. The observed checkbox receives unchecked-state colours without changing its value; text/password fields and unrelated artwork are not targeted. JavaScript never reads the fields or their values, collects credentials, submits forms or takes part in authentication. Turning a group's switch off or selecting Light restores its original styles; print and forced-colour accessibility modes use the original site/browser styling. Offline HTML embeds the theme preference at download: automatic mode follows the device opening the file, while manual mode keeps that choice. You can also change the offline file's theme for the current session without extension APIs, persistent storage or network access.
+
+When opened, the popup uses the current tab's URL locally to identify its supported origin and authentication-route policy, and displays only its hostname. It asks the top-frame extension scripts for the extension's own appearance state and, on TSS, a boolean indicating whether the timetable is ready. These status replies contain no page content, course data or form values. Checking again repeats only these local status messages; it does not reload the website or request schedule data. The tab URL and status replies are not saved or transmitted to a server.
 
 When you click export, the browser downloads a file locally. ICS files contain course dates, times, names and rooms. Offline HTML files also contain the information needed to display the timetable, such as course types, but not raw responses or TSS event or module numbers. Downloaded files stay on your device until you delete them. If you send a file to someone or import it into an external calendar, that service handles the schedule information in the file under its own rules.
 
@@ -45,7 +47,8 @@ When you click export, the browser downloads a file locally. ICS files contain c
 
 - Site match `https://tss.ucsd.edu/*`: lets the page scripts observe the schedule TSS has received, show the weekly timetable, and apply local site-wide theme styles, including matching child frames.
 - Site matches `https://canvas.ucsd.edu/*` and `https://podcast.ucsd.edu/*`: local appearance only, including matching child frames; no page-content capture or processing.
-- Site match `https://a5.ucsd.edu/*`: local SSO appearance only, including CSS styling of authentication forms; no credential/form-value reads or authentication actions.
+- Site matches `https://a5.ucsd.edu/*` and `https://tssproxy.ucsd.edu/*`: local SSO appearance only, including CSS styling of authentication forms; no credential/form-value reads or authentication actions.
+- Site match `https://api-ce13a1a7.duosecurity.com/*`: loading-shell and observed security-key-view colours on this exact UCSD Duo tenant, under the SSO switch. Its separate stylesheet targets the document canvas, observed prompt/card containers, semantic text/illustration colours, observed primary/link/copy controls and checkbox appearance, the diagnostic strip and only the wordmark image. It does not style text/password fields or iframe/form containers. No credential, device or verification-value reads, MFA approvals or authentication actions. Other Duo tenants are not matched.
 - Site matches on the five campus hosts listed above: local campus-site appearance only, including matching child frames; no page-content capture or arbitrary subdomain access.
 - Site matches `https://ucsd.aimsparking.com/*` and `https://us.prairielearn.com/*`: local appearance only, including matching child frames; no parking, payment, assessment, answer or other page-content capture. Other AIMS Parking and PrairieLearn hosts are not matched.
 - Site matches `https://hdh-web.ucsd.edu/*`, `https://hdhughousing.ucsd.edu/*` and `https://pavo.ucsd.edu/*`: local HDH appearance only, including matching child frames; no housing, application, contract, room, address or account-content capture. Other HDH hosts are not matched.

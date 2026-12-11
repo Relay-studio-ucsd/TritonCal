@@ -6,7 +6,7 @@ const { chromium } = require("playwright");
 const { createFixtureServer, createThemeContext, contrast } = require("./site-theme-fixtures.cjs");
 
 const configs = {
-  sso: { host: "a5.ucsd.edu", surfaces: ["#sample-sso-screen", ".panel", "#sample-user", "#sample-password"], text: ["#sample-sso-type", "label", ".help-block"], preserved: ["#sample-footer-image"] },
+  sso: { host: "tssproxy.ucsd.edu", surfaces: ["#sample-sso-screen", ".panel", "#sample-user", "#sample-password", "#sample-proxy-navmenu"], text: ["#sample-sso-type", "label", ".help-block", "#sample-proxy-nav-link", "#sample-proxy-yellow"], preserved: ["#sample-footer-image", "#sample-proxy-yellow"] },
   parking: { host: "ucsd.aimsparking.com", surfaces: ["#upper_header", "#lower_header", "#parking-news", "#parking-home-card", "#parking-input", "#parking-table-cell"], text: ["#parking-news-text", "#parking-input", "#parking-category-button", "#parking-category-disabled", "#parking-nav-sprite"], preserved: ["#parking-artwork"] },
   prairielearn: { host: "us.prairielearn.com", surfaces: ["body", "#sample-card", "#sample-course-table", "#sample-footer", "#sample-code-wrapper"], text: ["#sample-plain-row td", "#sample-footer", "#sample-code-plain", "#sample-code-green", "#sample-code-magenta", ".linenodiv pre", ".highlight pre"], preserved: ["#sample-course-header", "#sample-course-colour", "#sample-course-image", "#sample-semantic-row", "#sample-danger-button"] },
   hdh: { host: "pavo.ucsd.edu", surfaces: ["#sample-hdh-panel", "#sample-hdh-portal-header > section", "#sample-hdh-navbar", "#sample-hdh-navmenu", "#sample-hdh-breadcrumb", "#sample-hdh-sidebar", "#sample-hdh-drawer-title", "#sample-hdh-table", "#LiveStepContainer", "#sample-rms-top", "#sample-rms-table th", "#sample-rms-cell", "#sample-rms-finish"], text: ["#sample-hdh-panel-text", "#sample-hdh-muted", "#sample-hdh-portal-title", "#sample-hdh-drawer-text", "#sample-hdh-input", "#sample-hdh-button", "#sample-rms-body", "#sample-rms-heading", "#sample-rms-neutral", "#sample-rms-warning", "#sample-rms-accent", "#sample-rms-cell"], preserved: ["#sample-hdh-artwork"], backgroundArt: ["#sample-hdh-photo"], pseudos: [{ selector: "#sample-hdh-drawer-title", pseudo: "::after" }] }
@@ -63,9 +63,17 @@ async function paints(page, config) {
     popup.on("pageerror", error => errors.push(error.message));
     await popup.setViewportSize({ width: 360, height: 600 });
     await popup.goto(`${origin}/extension/popup/popup.html`);
-    await popup.waitForFunction(() => Boolean(document.getElementById("interface-summary")?.textContent));
+    await popup.waitForFunction(() => document.documentElement.dataset.popupReady === "true");
+    assert.equal(await popup.locator("#page-title").textContent(), "TSS", "the current-page heading identifies the actual group");
+    assert.equal(await popup.locator("#site-status").getAttribute("data-state"), "original", "initial system-light appearance is confirmed independently of schedule readiness");
+    assert.equal(await popup.locator("#status").getAttribute("data-state"), "ready");
+    assert.equal(await popup.evaluate(() => window.__popupCalls.every(call => call.options?.frameId === 0 && Object.keys(call.message).length === 1)), true, "state queries target only the top frame and contain no page data");
     assert.equal(await popup.locator('.site-settings input[type="checkbox"]').count(), 0, "popup contains category summaries, not detailed site switches");
     assert.equal(await popup.locator("#language-select").count(), 0, "detailed interface controls live on the options page");
+    for (const [id, section] of [["open-interface-settings", "appearance-settings"], ["open-website-settings", "site-theme-settings"]]) {
+      assert.equal(await popup.locator(`#${id}`).getAttribute("href"), `../options/options.html#${section}`);
+      assert.equal(await popup.locator(`#${id}`).getAttribute("target"), "_blank");
+    }
     await popup.locator("#open-options").click();
     assert.equal(await popup.evaluate(() => window.__optionsOpenCount), 1, "the actual details button invokes Chrome's options-page entry point");
     const settings = await context.newPage();
@@ -136,6 +144,13 @@ async function paints(page, config) {
         await page.mouse.move(0, 0);
       }
       if (id === "sso") {
+        for (const id of ["sample-proxy-logo-extended", "sample-proxy-logo-campus"]) {
+          assert.equal(await page.locator(`#${id}`).evaluate(node => getComputedStyle(node).filter), "invert(1) hue-rotate(180deg)");
+          assert.ok(await page.locator(`#${id}`).evaluate(node => node.complete && node.naturalWidth > 0), "invented wordmark renders without requesting the real asset");
+        }
+        await page.locator("#sample-proxy-yellow").hover();
+        assert.ok(await contrast(page.locator("#sample-proxy-yellow")) >= 4.5, "the distinct yellow provider option stays readable on hover");
+        await page.mouse.move(0, 0);
         assert.equal(dark.surfaces[0].background, "rgb(30, 40, 52)", "the real login card family must not stay cream");
         assert.equal(dark.text[0].foreground, "rgb(189, 202, 216)", "the nested directory label must not stay dark grey");
         await page.locator("#sample-user").fill("FAKE-edited-user");

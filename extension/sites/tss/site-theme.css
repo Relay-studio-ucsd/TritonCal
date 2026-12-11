@@ -325,6 +325,27 @@
     background-color: var(--tritoncal-tss-divider) !important;
     background-image: linear-gradient(90deg, var(--tritoncal-tss-divider) 0%, var(--tritoncal-tss-border) 50%, var(--tritoncal-tss-divider) 100%) !important;
   }
+  /* Shell-home uses product_homes1 plPHP placeholders, separate from sapFe. */
+  :root[data-tritoncal-site-theme="dark"] .plPHP {
+    --sapUiTileBackground: var(--tritoncal-tss-surface) !important;
+    --sapUiTileBorderColor: var(--tritoncal-tss-divider) !important;
+    --Shimmer1: var(--tritoncal-tss-divider) !important;
+    --Shimmer2: var(--tritoncal-tss-border) !important;
+    background-color: var(--tritoncal-tss-canvas) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] :where(.plHeader, .plContent) { background-color: var(--tritoncal-tss-canvas) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.plPHPCardVersion1, .plPHPCardVersion2, .plPHPCardVersion4, .plPHPCardVersion3 .plHorizontalLayout > *, .plOVPCard) {
+    background-color: var(--tritoncal-tss-surface) !important;
+    border-color: var(--tritoncal-tss-divider) !important;
+  }
+  :root[data-tritoncal-site-theme="dark"] .plPHPCardHeader { background-color: var(--tritoncal-tss-raised) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.plDonutChartInnerCircle, .plDonutChartCutOut) { background-color: var(--tritoncal-tss-surface) !important; }
+  :root[data-tritoncal-site-theme="dark"] :where(.plText, .plAction, .plVerticalBar, .plAvatar, .plDonutChart),
+  :root[data-tritoncal-site-theme="dark"] .plChartVertMeasure::before,
+  :root[data-tritoncal-site-theme="dark"] .plChartHorMeasure::after {
+    background-color: var(--tritoncal-tss-divider) !important;
+    background-image: linear-gradient(90deg, var(--tritoncal-tss-divider) 0%, var(--tritoncal-tss-border) 50%, var(--tritoncal-tss-divider) 100%) !important;
+  }
   :root[data-tritoncal-site-theme="dark"] :where(.sapUiLocalBusyIndicator, .sapUiLocalBusyIndicatorSizeMedium, .sapUiLocalBusyIndicatorSizeBig) { background-color: var(--tritoncal-tss-surface) !important; }
   :root[data-tritoncal-site-theme="dark"] .sapUiLocalBusyIndicatorAnimation > div { background-color: var(--tritoncal-tss-accent) !important; }
 
