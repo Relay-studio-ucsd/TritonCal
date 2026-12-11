@@ -28,7 +28,7 @@ The 0.8.0 and 0.9.0 documentation updates were written by GPT-6 (Codex), credite
 
 TritonCal is a Chrome Manifest V3 browser extension (used in Chrome and Arc on desktop). It passively reads the courses a UCSD student has booked in **TSS** (Triton Student System, `tss.ucsd.edu`), shows them as a weekly timetable inside the TSS page, and exports an ICS calendar file or a standalone offline HTML timetable. It is an independent student project, not affiliated with or endorsed by UC San Diego.
 
-Current source version: **0.10.0**, an unreleased source preview. It also offers system-following dark themes for eight independently controlled groups on sixteen exact hosts: TSS, Canvas, UCSD Podcasts, UCSD SSO, selected UCSD campus websites, UCSD Parking, PrairieLearn and UCSD HDH. Only TSS processes timetable data; the other seven groups receive appearance changes only. The toolbar popup summarizes settings and opens a dedicated Settings page for language, theme and site switches. The latest release recorded in this document is **v0.6.0** (§10).
+Current source version: **0.10.0**, released as a desktop preview on 2026-12-11. It also offers system-following dark themes for eight independently controlled groups on sixteen exact hosts: TSS, Canvas, UCSD Podcasts, UCSD SSO, selected UCSD campus websites, UCSD Parking, PrairieLearn and UCSD HDH. Only TSS processes timetable data; the other seven groups receive appearance changes only. The toolbar popup summarizes settings and opens a dedicated Settings page for language, theme and site switches. The latest release recorded in this document is **v0.10.0** (§10).
 
 ### 1.2 Planned scope
 
@@ -131,7 +131,11 @@ Source: [UCSD Academic and Administrative Calendar 2026–2027](https://blink.uc
 | Winter 2027 | 2027-01-04 | 2027-01-04 (Mon) | 2027-03-12 (Fri) | 03-13 – 03-20 | 01-18 MLK Day; 02-15 Presidents' Day |
 | Spring 2027 | 2027-03-24 | 2027-03-29 (Mon) | 2027-06-04 (Fri) | 06-05 – 06-11 | 03-26 Farmworkers Day (before instruction); 05-31 Memorial Day |
 
-The `terms` table in `extension/sites/tss/plan.js` stores, for each quarter, the begin date, the first day of finals and the last day of finals.
+The `terms` table in `extension/sites/tss/plan.js` stores, for each quarter, the begin date, the first day of finals and the last day of finals. These three ranges are bundled constants, not an automatically refreshed calendar.
+
+The event model has no quarter identifier; `finalSource` classifies each event by its own date. The extension does not read `AcademicYear`/`AcademicSession` from the unused booked-module endpoint, provide a quarter selector, or partition the captured events into separate quarters.
+
+`content.js` replaces the current in-memory snapshot with the latest accepted timetable response. If that response spans quarters, Typical week computes its frequency threshold across the full date span and Final collects qualifying events across that snapshot; neither isolates a selected quarter. This implementation clarification was written by GPT-6 (Codex).
 
 US daylight saving time ends on **2026-11-01** (PDT → PST). Calendar times must therefore carry `TZID=America/Los_Angeles`; a fixed UTC offset would shift every class after November by an hour.
 
@@ -437,7 +441,7 @@ Existing `tritoncal:siteTheme:<id>` enable booleans are preserved. New `tritonca
 - Groups events by (code, or name if there is no code; type; section; weekday; start; end; room) and counts **distinct dates** per group.
 - `weeks` is the number of natural weeks from the earliest to the latest loaded event. A group is kept if it occurs on at least `ceil(weeks / 2)` dates. The UI shows both numbers and asks the user to let TSS load the whole term.
 - Excludes events with `isExam === true` and any event inside a known finals period.
-- The grid shows weekdays only; internally it uses the fixed anchor week of 2026-01-05.
+- The grid shows Monday–Friday, adding Saturday and Sunday if retained events occur on a weekend; internally it uses the fixed anchor week of 2026-01-05.
 
 **Final** (`planFinal`)
 
@@ -1032,6 +1036,7 @@ Tag releases as `vX.Y.Z`.
 | 0.9.0 | 2026-12-09 | yes: `a1dc76a` | Follow system / Light / Dark themes across the popup, timetable and offline HTML; 21-file ZIP; not yet released | 60 |
 | 0.10.0 | 2026-12-10 | yes: `109de71` | TSS/Canvas/Podcasts/a5/campus/Parking/PrairieLearn/HDH dark styles; eight independent switches; compact popup and dedicated Settings page; matching frames, system default and original-style restoration; 33-file ZIP; not yet released | 81 |
 | 0.10.0 (maintenance) | 2026-12-11 | yes: `387077b` | Current-page popup status and settings links; rounded shell; Proxy/Duo and exact TSS ACS appearance; Product Home skeletons; owned early Proxy colour hint; 34-file ZIP; version unchanged and not yet released | 98 |
+| 0.10.0 (release) | 2026-12-11 | yes: `bb6648b`, tag `v0.10.0` | Cumulative desktop preview: appearance adapters, embedded export, adaptive dashboard, continuous Settings and independent site themes; published with a 37-file preview ZIP | 114 |
 
 Versions marked "no" were local iterations recorded in the project log. Their work reached git through the 0.5.1 upload or the six 0.6.0 commits. The log mentions a local backup branch `codex/backup-local-0.5.5-2026-10-25` (`6886304`); it is not on `origin`.
 
@@ -1039,13 +1044,15 @@ Versions marked "no" were local iterations recorded in the project log. Their wo
 
 ## 10. Release status
 
-Release record as of 2026-11-21; unreleased source updated on 2026-12-11:
+Release record updated on 2026-12-11 (documentation by GPT-6 (Codex)):
 
 - **v0.6.0 is released** ([release page](https://github.com/Relay-studio-ucsd/TritonCal/releases/tag/v0.6.0)), published by Nya~ on 2026-11-21.
   - Tag `v0.6.0` points to `65ce62a`, the PR #6 merge and the last commit before the 0.7.0 restructure; the code is exactly as IpoKlay wrote it.
   - It was built from that commit (40/40 tests pass). The only asset is `tritoncal-extension-preview-0.6.0.zip` (21 files, SHA-256 `d443ff652ca020798d11b5d83ad932d75bfb262e44e2d03ebb6f727dd292a039`), and its privacy link points to the `v0.6.0` copy of `PRIVACY.md`.
   - PR #6 had no formal approving review (GitHub status `REVIEW_REQUIRED`). Daniel Chen commented "good" and merged it with admin rights.
-- The current source version is **0.10.0**, including the appearance patches, standalone Neumorphism design (`a3daa5c`) and embedded-export/control-popup follow-up; it remains unreleased and untagged. Both current ZIPs contain 37 allowlisted files, including the feature preference and TSS export-entry modules. Publishing a tagged release remains a separate maintainer action.
+- **v0.10.0 is released** ([release page](https://github.com/Relay-studio-ucsd/TritonCal/releases/tag/v0.10.0)), published on 2026-12-11 from `bb6648b56d594129f07b5dde901ae47b35057827`. It includes the appearance patches, standalone Neumorphism, embedded export, adaptive TSS cards, continuous Options navigation and independent site themes.
+  - All 114 unit tests passed before packaging. The only attached asset is `tritoncal-extension-preview-0.10.0.zip`, containing 37 allowlisted files, each verified against that commit; SHA-256 `08de398054a7e5886af626342d30e95e84fca5fba0212dfe02b0691ad30fc8ea`. The store-candidate ZIP was built but not published.
+  - The release tag, latest-release entry, asset digest, install instructions and versioned privacy link were verified. The manual acceptance items below remain open; publishing this desktop preview does not establish every live-site workflow.
 
 Release procedure:
 

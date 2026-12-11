@@ -4,13 +4,13 @@ English | [简体中文](README.zh-CN.md)
 
 TritonCal is a desktop browser extension for Chrome and Arc. It takes the classes the UCSD TSS home page has already loaded and shows them as a typical week and a finals view, with full course codes, titles, times and rooms. It can export a calendar file (.ics) or a standalone offline HTML timetable. TritonCal is an independent student project, not affiliated with or endorsed by UC San Diego.
 
-Latest recorded release: **v0.6.0**, on [GitHub Releases](https://github.com/Relay-studio-ucsd/TritonCal/releases). The current source version is **0.10.0**, an unreleased source preview: it adds dark styles for TSS, Canvas, UCSD Podcasts, UCSD SSO, selected UCSD campus websites, UCSD Parking, PrairieLearn and UCSD HDH, with eight independent appearance switches and per-site themes. Sites default to Follow global; the global default follows the system. The popup controls appearance and features; the timetable/export entry is embedded in TSS. The instructions below describe this source version; v0.6.0 still has the previous interface. Chrome Web Store publication is deferred because developer registration requires a fee, so the extension is loaded manually.
+Latest release: **[v0.10.0](https://github.com/Relay-studio-ucsd/TritonCal/releases/tag/v0.10.0)**, a desktop preview published on 2026-12-11. The current source version is **0.10.0**: it adds dark styles for TSS, Canvas, UCSD Podcasts, UCSD SSO, selected UCSD campus websites, UCSD Parking, PrairieLearn and UCSD HDH, with eight independent appearance switches and per-site themes. Sites default to Follow global; the global default follows the system. The popup controls appearance and features; the timetable/export entry is embedded in TSS. The instructions below describe this release. Chrome Web Store publication is deferred because developer registration requires a fee, so the extension is loaded manually.
 
 ## Install
 
 You don't need Node.js, the developer tools or any copied TSS responses.
 
-1. Use this checkout's `extension` folder for the unreleased version. For a published version, download `tritoncal-extension-preview-<version>.zip` from [Releases](https://github.com/Relay-studio-ucsd/TritonCal/releases) and extract it to get the `extension` folder.
+1. Download [tritoncal-extension-preview-0.10.0.zip](https://github.com/Relay-studio-ucsd/TritonCal/releases/download/v0.10.0/tritoncal-extension-preview-0.10.0.zip) and extract it to get the `extension` folder. Developers can also use this checkout's `extension` folder.
 2. Type `chrome://extensions` into the browser's address bar (Arc: `arc://extensions`) and press Enter.
 3. Turn on **Developer mode** (top right).
 4. Click **Load unpacked** and select the extracted `extension` folder. That folder must directly contain `manifest.json`.

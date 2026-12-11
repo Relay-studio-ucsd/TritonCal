@@ -4,13 +4,13 @@
 
 TritonCal 是电脑端 Chrome / Arc 浏览器扩展。它读取 UCSD TSS 首页已经加载的课程，显示典型周和 Final 视图，完整显示课程代码、课名、时间和教室，并可导出日历文件（.ics）或独立的离线 HTML 课表。这是独立学生项目，与 UC San Diego 官方没有隶属或背书关系。
 
-文档记录的最新发布为 **v0.6.0**，在 [GitHub Releases](https://github.com/Relay-studio-ucsd/TritonCal/releases) 下载。当前源码版本为 **0.10.0**，该源码版本尚未发布：新增 TSS、Canvas、UCSD Podcasts、UCSD SSO、部分 UCSD 校园网站、UCSD Parking、PrairieLearn 和 UCSD HDH 的深色样式，八组可独立开关并选择主题，默认跟随全局，全局默认跟随系统。新版弹窗控制功能和外观，课表导出入口嵌入 TSS 页面。以下说明对应当前源码，v0.6.0 仍使用旧界面。Chrome 应用商店因开发者注册需付费，暂不上架，需要手动加载。
+最新发布为 **[v0.10.0](https://github.com/Relay-studio-ucsd/TritonCal/releases/tag/v0.10.0)**，于 2026-12-11 发布桌面预览版。当前源码版本为 **0.10.0**：新增 TSS、Canvas、UCSD Podcasts、UCSD SSO、部分 UCSD 校园网站、UCSD Parking、PrairieLearn 和 UCSD HDH 的深色样式，八组可独立开关并选择主题，默认跟随全局，全局默认跟随系统。新版弹窗控制功能和外观，课表导出入口嵌入 TSS 页面。以下说明对应本次发布。Chrome 应用商店因开发者注册需付费，暂不上架，需要手动加载。
 
 ## 安装
 
 不需要安装 Node、不需要打开开发者工具，也不需要复制接口响应。
 
-1. 使用当前源码目录中的 `extension` 文件夹体验未发布版本。使用已发布版本时，从 [Releases 页面](https://github.com/Relay-studio-ucsd/TritonCal/releases) 下载 `tritoncal-extension-preview-<版本号>.zip` 并解压。
+1. 下载 [tritoncal-extension-preview-0.10.0.zip](https://github.com/Relay-studio-ucsd/TritonCal/releases/download/v0.10.0/tritoncal-extension-preview-0.10.0.zip) 并解压，得到 `extension` 文件夹。开发者也可以使用当前源码目录中的 `extension` 文件夹。
 2. 在浏览器地址栏输入 `chrome://extensions` 并回车（Arc 也可输入 `arc://extensions`）。
 3. 打开页面右上角的 **开发者模式 / Developer mode**。
 4. 点击 **加载已解压的扩展程序 / Load unpacked**，选择解压出来的 `extension` 文件夹；选中的文件夹里应直接有 `manifest.json`。
