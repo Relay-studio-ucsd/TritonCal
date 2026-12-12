@@ -11,7 +11,7 @@
     .popup-shell { padding: 12px; border: 1px solid var(--tc-divider); border-radius: 18px; overflow: hidden; background: var(--tc-canvas); }
     p { margin: 0; }
     header { display: flex; align-items: center; gap: 10px; padding: 2px 0 12px; }
-    .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: var(--tc-surface); color: var(--tc-accent-text); box-shadow: var(--tc-inset-small); font: 700 24px/1 Georgia, serif; }
+    .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: var(--tc-surface); color: var(--tc-accent-text); box-shadow: var(--tc-raised); font: 700 24px/1 Georgia, serif; }
     .brand { font-size: 18px; letter-spacing: -.5px; }
     .site { margin-left: auto; border: 1px solid var(--tc-border); border-radius: 6px; padding: 3px 8px; color: var(--tc-muted); font-size: 11px; font-weight: 600; }
     .page-card { background: var(--tc-surface); border: 1px solid var(--tc-divider); border-radius: 14px; padding: 16px; box-shadow: var(--tc-inset); }
@@ -42,11 +42,12 @@
     #schedule-export-control { margin-top: 12px; }
     :is(button, a, input):focus-visible { outline: 2px solid var(--tc-focus); outline-offset: 3px; }
     @media (forced-colors: active) { .page-card, .overview-row, .brand-mark, button { box-shadow: none !important; border: 1px solid CanvasText !important; } }
+    .brand-mark svg { display: block; width: 100%; height: 100%; }
   </style>
 </head>
 <body>
   <div class="popup-shell">
-  <header><span class="brand-mark" aria-hidden="true">T</span><strong class="brand">TritonCal</strong><span class="site" id="current-site"></span></header>
+  <header><span class="brand-mark" aria-hidden="true"></span><strong class="brand">TritonCal</strong><span class="site" id="current-site"></span></header>
   <main>
     <section class="page-card" id="page-card" aria-labelledby="page-title">
       <h1 id="page-title" tabindex="-1"></h1>

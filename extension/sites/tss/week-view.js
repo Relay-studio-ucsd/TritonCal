@@ -67,6 +67,7 @@
       header { padding: 16px 24px; border-bottom: 1px solid var(--tc-divider); background: var(--tc-surface); }
       .heading, .heading-actions, .brand { display: flex; align-items: center; gap: 12px; }
       .heading { justify-content: space-between; }
+      .brand-mark svg { display: block; width: 100%; height: 100%; }
       .brand { font-size: 19px; font-weight: 700; letter-spacing: -.5px; }
       .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 4px; background: var(--tc-accent-soft); color: var(--tc-accent-text); font: 700 23px/1 Georgia, serif; }
       .theme-select { max-width: 200px; border: 1px solid var(--tc-border); border-radius: 4px; color: var(--tc-text); background: var(--tc-surface); padding: 7px 10px; font-size: 12px; }
@@ -187,7 +188,7 @@
       .scroll[data-style="neumorphism"][data-layout="compact"] .day { padding: 10px; gap: 12px; }
       .shell { border-color: var(--tc-divider); border-radius: 20px; }
       .brand { letter-spacing: -.3px; line-height: 1.3; }
-      .brand-mark { flex: 0 0 34px; border-radius: 10px; background: var(--tc-surface); box-shadow: var(--tc-inset-small); }
+      .brand-mark { flex: 0 0 34px; border-radius: 10px; background: var(--tc-surface); box-shadow: var(--tc-raised); }
       .close { background: var(--tc-surface); border: 1px solid var(--tc-divider); border-radius: 9px; box-shadow: var(--tc-inset-small); }
       .controls { border: 0; border-radius: 14px; margin: 16px 0 16px 16px; background: var(--tc-surface); box-shadow: var(--tc-inset); }
       .quarter-select, .setting-select, .theme-select, .date-range input, .composition-field input[type="number"], input[type="color"] { border-color: var(--tc-divider); border-radius: 9px; background: var(--tc-surface); box-shadow: var(--tc-inset-small); }
@@ -313,7 +314,8 @@
       const headingActions = element("div", null, "heading-actions");
       headingActions.append(closeButton);
       const brand = element("div", null, "brand");
-      const mark = element("span", "T", "brand-mark");
+      const mark = element("span", null, "brand-mark");
+      mark.innerHTML = theme.brandMark;
       mark.setAttribute("aria-hidden", "true");
       brand.append(mark, element("span", t("dialogTitle")));
       heading.append(brand, headingActions);

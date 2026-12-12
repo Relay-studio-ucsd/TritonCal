@@ -21,6 +21,37 @@ function createTheme(chrome = chromeFor(), media = mediaFor(), globals = {}) {
   return context.TritonCalTheme;
 }
 
+test("toolbar icons follow system scheme independently of manual interface theme", async () => {
+  const chrome = chromeFor();
+  const media = mediaFor(true), calls = [];
+  chrome.runtime = { getURL: file => `chrome-extension://test/${file}` };
+  chrome.action = { setIcon: async details => calls.push(JSON.parse(JSON.stringify(details.path))) };
+  const theme = createTheme(chrome, media);
+  await theme.ready;
+  assert.deepEqual(calls.at(-1), { 16: "chrome-extension://test/icons/icon-dark-16.png", 32: "chrome-extension://test/icons/icon-dark-32.png" });
+  await theme.setPreference("light");
+  assert.equal(calls.length, 1, "manual UI appearance cannot overwrite the system toolbar scheme");
+  media.change(false);
+  assert.deepEqual(calls.at(-1), { 16: "chrome-extension://test/icons/icon-16.png", 32: "chrome-extension://test/icons/icon-32.png" });
+  media.change(true);
+  assert.equal(theme.resolved(), "light");
+  assert.equal(calls.at(-1)[16], "chrome-extension://test/icons/icon-dark-16.png");
+});
+
+test("unavailable or rejected toolbar icon updates do not break theme initialization or changes", async () => {
+  for (const setIcon of [() => { throw Error("unavailable"); }, async () => { throw Error("rejected"); }]) {
+    const chrome = chromeFor(), media = mediaFor();
+    chrome.runtime = { getURL: file => `chrome-extension://test/${file}` };
+    chrome.action = { setIcon };
+    const theme = createTheme(chrome, media);
+    await theme.ready;
+    media.change(true);
+    assert.equal(theme.resolved(), "dark");
+    await theme.setPreference("light");
+    assert.equal(theme.resolved(), "light");
+  }
+});
+
 test("theme follows system light and dark by default without saving an inferred choice", async () => {
   for (const dark of [false, true]) {
     const chrome = chromeFor();

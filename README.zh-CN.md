@@ -4,13 +4,13 @@
 
 TritonCal 是电脑端 Chrome / Arc 浏览器扩展。它读取 UCSD TSS 首页已经加载的课程，显示典型周、具体周和 Final 视图，完整显示课程代码、课名、时间和教室，并可导出日历文件（.ics）、独立的 HTML 课表或 PNG／SVG 图片。这是独立学生项目，与 UC San Diego 官方没有隶属或背书关系。
 
-最新发布为 **[v1.0.0](https://github.com/Relay-studio-ucsd/TritonCal/releases/tag/v1.0.0)**，于 2026-12-11 发布。新增学期与日期范围选择、具体周、时区控制，以及与预览一致的 PNG／SVG 导出。包含八组独立网站主题、自适应 TSS 首页布局和详细设置。Chrome 应用商店上架正在准备中；商店审核通过前，请使用下方 GitHub 发布包安装。
+**[TritonCal 1.0.1](https://github.com/Relay-studio-ucsd/TritonCal/releases/tag/v1.0.1)** 换上日历与三叉戟图标，添加深色工具栏配色，并统一了弹窗、设置页和课表编辑器中的外凸图标底座。Chrome 应用商店上架准备中，可通过下方 GitHub 发布包安装。
 
 ## 安装
 
 不需要安装 Node、不需要打开开发者工具，也不需要复制接口响应。
 
-1. 下载 [tritoncal-extension-preview-1.0.0.zip](https://github.com/Relay-studio-ucsd/TritonCal/releases/download/v1.0.0/tritoncal-extension-preview-1.0.0.zip) 并解压，得到 `extension` 文件夹。开发者也可以使用当前源码目录中的 `extension` 文件夹。
+1. 下载 [tritoncal-extension-preview-1.0.1.zip](https://github.com/Relay-studio-ucsd/TritonCal/releases/download/v1.0.1/tritoncal-extension-preview-1.0.1.zip) 并解压，得到 `extension` 文件夹。开发者也可以使用当前源码目录中的 `extension` 文件夹。
 2. 在浏览器地址栏输入 `chrome://extensions` 并回车（Arc 也可输入 `arc://extensions`）。
 3. 打开页面右上角的 **开发者模式 / Developer mode**。
 4. 点击 **加载已解压的扩展程序 / Load unpacked**，选择解压出来的 `extension` 文件夹；选中的文件夹里应直接有 `manifest.json`。
@@ -121,7 +121,7 @@ npm test
 npm run package
 ```
 
-需要 Node.js ≥ 20，无 npm 依赖。`npm run package` 重新生成内置翻译，并按白名单在 `out/` 生成预览包和商店候选包。
+需要 Node.js ≥ 20，无 npm 依赖。`npm run package` 重新生成内置翻译与内联图标，并按白名单在 `out/` 生成预览包和商店候选包。
 
 `scripts/check-site-themes.cjs` 保留最初五站的合成页面，此前五组完整通过属于历史结果。当前 TSS 定向检查（`--tss-only`）、新增的 a5/Parking/PrairieLearn/HDH 检查 `scripts/check-additional-themes.cjs`，以及完整中英 `scripts/check-ui.cjs` 均已通过。新增检查用假数据覆盖简洁弹窗、详细设置入口、八组开关/域名、默认值、同步、恢复、对比度及图片保留。所有浏览器检查使用独立无头浏览器和本地服务，不访问真实站点或个人浏览器资料。两个 ZIP 均包含 37 个白名单文件，其中包含独立的 Duo 加载界面样式。命令和准确范围见 [MAINDOC.md §8](MAINDOC.md#8-fixtures-and-tests)；合成截图不代表已完成全站视觉验收。
 

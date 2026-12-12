@@ -280,7 +280,8 @@ async function checkLoadingStages(browser, origin) {
     assert.equal(await view.getAttribute("data-theme"), "light");
     assert.equal(await view.locator(".theme-select").inputValue(), "light");
     assert.equal(preferences["tritoncal:theme"], undefined, "inferred theme is not persisted");
-    assert.equal(await view.locator(".brand").textContent(), `T${t("dialogTitle")}`);
+    assert.equal(await view.locator(".brand").textContent(), t("dialogTitle"));
+    assert.equal(await view.locator(".brand-mark svg").count(), 1);
     assert.equal(await view.locator('[data-focus="style"]').inputValue(), "classic");
     assert.equal(await view.locator('[data-focus="time-mode"]').inputValue(), "compact");
     assert.equal(await view.locator(".event").count(), 13);

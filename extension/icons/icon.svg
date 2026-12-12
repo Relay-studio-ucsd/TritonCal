@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <rect x="16" y="16" width="96" height="96" rx="23" fill="#1468a0"/>
-  <rect x="32" y="38" width="64" height="60" rx="9" fill="#fff"/>
-  <path d="M32 53H96" stroke="#dce8f0" stroke-width="3"/>
-  <path d="M47 31V43M81 31V43" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
-  <rect x="41" y="62" width="13" height="22" rx="3" fill="#6c9fbd"/>
-  <rect x="58" y="70" width="13" height="20" rx="3" fill="#75a699"/>
-  <rect x="75" y="61" width="13" height="14" rx="3" fill="#d7b46b"/>
+  <rect x="16" y="26" width="96" height="86" rx="13" fill="var(--tc-brand-paper,#f5f0e6)" stroke="var(--tc-brand-border,#bac5d3)" stroke-width="1"/>
+  <path d="M29 26H99A13 13 0 0 1 112 39V52H16V39A13 13 0 0 1 29 26Z" fill="var(--tc-brand-header,#182b49)"/>
+  <circle cx="39" cy="38" r="7" fill="var(--tc-brand-paper,#f5f0e6)"/>
+  <circle cx="89" cy="38" r="7" fill="var(--tc-brand-paper,#f5f0e6)"/>
+  <path d="M39 20V37M89 20V37" stroke="#ffcd00" stroke-width="7" stroke-linecap="round"/>
+  <path d="M340 10L365 375L284 335L213 455L286 515L577 214L522 152L890 10L747 378L687 323L383 614L443 687L566 615L523 537L890 560L400 856L286 706L95 890L10 804L192 613L44 500Z" transform="translate(38 55) scale(.058)" fill="var(--tc-brand-trident,#142b4d)" stroke="#ffcd00" stroke-width="26" stroke-linejoin="round"/>
 </svg>

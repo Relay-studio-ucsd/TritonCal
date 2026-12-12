@@ -15,7 +15,7 @@ const names = [
   "sites/hdh/site-theme.css",
   "popup/popup.html", "popup/popup.js", "PRIVACY.md",
   "options/options.html", "options/options.js",
-  "icons/icon.svg", "icons/icon-16.png", "icons/icon-32.png", "icons/icon-48.png", "icons/icon-128.png"
+  "icons/icon.svg", "icons/icon-16.png", "icons/icon-32.png", "icons/icon-48.png", "icons/icon-128.png", "icons/icon-dark-16.png", "icons/icon-dark-32.png"
 ];
 
 // ZIP 使用 CRC32 校验内容；无需安装压缩工具或 npm 依赖。

@@ -69,6 +69,14 @@ function writeCopy() {
       }, rows);
       await page.locator('#tritoncal-export-button:not([disabled])').click();
       const view = page.locator('#tritoncal-week-root');
+      const brand = await view.locator('.brand-mark svg').evaluate(svg => {
+        const luminance = node => getComputedStyle(node).fill.match(/[\d.]+/g).slice(0, 3).map(Number).map(value => {
+          const n = value / 255; return n <= .04045 ? n / 12.92 : ((n + .055) / 1.055) ** 2.4;
+        }).reduce((sum, n, index) => sum + n * [.2126, .7152, .0722][index], 0);
+        return { paper: luminance(svg.querySelector('rect')), trident: luminance(svg.querySelector('path:last-child')) };
+      });
+      assert.ok(scheme === 'dark' ? brand.paper < .12 : brand.paper > .6, 'brand paper follows the resolved interface scheme');
+      assert.ok((Math.max(brand.paper, brand.trident) + .05) / (Math.min(brand.paper, brand.trident) + .05) >= 3, 'trident remains distinct from the calendar paper');
       for (const style of scheme === 'light' ? ['classic'] : ['fiori', 'neumorphism']) {
         await view.locator('[data-focus="style"]').selectOption(style);
         await view.locator('.event').first().waitFor();

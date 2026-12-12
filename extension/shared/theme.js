@@ -1,5 +1,8 @@
 (() => {
   if (globalThis.TritonCalTheme) return;
+  // BEGIN GENERATED BRAND
+  const brandMark = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"128\" height=\"128\" viewBox=\"0 0 128 128\"><rect x=\"16\" y=\"26\" width=\"96\" height=\"86\" rx=\"13\" fill=\"var(--tc-brand-paper,#f5f0e6)\" stroke=\"var(--tc-brand-border,#bac5d3)\" stroke-width=\"1\"/><path d=\"M29 26H99A13 13 0 0 1 112 39V52H16V39A13 13 0 0 1 29 26Z\" fill=\"var(--tc-brand-header,#182b49)\"/><circle cx=\"39\" cy=\"38\" r=\"7\" fill=\"var(--tc-brand-paper,#f5f0e6)\"/><circle cx=\"89\" cy=\"38\" r=\"7\" fill=\"var(--tc-brand-paper,#f5f0e6)\"/><path d=\"M39 20V37M89 20V37\" stroke=\"#ffcd00\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M340 10L365 375L284 335L213 455L286 515L577 214L522 152L890 10L747 378L687 323L383 614L443 687L566 615L523 537L890 560L400 856L286 706L95 890L10 804L192 613L44 500Z\" transform=\"translate(38 55) scale(.058)\" fill=\"var(--tc-brand-trident,#142b4d)\" stroke=\"#ffcd00\" stroke-width=\"26\" stroke-linejoin=\"round\"/></svg>";
+  // END GENERATED BRAND
   const storageKey = "tritoncal:theme";
   const listeners = new Set();
   const valid = value => value === "auto" || value === "light" || value === "dark";
@@ -9,6 +12,16 @@
   let choice = "auto";
   let theme = media?.matches ? "dark" : "light";
   let revision = 0;
+
+  // 工具栏按系统配色，在现有扩展页面打开及系统变化时同步；内容脚本没有 action API。
+  function syncToolbarIcon() {
+    if (!globalThis.chrome?.action?.setIcon || !chrome.runtime?.getURL) return;
+    const prefix = media?.matches ? "icons/icon-dark" : "icons/icon";
+    try {
+      Promise.resolve(chrome.action.setIcon({ path: { 16: chrome.runtime.getURL(`${prefix}-16.png`), 32: chrome.runtime.getURL(`${prefix}-32.png`) } })).catch(() => {});
+    } catch { /* API 不可用时保留清单中的通用图标，不影响界面主题。 */ }
+  }
+  syncToolbarIcon();
 
   // 自动模式只读取系统颜色偏好；手动选择始终优先。
   function apply(value) {
@@ -20,6 +33,7 @@
     listeners.forEach(listener => listener());
   }
   media?.addEventListener?.("change", () => {
+    syncToolbarIcon();
     if (choice === "auto") apply("auto");
   });
   chrome.storage.onChanged.addListener((changes, area) => {
@@ -103,7 +117,8 @@
     const root = selector || (shadow ? ":host" : ":root");
     const forcedDark = selector ? `:host([data-theme="dark"]) ${selector}` : shadow ? ':host([data-theme="dark"])' : ':root[data-theme="dark"]';
     const automatic = selector ? `:host(:not([data-theme="light"]):not([data-theme="dark"])) ${selector}` : shadow ? ':host(:not([data-theme="light"]):not([data-theme="dark"]))' : ':root:not([data-theme="light"]):not([data-theme="dark"])';
-    const declarations = tokens => Object.entries(tokens).map(([key, value]) => `--tc-${key}:${value};`).join("") + "color-scheme:var(--tc-scheme);";
+    const brandDark = { "brand-paper": "#25364c", "brand-header": "#14243a", "brand-border": "#60758e", "brand-trident": "#ffcd00" };
+    const declarations = tokens => Object.entries({ ...tokens, ...Object.fromEntries(Object.entries(brandDark).map(([key, value]) => [key, tokens.scheme === "dark" ? value : "initial"])) }).map(([key, value]) => `--tc-${key}:${value};`).join("") + "color-scheme:var(--tc-scheme);";
     const lightTokens = profile === "host" ? tssLight : { ...light, ...material.light };
     const darkTokens = profile === "host" ? tssDark : { ...dark, ...material.dark };
     const switches = shadow ? "" : `
@@ -117,5 +132,5 @@
     return `${root}{${declarations(lightTokens)}}\n${forcedDark}{${declarations(darkTokens)}}\n@media(prefers-color-scheme:dark){${automatic}{${declarations(darkTokens)}}}\n${switches}`;
   }
 
-  globalThis.TritonCalTheme = { ready, preference, resolved, setPreference, onChange, styles };
+  globalThis.TritonCalTheme = { ready, preference, resolved, setPreference, onChange, styles, brandMark };
 })();

@@ -4,13 +4,13 @@ English | [简体中文](README.zh-CN.md)
 
 TritonCal is a desktop browser extension for Chrome and Arc. It takes the classes the UCSD TSS home page has already loaded and shows them as a typical week, a specific dated week and a finals view, with full course codes, titles, times and rooms. It can export a calendar file (.ics), a standalone offline HTML timetable, or PNG/SVG images. TritonCal is an independent student project, not affiliated with or endorsed by UC San Diego.
 
-Latest release: **[v1.0.0](https://github.com/Relay-studio-ucsd/TritonCal/releases/tag/v1.0.0)**, published on 2026-12-11. This release adds quarter and date selection, actual-week views, timezone controls, and matching PNG/SVG exports. It includes eight independent website appearance groups, an adaptive TSS dashboard and detailed Settings. Chrome Web Store publication is being prepared; until a listing is approved, install from the GitHub release below.
+**[TritonCal 1.0.1](https://github.com/Relay-studio-ucsd/TritonCal/releases/tag/v1.0.1)** introduces the calendar-and-trident icon, a dark toolbar variant and a raised icon across the popup, Settings and timetable editor. Install from the GitHub release below while Chrome Web Store publication is pending.
 
 ## Install
 
 You don't need Node.js, the developer tools or any copied TSS responses.
 
-1. Download [tritoncal-extension-preview-1.0.0.zip](https://github.com/Relay-studio-ucsd/TritonCal/releases/download/v1.0.0/tritoncal-extension-preview-1.0.0.zip) and extract it to get the `extension` folder. Developers can also use this checkout's `extension` folder.
+1. Download [tritoncal-extension-preview-1.0.1.zip](https://github.com/Relay-studio-ucsd/TritonCal/releases/download/v1.0.1/tritoncal-extension-preview-1.0.1.zip) and extract it to get the `extension` folder. Developers can also use this checkout's `extension` folder.
 2. Type `chrome://extensions` into the browser's address bar (Arc: `arc://extensions`) and press Enter.
 3. Turn on **Developer mode** (top right).
 4. Click **Load unpacked** and select the extracted `extension` folder. That folder must directly contain `manifest.json`.
@@ -117,7 +117,7 @@ npm test
 npm run package
 ```
 
-Requires Node.js 20 or newer, with no npm dependencies. `npm test` runs `tests/`. `npm run package` regenerates the bundled translations and writes preview and store-candidate ZIPs to `out/` from an explicit file allowlist. Store metadata and reviewer instructions live in `store/listing.json`; `scripts/prepare-store.cjs` uses the same external browser environment to generate localized listing copy and synthetic screenshots under ignored `out/store/<version>/`. The optional `scripts/check-ui.cjs` browser check uses a separately installed Playwright and Chrome with fake data; it never opens TSS.
+Requires Node.js 20 or newer, with no npm dependencies. `npm test` runs `tests/`. `npm run package` regenerates the bundled translations and inline brand SVG, then writes preview and store-candidate ZIPs to `out/` from an explicit file allowlist. Store metadata and reviewer instructions live in `store/listing.json`; `scripts/prepare-store.cjs` uses the same external browser environment to generate localized listing copy and synthetic screenshots under ignored `out/store/<version>/`. The optional `scripts/check-ui.cjs` browser check uses a separately installed Playwright and Chrome with fake data; it never opens TSS.
 
 `scripts/check-site-themes.cjs` retains the original five-site synthetic fixtures; its earlier full five-group pass is historical. The current focused TSS check (`--tss-only`), `scripts/check-additional-themes.cjs` for a5/Parking/PrairieLearn/HDH, and the complete bilingual `scripts/check-ui.cjs` run passed. The additional check covers the compact popup, Detailed settings entry, eight switches/domains, defaults, synchronization, restoration, contrast and preserved assets with fake data. All browser checks use isolated headless browsers and local servers, never real sites or your signed-in profile. Generated ZIPs contain 37 allowlisted files, including a separate Duo loading-shell stylesheet. See [MAINDOC.md §8](MAINDOC.md#8-fixtures-and-tests) for commands and exact scope; synthetic screenshots do not establish full real-site acceptance.
 

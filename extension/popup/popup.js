@@ -1,6 +1,7 @@
 (() => {
   const { t, locale, ready, onChange, languagePreference } = globalThis.TritonCalI18n;
   const theme = globalThis.TritonCalTheme;
+  document.querySelector(".brand-mark").innerHTML = theme.brandMark;
   const sites = globalThis.TritonCalSitePreferences;
   const themeStyle = document.createElement("style");
   themeStyle.textContent = theme.styles();

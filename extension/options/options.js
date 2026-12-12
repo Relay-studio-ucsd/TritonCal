@@ -1,6 +1,7 @@
 (() => {
   const { t, locale, ready, onChange, setLanguage, languagePreference } = globalThis.TritonCalI18n;
   const theme = globalThis.TritonCalTheme;
+  document.querySelector(".brand-mark").innerHTML = theme.brandMark;
   const sites = globalThis.TritonCalSitePreferences;
   const features = globalThis.TritonCalFeatures;
   const exportToggle = document.querySelector("#schedule-export");
