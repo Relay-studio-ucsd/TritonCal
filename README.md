@@ -14,7 +14,10 @@ The `safari/v1.0.1` branch targets macOS 15.4 with Safari 18.4 or later, and iOS
 
 - To **try it temporarily on Mac**, open Safari → Settings → Advanced and show features for web developers. In the Developer tab, choose **Add Temporary Extension** and select this checkout’s `extension/` folder or the generated `out/safari/tritoncal-safari-1.0.1.zip`. Follow Safari’s prompts. Safari removes it on quit or after 24 hours.
 - To **run the app from Xcode**, open [TritonCal.xcodeproj](safari/TritonCal.xcodeproj) in Xcode 26.2 or later, select the **TritonCal** scheme, choose your destination and run. For a physical iPhone or iPad, configure your signing team for both app and extension. See [Apple’s testing guide](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension) for device requirements and local Mac signatures.
-- To **enable TritonCal** on Mac, open Safari → Settings → Extensions. On iPhone or iPad, open Settings → Apps → Safari → Extensions → TritonCal. Use this path if the setup button opens the Settings home screen. Enable TritonCal, grant access to the sites you use and sign in to [TSS](https://tss.ucsd.edu/fiori/) yourself. Reload Student Overview and choose **Export** next to **More** in **Upcoming Classes**. The Safari extension menu opens the popup and settings.
+- To **enable TritonCal** on Mac, open Safari → Settings → Extensions. On iPhone or iPad, open Settings → Apps → Safari → Extensions → TritonCal. Use this path if the setup button opens the Settings home screen. Enable TritonCal, grant access to the sites you use and sign in to [TSS](https://tss.ucsd.edu/fiori/) yourself. Reload Student Overview and choose **Export** next to **More** in **Upcoming Classes**.
+- To **open the popup**, choose **TritonCal** from the Safari toolbar on Mac, the page menu on iPhone or the puzzle-piece Extensions menu on iPad. Choose **Detailed settings** to open the full settings page. You can leave **Allow in Private Browsing** off.
+
+On both iOS 27 simulators, TritonCal sometimes showed setup instructions after a restart even though the extension was enabled. Opening Safari once and returning to TritonCal refreshed the status.
 
 ### Chrome and Arc
 

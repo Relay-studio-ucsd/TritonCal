@@ -1215,7 +1215,9 @@ Compared with tag `v1.0.1` at the same sizes, all 104 original Chrome timetable 
 
 All three WebKit tests in §8.3 passed on each destination. The iPhone system calendar import preview recognized all 128 synthetic events in the downloaded ICS. CSE-101 ran from 13:00 to 13:50 in Los Angeles on September 25, November 2 and December 4. There were no classes on November 11 or during the November 26–27 break. The preview was inspected without saving events. The external Chrome timetable check passed in both languages and appearances, including 812 × 320 landscape downloads.
 
-These checks cover registration and execution through the WebKit extension APIs. Enabling the extension in Safari, testing signed hardware, confirming the browser’s own toolbar and permission prompts, and checking live UCSD pages remain manual checks. No account, live timetable, distribution certificate or App Store submission was used for this port.
+GPT-6 (Codex) also verified the installed Release app in Safari on both simulators. After enabling **Allow Extension** in Settings, the setup app reported **Enabled in Safari**. After a simulator reboot, the app initially showed setup instructions on both devices. Opening Safari once and returning to TritonCal restored the enabled status without touching the switch. The private browsing switch stayed off and the site access settings were left unchanged. On a local test page, the iPhone page menu and the iPad Extensions menu both opened TritonCal. The popup identified the unsupported local host and showed all eight groups enabled. **Detailed settings** opened the full options page with compact navigation on iPhone and a sidebar on iPad. These checks used a separate, temporary XCUITest runner and required no Mac screen or audio recording access.
+
+Enabling the extension in desktop Safari, checking individual website permission prompts, testing signed hardware and checking live UCSD pages remain manual checks. No account, live timetable, distribution certificate or App Store submission was used for this port.
 
 ---
 
