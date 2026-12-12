@@ -1217,7 +1217,9 @@ All three WebKit tests in §8.3 passed on each destination. The iPhone system ca
 
 GPT-6 (Codex) also verified the installed Release app in Safari on both simulators. After enabling **Allow Extension** in Settings, the setup app reported **Enabled in Safari**. After a simulator reboot, the app initially showed setup instructions on both devices. Opening Safari once and returning to TritonCal restored the enabled status without touching the switch. The private browsing switch stayed off and the site access settings were left unchanged. On a local test page, the iPhone page menu and the iPad Extensions menu both opened TritonCal. The popup identified the unsupported local host and showed all eight groups enabled. **Detailed settings** opened the full options page with compact navigation on iPhone and a sidebar on iPad. These checks used a separate, temporary XCUITest runner and required no Mac screen or audio recording access.
 
-Enabling the extension in desktop Safari, checking individual website permission prompts, testing signed hardware and checking live UCSD pages remain manual checks. No account, live timetable, distribution certificate or App Store submission was used for this port.
+GPT-6 (Codex) verified local installation of the ZIP in macOS Safari 27.0.1 via **Add Temporary Extension**. Safari listed TritonCal 1.0.1 under **Temporary** with the extension enabled, private browsing off and all 15 displayed website entries set to **Ask**. The manifest still matches 16 exact hosts. Authenticating this operation enabled **Allow unsigned extensions** for the Safari session. Turning that switch off removed TritonCal from the visible list. See [Apple’s testing guide](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension) for the lifetime of temporary installations and unsigned extension support.
+
+Checking individual website permission prompts, testing signed hardware and checking live UCSD pages remain manual checks. No UCSD account, live timetable, distribution certificate or App Store submission was used for this port.
 
 ---
 

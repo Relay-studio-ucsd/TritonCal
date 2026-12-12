@@ -12,7 +12,9 @@ TritonCal 支持电脑端 Chrome 和 Arc。本分支还将同一份扩展打包�
 
 `safari/v1.0.1` 分支面向 macOS 15.4 和 Safari 18.4 及以上版本，以及 iOS／iPadOS 18.4 及以上版本。下方的 GitHub 发布包供 Chrome 和 Arc 使用，Safari 版尚未上架 App Store。
 
-- 要**在 Mac 上临时安装**，请在 Safari 浏览器的“设置 → 高级”中显示网页开发者功能。进入“开发者”，选择“添加临时扩展”，选中本分支的 `extension/` 文件夹或构建生成的 `out/safari/tritoncal-safari-1.0.1.zip`，按系统提示操作。退出 Safari 或经过 24 小时后，系统会移除临时扩展。
+- 要**在 Mac 上临时安装**，请在 Safari 浏览器的“设置 → 高级”中显示网页开发者功能。进入“开发者”，选择“添加临时扩展”，选中本分支的 `extension/` 文件夹或构建生成的 `out/safari/tritoncal-safari-1.0.1.zip`。退出 Safari 或经过 24 小时后，系统会移除临时扩展。
+
+  **认证前请注意**，实测 Safari 27.0.1 会在这一步为整个浏览器会话开启“允许未签名扩展”。手动关闭此项也会隐藏 TritonCal，退出 Safari 后此项会重置。如果需要始终禁止未签名扩展，请使用带开发者签名的版本。
 - 要**用 Xcode 运行应用**，请使用 Xcode 26.2 或更高版本打开 [TritonCal.xcodeproj](safari/TritonCal.xcodeproj)，选中 **TritonCal** 方案和目标设备，点击运行。iPhone／iPad 真机需要为主应用和扩展配置开发团队签名。真机要求和 Mac 本地签名说明见 [Apple 测试指南](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension)。
 - 要**启用 TritonCal**，请在 Mac 上进入 Safari 浏览器的“设置 → 扩展”。iPhone 或 iPad 上进入“设置 → App → Safari 浏览器 → 扩展 → TritonCal”。如果引导按钮只打开设置首页，沿此路径继续。启用扩展，允许它访问所需网站，自行登录 [TSS](https://tss.ucsd.edu/fiori/)。刷新 Student Overview，点击 **Upcoming Classes** 卡片中 **More** 旁的**导出**。
 - 要**打开弹窗**，在 Mac 上点 Safari 工具栏中的 **TritonCal**。在 iPhone 上点地址栏的页面菜单，在 iPad 上点地址栏旁的拼图图标，再选择 **TritonCal**。选择**详细设置**可进入完整设置页。普通浏览时无需启用无痕浏览权限。
