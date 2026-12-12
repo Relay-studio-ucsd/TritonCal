@@ -16,3 +16,11 @@ dist/
 node_modules/
 .DS_Store
 *.zip
+
+# Xcode 本机状态与构建产物；共享的项目和 scheme 进入版本库。
+xcuserdata/
+*.xcuserstate
+DerivedData/
+*.xcarchive
+*.xcresult
+*.ipa

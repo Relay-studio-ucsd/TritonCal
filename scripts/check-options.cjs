@@ -4,13 +4,13 @@ const fs=require('node:fs');
 const path=require('node:path');
 const http=require('node:http');
 const {chromium}=require('playwright');
+const manifest=require('../extension/manifest.json');
 const {createFixtureServer,createThemeContext,installFixtureChrome,settingsPanel}=require('./site-theme-fixtures.cjs');
 const root=path.join(__dirname,'..'),output=path.join(root,'out/options');fs.mkdirSync(output,{recursive:true});
 const hosts={tss:'tss.ucsd.edu',canvas:'canvas.ucsd.edu',podcast:'podcast.ucsd.edu',sso:'a5.ucsd.edu',campus:'students.ucsd.edu',parking:'ucsd.aimsparking.com',prairielearn:'us.prairielearn.com',hdh:'hdh-web.ucsd.edu'};
 
 // 本地视觉预览只模拟自己的偏好 API，不连接已安装扩展或任何真实站点。
 function servePreview(){
- const manifest=JSON.parse(fs.readFileSync(path.join(root,'extension/manifest.json'),'utf8'));
  const files=new Set(manifest.content_scripts.flatMap(e=>[...(e.js||[]),...(e.css||[])]).concat(['options/options.html','options/options.js']));
  const server=http.createServer((req,res)=>{
   const file=new URL(req.url,'http://localhost').pathname.replace(/^\/extension\//,'');
@@ -86,7 +86,7 @@ async function run(){
   for(const [hash,control]of [['appearance-settings','language-select'],['feature-settings','schedule-export'],['site-theme-settings','site-tss']]){
    await settings.evaluate(hash=>{location.hash=hash},hash);await settings.waitForFunction(control=>document.activeElement.id===control,control);
   }
-  await settingsPanel(settings,'about');assert.ok((await settings.locator('#extension-version').textContent()).includes('0.10.0'));
+  await settingsPanel(settings,'about');assert.ok((await settings.locator('#extension-version').textContent()).includes(manifest.version));
   await settings.screenshot({path:path.join(output,`${locale}-${scheme}-about.png`)});
   await settings.setViewportSize({width:390,height:844});assert.equal(await settings.locator('#section-select').isVisible(),true);assert.equal(await settings.locator('.desktop-nav').isVisible(),false);
   await settings.locator('#section-select').selectOption('tss');await settings.waitForFunction(()=>Math.abs(document.querySelector('#panel-tss').getBoundingClientRect().top-190)<2);

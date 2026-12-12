@@ -70,10 +70,14 @@ function archive(prefix) {
   return Buffer.concat([...entries, central, end]);
 }
 
-const output = path.join(root, "out");
-fs.mkdirSync(output, { recursive: true });
-for (const [kind, prefix] of [["extension-preview", "extension/"], ["store-candidate", ""]]) {
-  const name = `tritoncal-${kind}-${version}.zip`;
-  fs.writeFileSync(path.join(output, name), archive(prefix));
-  console.log(`Created out/${name} (${names.length} files)`);
+// Safari 构建校验共用这份白名单；导入时不生成 Chrome 文件。
+module.exports = { names, archive };
+if (require.main === module) {
+  const output = path.join(root, "out");
+  fs.mkdirSync(output, { recursive: true });
+  for (const [kind, prefix] of [["extension-preview", "extension/"], ["store-candidate", ""]]) {
+    const name = `tritoncal-${kind}-${version}.zip`;
+    fs.writeFileSync(path.join(output, name), archive(prefix));
+    console.log(`Created out/${name} (${names.length} files)`);
+  }
 }

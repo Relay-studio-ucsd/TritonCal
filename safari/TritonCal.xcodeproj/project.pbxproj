@@ -1,0 +1,868 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		2EBDE4277C2A95BD0F96EA24 /* SafariTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B29A0857CA19F092E22EC35D /* SafariTests.swift */; };
+		E5FDDCEC95EAC6E808126874 /* EditorProbe.js in Test Resources */ = {isa = PBXBuildFile; fileRef = E701109D01AE01CC71F08FA2 /* EditorProbe.js */; };
+		5FAB5FC7AF4824B789193ECE /* term-events.json in Test Resources */ = {isa = PBXBuildFile; fileRef = 8D112D296CC43235D4A2E745 /* term-events.json */; };
+		9DE066FD7A00DC92CC71D5BD /* tss-layout.html in Test Resources */ = {isa = PBXBuildFile; fileRef = 62B9AFEEDACB4A8B2D5804BB /* tss-layout.html */; };
+		E47260296D57DB66960D4DD3 /* tss-export.html in Test Resources */ = {isa = PBXBuildFile; fileRef = 09A1F8CBFAD4CC87AEAD00A9 /* tss-export.html */; };
+		2CA50D60029676F75F1F237B /* TritonCalApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E85D8C2E6650EED14F6477C /* TritonCalApp.swift */; };
+		64054130DEB2E4C8CAE659CB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0310B2E08D19AB1BBB51799B /* Assets.xcassets */; };
+		1A5A2679F92D0F92AB1AD7A0 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 834EF91150774849A83CCD87 /* Localizable.xcstrings */; };
+		B2C8B2D63318EAC3637C6487 /* TritonCal Extension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 02B207CD72650A20C5176F98 /* TritonCal Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); };};
+		6F6A3F47E952C6FD549F1AF6 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = C39D9EC28CEEF219CC1EF1B8 /* SafariWebExtensionHandler.swift */; };
+		3902304EB8FDBE6CF763D541 /* PRIVACY.md in Resources */ = {isa = PBXBuildFile; fileRef = BBBEA14409C8651AECB0CF86 /* PRIVACY.md */; };
+		36257D9B6C7452529C4CD3C4 /* messages.json in _locales/en */ = {isa = PBXBuildFile; fileRef = 6FEA3665744692B64052FCE9 /* messages.json */; };
+		1238AA61A540F30D98BC5B1A /* messages.json in _locales/zh_CN */ = {isa = PBXBuildFile; fileRef = 82CC12FDD24C8805BCA29E09 /* messages.json */; };
+		9EB908BBE2CA6054E4924110 /* icon-128.png in icons */ = {isa = PBXBuildFile; fileRef = D99292CDCBAE152FB7FCFFAB /* icon-128.png */; };
+		D18218285D0C362D904CC904 /* icon-16.png in icons */ = {isa = PBXBuildFile; fileRef = 6E7A83D69A937247D5B13EA0 /* icon-16.png */; };
+		ECCEC6443A0E8CD5470AFC99 /* icon-32.png in icons */ = {isa = PBXBuildFile; fileRef = 290430C90764C479E7083C18 /* icon-32.png */; };
+		913F553EE71E2BC1503798DF /* icon-48.png in icons */ = {isa = PBXBuildFile; fileRef = 8D01595C1C8B55D59DDB5B98 /* icon-48.png */; };
+		E7805CF2BE984F1B1BD1DA10 /* icon-dark-16.png in icons */ = {isa = PBXBuildFile; fileRef = C6FDC01190172EC1D2C887CA /* icon-dark-16.png */; };
+		466308F71590CFB8010F06A8 /* icon-dark-32.png in icons */ = {isa = PBXBuildFile; fileRef = 3937BBDE783F0D6AFCEF314A /* icon-dark-32.png */; };
+		98A746C7E10DCA46EB820A78 /* icon.svg in icons */ = {isa = PBXBuildFile; fileRef = 2765D16A3E5F07C720B002AA /* icon.svg */; };
+		3E2007CAB4F04E28049EE0D1 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 605F628C681D6DF77F4F50F2 /* manifest.json */; };
+		52AFD6F7F8CE424A51D76E98 /* options.html in options */ = {isa = PBXBuildFile; fileRef = 3281CE0FE98F2CA43EE85417 /* options.html */; };
+		92D4E4ADFDAB5E04075DBE61 /* options.js in options */ = {isa = PBXBuildFile; fileRef = AB8A5D5956C8AD22F07F0F71 /* options.js */; };
+		78402AD184A64449378E61C5 /* popup.html in popup */ = {isa = PBXBuildFile; fileRef = 4B01B02AD0B1D1314552CF72 /* popup.html */; };
+		FF197A545B16B6CA5CBC323E /* popup.js in popup */ = {isa = PBXBuildFile; fileRef = 662E6FB0072752895B879747 /* popup.js */; };
+		7820E5D118D66973A2DBBE1C /* features.js in shared */ = {isa = PBXBuildFile; fileRef = 1AE1B499F58E7D918E4BE881 /* features.js */; };
+		E29D3747447093FF3948D40B /* i18n.js in shared */ = {isa = PBXBuildFile; fileRef = 846885815AAEC558BEEB6BF0 /* i18n.js */; };
+		F42C0D1770E48CE9500F57A1 /* ics.js in shared */ = {isa = PBXBuildFile; fileRef = 76F2E8D0870A1FED34C32E48 /* ics.js */; };
+		94A3169C9D3249C25879FE8A /* locales.js in shared */ = {isa = PBXBuildFile; fileRef = B19230DADD7E160C7BD47191 /* locales.js */; };
+		4C29BF258F7FDC62A7EEC4C5 /* offline.js in shared */ = {isa = PBXBuildFile; fileRef = 9A55CB18BE602679DAEDAC62 /* offline.js */; };
+		D7745136B51C42D5832988BD /* site-preferences.js in shared */ = {isa = PBXBuildFile; fileRef = AD91EFF056B7B741377748BA /* site-preferences.js */; };
+		6EBDA30EE842C0A859FFBA80 /* site-theme.js in shared */ = {isa = PBXBuildFile; fileRef = 333024165B1655D14085888A /* site-theme.js */; };
+		A2726AF4DA856D00CDE6D2B1 /* theme.js in shared */ = {isa = PBXBuildFile; fileRef = 7F62C08BCBA1A18EAD8FB059 /* theme.js */; };
+		AE8AFA27E68C28438BE55A9E /* site-theme.css in sites/campus */ = {isa = PBXBuildFile; fileRef = AF7C571C5E6DB2C397F28597 /* site-theme.css */; };
+		950C4FCAE713702F5026C4C1 /* site-theme.css in sites/canvas */ = {isa = PBXBuildFile; fileRef = 0F52C9E9BBCACF03539A4FB2 /* site-theme.css */; };
+		971E53429B2D857E40D207D0 /* site-theme.css in sites/hdh */ = {isa = PBXBuildFile; fileRef = 5A959D8CF8513538B184C200 /* site-theme.css */; };
+		E50A0BD3D37CD23EF9EB3C74 /* site-theme.css in sites/parking */ = {isa = PBXBuildFile; fileRef = 0296D7E4A35E15381CA4E3BB /* site-theme.css */; };
+		A19BDF70529D4027E9CB5937 /* site-theme.css in sites/podcast */ = {isa = PBXBuildFile; fileRef = C5E57E4B069B415B6FF1F1D5 /* site-theme.css */; };
+		2D72714BAEA80B224AFBB4D7 /* site-theme.css in sites/prairielearn */ = {isa = PBXBuildFile; fileRef = 1BCDA629A93587043CDD3012 /* site-theme.css */; };
+		E640E97582DFEFDCC8D03584 /* duo-theme.css in sites/sso */ = {isa = PBXBuildFile; fileRef = 6FF1DB0533BB8CB4AC4722DF /* duo-theme.css */; };
+		B12BB00ECC15FC407A22BB0B /* site-theme.css in sites/sso */ = {isa = PBXBuildFile; fileRef = EACC3125E2DF4FACCC559DAB /* site-theme.css */; };
+		31635E908F7174DD84C4498F /* capture.js in sites/tss */ = {isa = PBXBuildFile; fileRef = 6FF37B1F073F75C6A1C195F5 /* capture.js */; };
+		83D703477BB11BEE2EEC3F41 /* content.js in sites/tss */ = {isa = PBXBuildFile; fileRef = DC73F94FAF32F1979EFB7A27 /* content.js */; };
+		3722FDA625BCC08B861C2182 /* dashboard.js in sites/tss */ = {isa = PBXBuildFile; fileRef = 01CFEE63C5DBE3F35462926C /* dashboard.js */; };
+		0375D0EED5AC388196AC0BF9 /* export-entry.js in sites/tss */ = {isa = PBXBuildFile; fileRef = 30DA3E6F793A085AC50023A5 /* export-entry.js */; };
+		74EED0BD59641EEBA9FFF2FE /* parser.js in sites/tss */ = {isa = PBXBuildFile; fileRef = FBD195609633B7BD29A4EC89 /* parser.js */; };
+		FE6BFEB643E4D234603376DA /* plan.js in sites/tss */ = {isa = PBXBuildFile; fileRef = 741811493270879CCA8AC466 /* plan.js */; };
+		101C0F03E44AB1619F4A1A7F /* site-theme.css in sites/tss */ = {isa = PBXBuildFile; fileRef = BB4217B2FADD26F5F3935330 /* site-theme.css */; };
+		2CE365BD69F9CBAAF3D37DE9 /* timetable-image.js in sites/tss */ = {isa = PBXBuildFile; fileRef = A94BADB87B075887C25140B6 /* timetable-image.js */; };
+		F01BF53B520325FD19986E41 /* week-view.js in sites/tss */ = {isa = PBXBuildFile; fileRef = 93FFFD4DB96C10B54A7E707E /* week-view.js */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		4B64DFA195D4BFA9B0F85AF7 /* PBXContainerItemProxy */ = {isa = PBXContainerItemProxy; containerPortal = CB0B4C3608D28D778575D2C8 /* Project object */; proxyType = 1; remoteGlobalIDString = F66205E210B62C8CD280E7B5; remoteInfo = "TritonCal Extension";};
+		6C392ACBD460B6C7CCCBB8E2 /* PBXContainerItemProxy */ = {isa = PBXContainerItemProxy; containerPortal = CB0B4C3608D28D778575D2C8 /* Project object */; proxyType = 1; remoteGlobalIDString = C0F572899C05C1C93CDD46E3; remoteInfo = TritonCal;};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		BF0E99B846C6C3C566D3266A /* Embed App Extensions */ = {isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			name = "Embed App Extensions";
+			files = (
+				B2C8B2D63318EAC3637C6487 /* TritonCal Extension.appex in Embed App Extensions */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		75158040F8E342F1D92D9DFC /* Copy _locales/en */ = {isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "_locales/en";
+			dstSubfolderSpec = 7;
+			name = "Copy _locales/en";
+			files = (
+				36257D9B6C7452529C4CD3C4 /* messages.json in _locales/en */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C41B3BB536E902C40281B029 /* Copy _locales/zh_CN */ = {isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "_locales/zh_CN";
+			dstSubfolderSpec = 7;
+			name = "Copy _locales/zh_CN";
+			files = (
+				1238AA61A540F30D98BC5B1A /* messages.json in _locales/zh_CN */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B58197C12201B344BCA984EC /* Copy icons */ = {isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "icons";
+			dstSubfolderSpec = 7;
+			name = "Copy icons";
+			files = (
+				9EB908BBE2CA6054E4924110 /* icon-128.png in icons */,
+				D18218285D0C362D904CC904 /* icon-16.png in icons */,
+				ECCEC6443A0E8CD5470AFC99 /* icon-32.png in icons */,
+				913F553EE71E2BC1503798DF /* icon-48.png in icons */,
+				E7805CF2BE984F1B1BD1DA10 /* icon-dark-16.png in icons */,
+				466308F71590CFB8010F06A8 /* icon-dark-32.png in icons */,
+				98A746C7E10DCA46EB820A78 /* icon.svg in icons */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EE6849406F3458FA075826D9 /* Copy options */ = {isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "options";
+			dstSubfolderSpec = 7;
+			name = "Copy options";
+			files = (
+				52AFD6F7F8CE424A51D76E98 /* options.html in options */,
+				92D4E4ADFDAB5E04075DBE61 /* options.js in options */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B837A308F93838F7307D0182 /* Copy popup */ = {isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "popup";
+			dstSubfolderSpec = 7;
+			name = "Copy popup";
+			files = (
+				78402AD184A64449378E61C5 /* popup.html in popup */,
+				FF197A545B16B6CA5CBC323E /* popup.js in popup */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6EA4803D87F55D6013D180E5 /* Copy shared */ = {isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "shared";
+			dstSubfolderSpec = 7;
+			name = "Copy shared";
+			files = (
+				7820E5D118D66973A2DBBE1C /* features.js in shared */,
+				E29D3747447093FF3948D40B /* i18n.js in shared */,
+				F42C0D1770E48CE9500F57A1 /* ics.js in shared */,
+				94A3169C9D3249C25879FE8A /* locales.js in shared */,
+				4C29BF258F7FDC62A7EEC4C5 /* offline.js in shared */,
+				D7745136B51C42D5832988BD /* site-preferences.js in shared */,
+				6EBDA30EE842C0A859FFBA80 /* site-theme.js in shared */,
+				A2726AF4DA856D00CDE6D2B1 /* theme.js in shared */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0FCA0EE0976C8E08A5FD4404 /* Copy sites/campus */ = {isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "sites/campus";
+			dstSubfolderSpec = 7;
+			name = "Copy sites/campus";
+			files = (
+				AE8AFA27E68C28438BE55A9E /* site-theme.css in sites/campus */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9DD0A89B68D6B3FEA950350A /* Copy sites/canvas */ = {isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "sites/canvas";
+			dstSubfolderSpec = 7;
+			name = "Copy sites/canvas";
+			files = (
+				950C4FCAE713702F5026C4C1 /* site-theme.css in sites/canvas */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C6EA735E0CBD2CAEFCC6BC54 /* Copy sites/hdh */ = {isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "sites/hdh";
+			dstSubfolderSpec = 7;
+			name = "Copy sites/hdh";
+			files = (
+				971E53429B2D857E40D207D0 /* site-theme.css in sites/hdh */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		269016931407936E2D9D8825 /* Copy sites/parking */ = {isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "sites/parking";
+			dstSubfolderSpec = 7;
+			name = "Copy sites/parking";
+			files = (
+				E50A0BD3D37CD23EF9EB3C74 /* site-theme.css in sites/parking */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		936BE9E46800731125DAF78E /* Copy sites/podcast */ = {isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "sites/podcast";
+			dstSubfolderSpec = 7;
+			name = "Copy sites/podcast";
+			files = (
+				A19BDF70529D4027E9CB5937 /* site-theme.css in sites/podcast */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		81C52947F3C654D35EB965F2 /* Copy sites/prairielearn */ = {isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "sites/prairielearn";
+			dstSubfolderSpec = 7;
+			name = "Copy sites/prairielearn";
+			files = (
+				2D72714BAEA80B224AFBB4D7 /* site-theme.css in sites/prairielearn */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0B06256AC29B78731C7D3F4A /* Copy sites/sso */ = {isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "sites/sso";
+			dstSubfolderSpec = 7;
+			name = "Copy sites/sso";
+			files = (
+				E640E97582DFEFDCC8D03584 /* duo-theme.css in sites/sso */,
+				B12BB00ECC15FC407A22BB0B /* site-theme.css in sites/sso */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		38D70E823BA14DC3713B90DC /* Copy sites/tss */ = {isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "sites/tss";
+			dstSubfolderSpec = 7;
+			name = "Copy sites/tss";
+			files = (
+				31635E908F7174DD84C4498F /* capture.js in sites/tss */,
+				83D703477BB11BEE2EEC3F41 /* content.js in sites/tss */,
+				3722FDA625BCC08B861C2182 /* dashboard.js in sites/tss */,
+				0375D0EED5AC388196AC0BF9 /* export-entry.js in sites/tss */,
+				74EED0BD59641EEBA9FFF2FE /* parser.js in sites/tss */,
+				FE6BFEB643E4D234603376DA /* plan.js in sites/tss */,
+				101C0F03E44AB1619F4A1A7F /* site-theme.css in sites/tss */,
+				2CE365BD69F9CBAAF3D37DE9 /* timetable-image.js in sites/tss */,
+				F01BF53B520325FD19986E41 /* week-view.js in sites/tss */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		9C37CC96FE4B819FF2B6A049 /* macOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = macOS.entitlements; sourceTree = "<group>"; };
+		ADF21CFE3CBD9235960F78E7 /* TritonCal.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "TritonCal.app"; sourceTree = BUILT_PRODUCTS_DIR;};
+		02B207CD72650A20C5176F98 /* TritonCal Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "TritonCal Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR;};
+		7E85D8C2E6650EED14F6477C /* TritonCalApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TritonCalApp.swift"; sourceTree = "<group>";};
+		0310B2E08D19AB1BBB51799B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Assets.xcassets"; sourceTree = "<group>";};
+		834EF91150774849A83CCD87 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = "Localizable.xcstrings"; sourceTree = "<group>";};
+		C39D9EC28CEEF219CC1EF1B8 /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SafariWebExtensionHandler.swift"; sourceTree = "<group>";};
+		E63632E1B06533A474D81B51 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>";};
+		C9456A4ABE6A8BBDE772979F /* SafariTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "SafariTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR;};
+		B29A0857CA19F092E22EC35D /* SafariTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SafariTests.swift"; sourceTree = "<group>";};
+		E701109D01AE01CC71F08FA2 /* EditorProbe.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "EditorProbe.js"; sourceTree = "<group>";};
+		8D112D296CC43235D4A2E745 /* term-events.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "term-events.json"; sourceTree = "<group>";};
+		62B9AFEEDACB4A8B2D5804BB /* tss-layout.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "tss-layout.html"; sourceTree = "<group>";};
+		09A1F8CBFAD4CC87AEAD00A9 /* tss-export.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "tss-export.html"; sourceTree = "<group>";};
+		BBBEA14409C8651AECB0CF86 /* PRIVACY.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = "PRIVACY.md"; sourceTree = "<group>";};
+		6FEA3665744692B64052FCE9 /* messages.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "messages.json"; sourceTree = "<group>";};
+		82CC12FDD24C8805BCA29E09 /* messages.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "messages.json"; sourceTree = "<group>";};
+		D99292CDCBAE152FB7FCFFAB /* icon-128.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon-128.png"; sourceTree = "<group>";};
+		6E7A83D69A937247D5B13EA0 /* icon-16.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon-16.png"; sourceTree = "<group>";};
+		290430C90764C479E7083C18 /* icon-32.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon-32.png"; sourceTree = "<group>";};
+		8D01595C1C8B55D59DDB5B98 /* icon-48.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon-48.png"; sourceTree = "<group>";};
+		C6FDC01190172EC1D2C887CA /* icon-dark-16.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon-dark-16.png"; sourceTree = "<group>";};
+		3937BBDE783F0D6AFCEF314A /* icon-dark-32.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon-dark-32.png"; sourceTree = "<group>";};
+		2765D16A3E5F07C720B002AA /* icon.svg */ = {isa = PBXFileReference; lastKnownFileType = image.svg; path = "icon.svg"; sourceTree = "<group>";};
+		605F628C681D6DF77F4F50F2 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "manifest.json"; sourceTree = "<group>";};
+		3281CE0FE98F2CA43EE85417 /* options.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "options.html"; sourceTree = "<group>";};
+		AB8A5D5956C8AD22F07F0F71 /* options.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "options.js"; sourceTree = "<group>";};
+		4B01B02AD0B1D1314552CF72 /* popup.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "popup.html"; sourceTree = "<group>";};
+		662E6FB0072752895B879747 /* popup.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "popup.js"; sourceTree = "<group>";};
+		1AE1B499F58E7D918E4BE881 /* features.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "features.js"; sourceTree = "<group>";};
+		846885815AAEC558BEEB6BF0 /* i18n.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "i18n.js"; sourceTree = "<group>";};
+		76F2E8D0870A1FED34C32E48 /* ics.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "ics.js"; sourceTree = "<group>";};
+		B19230DADD7E160C7BD47191 /* locales.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "locales.js"; sourceTree = "<group>";};
+		9A55CB18BE602679DAEDAC62 /* offline.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "offline.js"; sourceTree = "<group>";};
+		AD91EFF056B7B741377748BA /* site-preferences.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "site-preferences.js"; sourceTree = "<group>";};
+		333024165B1655D14085888A /* site-theme.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "site-theme.js"; sourceTree = "<group>";};
+		7F62C08BCBA1A18EAD8FB059 /* theme.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "theme.js"; sourceTree = "<group>";};
+		AF7C571C5E6DB2C397F28597 /* site-theme.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = "site-theme.css"; sourceTree = "<group>";};
+		0F52C9E9BBCACF03539A4FB2 /* site-theme.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = "site-theme.css"; sourceTree = "<group>";};
+		5A959D8CF8513538B184C200 /* site-theme.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = "site-theme.css"; sourceTree = "<group>";};
+		0296D7E4A35E15381CA4E3BB /* site-theme.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = "site-theme.css"; sourceTree = "<group>";};
+		C5E57E4B069B415B6FF1F1D5 /* site-theme.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = "site-theme.css"; sourceTree = "<group>";};
+		1BCDA629A93587043CDD3012 /* site-theme.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = "site-theme.css"; sourceTree = "<group>";};
+		6FF1DB0533BB8CB4AC4722DF /* duo-theme.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = "duo-theme.css"; sourceTree = "<group>";};
+		EACC3125E2DF4FACCC559DAB /* site-theme.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = "site-theme.css"; sourceTree = "<group>";};
+		6FF37B1F073F75C6A1C195F5 /* capture.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "capture.js"; sourceTree = "<group>";};
+		DC73F94FAF32F1979EFB7A27 /* content.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "content.js"; sourceTree = "<group>";};
+		01CFEE63C5DBE3F35462926C /* dashboard.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "dashboard.js"; sourceTree = "<group>";};
+		30DA3E6F793A085AC50023A5 /* export-entry.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "export-entry.js"; sourceTree = "<group>";};
+		FBD195609633B7BD29A4EC89 /* parser.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "parser.js"; sourceTree = "<group>";};
+		741811493270879CCA8AC466 /* plan.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "plan.js"; sourceTree = "<group>";};
+		BB4217B2FADD26F5F3935330 /* site-theme.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = "site-theme.css"; sourceTree = "<group>";};
+		A94BADB87B075887C25140B6 /* timetable-image.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "timetable-image.js"; sourceTree = "<group>";};
+		93FFFD4DB96C10B54A7E707E /* week-view.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "week-view.js"; sourceTree = "<group>";};
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		60DB3FF31AB5E33BC48AC8AB /* Test Frameworks */ = {isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		08A35BA5ACA52938DC4E6115 /* App Frameworks */ = {isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DFE7C7E0D60146E508ACC1ED /* Extension Frameworks */ = {isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		5CB5753284F3375002189556 /* App */ = {isa = PBXGroup;
+			children = (
+				7E85D8C2E6650EED14F6477C /* TritonCalApp.swift */,
+				0310B2E08D19AB1BBB51799B /* Assets.xcassets */,
+				834EF91150774849A83CCD87 /* Localizable.xcstrings */,
+			);
+			name = "App";
+			path = "App";
+			sourceTree = "<group>";
+		};
+		3D5F04D7373A9F11F7230C32 /* Extension */ = {isa = PBXGroup;
+			children = (
+				C39D9EC28CEEF219CC1EF1B8 /* SafariWebExtensionHandler.swift */,
+				E63632E1B06533A474D81B51 /* Info.plist */,
+			);
+			name = "Extension";
+			path = "Extension";
+			sourceTree = "<group>";
+		};
+		63E4871FD51B57B2FA1D8911 /* Tests */ = {isa = PBXGroup;
+			children = (
+				B29A0857CA19F092E22EC35D /* SafariTests.swift */,
+				E701109D01AE01CC71F08FA2 /* EditorProbe.js */,
+			);
+			name = "Tests";
+			path = "Tests";
+			sourceTree = "<group>";
+		};
+		E715DB0AB7100AB403AA3ADA /* Fixtures */ = {isa = PBXGroup;
+			children = (
+				8D112D296CC43235D4A2E745 /* term-events.json */,
+				62B9AFEEDACB4A8B2D5804BB /* tss-layout.html */,
+				09A1F8CBFAD4CC87AEAD00A9 /* tss-export.html */,
+			);
+			name = "Fixtures";
+			path = "../fixtures";
+			sourceTree = "<group>";
+		};
+		83B99EF05234F765B248518D /* Products */ = {isa = PBXGroup;
+			children = (
+				ADF21CFE3CBD9235960F78E7 /* TritonCal.app */,
+				02B207CD72650A20C5176F98 /* TritonCal Extension.appex */,
+				C9456A4ABE6A8BBDE772979F /* SafariTests.xctest */,
+			);
+			name = "Products";
+			sourceTree = "<group>";
+		};
+		0CBFE07195FD06006FE626FB /* en */ = {isa = PBXGroup;
+			children = (
+				6FEA3665744692B64052FCE9 /* messages.json */,
+			);
+			name = "en";
+			path = "en";
+			sourceTree = "<group>";
+		};
+		5FB3E9B9F1F24CB8850E4C47 /* zh_CN */ = {isa = PBXGroup;
+			children = (
+				82CC12FDD24C8805BCA29E09 /* messages.json */,
+			);
+			name = "zh_CN";
+			path = "zh_CN";
+			sourceTree = "<group>";
+		};
+		DF25169DCA80D683CB2C9F25 /* _locales */ = {isa = PBXGroup;
+			children = (
+				0CBFE07195FD06006FE626FB /* en */,
+				5FB3E9B9F1F24CB8850E4C47 /* zh_CN */,
+			);
+			name = "_locales";
+			path = "_locales";
+			sourceTree = "<group>";
+		};
+		391B1A4762618E085DBC282A /* icons */ = {isa = PBXGroup;
+			children = (
+				D99292CDCBAE152FB7FCFFAB /* icon-128.png */,
+				6E7A83D69A937247D5B13EA0 /* icon-16.png */,
+				290430C90764C479E7083C18 /* icon-32.png */,
+				8D01595C1C8B55D59DDB5B98 /* icon-48.png */,
+				C6FDC01190172EC1D2C887CA /* icon-dark-16.png */,
+				3937BBDE783F0D6AFCEF314A /* icon-dark-32.png */,
+				2765D16A3E5F07C720B002AA /* icon.svg */,
+			);
+			name = "icons";
+			path = "icons";
+			sourceTree = "<group>";
+		};
+		01CDCD8E1CF3208BD30CAD6C /* options */ = {isa = PBXGroup;
+			children = (
+				3281CE0FE98F2CA43EE85417 /* options.html */,
+				AB8A5D5956C8AD22F07F0F71 /* options.js */,
+			);
+			name = "options";
+			path = "options";
+			sourceTree = "<group>";
+		};
+		C814029787A1B938D70CBB4D /* popup */ = {isa = PBXGroup;
+			children = (
+				4B01B02AD0B1D1314552CF72 /* popup.html */,
+				662E6FB0072752895B879747 /* popup.js */,
+			);
+			name = "popup";
+			path = "popup";
+			sourceTree = "<group>";
+		};
+		290F6FDA15474500EE50F5D0 /* shared */ = {isa = PBXGroup;
+			children = (
+				1AE1B499F58E7D918E4BE881 /* features.js */,
+				846885815AAEC558BEEB6BF0 /* i18n.js */,
+				76F2E8D0870A1FED34C32E48 /* ics.js */,
+				B19230DADD7E160C7BD47191 /* locales.js */,
+				9A55CB18BE602679DAEDAC62 /* offline.js */,
+				AD91EFF056B7B741377748BA /* site-preferences.js */,
+				333024165B1655D14085888A /* site-theme.js */,
+				7F62C08BCBA1A18EAD8FB059 /* theme.js */,
+			);
+			name = "shared";
+			path = "shared";
+			sourceTree = "<group>";
+		};
+		16CF341743190A85E5B3F31D /* campus */ = {isa = PBXGroup;
+			children = (
+				AF7C571C5E6DB2C397F28597 /* site-theme.css */,
+			);
+			name = "campus";
+			path = "campus";
+			sourceTree = "<group>";
+		};
+		B2872A5BB9180A4B84B54F45 /* canvas */ = {isa = PBXGroup;
+			children = (
+				0F52C9E9BBCACF03539A4FB2 /* site-theme.css */,
+			);
+			name = "canvas";
+			path = "canvas";
+			sourceTree = "<group>";
+		};
+		E82B9E99EABE58E51801D5C5 /* hdh */ = {isa = PBXGroup;
+			children = (
+				5A959D8CF8513538B184C200 /* site-theme.css */,
+			);
+			name = "hdh";
+			path = "hdh";
+			sourceTree = "<group>";
+		};
+		F024A9FA4F5D0370B72D5AD6 /* parking */ = {isa = PBXGroup;
+			children = (
+				0296D7E4A35E15381CA4E3BB /* site-theme.css */,
+			);
+			name = "parking";
+			path = "parking";
+			sourceTree = "<group>";
+		};
+		AC1FB1431B427F1072C663B7 /* podcast */ = {isa = PBXGroup;
+			children = (
+				C5E57E4B069B415B6FF1F1D5 /* site-theme.css */,
+			);
+			name = "podcast";
+			path = "podcast";
+			sourceTree = "<group>";
+		};
+		6CD5E007AB494C7601D8947C /* prairielearn */ = {isa = PBXGroup;
+			children = (
+				1BCDA629A93587043CDD3012 /* site-theme.css */,
+			);
+			name = "prairielearn";
+			path = "prairielearn";
+			sourceTree = "<group>";
+		};
+		45FF4F6F883E7AA372124D8C /* sso */ = {isa = PBXGroup;
+			children = (
+				6FF1DB0533BB8CB4AC4722DF /* duo-theme.css */,
+				EACC3125E2DF4FACCC559DAB /* site-theme.css */,
+			);
+			name = "sso";
+			path = "sso";
+			sourceTree = "<group>";
+		};
+		15E05D3C5446A53847B38DB1 /* tss */ = {isa = PBXGroup;
+			children = (
+				6FF37B1F073F75C6A1C195F5 /* capture.js */,
+				DC73F94FAF32F1979EFB7A27 /* content.js */,
+				01CFEE63C5DBE3F35462926C /* dashboard.js */,
+				30DA3E6F793A085AC50023A5 /* export-entry.js */,
+				FBD195609633B7BD29A4EC89 /* parser.js */,
+				741811493270879CCA8AC466 /* plan.js */,
+				BB4217B2FADD26F5F3935330 /* site-theme.css */,
+				A94BADB87B075887C25140B6 /* timetable-image.js */,
+				93FFFD4DB96C10B54A7E707E /* week-view.js */,
+			);
+			name = "tss";
+			path = "tss";
+			sourceTree = "<group>";
+		};
+		1C37781133097FC8C77B9CC5 /* sites */ = {isa = PBXGroup;
+			children = (
+				16CF341743190A85E5B3F31D /* campus */,
+				B2872A5BB9180A4B84B54F45 /* canvas */,
+				E82B9E99EABE58E51801D5C5 /* hdh */,
+				F024A9FA4F5D0370B72D5AD6 /* parking */,
+				AC1FB1431B427F1072C663B7 /* podcast */,
+				6CD5E007AB494C7601D8947C /* prairielearn */,
+				45FF4F6F883E7AA372124D8C /* sso */,
+				15E05D3C5446A53847B38DB1 /* tss */,
+			);
+			name = "sites";
+			path = "sites";
+			sourceTree = "<group>";
+		};
+		204B00D3BB958C2E338D7991 /* Web Extension */ = {isa = PBXGroup;
+			children = (
+				BBBEA14409C8651AECB0CF86 /* PRIVACY.md */,
+				DF25169DCA80D683CB2C9F25 /* _locales */,
+				391B1A4762618E085DBC282A /* icons */,
+				605F628C681D6DF77F4F50F2 /* manifest.json */,
+				01CDCD8E1CF3208BD30CAD6C /* options */,
+				C814029787A1B938D70CBB4D /* popup */,
+				290F6FDA15474500EE50F5D0 /* shared */,
+				1C37781133097FC8C77B9CC5 /* sites */,
+			);
+			name = "Web Extension";
+			path = "../extension";
+			sourceTree = "<group>";
+		};
+		C2FE4E934D91F8BF1B83A6C9 /* TritonCal */ = {isa = PBXGroup;
+			children = (
+				5CB5753284F3375002189556 /* App */,
+				3D5F04D7373A9F11F7230C32 /* Extension */,
+				9C37CC96FE4B819FF2B6A049 /* macOS.entitlements */,
+				204B00D3BB958C2E338D7991 /* Web Extension */,
+				63E4871FD51B57B2FA1D8911 /* Tests */,
+				E715DB0AB7100AB403AA3ADA /* Fixtures */,
+				83B99EF05234F765B248518D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F66205E210B62C8CD280E7B5 /* TritonCal Extension */ = {isa = PBXNativeTarget;
+			buildConfigurationList = C7928511E0A1E052ECAC9C7C /* Build configuration list for TritonCal Extension */;
+			buildPhases = (
+				DDBC2EACC37D8A5086A0A8AD /* Extension Sources */,
+				DFE7C7E0D60146E508ACC1ED /* Extension Frameworks */,
+				75158040F8E342F1D92D9DFC /* Copy _locales/en */,
+				C41B3BB536E902C40281B029 /* Copy _locales/zh_CN */,
+				B58197C12201B344BCA984EC /* Copy icons */,
+				EE6849406F3458FA075826D9 /* Copy options */,
+				B837A308F93838F7307D0182 /* Copy popup */,
+				6EA4803D87F55D6013D180E5 /* Copy shared */,
+				0FCA0EE0976C8E08A5FD4404 /* Copy sites/campus */,
+				9DD0A89B68D6B3FEA950350A /* Copy sites/canvas */,
+				C6EA735E0CBD2CAEFCC6BC54 /* Copy sites/hdh */,
+				269016931407936E2D9D8825 /* Copy sites/parking */,
+				936BE9E46800731125DAF78E /* Copy sites/podcast */,
+				81C52947F3C654D35EB965F2 /* Copy sites/prairielearn */,
+				0B06256AC29B78731C7D3F4A /* Copy sites/sso */,
+				38D70E823BA14DC3713B90DC /* Copy sites/tss */,
+				60E7FD881DAE61A52D51514E /* Extension Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = "TritonCal Extension";
+			productName = "TritonCal Extension";
+			productReference = 02B207CD72650A20C5176F98 /* TritonCal Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		C0F572899C05C1C93CDD46E3 /* TritonCal */ = {isa = PBXNativeTarget;
+			buildConfigurationList = 06D584933FDC2FE86D3DE5AC /* Build configuration list for TritonCal */;
+			buildPhases = (
+				7D7F8F9D6A60ACF4725DE52B /* App Sources */,
+				08A35BA5ACA52938DC4E6115 /* App Frameworks */,
+				51EA4B688A4AE6C3C8C16AA6 /* App Resources */,
+				BF0E99B846C6C3C566D3266A /* Embed App Extensions */,
+			);
+			buildRules = ();
+			dependencies = (EAB860AA92B7E7D02F32770B /* PBXTargetDependency */, );
+			name = "TritonCal";
+			productName = "TritonCal";
+			productReference = ADF21CFE3CBD9235960F78E7 /* TritonCal.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B469D538D664E98310CB5B46 /* SafariTests */ = {isa = PBXNativeTarget;
+			buildConfigurationList = E937085104BF6F4984D54695 /* Build configuration list for SafariTests */;
+			buildPhases = (
+				D2F0DFEA2059AF229852932B /* Test Sources */,
+				60DB3FF31AB5E33BC48AC8AB /* Test Frameworks */,
+				C91549FAB9C2E89D9D1471F2 /* Test Resources */,
+			);
+			buildRules = ();
+			dependencies = (8BAE2EDCF0429DDA1BFEB26B /* PBXTargetDependency */, );
+			name = "SafariTests";
+			productName = "SafariTests";
+			productReference = C9456A4ABE6A8BBDE772979F /* SafariTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		CB0B4C3608D28D778575D2C8 /* Project object */ = {isa = PBXProject;
+			attributes = { BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 1620; };
+			buildConfigurationList = 30755FD3808AC55C86473BBE /* Build configuration list for Project */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, "zh-Hans", Base, );
+			mainGroup = C2FE4E934D91F8BF1B83A6C9 /* TritonCal */;
+			productRefGroup = 83B99EF05234F765B248518D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C0F572899C05C1C93CDD46E3 /* TritonCal */,
+				F66205E210B62C8CD280E7B5 /* TritonCal Extension */,
+				B469D538D664E98310CB5B46 /* SafariTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C91549FAB9C2E89D9D1471F2 /* Test Resources */ = {isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E5FDDCEC95EAC6E808126874 /* EditorProbe.js in Test Resources */,
+				5FAB5FC7AF4824B789193ECE /* term-events.json in Test Resources */,
+				9DE066FD7A00DC92CC71D5BD /* tss-layout.html in Test Resources */,
+				E47260296D57DB66960D4DD3 /* tss-export.html in Test Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		51EA4B688A4AE6C3C8C16AA6 /* App Resources */ = {isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				64054130DEB2E4C8CAE659CB /* Assets.xcassets in Resources */,
+				1A5A2679F92D0F92AB1AD7A0 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		60E7FD881DAE61A52D51514E /* Extension Resources */ = {isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3902304EB8FDBE6CF763D541 /* PRIVACY.md in Resources */,
+				3E2007CAB4F04E28049EE0D1 /* manifest.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D2F0DFEA2059AF229852932B /* Test Sources */ = {isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2EBDE4277C2A95BD0F96EA24 /* SafariTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7D7F8F9D6A60ACF4725DE52B /* App Sources */ = {isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2CA50D60029676F75F1F237B /* TritonCalApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DDBC2EACC37D8A5086A0A8AD /* Extension Sources */ = {isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6F6A3F47E952C6FD549F1AF6 /* SafariWebExtensionHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		EAB860AA92B7E7D02F32770B /* PBXTargetDependency */ = {isa = PBXTargetDependency; target = F66205E210B62C8CD280E7B5 /* TritonCal Extension */; targetProxy = 4B64DFA195D4BFA9B0F85AF7 /* PBXContainerItemProxy */;};
+		8BAE2EDCF0429DDA1BFEB26B /* PBXTargetDependency */ = {isa = PBXTargetDependency; target = C0F572899C05C1C93CDD46E3 /* TritonCal */; targetProxy = 6C392ACBD460B6C7CCCBB8E2 /* PBXContainerItemProxy */;};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		584F8BFD678B88CB0620B857 /* Debug */ = {isa = XCBuildConfiguration;
+			buildSettings = {
+				"ENABLE_APP_SANDBOX[sdk=macosx*]" = YES;
+				"ENABLE_HARDENED_RUNTIME[sdk=macosx*]" = YES;
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = ("$(inherited)", "@executable_path/../Frameworks", );
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.4;
+				MACOSX_DEPLOYMENT_TARGET = 15.4;
+				MARKETING_VERSION = 1.0.1;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TRITONCAL_BUNDLE_ID = io.github.relay-studio-ucsd.TritonCal;
+			};
+			name = Debug;
+		};
+		858D2F1F4F9F1FA93FB01D31 /* Release */ = {isa = XCBuildConfiguration;
+			buildSettings = {
+				"ENABLE_APP_SANDBOX[sdk=macosx*]" = YES;
+				"ENABLE_HARDENED_RUNTIME[sdk=macosx*]" = YES;
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = ("$(inherited)", "@executable_path/../Frameworks", );
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.4;
+				MACOSX_DEPLOYMENT_TARGET = 15.4;
+				MARKETING_VERSION = 1.0.1;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TRITONCAL_BUNDLE_ID = io.github.relay-studio-ucsd.TritonCal;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		0232DED1F6CF41EE97FF0934 /* Debug */ = {isa = XCBuildConfiguration;
+			buildSettings = {
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = macOS.entitlements;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphone*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphone*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphone*]" = YES;
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations[sdk=iphone*]" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_KEY_CFBundleDisplayName = TritonCal;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TRITONCAL_BUNDLE_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		DE8FBA01ADE7261BD2CF4B38 /* Release */ = {isa = XCBuildConfiguration;
+			buildSettings = {
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = macOS.entitlements;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphone*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphone*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphone*]" = YES;
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations[sdk=iphone*]" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_KEY_CFBundleDisplayName = TritonCal;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TRITONCAL_BUNDLE_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		F1104841EDE79F41F04B4548 /* Debug */ = {isa = XCBuildConfiguration;
+			buildSettings = {
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = macOS.entitlements;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				COMPRESS_PNG_FILES = NO;
+				INFOPLIST_FILE = Extension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = TritonCal;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TRITONCAL_BUNDLE_ID).Extension";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		28183EA631AB20925D37587A /* Release */ = {isa = XCBuildConfiguration;
+			buildSettings = {
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = macOS.entitlements;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				COMPRESS_PNG_FILES = NO;
+				INFOPLIST_FILE = Extension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = TritonCal;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TRITONCAL_BUNDLE_ID).Extension";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		E07A4D810789C867965A7B09 /* Debug */ = {isa = XCBuildConfiguration;
+			buildSettings = {
+				"TEST_HOST[sdk=macosx*]" = "";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TRITONCAL_BUNDLE_ID).Tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TritonCal.app/TritonCal";
+			};
+			name = Debug;
+		};
+		C806335915686B535CDA5B6E /* Release */ = {isa = XCBuildConfiguration;
+			buildSettings = {
+				"TEST_HOST[sdk=macosx*]" = "";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TRITONCAL_BUNDLE_ID).Tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TritonCal.app/TritonCal";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		30755FD3808AC55C86473BBE /* Build configuration list for Project */ = {isa = XCConfigurationList;
+			buildConfigurations = (
+				584F8BFD678B88CB0620B857 /* Debug */,
+				858D2F1F4F9F1FA93FB01D31 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		06D584933FDC2FE86D3DE5AC /* Build configuration list for TritonCal */ = {isa = XCConfigurationList;
+			buildConfigurations = (
+				0232DED1F6CF41EE97FF0934 /* Debug */,
+				DE8FBA01ADE7261BD2CF4B38 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C7928511E0A1E052ECAC9C7C /* Build configuration list for TritonCal Extension */ = {isa = XCConfigurationList;
+			buildConfigurations = (
+				F1104841EDE79F41F04B4548 /* Debug */,
+				28183EA631AB20925D37587A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E937085104BF6F4984D54695 /* Build configuration list for SafariTests */ = {isa = XCConfigurationList;
+			buildConfigurations = (
+				E07A4D810789C867965A7B09 /* Debug */,
+				C806335915686B535CDA5B6E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = CB0B4C3608D28D778575D2C8 /* Project object */;
+}

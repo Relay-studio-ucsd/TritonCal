@@ -2,11 +2,21 @@
 
 [English](README.md) | 简体中文
 
-TritonCal 是电脑端 Chrome / Arc 浏览器扩展。它读取 UCSD TSS 首页已经加载的课程，显示典型周、具体周和 Final 视图，完整显示课程代码、课名、时间和教室，并可导出日历文件（.ics）、独立的 HTML 课表或 PNG／SVG 图片。这是独立学生项目，与 UC San Diego 官方没有隶属或背书关系。
+TritonCal 支持电脑端 Chrome 和 Arc。本分支还将同一份扩展打包为 Mac、iPhone 和 iPad 上的 Safari 扩展。它读取 UCSD TSS 首页已经加载的课程，显示典型周、具体周和 Final 视图，完整显示课程代码、课名、时间和教室，并可导出日历文件（.ics）、独立的 HTML 课表或 PNG／SVG 图片。这是独立学生项目，与 UC San Diego 官方没有隶属或背书关系。
 
 **[TritonCal 1.0.1](https://github.com/Relay-studio-ucsd/TritonCal/releases/tag/v1.0.1)** 换上日历与三叉戟图标，添加深色工具栏配色，并统一了弹窗、设置页和课表编辑器中的外凸图标底座。Chrome 应用商店上架准备中，可通过下方 GitHub 发布包安装。
 
 ## 安装
+
+### Safari 开发版
+
+`safari/v1.0.1` 分支面向 macOS 15.4 和 Safari 18.4 及以上版本，以及 iOS／iPadOS 18.4 及以上版本。下方的 GitHub 发布包供 Chrome 和 Arc 使用，Safari 版尚未上架 App Store。
+
+- 要**在 Mac 上临时安装**，请在 Safari 浏览器的“设置 → 高级”中显示网页开发者功能。进入“开发者”，选择“添加临时扩展”，选中本分支的 `extension/` 文件夹或构建生成的 `out/safari/tritoncal-safari-1.0.1.zip`，按系统提示操作。退出 Safari 或经过 24 小时后，系统会移除临时扩展。
+- 要**用 Xcode 运行应用**，请使用 Xcode 26.2 或更高版本打开 [TritonCal.xcodeproj](safari/TritonCal.xcodeproj)，选中 **TritonCal** 方案和目标设备，点击运行。iPhone／iPad 真机需要为主应用和扩展配置开发团队签名。真机要求和 Mac 本地签名说明见 [Apple 测试指南](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension)。
+- 要**启用 TritonCal**，请在 Mac 上进入 Safari 浏览器的“设置 → 扩展”。iPhone 或 iPad 上进入“设置 → App → Safari 浏览器 → 扩展 → TritonCal”。如果引导按钮只打开设置首页，沿此路径继续。启用扩展，允许它访问所需网站，自行登录 [TSS](https://tss.ucsd.edu/fiori/)。刷新 Student Overview，点击 **Upcoming Classes** 卡片中 **More** 旁的**导出**。通过 Safari 扩展菜单打开弹窗和设置。
+
+### Chrome 和 Arc
 
 不需要安装 Node、不需要打开开发者工具，也不需要复制接口响应。
 
@@ -61,6 +71,10 @@ TritonCal 是电脑端 Chrome / Arc 浏览器扩展。它读取 UCSD TSS 首页�
 
 ## 安装遇到问题
 
+如果在 **Safari 中找不到导出按钮**，请确认已启用 TritonCal，并允许访问 `tss.ucsd.edu`，授权后刷新页面。小屏幕上可滚动预览上方的控制区，找到下载按钮。
+
+### Chrome 和 Arc 安装
+
 - **找不到扩展管理页**：在浏览器顶部地址栏输入 `chrome://extensions` 并回车，不要在网页的搜索框里输入。
 - **没有“加载已解压的扩展程序”**：先打开扩展管理页右上角的“开发者模式”。
 - **提示找不到清单文件**：ZIP 必须先解压，选择里面直接能看到 `manifest.json` 的文件夹。
@@ -72,6 +86,10 @@ TritonCal 是电脑端 Chrome / Arc 浏览器扩展。它读取 UCSD TSS 首页�
 仍有问题时，反馈浏览器名称和工具栏弹窗中显示的状态文字。
 
 ## 更新和卸载
+
+在 **Safari** 上，可重新运行 Xcode 工程或重新加载临时扩展以更新。卸载时在 Safari 设置中关闭扩展，再移除宿主应用。临时扩展直接在 Safari 扩展面板中移除。刷新相关标签页，另行删除不需要的导出文件。
+
+**Chrome 和 Arc**
 
 - **更新**：用新版本的 `extension` 文件夹替换原文件夹内容，在扩展管理页点击 TritonCal 的重新加载按钮，再刷新受影响的网站标签页。修改源码后也需要重新加载扩展并刷新页面。使用期间不要移动或删除该文件夹。
 - **卸载**：在扩展管理页找到 TritonCal，点击 **移除 / Remove**，再刷新或关闭受影响的网站标签页。已下载的 `.ics` 和 `.html` 文件需自行删除。
@@ -103,7 +121,7 @@ TritonCal 是电脑端 Chrome / Arc 浏览器扩展。它读取 UCSD TSS 首页�
 - TSS 加载的数据不完整时，课表也不完整。典型周按“课程代码 + 类型 + section + 星期 + 起止时间 + 教室”归并，出现次数达到已读取周数一半（向上取整）才显示，考试不计入；频次分别在每个所选学期内计算，自定义日期跨学期时也不会混用门槛。
 - Final 按 [UCSD 官方校历](https://blink.ucsd.edu/instructors/resources/academic/calendars/2026.html) 覆盖 2026 秋、2027 冬和春；这些学期的期中不进入 Final，说明文字会统计没有考试标记的安排，但不会改写课程原文，请以课程详情中的 Final Examination 为准。其他学期只显示 TSS 明确标记的考试，可能包含期中。Final 为空不代表没有考试。
 - 安装插件后需刷新 TSS 首页，让页面重新加载课表；插件不会主动请求它。
-- 目前以电脑端为主；Windows 外观和手机真机尚未验收。导出文件是快照，不会自动更新。
+- Safari 测试使用 macOS WebKit 和 iPhone、iPad 模拟器中的虚构课表。Safari 下的真实 TSS、移动真机和 Windows 外观仍需实测。导出文件是快照，不会自动更新。
 - TSS 排查覆盖首页、课程详情分区、学业历史、Holds、预约、个人/隐私页面、筛选弹窗，以及 My Timetable 的日、工作周、周和月视图。Missing Grades 仅检查了权限错误、公共空态和可访问的筛选控件，成绩记录无权访问。[MAINDOC.md §6.8](MAINDOC.md#68-site-wide-dark-appearance) 的逐页矩阵区分了截图、计算样式检查和不可访问状态。
 - 实页检查覆盖已记录的 Canvas、Podcasts、a5 错误页与登录布局、部分校园页面、Parking/HDH 公共框架，以及代表性的住房公开首页、FAQ 和费率页。最新的临时源码预览还检查了 Parking 许可类别按钮颜色、PrairieLearn 代码块与语法颜色，以及 Pavo 旧版 RMS 背景、表头和导航，仅使用结构样式与不含私人记录或题目文本的裁切。预览需重载扩展并刷新页面才能持久生效，不代表安装版的所有状态均已验收。实际认证/MFA、付款、许可下单、住房申请、答题和提交均未作为业务流程执行；具体限制见 [MAINDOC.md §6.8](MAINDOC.md#68-site-wide-dark-appearance)。
 - TSS 的导航占位栏和骨架加载屏已适配深色背景与动画配色。逐帧记录确认：初始背景变黑后，这些后续加载层仍曾闪白；加载检查现已覆盖这些阶段。Chrome 在 DOM 出现之前的空白帧及手动偏好的异步读取属于另外的启动限制。
@@ -114,6 +132,8 @@ TritonCal 是电脑端 Chrome / Arc 浏览器扩展。它读取 UCSD TSS 首页�
 
 ## 开发
 
+在本分支运行 `npm run build:safari` 可构建三个本地目标，并逐个校验内嵌的扩展文件。详见 [Safari 构建与测试](MAINDOC.md#83-safari-builds-and-tests)。
+
 ```sh
 git clone https://github.com/Relay-studio-ucsd/TritonCal.git
 cd TritonCal
@@ -123,6 +143,6 @@ npm run package
 
 需要 Node.js ≥ 20，无 npm 依赖。`npm run package` 重新生成内置翻译与内联图标，并按白名单在 `out/` 生成预览包和商店候选包。
 
-`scripts/check-site-themes.cjs` 保留最初五站的合成页面，此前五组完整通过属于历史结果。当前 TSS 定向检查（`--tss-only`）、新增的 a5/Parking/PrairieLearn/HDH 检查 `scripts/check-additional-themes.cjs`，以及完整中英 `scripts/check-ui.cjs` 均已通过。新增检查用假数据覆盖简洁弹窗、详细设置入口、八组开关/域名、默认值、同步、恢复、对比度及图片保留。所有浏览器检查使用独立无头浏览器和本地服务，不访问真实站点或个人浏览器资料。两个 ZIP 均包含 37 个白名单文件，其中包含独立的 Duo 加载界面样式。命令和准确范围见 [MAINDOC.md §8](MAINDOC.md#8-fixtures-and-tests)；合成截图不代表已完成全站视觉验收。
+`scripts/check-site-themes.cjs` 保留最初五站的合成页面，此前五组完整通过属于历史结果。当前 TSS 定向检查（`--tss-only`）、新增的 a5/Parking/PrairieLearn/HDH 检查 `scripts/check-additional-themes.cjs`，以及完整中英 `scripts/check-ui.cjs` 均已通过。新增检查用假数据覆盖简洁弹窗、详细设置入口、八组开关/域名、默认值、同步、恢复、对比度及图片保留。所有浏览器检查使用独立无头浏览器和本地服务，不访问真实站点或个人浏览器资料。两个 ZIP 均包含 40 个白名单文件，其中包含独立的 Duo 加载界面样式。命令和准确范围见 [MAINDOC.md §8](MAINDOC.md#8-fixtures-and-tests)；合成截图不代表已完成全站视觉验收。
 
 全部技术文档（英文）见 [MAINDOC.md](MAINDOC.md)，AI 助手从 [AGENTS.md](AGENTS.md) 开始。个人抓取数据放在被忽略的 `input/`，生成物放在被忽略的 `out/`。

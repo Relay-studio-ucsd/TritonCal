@@ -2,11 +2,21 @@
 
 English | [简体中文](README.zh-CN.md)
 
-TritonCal is a desktop browser extension for Chrome and Arc. It takes the classes the UCSD TSS home page has already loaded and shows them as a typical week, a specific dated week and a finals view, with full course codes, titles, times and rooms. It can export a calendar file (.ics), a standalone offline HTML timetable, or PNG/SVG images. TritonCal is an independent student project, not affiliated with or endorsed by UC San Diego.
+TritonCal runs in Chrome and Arc on desktop. This branch also packages the same extension for Safari on Mac, iPhone and iPad. It takes the classes the UCSD TSS home page has already loaded and shows them as a typical week, a specific dated week and a finals view, with full course codes, titles, times and rooms. It can export a calendar file (.ics), a standalone offline HTML timetable, or PNG/SVG images. TritonCal is an independent student project, not affiliated with or endorsed by UC San Diego.
 
 **[TritonCal 1.0.1](https://github.com/Relay-studio-ucsd/TritonCal/releases/tag/v1.0.1)** introduces the calendar-and-trident icon, a dark toolbar variant and a raised icon across the popup, Settings and timetable editor. Install from the GitHub release below while Chrome Web Store publication is pending.
 
 ## Install
+
+### Safari development build
+
+The `safari/v1.0.1` branch targets macOS 15.4 with Safari 18.4 or later, and iOS/iPadOS 18.4 or later. The GitHub release below is for Chrome and Arc. The Safari port is a local development build.
+
+- To **try it temporarily on Mac**, open Safari → Settings → Advanced and show features for web developers. In the Developer tab, choose **Add Temporary Extension** and select this checkout’s `extension/` folder or the generated `out/safari/tritoncal-safari-1.0.1.zip`. Follow Safari’s prompts. Safari removes it on quit or after 24 hours.
+- To **run the app from Xcode**, open [TritonCal.xcodeproj](safari/TritonCal.xcodeproj) in Xcode 26.2 or later, select the **TritonCal** scheme, choose your destination and run. For a physical iPhone or iPad, configure your signing team for both app and extension. See [Apple’s testing guide](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension) for device requirements and local Mac signatures.
+- To **enable TritonCal** on Mac, open Safari → Settings → Extensions. On iPhone or iPad, open Settings → Apps → Safari → Extensions → TritonCal. Use this path if the setup button opens the Settings home screen. Enable TritonCal, grant access to the sites you use and sign in to [TSS](https://tss.ucsd.edu/fiori/) yourself. Reload Student Overview and choose **Export** next to **More** in **Upcoming Classes**. The Safari extension menu opens the popup and settings.
+
+### Chrome and Arc
 
 You don't need Node.js, the developer tools or any copied TSS responses.
 
@@ -61,6 +71,10 @@ Send the file to your own phone and open it in a browser that supports local HTM
 
 ## Troubleshooting
 
+If **Safari shows no Export button**, check that TritonCal is enabled and has access to `tss.ucsd.edu`. Reload the page after granting access. On small screens, scroll the controls above the preview to reach the download buttons.
+
+### Chrome and Arc installation
+
 - **Can't find the extensions page:** type `chrome://extensions` into the address bar and press Enter, not into a web page's search box.
 - **No "Load unpacked" button:** turn on **Developer mode** on the extensions page first.
 - **"Manifest file is missing":** extract the ZIP first, then select the folder that directly contains `manifest.json`.
@@ -72,6 +86,10 @@ Send the file to your own phone and open it in a browser that supports local HTM
 If it still doesn't work, report the browser name and the status shown in the toolbar popup.
 
 ## Update and uninstall
+
+In **Safari**, rerun the Xcode app or reload the temporary extension after edits. Disable the extension in Safari settings and remove the containing app to uninstall it. Remove temporary installations in Safari’s Extensions pane. Refresh affected tabs and delete unwanted exports separately.
+
+**Chrome and Arc**
 
 - **Update:** replace the contents of your `extension` folder with the new version, click the reload button for TritonCal on the extensions page, then refresh affected site tabs. Source edits need the same reload and refresh. Don't move or delete the folder while you use the extension.
 - **Uninstall:** find TritonCal on the extensions page, click **Remove**, then refresh or close the affected site tabs. Delete any downloaded `.ics` and `.html` files yourself.
@@ -103,12 +121,14 @@ The extension observes schedule responses TSS has already received. Opening Expo
 - If TSS loads incomplete data, the timetable is incomplete too. A slot appears in the typical week only if it occurs in at least half of the loaded weeks, rounded up. Slots are grouped by course code, type, section, weekday, start and end time, and room. Exams are left out. Recurrence is calculated within each selected quarter, including when a custom range spans quarters.
 - Final covers Fall 2026, Winter 2027 and Spring 2027 using the [official UCSD calendar](https://blink.ucsd.edu/instructors/resources/academic/calendars/2026.html). In those terms, midterms are not shown. The note counts events without an exam flag; source course labels remain unchanged. Confirm them against Final Examination in the course details. For other terms, only explicitly flagged exams appear, and these may include midterms. An empty Final view does not mean you have no exams.
 - After installing, reload the TSS home page so it loads the schedule again. The extension never requests it.
-- The extension is built for desktop. Windows appearance and phone compatibility have not yet been tested on real devices. Exported files are snapshots and do not update.
+- Safari checks use synthetic schedules in macOS WebKit and iPhone and iPad simulators. Live TSS, physical mobile devices and Windows appearance still need user testing. Exported files are snapshots and do not update.
 - The TSS audit covers the overview, course-detail sections, academic-history, holds, appointment, personal/privacy screens, filter dialogs and My Timetable's Day, Work Week, Week and Month views. Missing Grades is limited to its authorization error, empty frame and accessible filter controls; grade records were unavailable. The per-page matrix in [MAINDOC.md §6.8](MAINDOC.md#68-site-wide-dark-appearance) distinguishes screenshots, computed-style checks and inaccessible states.
 - Real inspection covers the recorded Canvas, Podcasts, a5 error/login-layout and campus screens, plus public Parking/HDH framing and representative housing Home/FAQ/rates components. The latest temporary source previews also checked Parking permit-category button colours, PrairieLearn code wrappers/syntax colours and Pavo legacy RMS backgrounds/table headings/navigation, using structural styles and crops that exclude private records or assessment text. These previews require an extension reload and page refresh to persist; they do not establish installed-extension acceptance of every state. Authentication/MFA, payments, permit orders, housing applications, answers and submissions were not exercised as workflows; see the per-page limits in [MAINDOC.md §6.8](MAINDOC.md#68-site-wide-dark-appearance).
 - TSS's navigation placeholder and Fiori skeleton loading screen have dark surfaces and shimmer colours. Frame recording identified these later white layers even though the initial page background was already dark; the loading check now covers those phases too. Chrome's pre-DOM blank frame and asynchronously loaded manual preferences remain separate startup limitations.
 
 ## Development
+
+On this branch, `npm run build:safari` builds all three local Xcode destinations and checks every embedded extension file. See [Safari testing and build outputs](MAINDOC.md#83-safari-builds-and-tests).
 
 ```sh
 git clone https://github.com/Relay-studio-ucsd/TritonCal.git
@@ -119,6 +139,6 @@ npm run package
 
 Requires Node.js 20 or newer, with no npm dependencies. `npm test` runs `tests/`. `npm run package` regenerates the bundled translations and inline brand SVG, then writes preview and store-candidate ZIPs to `out/` from an explicit file allowlist. Store metadata and reviewer instructions live in `store/listing.json`; `scripts/prepare-store.cjs` uses the same external browser environment to generate localized listing copy and synthetic screenshots under ignored `out/store/<version>/`. The optional `scripts/check-ui.cjs` browser check uses a separately installed Playwright and Chrome with fake data; it never opens TSS.
 
-`scripts/check-site-themes.cjs` retains the original five-site synthetic fixtures; its earlier full five-group pass is historical. The current focused TSS check (`--tss-only`), `scripts/check-additional-themes.cjs` for a5/Parking/PrairieLearn/HDH, and the complete bilingual `scripts/check-ui.cjs` run passed. The additional check covers the compact popup, Detailed settings entry, eight switches/domains, defaults, synchronization, restoration, contrast and preserved assets with fake data. All browser checks use isolated headless browsers and local servers, never real sites or your signed-in profile. Generated ZIPs contain 37 allowlisted files, including a separate Duo loading-shell stylesheet. See [MAINDOC.md §8](MAINDOC.md#8-fixtures-and-tests) for commands and exact scope; synthetic screenshots do not establish full real-site acceptance.
+`scripts/check-site-themes.cjs` retains the original five-site synthetic fixtures; its earlier full five-group pass is historical. The current focused TSS check (`--tss-only`), `scripts/check-additional-themes.cjs` for a5/Parking/PrairieLearn/HDH, and the complete bilingual `scripts/check-ui.cjs` run passed. The additional check covers the compact popup, Detailed settings entry, eight switches/domains, defaults, synchronization, restoration, contrast and preserved assets with fake data. All browser checks use isolated headless browsers and local servers, never real sites or your signed-in profile. Generated ZIPs contain 40 allowlisted files, including a separate Duo loading-shell stylesheet. See [MAINDOC.md §8](MAINDOC.md#8-fixtures-and-tests) for commands and exact scope; synthetic screenshots do not establish full real-site acceptance.
 
 All technical documentation (TSS interfaces, data model, architecture, decisions, versioning, release status and history) is in [MAINDOC.md](MAINDOC.md). AI agents start from [AGENTS.md](AGENTS.md). Keep personal captures in the ignored `input/` folder and build output in the ignored `out/` folder.

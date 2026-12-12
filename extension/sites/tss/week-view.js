@@ -202,6 +202,12 @@
       .close:active, .controls button:active:not(:disabled) { box-shadow: var(--tc-inset-pressed); }
       @media (max-width: 850px) { .controls { width: auto; margin: 12px; } .shell { border-radius: 14px; } }
       @media (max-width: 500px) { .shell { border-radius: 0; } .brand-mark { flex-basis: 28px; } .brand { font-size: 16px; } }
+      /* 横屏或分屏高度不足时让工作区滚动，避免预览与导出共用的画布被压扁。 */
+      @media (max-height: 580px) {
+        .workspace { overflow-y: auto; overscroll-behavior: contain; }
+        .main { min-height: max-content; }
+        .scroll { min-height: 320px; }
+      }
       @media (forced-colors: active) {
         * { box-shadow: none !important; }
         .shell, .controls, .note, .timezone, .export-button, .quarter-select, .setting-select, .theme-select { border: 1px solid CanvasText; }

@@ -26,6 +26,8 @@ The 0.8.0 and 0.9.0 documentation updates were written by GPT-6 (Codex), credite
 
 ### 1.1 Goal
 
+The `safari/v1.0.1` branch packages the web extension from tag `v1.0.1` (`24e7505`) for Mac, iPhone and iPad. GPT-6 (Codex) wrote the Safari port, tests and documentation with zizha as the configured git author. The branch retains the public release version. See [§5.9](#59-safari-web-extension) for the implementation and [§8.3](#83-safari-builds-and-tests) for local builds.
+
 TritonCal is a Chrome Manifest V3 browser extension (used in Chrome and Arc on desktop). It passively reads the courses a UCSD student has booked in **TSS** (Triton Student System, `tss.ucsd.edu`), shows them as a typical, specific-week or finals timetable inside the TSS page, and exports an ICS calendar file, a standalone offline HTML timetable, or a PNG/SVG image of the selected view. It is an independent student project, not affiliated with or endorsed by UC San Diego.
 
 Current source version: **1.0.1**, released for public distribution on 2026-12-11 at zizha's request. It also offers system-following dark themes for eight independently controlled groups on sixteen exact hosts: TSS, Canvas, UCSD Podcasts, UCSD SSO, selected UCSD campus websites, UCSD Parking, PrairieLearn and UCSD HDH. Only TSS processes timetable data; the other seven groups receive appearance changes only. The toolbar popup summarizes settings and opens a dedicated Settings page for language, theme and site switches. The release and Chrome Web Store preparation status are recorded in §10.
@@ -368,7 +370,7 @@ Each site-theme entry is independently loadable as `shared/theme.js` → `shared
 1. Create `extension/sites/<site>/`. An appearance-only site needs CSS and a registry entry in `shared/site-preferences.js`. Add data-access/parser/content scripts only if data functionality is separately authorized; data access follows §1.3, and parsers should emit the §4.1 event shape.
 2. Add `content_scripts` entries for the site's `matches`, listing the shared files the site needs. Each entry is injected independently.
 3. Widen `tests/manifest.test.cjs` deliberately. Its allowlist contains only the explicit §6.8 HTTPS hosts, and capture/timetable entries remain TSS-only. Update `extension/PRIVACY.md` and both root READMEs in the same change.
-4. Add the new files to the allowlist in `scripts/package.cjs` and the file count in `tests/package.test.cjs`.
+4. Add the new files to the allowlist in `scripts/package.cjs`, update the count in `tests/package.test.cjs` and add matching file references and resource destinations to the Safari extension target (§5.9).
 5. Keep `tests/modules.test.cjs` loading all isolated-world entries together and each entry independently. Shared modules that appear in more than one entry must remain idempotent.
 6. Add synthetic fixtures and tests for the new site's styles and any parser.
 
@@ -393,6 +395,16 @@ There is no `background/` folder or service worker yet; an empty placeholder wou
 - `offline.test.cjs`: offline HTML holds no TSS ids and cannot be broken out of with `</script>`.
 - `modules.test.cjs`: cross-module references resolve (§5.4).
 - `agent-entry.test.cjs`: AI tool entry files (`CLAUDE.md` and similar) exist only at the allowed paths and contain only a one-line pointer to `AGENTS.md`.
+
+### 5.9 Safari Web Extension
+
+The shared `TritonCal` scheme in `safari/TritonCal.xcodeproj` builds a SwiftUI setup app and embeds `TritonCal Extension.appex` on macOS, iOS and iPadOS. The target minimums are macOS 15.4 with Safari 18.4, and iOS/iPadOS 18.4. The manifest relies on main-world injection at document start for the passive TSS observer and related blank-frame injection for appearance. Keep the capture and appearance scopes in §5.3 separate. See [Apple’s compatibility guide](https://developer.apple.com/documentation/safariservices/assessing-your-safari-web-extension-s-browser-compatibility) and [Safari 18.4 WebKit changes](https://webkit.org/blog/16574/webkit-features-in-safari-18-4/).
+
+The Xcode Web Extension group points at `../extension`. Explicit copy phases preserve the paths of the 40 files in `scripts/package.cjs`. Both browsers use the same manifest, popup, options, translations, scripts, images and styles. The only source change inside `extension/` from tag `v1.0.1` is a short-viewport rule in `week-view.js`. At 812 × 320 the controls and notes used to consume the picture canvas. At heights up to 580 CSS pixels the workspace can now scroll vertically and the preview keeps at least 320 pixels of height. Image export still uses the same canvas as preview.
+
+The app reads the extension’s enabled state on Mac and from iOS/iPadOS 26.2. The user can open settings with the corresponding SafariServices API. Earlier mobile systems show manual instructions. [Apple’s settings API](https://developer.apple.com/documentation/safariservices/sfsafarisettings/openextensionssettings%28foridentifiers%3Acompletionhandler%3A%29) may land at the Settings home screen in the simulator. The full path is Settings → Apps → Safari → Extensions → TritonCal. Website access remains under the user's control. Reload TSS after granting access.
+
+The setup app has no timetable UI, network client or shared data store. The native request handler completes requests without reading their input. The extension retains its existing permissions and data flow (§1.3 and §6.7). Safari keeps its own local preferences. The setup text has an English and Simplified Chinese string catalog. The checked-in native icons use the v1.0.1 calendar and trident. To regenerate only the native PNGs after a brand change, use `node scripts/build-brand.cjs --safari` in the optional external Playwright environment from §8.2.
 
 ---
 
@@ -977,6 +989,7 @@ Anonymize any real response before it becomes a fixture: replace GUIDs, student 
 | `integration.test.cjs` | Anonymized response → parse → plan → ICS |
 | `manifest.test.cjs` | Permission/scope guards and theme-before-timetable initialization order |
 | `package.test.cjs` | ZIP allowlist and contents |
+| `safari.test.cjs` | Shared source, native metadata, minimal bridge, checks for screen and audio capture APIs, setup localization, icons, edited or extra resources and Xcode copy destinations (the last check uses macOS `plutil`) |
 | `modules.test.cjs` | Load order and cross-module references |
 | `agent-entry.test.cjs` | AI tool entry files are one-line pointers to `AGENTS.md` |
 
@@ -1045,6 +1058,37 @@ For the Canvas cover-loading regression, run `node scripts/check-canvas-loading.
 
 The three-tab follow-up also extended `check-additional-themes.cjs` and the existing invented Parking/PrairieLearn/HDH fixtures. `--sites=parking,prairielearn,hdh` passed with the HDH fixture injected through the Pavo manifest match. The checks include the important-colour category buttons in normal/hover/keyboard-focus states, code wrapper and distinct syntax-token contrast, RMS surfaces and inline text, all three HDH domains in Settings, manual Light, site-off, print and forced-colour restoration. Six desktop/narrow synthetic screenshots were visually reviewed; no real records or page assets were copied into these fixtures. The required `npm test` run passed 81/81 after the exact monochrome sprite filter allowlist was updated.
 
+### 8.3 Safari builds and tests
+
+Use full Xcode 26.2 or later on a Mac with the relevant platform SDKs. The app uses Apple’s system frameworks. No package installation is needed. Choose the shared **TritonCal** scheme and a Mac or iOS simulator in Xcode. Run launches the setup app. Test runs the offline WebKit suite. The equivalent commands from the repository root are below.
+
+```sh
+npm test
+npm run build:safari
+xcodebuild -project safari/TritonCal.xcodeproj -scheme TritonCal \
+  -destination 'platform=macOS' CODE_SIGN_IDENTITY=- -parallel-testing-enabled NO test
+xcrun simctl list devices available
+# Replace SIMULATOR_ID with a local iPhone or iPad simulator identifier and run for each.
+xcodebuild -project safari/TritonCal.xcodeproj -scheme TritonCal \
+  -destination 'platform=iOS Simulator,id=SIMULATOR_ID' -parallel-testing-enabled NO test
+```
+
+`npm run build:safari` accepts an optional list of targets after `--`, for example `npm run build:safari -- macos`. Each target uses a separate derived data directory under `out/safari/`. The script checks the app and extension metadata, the plug-in list and the exact bytes of every web resource. The root-level files in `tritoncal-safari-1.0.1.zip` match the Chrome store-candidate ZIP from the same checkout. Mac Safari can load the ZIP via Settings → Developer → Add Temporary Extension. Follow [Apple’s testing guide](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension) for temporary installation, local signatures and developer membership requirements.
+
+| Target | Product under `out/safari/` | Use |
+|---|---|---|
+| `macos` | `build-mac/Build/Products/Release/TritonCal.app` and `tritoncal-macos-local-1.0.1.zip` | Ad hoc local build. The script checks both signatures and requires the sandbox to be the only entitlement on each binary. |
+| `simulator` | `build-sim/Build/Products/Release-iphonesimulator/TritonCal.app` | Shared iPhone and iPad simulator app |
+| `ios` | `build-ios/Build/Products/Release-iphoneos/TritonCal.app` | Unsigned device compilation check |
+
+For physical devices, choose the team in Signing & Capabilities for both targets and use an available project-level `TRITONCAL_BUNDLE_ID`. The extension adds `.Extension` to that value. The default `io.github.relay-studio-ucsd.TritonCal` is a local development identifier. Apple distribution requires separate signing and [distribution steps](https://developer.apple.com/documentation/safariservices/distributing-your-safari-web-extension). This branch does not publish anything.
+
+`SafariTests` uses a nonpersistent WebKit controller and synthetic documents with the supported origins as base URLs. WebKit treats the test’s in-memory tab as private, so the test controller sets [`hasAccessToPrivateData`](https://developer.apple.com/documentation/webkit/wkwebextensioncontext/hasaccesstoprivatedata) for that isolated tab. This setting has no effect on Safari’s windows, cookies or permissions. The samples use the existing `tss-layout.html`, `tss-export.html` and `term-events.json` fixtures. Network access from the sample pages is blocked. Mac tests run in a standalone XCTest process so the shipped app retains its network-free sandbox. Simulator tests use the host app’s actual window.
+
+- The packaged extension tests exercise XHR batch filtering, disabled and ready export states, focus and Escape, the toolbar action and shortcut registration, popup messages, options navigation, language and preference synchronization, all 16 host matches, the eight independent switches, blank child frames and the Canvas login exclusion.
+- The editor test adds `EditorProbe.js` to the isolated world of a disposable copy. It retains the closed shadow root, provides a same-origin quarter response after a simulated failure and drives the existing controls. When WebKit suspends animation frames in a hidden offscreen test view, the test copy schedules the dashboard callback with a timer. Visible simulator windows use native animation frames. The probe and fixtures are absent from Release products.
+- WebKit downloads the ICS, HTML, SVG and PNG to a temporary directory. The tests check the 128-event schedule across daylight saving time, reopen the offline HTML and navigate weeks, inspect course rectangles in the SVG and decode the PNG at four times the SVG dimensions. Short Mac WebKit viewports also exercise scrolling and repeat the SVG download. Xcode retains synthetic screenshots and example downloads as test attachments.
+
 ---
 
 ## 9. Versioning
@@ -1066,6 +1110,7 @@ Update all of these together in one commit:
 
 - `extension/manifest.json` → `version`. This is authoritative; `scripts/package.cjs` names the ZIPs from it.
 - `package.json` → `version`.
+- `safari/TritonCal.xcodeproj/project.pbxproj` → both project-level `MARKETING_VERSION` entries. The app and extension inherit their build number from `CURRENT_PROJECT_VERSION`.
 - `extension/PRIVACY.md`, first line (version and date).
 - The root `README.md` and `README.zh-CN.md` (latest release, and the version on `main`).
 
@@ -1159,6 +1204,18 @@ The prepared dashboard fields are:
 The publishing account has not been selected or inspected. Remaining account-specific steps are developer registration and any fee, account/email and two-step verification, publisher identity/contact and any trader declarations required by the dashboard, distribution choices, approved reviewer access if needed, and submission for review. These are distinct from the completed GitHub release and local material preparation. After approval, add the actual store URL to both READMEs and record the item ID/status here; do not invent a listing URL.
 
 Official requirements checked on 2026-12-11: [publishing flow](https://developer.chrome.com/docs/webstore/publish), [registration](https://developer.chrome.com/docs/webstore/register), [listing fields](https://developer.chrome.com/docs/webstore/cws-dashboard-listing), [image specifications](https://developer.chrome.com/docs/webstore/images), [privacy fields](https://developer.chrome.com/docs/webstore/cws-dashboard-privacy), [local-data disclosure FAQ](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq), and [Limited Use](https://developer.chrome.com/docs/webstore/program-policies/limited-use). Required artwork is a 128 px PNG icon and at least one screenshot (1280×800 or 640×400, up to five); optional promotional tiles have not been generated. Official review determines whether the submitted purpose, package and disclosures are accepted.
+
+### 10.2 Local Safari verification
+
+GPT-6 (Codex) verified the Safari branch using Xcode 27.2, macOS 27.0.1 and iOS 27.0 simulators for iPhone and iPad. The Release builds contain the same 40 web files from this branch. The Mac build includes arm64 and x86_64. The unsigned iOS device build compiles for arm64. macOS registered the embedded extension and both simulators listed TritonCal in Safari settings. The app’s settings shortcut opened the Settings home screen on both simulators, so the manual path remains visible.
+
+The local Node suite passed all 141 tests on Mac. The app and extension need no screen or audio recording access. The test target takes snapshots of its own synthetic WebKit views. The local Chrome checks passed for the popup (30 states per language), settings, export entry, quarter selection and dashboard. The settings check now compares the About version to the manifest version.
+
+Compared with tag `v1.0.1` at the same sizes, all 104 original Chrome timetable reference images retained their dimensions. Of these, 100 matched byte for byte and the remaining four differed by at most one RGB level per channel. In the WebKit fixture runs, 23 of 24 matching screenshots from before and after the short-viewport change were identical. The remaining iPhone screenshot differed by one colour level at a single pixel. These comparisons cover the sampled views in each engine. Safari controls, fonts and browser chrome may render differently from Chrome.
+
+All three WebKit tests in §8.3 passed on each destination. The iPhone system calendar import preview recognized all 128 synthetic events in the downloaded ICS. CSE-101 ran from 13:00 to 13:50 in Los Angeles on September 25, November 2 and December 4. There were no classes on November 11 or during the November 26–27 break. The preview was inspected without saving events. The external Chrome timetable check passed in both languages and appearances, including 812 × 320 landscape downloads.
+
+These checks cover registration and execution through the WebKit extension APIs. Enabling the extension in Safari, testing signed hardware, confirming the browser’s own toolbar and permission prompts, and checking live UCSD pages remain manual checks. No account, live timetable, distribution certificate or App Store submission was used for this port.
 
 ---
 

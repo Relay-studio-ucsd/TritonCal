@@ -7,6 +7,7 @@
     "test": "node --test tests/*.test.cjs",
     "build:locales": "node scripts/build-locales.cjs",
     "build:brand": "node scripts/build-brand.cjs",
+    "build:safari": "node scripts/build-locales.cjs && node scripts/build-brand.cjs && node scripts/build-safari.cjs",
     "package": "node scripts/build-locales.cjs && node scripts/build-brand.cjs && node scripts/package.cjs"
   },
   "engines": {

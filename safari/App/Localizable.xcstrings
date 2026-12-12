@@ -1,0 +1,105 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Enabled in Safari": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已在 Safari 中启用"
+          }
+        }
+      }
+    },
+    "Set up TritonCal": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置 TritonCal"
+          }
+        }
+      }
+    },
+    "In Safari, choose Settings → Extensions and enable TritonCal.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Safari 浏览器中选择“设置 → 扩展”，启用 TritonCal。"
+          }
+        }
+      }
+    },
+    "Open Settings → Apps → Safari → Extensions → TritonCal and turn it on.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开“设置 → App → Safari 浏览器 → 扩展 → TritonCal”，启用扩展。"
+          }
+        }
+      }
+    },
+    "In Safari, allow access to the sites you use. Reload TSS Student Overview and choose Export beside More in Upcoming Classes.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Safari 浏览器中允许扩展访问所需网站。刷新 TSS 的 Student Overview 页面，点击 Upcoming Classes 卡片中 More 旁的“导出”。"
+          }
+        }
+      }
+    },
+    "Use the TritonCal menu in Safari for language, themes and site settings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Safari 浏览器的 TritonCal 菜单中调整语言、主题和网站设置。"
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开设置"
+          }
+        }
+      }
+    },
+    "Open Safari Extensions": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开 Safari 扩展设置"
+          }
+        }
+      }
+    },
+    "Couldn’t open Safari settings. Open the Extensions pane in Safari settings manually.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法打开 Safari 设置，请手动前往 Safari 浏览器设置中的“扩展”。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

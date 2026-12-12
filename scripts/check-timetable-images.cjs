@@ -180,8 +180,25 @@ const rows = Array.from({ length: 10 }, (_, week) => Array.from({ length: 7 }, (
       const narrowVector = fs.readFileSync(await (await narrowDownload).path(), 'utf8');
       const narrowSize = await page.evaluate(vector => { const svg = new DOMParser().parseFromString(vector, 'image/svg+xml').documentElement; return [Number(svg.getAttribute('width')), Number(svg.getAttribute('height'))]; }, narrowVector);
       assert.deepEqual(narrowSize, [Math.round(narrow.width), Math.round(narrow.height)], 'narrow previews and exports share their changed aspect ratio');
+      // 横屏浏览器工具栏会挤占可用高度，预览和导出都应保留完整网格。
+      await page.evaluate(() => {
+        window.addEventListener('resize', () => { window.landscapeWidth = innerWidth; }, { once: true });
+      });
+      await page.setViewportSize({ width: 812, height: 320 });
+      await page.waitForFunction(() => {
+        const root = document.getElementById('tritoncal-week-root').shadowRoot;
+        const canvas = root.querySelector('.picture-canvas').getBoundingClientRect();
+        const grid = root.querySelector('.grid').getBoundingClientRect();
+        return window.landscapeWidth === 812 && canvas.height >= 300 && grid.top >= canvas.top - 1 && grid.bottom <= canvas.bottom + 1;
+      });
+      await view.locator('.event').last().scrollIntoViewIfNeeded();
+      assert.ok(await view.locator('.workspace').evaluate(node => node.scrollTop > 0));
+      const landscapeDownload = page.waitForEvent('download');
+      await view.locator('[data-focus="svg"]').click();
+      const landscapeVector = fs.readFileSync(await (await landscapeDownload).path(), 'utf8');
+      assert.equal((landscapeVector.match(/data-kind="event"/g) || []).length, 7);
       assert.deepEqual(errors, []); assert.deepEqual(foreignRequests, []);
-      await context.close(); console.log(`${locale}/${scheme}: range, styles, both layouts and 12 real image downloads passed`);
+      await context.close(); console.log(`${locale}/${scheme}: range, styles, both layouts and 14 real image downloads passed`);
     }
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });
