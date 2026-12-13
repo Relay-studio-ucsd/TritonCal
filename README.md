@@ -1,6 +1,24 @@
-# TritonCal — UCSD TSS schedule viewer
+# TritonCal Support
 
-English | [简体中文](README.zh-CN.md)
+English | [简体中文](README.zh-CN.md) · [Privacy policy](extension/PRIVACY.md)
+
+For help with TritonCal, bug reports or feature requests, email **[zizhaolaisuimuqu.git@gmail.com](mailto:zizhaolaisuimuqu.git@gmail.com)**. You can also [open a public issue](https://github.com/Relay-studio-ucsd/TritonCal/issues/new) on GitHub.
+
+Include your device, operating system, browser and TritonCal versions, what you tried and what happened. **Keep your schedule private.** Omit student IDs, login details, verification codes, exported files and raw browser logs. Use fictional classes in examples.
+
+## Quick help
+
+- **Enable Safari.** On Mac, open Safari → Settings → Extensions. On iPhone or iPad, open Settings → Apps → Safari → Extensions → TritonCal. Turn on TritonCal and allow the sites you use. Private Browsing access is optional.
+- **Find your timetable.** Allow access to `tss.ucsd.edu` and turn on **Schedule export** in TritonCal. Sign in on [TSS](https://tss.ucsd.edu/fiori/) and reload Student Overview. Look for **Export** beside **More** in **Upcoming Classes**.
+- **Save a copy.** Choose the week or finals view before exporting. On small screens, scroll above the preview for the download controls. Export again after a schedule change to get an updated copy.
+- **Change a site's theme.** Open TritonCal in your browser, choose **Detailed settings** and check the appearance switch for that site. Refresh the page after changing site access.
+
+TritonCal is an independent student project. For enrollment, university sign-in or corrections to your official schedule, contact UC San Diego directly.
+
+<details>
+<summary>Installation, features and troubleshooting for Safari, Chrome and Arc</summary>
+
+## UCSD TSS schedule viewer
 
 TritonCal runs in Chrome and Arc on desktop. This branch also packages the same extension for Safari on Mac, iPhone and iPad. It takes the classes the UCSD TSS home page has already loaded and shows them as a typical week, a specific dated week and a finals view, with full course codes, titles, times and rooms. It can export a calendar file (.ics), a standalone offline HTML timetable, or PNG/SVG images. TritonCal is an independent student project, not affiliated with or endorsed by UC San Diego.
 
@@ -135,7 +153,7 @@ The extension observes schedule responses TSS has already received. Opening Expo
 
 On this branch, `npm run build:safari` builds all three local Xcode destinations and checks every embedded extension file. See [Safari testing and build outputs](MAINDOC.md#83-safari-builds-and-tests).
 
-For [Apple App Store preparation](MAINDOC.md#103-apple-app-store-preparation), the project can generate local verification archives, English and Simplified Chinese listing copy, and screenshots with fictional courses. The Safari version is still in development. These materials have not been submitted to Apple.
+For [Apple App Store preparation](MAINDOC.md#103-apple-app-store-preparation), the project can generate local verification archives, English and Simplified Chinese listing copy, and screenshots with fictional courses. The Safari version is still in development and has not been submitted for App Review.
 
 ```sh
 git clone --branch safari/v1.0.1 https://github.com/Relay-studio-ucsd/TritonCal.git
@@ -149,3 +167,5 @@ Requires Node.js 20 or newer, with no npm dependencies. `npm test` runs `tests/`
 `scripts/check-site-themes.cjs` retains the original five-site synthetic fixtures; its earlier full five-group pass is historical. The current focused TSS check (`--tss-only`), `scripts/check-additional-themes.cjs` for a5/Parking/PrairieLearn/HDH, and the complete bilingual `scripts/check-ui.cjs` run passed. The additional check covers the compact popup, Detailed settings entry, eight switches/domains, defaults, synchronization, restoration, contrast and preserved assets with fake data. All browser checks use isolated headless browsers and local servers, never real sites or your signed-in profile. Generated ZIPs contain 40 allowlisted files, including a separate Duo loading-shell stylesheet. See [MAINDOC.md §8](MAINDOC.md#8-fixtures-and-tests) for commands and exact scope; synthetic screenshots do not establish full real-site acceptance.
 
 All technical documentation (TSS interfaces, data model, architecture, decisions, versioning, release status and history) is in [MAINDOC.md](MAINDOC.md). AI agents start from [AGENTS.md](AGENTS.md). Keep personal captures in the ignored `input/` folder and build output in the ignored `out/` folder.
+
+</details>

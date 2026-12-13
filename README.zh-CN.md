@@ -1,6 +1,24 @@
-# TritonCal — UCSD TSS 周课表
+# TritonCal 技术支持
 
-[English](README.md) | 简体中文
+[English](README.md) | 简体中文 · [隐私政策（英文）](extension/PRIVACY.md)
+
+如果你在使用 TritonCal 时遇到问题，或想反馈故障、建议新功能，请发邮件至 **[zizhaolaisuimuqu.git@gmail.com](mailto:zizhaolaisuimuqu.git@gmail.com)**。你也可以在 GitHub 上[公开提交问题](https://github.com/Relay-studio-ucsd/TritonCal/issues/new)。
+
+请写明设备、系统、浏览器和 TritonCal 的版本，以及操作步骤和实际结果。**请保护好个人课表。** 请勿发送学号、登录信息、验证码、导出文件或原始浏览器日志。举例时请使用虚构课程。
+
+## 常见问题
+
+- **如何启用 Safari 扩展？** 在 Mac 上打开 Safari 浏览器 → 设置 → 扩展。在 iPhone 或 iPad 上打开设置 → App → Safari 浏览器 → 扩展 → TritonCal。启用扩展，只允许访问所需的网站。无痕浏览权限可以保持关闭。
+- **在哪里查看课表？** 允许扩展访问 `tss.ucsd.edu`，并在 TritonCal 中打开「课表导出」。登录 [TSS](https://tss.ucsd.edu/fiori/)，刷新 Student Overview，在 Upcoming Classes 中点击 More 旁边的「导出」。
+- **如何保存课表？** 先选择要查看的周或期末考试视图。小屏设备可滚动预览上方的操作区找到下载按钮。课表变动后，请重新导出一份。
+- **如何调整网站外观？** 在浏览器中打开 TritonCal，进入「详细设置」，检查对应网站的外观开关。修改网站访问权限后，请刷新页面。
+
+TritonCal 是独立学生项目。如需办理选课、解决学校账号登录问题或更正正式课表，请直接联系 UC San Diego。
+
+<details>
+<summary>展开 Safari、Chrome 和 Arc 的安装、功能与故障排查指南</summary>
+
+## UCSD TSS 周课表
 
 TritonCal 支持电脑端 Chrome 和 Arc。本分支还将同一份扩展打包为 Mac、iPhone 和 iPad 上的 Safari 扩展。它读取 UCSD TSS 首页已经加载的课程，显示典型周、具体周和 Final 视图，完整显示课程代码、课名、时间和教室，并可导出日历文件（.ics）、独立的 HTML 课表或 PNG／SVG 图片。这是独立学生项目，与 UC San Diego 官方没有隶属或背书关系。
 
@@ -153,3 +171,5 @@ npm run package
 `scripts/check-site-themes.cjs` 保留最初五站的合成页面，此前五组完整通过属于历史结果。当前 TSS 定向检查（`--tss-only`）、新增的 a5/Parking/PrairieLearn/HDH 检查 `scripts/check-additional-themes.cjs`，以及完整中英 `scripts/check-ui.cjs` 均已通过。新增检查用假数据覆盖简洁弹窗、详细设置入口、八组开关/域名、默认值、同步、恢复、对比度及图片保留。所有浏览器检查使用独立无头浏览器和本地服务，不访问真实站点或个人浏览器资料。两个 ZIP 均包含 40 个白名单文件，其中包含独立的 Duo 加载界面样式。命令和准确范围见 [MAINDOC.md §8](MAINDOC.md#8-fixtures-and-tests)；合成截图不代表已完成全站视觉验收。
 
 全部技术文档（英文）见 [MAINDOC.md](MAINDOC.md)，AI 助手从 [AGENTS.md](AGENTS.md) 开始。个人抓取数据放在被忽略的 `input/`，生成物放在被忽略的 `out/`。
+
+</details>
