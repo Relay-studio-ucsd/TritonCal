@@ -135,8 +135,10 @@ The extension observes schedule responses TSS has already received. Opening Expo
 
 On this branch, `npm run build:safari` builds all three local Xcode destinations and checks every embedded extension file. See [Safari testing and build outputs](MAINDOC.md#83-safari-builds-and-tests).
 
+For [Apple App Store preparation](MAINDOC.md#103-apple-app-store-preparation), the project can generate local verification archives, English and Simplified Chinese listing copy, and screenshots with fictional courses. The Safari version is still in development. These materials have not been submitted to Apple.
+
 ```sh
-git clone https://github.com/Relay-studio-ucsd/TritonCal.git
+git clone --branch safari/v1.0.1 https://github.com/Relay-studio-ucsd/TritonCal.git
 cd TritonCal
 npm test
 npm run package

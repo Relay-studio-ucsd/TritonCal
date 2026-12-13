@@ -1,0 +1,55 @@
+{
+  "name": "TritonCal",
+  "primaryLocale": "en-US",
+  "primaryCategory": "Education",
+  "platforms": ["iOS", "macOS"],
+  "suggestedSKU": "tritoncal-safari",
+  "supportURL": null,
+  "appPrivacyDraft": {
+    "dataCollected": false,
+    "tracking": false,
+    "basis": "The app and extension have no telemetry or developer backend. Schedule data and the active tab URL are processed locally. The optional quarter lookup uses an existing TSS session on the same origin. No third-party SDK receives the results."
+  },
+  "publisherReview": [
+    "Confirm the publishing team, app name, bundle IDs, SKU, app rights and permission to use third-party services and brand elements.",
+    "Provide a public Support URL with real contact information. Enter App Review contact details privately in App Store Connect.",
+    "Arrange authorized review access to TSS or agree on a full demo with Apple. The fictional screenshots illustrate the UI only.",
+    "Review privacy and export compliance, age rating, price, territories and any trader declarations for both platforms.",
+    "Test signed builds on hardware, then validate fresh distribution archives in Xcode. The local verification archives have no distribution signature."
+  ],
+  "localizations": {
+    "en-US": {
+      "subtitle": "Timetables and campus themes",
+      "promotionalText": "See a typical week, check the dates of your finals, or save your class schedule for the days you need it offline.",
+      "keywords": "timetable,schedule,calendar,classes,quarter,student,finals,offline,export,university,dark mode",
+      "description": [
+        "TritonCal is an independent Safari extension for students who use UC San Diego’s Triton Student System (TSS). See your classes on one weekly grid and save a copy to take with you.",
+        "Plan your week\nSee recurring classes, choose a specific week or look up finals. Check course names, times and rooms. Adjust the days, hours, time zone and colors to suit the schedule you want to keep.",
+        "Save your schedule\nExport an ICS file for your calendar, an HTML timetable that works offline, or a PNG or SVG image of the current view. You choose where to save the file.",
+        "Make campus pages easier to read\nFollow the system appearance or choose light or dark for individual supported sites. Control timetable export and smart card layout separately. Use English or Simplified Chinese.",
+        "Get started\nEnable TritonCal in Safari’s extension settings and grant access to the sites you use. Timetables require your own authorized TSS session. Sign in on the university site, reload Student Overview and select Export next to More in Upcoming Classes.",
+        "TritonCal processes your schedule on your device. You don’t need a separate account. There are no ads or analytics. This student project is not affiliated with or endorsed by UC San Diego."
+      ]
+    },
+    "zh-Hans": {
+      "subtitle": "查看周课表，导出日历，调整校园网站外观",
+      "promotionalText": "平时看每周的课程安排，期末查考试日期。把课表存成日历、离线网页或图片，没网时也能查看。",
+      "keywords": "周课表,课程表,大学生,学期安排,期末考试,深色模式,日历导出,离线查看",
+      "description": [
+        "TritonCal 是一款独立开发的 Safari 浏览器扩展，面向使用加州大学圣迭戈分校学生系统（TSS）的同学。你可以在一张课表里查看一周的课程，保存一份随时查阅。",
+        "查看课表\n用典型周了解平时的安排，切到具体周核对上课日期，或在期末视图查看考试。课表显示课程名称、时间和教室，支持调整显示的星期、时段、时区和配色。",
+        "保存课表\n导出 ICS 文件并导入日历，保存可离线浏览的 HTML 课表，或把当前视图下载为 PNG 或 SVG 图片。文件由你选择保存位置。",
+        "调整校园网站外观\n让外观跟随系统，或为各个支持的网站单独选择浅色或深色。课表导出和首页卡片智能布局可以分别开关。界面支持简体中文和英文。",
+        "开始使用\n在 Safari 浏览器的扩展设置中启用 TritonCal，仅允许它访问所需网站。查看课表需要有效的 TSS 访问权限。请自行在学校网站登录，刷新 Student Overview，再点击 Upcoming Classes 卡片中 More 旁的“导出”。",
+        "TritonCal 在本机处理课表，无需注册额外账号，不含广告和统计分析。这是独立学生项目，与加州大学圣迭戈分校没有隶属或背书关系。"
+      ]
+    }
+  },
+  "reviewNotes": [
+    "TritonCal contains a Safari Web Extension. The containing app shows setup instructions and a privacy link. Timetable controls appear on TSS in Safari. There is no TritonCal account, subscription, purchase or advertising.",
+    "1. On Mac, open Safari > Settings > Extensions. On iPhone or iPad, open Settings > Apps > Safari > Extensions > TritonCal. Enable the extension. Private Browsing access is unnecessary.",
+    "2. Without a university login, open https://catalog.ucsd.edu/ in Safari and grant access only to this site. Open TritonCal from the toolbar or page menu, select Detailed settings, set the global theme to Dark and toggle the campus group. The catalog page should change appearance. Switch the language and return to Follow browser.",
+    "3. Timetables require authorized access to https://tss.ucsd.edu/fiori/. Grant access to TSS, sign in on the university site and reload Student Overview. In Upcoming Classes select Export beside More. Check typical week, specific week and finals. Download ICS, offline HTML, PNG and SVG. The extension cannot enroll in courses or alter records.",
+    "4. Only TSS processes timetable responses. Opening Export may request booked-course quarter metadata from that same TSS session. Other supported domains receive appearance changes only, including the exact sign-in hosts. The extension does not read login fields or credentials. The sample schedules in the screenshots are fictional."
+  ]
+}

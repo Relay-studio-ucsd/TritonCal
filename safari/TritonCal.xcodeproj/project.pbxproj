@@ -14,6 +14,7 @@
 		2CA50D60029676F75F1F237B /* TritonCalApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E85D8C2E6650EED14F6477C /* TritonCalApp.swift */; };
 		64054130DEB2E4C8CAE659CB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0310B2E08D19AB1BBB51799B /* Assets.xcassets */; };
 		1A5A2679F92D0F92AB1AD7A0 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 834EF91150774849A83CCD87 /* Localizable.xcstrings */; };
+		CFCA9B5833464AC9BDDD001E /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 4F1BE701251343BCBACC920A /* PrivacyInfo.xcprivacy */; };
 		B2C8B2D63318EAC3637C6487 /* TritonCal Extension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 02B207CD72650A20C5176F98 /* TritonCal Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); };};
 		6F6A3F47E952C6FD549F1AF6 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = C39D9EC28CEEF219CC1EF1B8 /* SafariWebExtensionHandler.swift */; };
 		3902304EB8FDBE6CF763D541 /* PRIVACY.md in Resources */ = {isa = PBXBuildFile; fileRef = BBBEA14409C8651AECB0CF86 /* PRIVACY.md */; };
@@ -247,6 +248,7 @@
 		7E85D8C2E6650EED14F6477C /* TritonCalApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TritonCalApp.swift"; sourceTree = "<group>";};
 		0310B2E08D19AB1BBB51799B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Assets.xcassets"; sourceTree = "<group>";};
 		834EF91150774849A83CCD87 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = "Localizable.xcstrings"; sourceTree = "<group>";};
+		4F1BE701251343BCBACC920A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		C39D9EC28CEEF219CC1EF1B8 /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SafariWebExtensionHandler.swift"; sourceTree = "<group>";};
 		E63632E1B06533A474D81B51 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>";};
 		C9456A4ABE6A8BBDE772979F /* SafariTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "SafariTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR;};
@@ -321,6 +323,7 @@
 				7E85D8C2E6650EED14F6477C /* TritonCalApp.swift */,
 				0310B2E08D19AB1BBB51799B /* Assets.xcassets */,
 				834EF91150774849A83CCD87 /* Localizable.xcstrings */,
+				4F1BE701251343BCBACC920A /* PrivacyInfo.xcprivacy */,
 			);
 			name = "App";
 			path = "App";
@@ -648,6 +651,7 @@
 			files = (
 				64054130DEB2E4C8CAE659CB /* Assets.xcassets in Resources */,
 				1A5A2679F92D0F92AB1AD7A0 /* Localizable.xcstrings in Resources */,
+				CFCA9B5833464AC9BDDD001E /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

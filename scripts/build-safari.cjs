@@ -57,8 +57,10 @@ function verifyMetadata(app, ext, sdk) {
   assert.equal(ext.NSExtension.NSExtensionPrincipalClass, "TritonCal_Extension.SafariWebExtensionHandler");
 }
 
-function readInfo(directory) {
-  return JSON.parse(execFileSync("/usr/bin/plutil", ["-convert", "json", "-o", "-", path.join(directory, "Info.plist")]));
+function readInfo(directory, key) {
+  // 归档顶层含 JSON 无法表示的日期，只提取要验证的应用属性。
+  const operation = key ? ["-extract", key] : ["-convert"];
+  return JSON.parse(execFileSync("/usr/bin/plutil", [...operation, "json", "-o", "-", path.join(directory, "Info.plist")]));
 }
 
 // 检查实际签名，确认本机包只保留应用沙盒，不带调试、联网或共享数据权限。
@@ -70,33 +72,55 @@ function verifySandbox(bundle) {
 }
 
 // 每个平台单独存放构建缓存。真机包需要由使用者在 Xcode 中选择自己的开发团队后签名。
-function build(name) {
+function build(name, archiveDirectory) {
   const { directory, destination, sdk, signing } = platforms[name];
   const derived = path.join(output, directory);
   const mac = name === "macos";
   const release = mac ? "Release" : "Release-" + sdk;
-  const app = path.join(derived, "Build", "Products", release, "TritonCal.app");
+  const xcarchive = archiveDirectory && path.join(archiveDirectory, "TritonCal-" + destination + "-local.xcarchive");
+  if (xcarchive) assert(name === "macos" || name === "ios", "Simulator builds cannot be archived for distribution");
+  const app = xcarchive ? path.join(xcarchive, "Products/Applications/TritonCal.app")
+    : path.join(derived, "Build", "Products", release, "TritonCal.app");
   execFileSync("xcrun", ["xcodebuild", "-project", "safari/TritonCal.xcodeproj", "-scheme", "TritonCal",
     "-configuration", "Release", "-destination", "generic/platform=" + destination,
-    "-derivedDataPath", derived, ...signing, "-quiet", "build"], { cwd: root, stdio: "inherit" });
+    "-derivedDataPath", derived, ...signing, "-quiet", ...(xcarchive ? ["-archivePath", xcarchive, "archive"] : ["build"])],
+    { cwd: root, stdio: "inherit" });
   const container = mac ? path.join(app, "Contents") : app;
   const plugins = path.join(container, "PlugIns");
   assert.deepEqual(fs.readdirSync(plugins), ["TritonCal Extension.appex"]);
   const extension = path.join(plugins, "TritonCal Extension.appex", mac ? "Contents" : "");
-  verifyMetadata(readInfo(container), readInfo(extension), sdk);
+  const info = readInfo(container);
+  verifyMetadata(info, readInfo(extension), sdk);
   verifyResources(mac ? path.join(extension, "Resources") : extension, !mac);
+  const privacy = path.join(container, mac ? "Resources" : "", "PrivacyInfo.xcprivacy");
+  assert.deepEqual(JSON.parse(execFileSync("/usr/bin/plutil", ["-convert", "json", "-o", "-", privacy])),
+    { NSPrivacyTracking: false });
   if (mac) {
     execFileSync("/usr/bin/codesign", ["--verify", "--deep", "--strict", app]);
     verifySandbox(app);
     verifySandbox(path.dirname(extension));
-    execFileSync("/usr/bin/ditto", ["-c", "-k", "--keepParent", "--norsrc", app,
+    if (!xcarchive) execFileSync("/usr/bin/ditto", ["-c", "-k", "--keepParent", "--norsrc", app,
       path.join(output, "tritoncal-macos-local-" + version + ".zip")]);
+  }
+  if (xcarchive) {
+    const properties = readInfo(xcarchive, "ApplicationProperties");
+    assert.equal(properties.ApplicationPath, "Applications/TritonCal.app");
+    assert.equal(properties.CFBundleIdentifier, info.CFBundleIdentifier);
+    assert.equal(properties.CFBundleShortVersionString, version);
+    assert.equal(properties.CFBundleVersion, info.CFBundleVersion);
+    assert.deepEqual([...properties.Architectures].sort(), mac ? ["arm64", "x86_64"] : ["arm64"]);
+    assert.equal(info.LSApplicationCategoryType, "public.app-category.education");
+    assert.equal(mac ? info.CFBundleIconName : info.CFBundleIcons.CFBundlePrimaryIcon.CFBundleIconName, "AppIcon");
+    for (const binary of ["TritonCal.app", "TritonCal Extension.appex"]) {
+      assert.ok(fs.existsSync(path.join(xcarchive, "dSYMs", binary + ".dSYM")), "Missing symbols for " + binary);
+    }
   }
   console.log(`Verified ${names.length} Safari resources in ${path.relative(root, app)}` +
     (name === "ios" ? " (unsigned, build check only)" : ""));
+  return info;
 }
 
-module.exports = { verifyResources, verifyMetadata };
+module.exports = { build, verifyResources, verifyMetadata };
 if (require.main === module) {
   const targets = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(platforms);
   for (const target of targets) assert(Object.hasOwn(platforms, target), "Expected macos, simulator or ios");

@@ -406,6 +406,8 @@ The app reads the extension’s enabled state on Mac and from iOS/iPadOS 26.2. T
 
 The setup app has no timetable UI, network client or shared data store. The native request handler completes requests without reading their input. The extension retains its existing permissions and data flow (§1.3 and §6.7). Safari keeps its own local preferences. The setup text has an English and Simplified Chinese string catalog. The checked-in native icons use the v1.0.1 calendar and trident. To regenerate only the native PNGs after a brand change, use `node scripts/build-brand.cjs --safari` in the optional external Playwright environment from §8.2.
 
+The app explains local processing before activation. A user-initiated link opens the [public privacy policy](https://github.com/Relay-studio-ucsd/TritonCal/blob/v1.0.1/extension/PRIVACY.md) in the system browser. The native app bundles `PrivacyInfo.xcprivacy` with no tracking, tracking domains, collected data types or required-reason APIs. The setup app and native handler use no third-party SDK. See [§10.3](#103-apple-app-store-preparation) for the separate App Store Connect disclosures.
+
 ---
 
 ## 6. Technical decisions
@@ -1088,6 +1090,7 @@ For physical devices, choose the team in Signing & Capabilities for both targets
 - The packaged extension tests exercise XHR batch filtering, disabled and ready export states, focus and Escape, the toolbar action and shortcut registration, popup messages, options navigation, language and preference synchronization, all 16 host matches, the eight independent switches, blank child frames and the Canvas login exclusion.
 - The editor test adds `EditorProbe.js` to the isolated world of a disposable copy. It retains the closed shadow root, provides a same-origin quarter response after a simulated failure and drives the existing controls. When WebKit suspends animation frames in a hidden offscreen test view, the test copy schedules the dashboard callback with a timer. Visible simulator windows use native animation frames. The probe and fixtures are absent from Release products.
 - WebKit downloads the ICS, HTML, SVG and PNG to a temporary directory. The tests check the 128-event schedule across daylight saving time, reopen the offline HTML and navigate weeks, inspect course rectangles in the SVG and decode the PNG at four times the SVG dimensions. Short Mac WebKit viewports also exercise scrolling and repeat the SVG download. Xcode retains synthetic screenshots and example downloads as test attachments.
+- `testAppStoreScreenshots` uses the same isolated editor and sample courses. It changes language and appearance with the actual controls, then captures a typical week, a specific week, all four download controls and Settings in each language. The test writes opaque RGB PNGs from WebKit pixels at the original resolution. It has no access to the Mac desktop or any Safari profile.
 
 ---
 
@@ -1112,6 +1115,7 @@ Update all of these together in one commit:
 - `package.json` → `version`.
 - `safari/TritonCal.xcodeproj/project.pbxproj` → both project-level `MARKETING_VERSION` entries. The app and extension inherit their build number from `CURRENT_PROJECT_VERSION`.
 - `extension/PRIVACY.md`, first line (version and date).
+- The setup app’s privacy link in `safari/App/TritonCalApp.swift` must match the versioned policy in the store materials. Verify the link is live before submitting to Apple.
 - The root `README.md` and `README.zh-CN.md` (latest release, and the version on `main`).
 
 Tag releases as `vX.Y.Z`.
@@ -1220,6 +1224,35 @@ GPT-6 (Codex) also verified the installed Release app in Safari on both simulato
 GPT-6 (Codex) verified local installation of the ZIP in macOS Safari 27.0.1 via **Add Temporary Extension**. Safari listed TritonCal 1.0.1 under **Temporary** with the extension enabled, private browsing off and all 15 displayed website entries set to **Ask**. The manifest still matches 16 exact hosts. Authenticating this operation enabled **Allow unsigned extensions** for the Safari session. Turning that switch off removed TritonCal from the visible list. See [Apple’s testing guide](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension) for the lifetime of temporary installations and unsigned extension support.
 
 Checking individual website permission prompts, testing signed hardware and checking live UCSD pages remain manual checks. No UCSD account, live timetable, distribution certificate or App Store submission was used for this port.
+
+### 10.3 Apple App Store preparation
+
+On 2026-12-12 GPT-6 (Codex) prepared the Apple listing, native privacy disclosure, screenshot tests and local archive checks with zizha as the configured git author. This work targets the existing `safari/v1.0.1` branch, version 1.0.1, build 1. It does not create a GitHub release. The proposed [multiplatform app record](https://developer.apple.com/help/app-store-connect/create-an-app-record/add-platforms/) covers iOS (iPhone and iPad) and macOS under one app identifier. Education matches the Xcode project. The SKU and category are proposals. No Apple account, name availability, team, distribution identity or App Store Connect record is assumed.
+
+**Reproduce the materials.** Use §8.3 and two dedicated simulators. The command runs XCTest on the Mac and installs a test host in each selected simulator. It makes no changes to website grants or private browsing in Safari. Use an iPhone 17 Pro Max and a 13-inch iPad Pro, or other sizes supported by `scripts/prepare-app-store.cjs`.
+
+```sh
+npm test
+xcrun simctl list devices available
+# Replace both identifiers with the corresponding simulator UDIDs.
+npm run prepare:app-store -- IPHONE_SIMULATOR_ID IPAD_SIMULATOR_ID
+```
+
+The script reads `store/app-store.json`, checks the localized field lengths and validates the [screenshot dimensions](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/). It runs the WebKit tests and Xcode Release archive action. Outputs stay under the ignored `out/app-store/1.0.1/` directory.
+
+- `tritoncal-app-store-materials-1.0.1.zip` contains the English (US) and Simplified Chinese listing text, 24 synthetic screenshots, review notes, submission metadata and checksums. Unpack it locally and run `shasum -a 256 -c SHA256SUMS.txt` inside. App Store Connect takes the individual fields and images. XCTest logs, device identifiers, archives and signing data stay outside this ZIP.
+- `archives/` contains a local ad hoc Mac archive and an unsigned iOS archive. The script validates the application and extension IDs, build numbers, architectures, icons, privacy manifest, debug symbols and all 40 web resources. These archives are for local verification only. The ZIP from §8.3 remains the temporary Mac Safari install.
+- `tests-*/` contains the local XCTest results and extracted PNGs for each run. Share only the reviewed materials, never the raw test results.
+
+**Verified locally on 2026-12-12.** GPT-6 (Codex) ran all 146 Node tests and all four WebKit tests on each of macOS, iPhone 17 Pro Max Simulator and 13-inch iPad Pro Simulator. All passed. The Mac archive contains arm64 and x86_64, and the unsigned iOS archive contains arm64. Each of the 40 web resources matched the checkout. The temporary Safari ZIP was byte-identical to the build from `ced7f61`. The extracted materials matched all 28 checksum entries. The screenshot sizes were 2560 × 1600 on Mac, 1320 × 2868 on iPhone and 2064 × 2752 on iPad. These checks used fictional schedules and did not involve a live student account or Apple’s distribution validation.
+
+**Before submission**
+
+1. Confirm the [Apple Developer Program team](https://developer.apple.com/documentation/safariservices/distributing-your-safari-web-extension), account agreements, app name, SKU and available bundle IDs. Set `TRITONCAL_BUNDLE_ID` and the team for both targets. Use an unused build number shared by the app and extension. Confirm copyright ownership, campus service and mark permissions, pricing, territories, age rating and any trader declarations with the publisher.
+2. Provide a public [Support URL with actual contact information](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/) and private App Review contact details. The issue tracker is for feedback. Keep personal details and reviewer credentials out of this repository. The public policy URL uses the existing v1.0.1 tag and was checked against the packaged file.
+3. Review the [App Privacy answers](https://developer.apple.com/app-store/app-privacy-details/) for both platforms. The proposed answer is **Data Not Collected**. The developer receives no schedule, browsing activity or telemetry. Preferences stay local, and the only extra read is the authenticated same-origin TSS quarter lookup in §5. No developer backend or third-party SDK receives that response. Confirm the final binary and the [export compliance answers](https://developer.apple.com/documentation/security/complying-with-encryption-export-regulations) with the publisher. This version uses the system’s HTTPS support and implements no custom encryption.
+4. Test signed builds on hardware. Arrange university-approved review access to the timetable or clear a full demo approach with Apple. The public catalog, preferences and synthetic screenshots cover only part of the workflow. See [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) §§2.1, 4.4, 5.1 and 5.2. Never send personal university credentials or real course records.
+5. For each platform, make a new signed Release archive in Xcode. Validate the app in Organizer, then use App Store Connect distribution with the publisher’s authorization. Check both processed builds and the localized product pages before sending them for review. No upload, submission or publication has been made by this workflow.
 
 ---
 

@@ -77,6 +77,13 @@ private struct SetupView: View {
                         Text("Couldn’t open Safari settings. Open the Extensions pane in Safari settings manually.")
                             .font(.callout).foregroundStyle(.secondary)
                     }
+                    // 启用扩展前即可查看政策。只有用户点击时才由系统浏览器打开链接。
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("TritonCal processes your timetable on this device. Manage website access in Safari settings.")
+                            .foregroundStyle(.secondary)
+                        Link("Privacy Policy", destination: URL(string: "https://github.com/Relay-studio-ucsd/TritonCal/blob/v1.0.1/extension/PRIVACY.md")!)
+                    }
+                    .font(.callout)
                 }
                 .padding(26).frame(maxWidth: 510)
                 .frame(maxWidth: .infinity, minHeight: bounds.size.height)

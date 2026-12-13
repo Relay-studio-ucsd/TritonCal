@@ -348,14 +348,13 @@ extension SafariTests {
         return try await WKWebExtension(resourceBaseURL: folder)
     }
 
-    func testEditorAndDownloads() async throws {
-        let files = FileManager.default
-        let downloads = Downloads()
-        let directory = downloads.directory
-        defer { try? files.removeItem(at: directory) }
+    // 导出校验与商店截图都走相同的真实控件和虚构的学期查询。
+    private func editorBrowser(in directory: URL) async throws -> FixtureBrowser {
         let webExtension = try await instrumentedExtension(at: directory.appendingPathComponent("extension"))
-        let browser = try FixtureBrowser(extension: webExtension, fixture: timetable(module: true), hosts: [tss])
-        defer { browser.close() }
+        return try FixtureBrowser(extension: webExtension, fixture: timetable(module: true), hosts: [tss])
+    }
+
+    private func openEditor(_ browser: FixtureBrowser) async throws {
         try browser.present()
         browser.load(tss, html: try fixture("tss-export.html"))
         let page = browser.page
@@ -365,22 +364,89 @@ extension SafariTests {
         try await require(page, "captureCount === 1 && lastKind === 'direct' && filtered && !\(button).disabled && !document.documentElement.dataset.lookups")
         try await page.evaluateJavaScript("\(button).click()")
         try await require(page, "document.documentElement.dataset.quarter === 'retry'")
-
-        func drive(_ step: String) async throws {
-            try await page.evaluateJavaScript("""
-                document.documentElement.dataset.command = '\(step)';
-                document.dispatchEvent(new Event('tritoncal-test')); void 0
-            """)
-            try await require(page, "document.documentElement.dataset.completed === '\(step)'", seconds: 2)
-        }
-        try await drive("retry")
+        try await drive(page, "retry")
         try await require(page, "document.documentElement.dataset.quarter === 'ready'")
-        try await drive("exercise")
+    }
+
+    private func drive(_ page: WKWebView, _ step: String) async throws {
+        try await page.evaluateJavaScript("""
+            document.documentElement.dataset.command = '\(step)';
+            document.dispatchEvent(new Event('tritoncal-test')); void 0
+        """)
+        try await require(page, "document.documentElement.dataset.completed === '\(step)'", seconds: 2)
+    }
+
+    // 只导出当前 WebKit 视图的原始像素，使用商店要求的不透明 RGB PNG。
+    private func storeSnapshot(_ view: WKWebView, name: String) async throws {
+        try await Task.sleep(for: .milliseconds(300))
+        let snapshot = try await view.takeSnapshot(configuration: nil)
+        #if os(macOS)
+        let source = try XCTUnwrap(snapshot.cgImage(forProposedRect: nil, context: nil, hints: nil))
+        #else
+        let source = try XCTUnwrap(snapshot.cgImage)
+        #endif
+        let space = try XCTUnwrap(CGColorSpace(name: CGColorSpace.sRGB))
+        let pixels = try XCTUnwrap(CGContext(data: nil, width: source.width, height: source.height,
+            bitsPerComponent: 8, bytesPerRow: 0, space: space, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue))
+        let bounds = CGRect(x: 0, y: 0, width: source.width, height: source.height)
+        pixels.setFillColor(gray: 1, alpha: 1)
+        pixels.fill(bounds)
+        pixels.draw(source, in: bounds)
+        let png = NSMutableData()
+        let writer = try XCTUnwrap(CGImageDestinationCreateWithData(png, "public.png" as CFString, 1, nil))
+        CGImageDestinationAddImage(writer, try XCTUnwrap(pixels.makeImage()), nil)
+        XCTAssertTrue(CGImageDestinationFinalize(writer))
+        let attachment = XCTAttachment(data: png as Data, uniformTypeIdentifier: "public.png")
+        attachment.lifetime = .keepAlways
+        attachment.name = "Store-\(name).png"
+        add(attachment)
+    }
+
+    func testAppStoreScreenshots() async throws {
+        for (locale, language, title) in [("en-US", "en", "Export"), ("zh-Hans", "zh_CN", "导出")] {
+            let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+            defer { try? FileManager.default.removeItem(at: directory) }
+            let browser = try await editorBrowser(in: directory)
+            defer { browser.close() }
+            let settings = try browser.settings()
+            try await require(settings, "document.documentElement.dataset.settingsReady === 'true'")
+            try await settings.evaluateJavaScript("""
+              window.choose = (id, value) => {
+                const control = document.getElementById(id);
+                control.value = value; control.dispatchEvent(new Event('change'));
+              };
+              choose('language-select','\(language)'); choose('theme-select','light')
+            """)
+            try await require(settings, "document.documentElement.dataset.theme === 'light' && document.getElementById('language-select').value === '\(language)'")
+            try await openEditor(browser)
+            let page = browser.page
+            try await require(page, "document.getElementById('tritoncal-export-button').textContent === '\(title)'")
+            try await storeSnapshot(page, name: "\(locale)-01-timetable")
+            try await drive(page, "store-week")
+            try await storeSnapshot(page, name: "\(locale)-02-week")
+            try await drive(page, "store-exports")
+            try await storeSnapshot(page, name: "\(locale)-03-exports")
+            try await settings.evaluateJavaScript("choose('theme-select','dark')")
+            try await require(settings, "document.documentElement.dataset.theme === 'dark'")
+            try await storeSnapshot(settings, name: "\(locale)-04-settings")
+        }
+    }
+
+    func testEditorAndDownloads() async throws {
+        let files = FileManager.default
+        let downloads = Downloads()
+        let directory = downloads.directory
+        defer { try? files.removeItem(at: directory) }
+        let browser = try await editorBrowser(in: directory)
+        defer { browser.close() }
+        try await openEditor(browser)
+        let page = browser.page
+        try await drive(page, "exercise")
         try await snapshot(page, name: "Editor-After-Controls")
         page.navigationDelegate = downloads
         func download(_ step: String) async throws {
             let index = downloads.finished
-            try await drive(step)
+            try await drive(page, step)
             let limit = Date().addingTimeInterval(15)
             while downloads.finished <= index && Date() < limit {
                 if let error = downloads.error { throw error }
@@ -433,7 +499,7 @@ extension SafariTests {
         for (width, height) in [(375, 620), (812, 320), (932, 370)] {
             page.frame = CGRect(x: 0, y: 0, width: width, height: height)
             try await require(page, "document.documentElement.dataset.viewport === '\(width)' && innerHeight === \(height)")
-            try await drive("resize-\(width)")
+            try await drive(page, "resize-\(width)")
             try await snapshot(page, name: "Timetable-\(width)")
             if height < 400 {
                 let path = directory.appendingPathComponent("tritoncal-timetable.svg")

@@ -89,6 +89,28 @@
         }
       }
     },
+    "TritonCal processes your timetable on this device. Manage website access in Safari settings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TritonCal 在本机处理课表。你可以在 Safari 浏览器设置中管理网站访问权限。"
+          }
+        }
+      }
+    },
+    "Privacy Policy": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐私政策"
+          }
+        }
+      }
+    },
     "Couldn’t open Safari settings. Open the Extensions pane in Safari settings manually.": {
       "extractionState": "manual",
       "localizations": {

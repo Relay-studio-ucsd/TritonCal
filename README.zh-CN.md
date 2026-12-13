@@ -139,8 +139,10 @@ TritonCal 支持电脑端 Chrome 和 Arc。本分支还将同一份扩展打包�
 
 在本分支运行 `npm run build:safari` 可构建三个本地目标，并逐个校验内嵌的扩展文件。详见 [Safari 构建与测试](MAINDOC.md#83-safari-builds-and-tests)。
 
+[Apple App Store 上架准备](MAINDOC.md#103-apple-app-store-preparation)流程可生成本地验证用归档、英文和简体中文商店文案，以及使用虚构课程的截图。Safari 版仍在开发，尚未向 Apple 提交审核。
+
 ```sh
-git clone https://github.com/Relay-studio-ucsd/TritonCal.git
+git clone --branch safari/v1.0.1 https://github.com/Relay-studio-ucsd/TritonCal.git
 cd TritonCal
 npm test
 npm run package

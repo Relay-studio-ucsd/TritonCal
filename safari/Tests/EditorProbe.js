@@ -155,7 +155,21 @@
       const command = state.command;
       if (command === "retry") click("quarter-retry");
       else if (command === "exercise") exercise();
-      else if (command.startsWith("resize-")) {
+      else if (command === "store-week") {
+        choose("theme", "dark");
+        choose("style", "fiori");
+        click("view:week");
+        choose("week-number", "2", "input");
+        click("week-apply");
+        assert(control("week-number").value === "2" && root.querySelector(".event"), "Sample week");
+      } else if (command === "store-exports") {
+        click("view:typical");
+        choose("theme", "light");
+        choose("style", "neumorphism");
+        checkLayout();
+        control("offline").scrollIntoView({ block: "end" });
+        assert(root.querySelectorAll(".export-button").length === 4, "Four export formats");
+      } else if (command.startsWith("resize-")) {
         checkLayout();
         checkScrolling();
       } else click(command);
