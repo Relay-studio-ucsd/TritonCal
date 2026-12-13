@@ -10,12 +10,13 @@ TritonCal runs in Chrome and Arc on desktop. This branch also packages the same 
 
 ### Safari development build
 
-The `safari/v1.0.1` branch targets macOS 15.4 with Safari 18.4 or later, and iOS/iPadOS 18.4 or later. The GitHub release below is for Chrome and Arc. The Safari port is a local development build.
+The `safari/v1.0.1` branch targets macOS 15.4 with Safari 18.4 or later, and iOS/iPadOS 18.4 or later. The GitHub release below is for Chrome and Arc. The Safari version is not yet available on the App Store.
 
 - To **try it temporarily on Mac**, open Safari → Settings → Advanced and show features for web developers. In the Developer tab, choose **Add Temporary Extension** and select this checkout’s `extension/` folder or the generated `out/safari/tritoncal-safari-1.0.1.zip`. Safari removes it on quit or after 24 hours.
 
   **Before authenticating**, note that Safari 27.0.1 turned on **Allow unsigned extensions** for the entire Safari session during our test. Turning it off also hid TritonCal. Quitting Safari resets the setting. If you need to keep unsigned extensions blocked, use a developer-signed build instead.
 - To **run the app from Xcode**, open [TritonCal.xcodeproj](safari/TritonCal.xcodeproj) in Xcode 26.2 or later, select the **TritonCal** scheme, choose your destination and run. For a physical iPhone or iPad, configure your signing team for both app and extension. See [Apple’s testing guide](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension) for device requirements and local Mac signatures.
+- Open the TritonCal app and choose **Try a sample timetable** to explore fictional classes, export files and switch site themes offline. You can do this before enabling the extension or signing in. Closing the sample clears its settings and leaves your saved files and Safari preferences alone.
 - To **enable TritonCal** on Mac, open Safari → Settings → Extensions. On iPhone or iPad, open Settings → Apps → Safari → Extensions → TritonCal. Use this path if the setup button opens the Settings home screen. Enable TritonCal, grant access to the sites you use and sign in to [TSS](https://tss.ucsd.edu/fiori/) yourself. Reload Student Overview and choose **Export** next to **More** in **Upcoming Classes**.
 - To **open the popup**, choose **TritonCal** from the Safari toolbar on Mac, the page menu on iPhone or the puzzle-piece Extensions menu on iPad. Choose **Detailed settings** to open the full settings page. You can leave **Allow in Private Browsing** off.
 
@@ -135,7 +136,7 @@ The extension observes schedule responses TSS has already received. Opening Expo
 
 On this branch, `npm run build:safari` builds all three local Xcode destinations and checks every embedded extension file. See [Safari testing and build outputs](MAINDOC.md#83-safari-builds-and-tests).
 
-For [Apple App Store preparation](MAINDOC.md#103-apple-app-store-preparation), the project can generate local verification archives, English and Simplified Chinese listing copy, and screenshots with fictional courses. The Safari version is still in development. These materials have not been submitted to Apple.
+For [Apple App Store preparation](MAINDOC.md#103-apple-app-store-preparation), the project can generate local verification archives, English and Simplified Chinese listing copy, and screenshots with fictional courses. The iOS and macOS builds of 1.0.1 are attached to drafts in App Store Connect. Neither draft has been submitted for review.
 
 ```sh
 git clone --branch safari/v1.0.1 https://github.com/Relay-studio-ucsd/TritonCal.git

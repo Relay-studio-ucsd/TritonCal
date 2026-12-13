@@ -4,29 +4,64 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const { execFileSync } = require("node:child_process");
-const { collectScreenshots, screenshotSize, validateListing } = require("../scripts/prepare-app-store.cjs");
+const { collectScreenshots, listingFiles, screenshotSize, validateListing } = require("../scripts/prepare-app-store.cjs");
 const listing = require("../store/app-store.json");
-const { privacy } = require("../store/listing.json");
+const { homepage, privacy } = require("../store/listing.json");
 const { version } = require("../extension/manifest.json");
 const root = path.join(__dirname, "..");
 
 test("App Store copy fits both locales and keeps a UTF-8 byte budget for keywords and review notes", () => {
   validateListing(listing);
   assert.deepEqual(listing.platforms, ["iOS", "macOS"]);
-  for (const copy of Object.values(listing.localizations)) {
-    assert.match(copy.description.join(" "), /Safari/);
-    for (const type of ["ICS", "PNG", "SVG", "HTML"]) assert.ok(copy.description.join(" ").includes(type));
-  }
   for (const change of [
     data => { data.localizations["zh-Hans"].keywords = "课".repeat(34); },
     data => { data.localizations["en-US"].subtitle = "a".repeat(31); },
     data => { data.reviewNotes = ["文".repeat(1334)]; },
+    data => { data.supportURL = null; },
     data => { data.supportURL = "file:///tmp/support"; },
     data => { delete data.localizations["zh-Hans"]; }
   ]) {
     const data = structuredClone(listing);
     change(data);
     assert.throws(() => validateListing(data));
+  }
+});
+
+test("Both listings cover campus tools and link to the matching guide, with all exports in review notes", () => {
+  assert.equal(listing.supportURL, homepage + "/blob/support/README.md");
+  for (const [locale, copy] of Object.entries(listing.localizations)) {
+    const description = copy.description.join("\n\n");
+    for (const term of ["Safari", "TSS", "TritonLink Classic", "ICS"]) assert.ok(description.includes(term), term);
+    const keywords = copy.keywords.toLowerCase().split(",");
+    for (const term of ["tss", "ucsd", "triton"]) assert.ok(keywords.includes(term), term);
+    const guide = locale === "zh-Hans" ? "README.zh-CN.md" : "README.md";
+    assert.ok(description.includes(`${homepage}/blob/support/${guide}`));
+  }
+  const notes = listing.reviewNotes.join("\n\n");
+  for (const type of ["ICS", "PNG", "SVG", "HTML"]) assert.ok(notes.includes(type), type);
+  const app = fs.readFileSync(path.join(root, "safari/App/TritonCalApp.swift"), "utf8");
+  assert.ok(app.includes('Text("Try a sample timetable")'));
+  assert.match(notes, /Try a sample timetable\. No sign-in or Safari permissions are needed/);
+  assert.match(notes, /fictional classes/);
+  assert.match(notes, /university manages its own sign-in/i);
+});
+
+test("Updated listing files preserve screenshot evidence and exclude signing details", () => {
+  const evidence = { macOS: { passedTests: 4, screenshotSize: "2560x1600" } };
+  const info = { CFBundleIdentifier: "example.app", CFBundleVersion: "9", Team: "private-team" };
+  const files = listingFiles(info, evidence);
+  assert.deepEqual(Object.keys(files).sort(), ["en-US/listing.txt", "review-notes.txt", "submission.json", "zh-Hans/listing.txt"]);
+  const record = JSON.parse(files["submission.json"]);
+  assert.equal(record.build, "9");
+  assert.equal(record.developmentBundleID, info.CFBundleIdentifier);
+  assert.equal(record.version, version);
+  assert.deepEqual(record.tests, evidence);
+  assert.doesNotMatch(files["submission.json"], /private-team/);
+  assert.equal(files["review-notes.txt"], listing.reviewNotes.join("\n\n") + "\n");
+  for (const [locale, copy] of Object.entries(listing.localizations)) {
+    assert.deepEqual(record.localizations[locale], copy);
+    assert.equal(files[locale + "/listing.txt"], [listing.name, copy.subtitle, copy.promotionalText,
+      ...copy.description, copy.keywords].join("\n\n") + "\n");
   }
 });
 

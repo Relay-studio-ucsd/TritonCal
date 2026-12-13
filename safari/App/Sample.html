@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TritonCal</title>
+  <style>
+    * { box-sizing: border-box }
+    :root {
+      color-scheme: light; --paper: #f2f3f7; --card: #fff; --ink: #172b42; --muted: #506177;
+      --line: #dbe1ea; --accent: #ac205e; --tint: #fbe9f1; --sky: #e5effc; --blue: #24598c;
+    }
+    :root[data-tritoncal-site-theme=dark] {
+      color-scheme: dark; --paper: #151b25; --card: #202b38; --ink: #edf2fa; --muted: #b7c6db;
+      --line: #3a4c61; --accent: #ffadd2; --tint: #51243f; --sky: #223e58; --blue: #aad6ff;
+    }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 15px/1.45 -apple-system, sans-serif }
+    [hidden], :root:lang(en) .zh, :root:lang(zh) .en { display: none !important }
+    main { max-width: 1280px; margin: auto; padding: clamp(14px, 3vw, 32px) }
+    h1, h2, p { margin: 0 }
+    h1 { font-size: clamp(23px, 3.1vw, 30px); letter-spacing: -.02em; margin: 8px 0 3px }
+    h2 { font-size: 18px; margin-bottom: 10px }
+    p, small { color: var(--muted) }
+    small { display: block; font-size: 13px }
+    .kicker, time { color: var(--accent); font-weight: 650; font-variant-numeric: tabular-nums }
+    .kicker { font-size: 12px; letter-spacing: .06em; text-transform: uppercase }
+    .sapUshellEasyScanLayout, #appearance { margin-top: 20px }
+    .sapUshellEasyScanLayoutInner { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)) }
+    .panel { background: var(--card); border-radius: 16px; border: 1px solid var(--line); padding: 18px; overflow-wrap: anywhere }
+    .item { display: flex; align-items: baseline; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line) }
+    time { white-space: nowrap }
+    .item strong { display: block }
+    .sapMHBox { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 6px }
+    button { font: inherit; color: var(--blue); background: var(--sky); border: 0; border-radius: 10px; min-height: 42px; padding: 9px 18px; cursor: pointer; font-weight: 600 }
+    #tritoncal-export-button { color: white; background: #bb2967 }
+    button:disabled { opacity: .65; cursor: default }
+    button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px }
+    .tag { display: inline-block; margin: 5px 6px 0 0; border-radius: 9px; padding: 7px 11px; background: var(--tint); color: var(--accent); font-weight: 600 }
+    #appearance { max-width: 560px }
+    #appearance p { margin-bottom: 12px }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="kicker"><span class="en">Offline sample</span><span class="zh">离线示例</span> · <span id="site"></span></div>
+      <h1><span class="en">Student overview</span><span class="zh">学生概览</span></h1>
+      <p class="en">These classes are fictional. Try Export, or use the extension menu to change the layout and theme.</p>
+      <p class="zh">下方为虚构课表。点击「导出」查看课表，或在扩展菜单中切换布局和主题。</p>
+    </header>
+    <div class="sapUshellEasyScanLayout" id="application-YStudent-Overview-component---mainView--ovpLayout">
+      <div class="sapUshellEasyScanLayoutInner">
+        <div class="sapOvpDashboardLayoutItem" id="sample--card01">
+          <section class="panel"><h2><span class="en">Academic term</span><span class="zh">学期</span></h2>
+            <p class="en">Fall 2026 · Sep 24 – Dec 12</p><p class="zh">2026 年秋季 · 9 月 24 日至 12 月 12 日</p>
+            <div id="totals"></div>
+          </section>
+        </div>
+        <div class="sapOvpDashboardLayoutItem" id="sample--card12">
+          <section class="panel" id="sample-card12Original">
+            <h2><span class="en">Upcoming Classes</span><span class="zh">即将开始的课程</span></h2>
+            <small class="en">Monday, September 28</small><small class="zh">9 月 28 日 · 星期一</small>
+            <div id="classes"></div>
+            <div class="sapMHBox"><div><button type="button" class="sapMBtn" id="application-YStudent-Overview-component---card12Original--idMoreButton" aria-expanded="false" aria-controls="more"></button></div></div>
+            <div id="more" hidden></div>
+          </section>
+        </div>
+        <div class="sapOvpDashboardLayoutItem" id="sample--card05">
+          <section class="panel">
+            <h2><span class="en">Enrolled courses</span><span class="zh">已选课程</span></h2>
+            <div id="courses"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <section class="panel" id="appearance" hidden>
+      <h2><span class="en">Website appearance</span><span class="zh">网站外观</span></h2>
+      <p class="en">Try a different theme for this site in Settings. Switch sites to compare your choices. These settings only apply to the sample.</p>
+      <p class="zh">在设置中为当前站点选择主题，再切换站点对比效果。这里的偏好仅对离线示例生效。</p>
+      <span class="tag" id="mode"></span>
+    </section>
+  </main>
+</body>
+</html>

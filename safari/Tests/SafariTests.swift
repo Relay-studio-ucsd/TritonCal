@@ -89,14 +89,7 @@ final class SafariTests: XCTestCase {
     }
 
     private func extensionBundle() throws -> Bundle {
-        #if os(macOS)
-        // Mac 使用独立的 XCTest 进程运行 WebKit，让发布应用保持无网络权限。
-        _ = NSApplication.shared
-        let products = Bundle(for: Self.self).bundleURL.deletingLastPathComponent()
-        let directory = products.appendingPathComponent("TritonCal.app/Contents/PlugIns")
-        #else
         let directory = try XCTUnwrap(Bundle.main.builtInPlugInsURL)
-        #endif
         return try XCTUnwrap(Bundle(url: directory.appendingPathComponent("TritonCal Extension.appex")))
     }
 
@@ -331,7 +324,8 @@ private final class Downloads: NSObject, WKNavigationDelegate, WKDownloadDelegat
 extension SafariTests {
     // 临时副本只在隔离世界中额外加载一段测试驱动，生产包不包含测试入口。
     private func instrumentedExtension(at folder: URL) async throws -> WKWebExtension {
-        let source = try XCTUnwrap(extensionBundle().resourceURL)
+        let bundle = try extensionBundle()
+        let source = try XCTUnwrap(bundle.resourceURL)
         let files = FileManager.default
         try files.createDirectory(at: folder, withIntermediateDirectories: true)
         for name in ["shared", "sites", "_locales", "icons", "options", "popup"] {
@@ -521,5 +515,127 @@ extension SafariTests {
         try await snapshot(page, name: "Smart-Layout")
         try await page.evaluateJavaScript("location.hash = 'other'")
         try await require(page, "!\(layout)")
+    }
+}
+
+extension SafariTests {
+    // 与实际视图相同的控制器和随包数据。桌面测试无窗口，避免抢占用户焦点。
+    private func presentSample(_ browser: SampleBrowser) throws {
+        #if os(macOS)
+        browser.page.frame = CGRect(x: 0, y: 0, width: 1120, height: 715)
+        #else
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.first as? UIWindowScene)
+        let window = try XCTUnwrap(scene.keyWindow)
+        browser.page.frame = window.bounds.insetBy(dx: 0, dy: 50)
+        window.addSubview(browser.page)
+        #endif
+    }
+
+    func testOfflineSample() async throws {
+        let app = Bundle.main
+        let browser = try await SampleBrowser.make(app: app)
+        defer { browser.close() }
+        let page = browser.page
+        try presentSample(browser)
+        defer { page.removeFromSuperview() }
+        XCTAssertFalse(page.configuration.websiteDataStore.isPersistent)
+        XCTAssertFalse(browser.controller.configuration.isPersistent)
+        let button = "document.querySelector('#tritoncal-export-button')"
+        try await require(page, "document.querySelectorAll('#classes .item').length === 2 && \(button) && !\(button).disabled")
+        try await require(page, "location.hash === '#YStudent-Overview' && document.querySelectorAll('#courses .item').length === 4")
+        #if os(iOS)
+        try await require(page, "document.querySelector('[data-tritoncal-layout=smart] .sapUshellEasyScanLayoutInner')?.firstElementChild.id === 'sample--card12'")
+        #endif
+        try await page.evaluateJavaScript("document.querySelector('[aria-controls=more]').click()")
+        try await require(page, "!document.getElementById('more').hidden")
+        try await page.evaluateJavaScript("document.querySelector('[aria-controls=more]').click()")
+        try await snapshot(page, name: "Sample-Overview")
+        try await page.evaluateJavaScript("\(button).click()")
+        try await require(page, "document.getElementById('tritoncal-week-root')?.style.display === 'block'")
+        try await snapshot(page, name: "Sample-Timetable")
+        try await page.evaluateJavaScript("window.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'})); void 0")
+
+        browser.openMenu()
+        let popup = try XCTUnwrap(browser.panel)
+        popup.frame = CGRect(x: 0, y: 0, width: 360, height: 620)
+        try await require(popup, "document.documentElement.dataset.popupReady === 'true' && document.querySelector('#page-host')?.textContent === 'tss.ucsd.edu'")
+        try await popup.evaluateJavaScript("document.querySelector('#smart-layout').click(); document.querySelector('#schedule-export').click()")
+        try await require(page, "!\(button) && !document.querySelector('[data-tritoncal-layout]')")
+        try await popup.evaluateJavaScript("document.querySelector('#open-options').click()")
+        for _ in 0..<40 where browser.showingMenu { try await Task.sleep(for: .milliseconds(50)) }
+        XCTAssertFalse(browser.showingMenu)
+        let settings = try XCTUnwrap(browser.panel)
+        try await require(settings, "document.documentElement.dataset.settingsReady === 'true' && !document.querySelector('#schedule-export').checked")
+        try await settings.evaluateJavaScript("""
+            document.querySelector('#schedule-export').click()
+            document.querySelector('#smart-layout').click()
+            TritonCalTheme.setPreference('dark'); void 0
+        """)
+        try await require(page, "document.documentElement.dataset.tritoncalSiteTheme === 'dark' && !\(button)?.disabled")
+        browser.closePanel()
+        for site in SampleSite.allCases where site != .tss {
+            browser.show(site)
+            try await require(page, "location.href === '\(site.origin.absoluteString)' && document.documentElement.dataset.tritoncalSiteTheme === 'dark' && !document.querySelector('#appearance').hidden")
+            try await require(page, "!window.__tritonCalCaptureInstalled && !\(button) && !document.querySelector('#classes')")
+        }
+        browser.show(.tss)
+        try await require(page, "location.href === '\(SampleSite.tss.origin.absoluteString)' && \(button) && !\(button).disabled")
+        try await require(page, "performance.getEntriesByType('resource').every(r => !r.name.startsWith('http'))")
+        browser.openMenu()
+        let reopened = try XCTUnwrap(browser.panel)
+        try await require(reopened, "document.documentElement.dataset.popupReady === 'true' && document.querySelector('#site-status')?.dataset.state === 'dark'")
+        try await reopened.evaluateJavaScript("document.getElementById('open-website-settings').click()")
+        for _ in 0..<40 where browser.showingMenu { try await Task.sleep(for: .milliseconds(50)) }
+        try await require(XCTUnwrap(browser.panel), "location.hash === '#tss' && document.documentElement.dataset.settingsReady === 'true'")
+        XCTAssertFalse(browser.failed)
+        XCTAssertTrue(browser.context.errors.isEmpty, "\(browser.context.errors)")
+        browser.close()
+        let fresh = try await SampleBrowser.make(app: app)
+        defer { fresh.close() }
+        fresh.openSettings()
+        try await require(XCTUnwrap(fresh.panel), "document.documentElement.dataset.settingsReady === 'true' && document.querySelector('#theme-select').value === 'auto'")
+    }
+
+    // 测试副本只添加驱动原版封闭 Shadow DOM 的探针，实际导出和下载仍由宿主完成。
+    func testSampleExports() async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let app = Bundle.main
+        let webExtension = try await instrumentedExtension(at: directory.appendingPathComponent("extension"))
+        let browser = try await SampleBrowser(extension: webExtension, app: app)
+        defer { browser.close() }
+        let page = browser.page
+        try presentSample(browser)
+        defer { page.removeFromSuperview() }
+        try await require(page, "document.getElementById('tritoncal-export-button')?.disabled === false")
+        try await page.evaluateJavaScript("document.getElementById('tritoncal-export-button').click()")
+        try await require(page, "document.getElementById('tritoncal-week-root')?.style.display === 'block'")
+        try await drive(page, "store-week")
+        try await drive(page, "view:final")
+        try await drive(page, "store-exports")
+        for (step, name) in [("ics", "courses.ics"), ("offline", "offline.html"), ("svg", "timetable.svg"), ("png", "timetable.png")] {
+            try await drive(page, step)
+            let limit = Date().addingTimeInterval(18)
+            while browser.exported == nil && !browser.failed && Date() < limit {
+                try await Task.sleep(for: .milliseconds(50))
+            }
+            let document = try XCTUnwrap(browser.exported, "Missing sample export: \(step)")
+            XCTAssertEqual(document.filename, "tritoncal-\(name)")
+            XCTAssertGreaterThan(document.data.count, 1000)
+            if step == "png" {
+                let source = try XCTUnwrap(CGImageSourceCreateWithData(document.data as CFData, nil))
+                XCTAssertNotNil(CGImageSourceCreateImageAtIndex(source, 0, nil))
+            } else {
+                let body = try XCTUnwrap(String(data: document.data, encoding: .utf8))
+                XCTAssertTrue(body.contains("CSE-101"))
+                if step == "ics" { XCTAssertEqual(body.components(separatedBy: "BEGIN:VEVENT").count - 1, 128) }
+                if step == "svg" { XCTAssertEqual(body.components(separatedBy: "data-kind=\"event\"").count - 1, 13) }
+            }
+            browser.exported = nil
+        }
+        try await require(page, "!document.documentElement.dataset.lookups && !document.documentElement.dataset.probeError")
+        XCTAssertThrowsError(try SampleExport(filename: "../other.txt", data: Data([1])))
+        XCTAssertThrowsError(try SampleExport(filename: "tritoncal-courses.ics", data: Data()))
+        XCTAssertFalse(browser.failed)
     }
 }

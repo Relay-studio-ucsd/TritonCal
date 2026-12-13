@@ -27,7 +27,7 @@ function validateListing(data) {
   field(data.name, 30);
   assert.deepEqual(Object.keys(data.localizations).sort(), locales);
   assert.ok(locales.includes(data.primaryLocale));
-  if (data.supportURL !== null) assert.equal(new URL(data.supportURL).protocol, "https:");
+  assert.equal(new URL(data.supportURL).protocol, "https:");
   for (const copy of Object.values(data.localizations)) {
     field(copy.subtitle, 30);
     field(copy.promotionalText, 170);
@@ -92,10 +92,26 @@ function testDevice(device, id, work, write) {
   const summary = JSON.parse(execFileSync("xcrun", ["xcresulttool", "get", "test-results", "summary", "--path", result]));
   assert.equal(summary.result, "Passed");
   assert.equal(summary.skippedTests, 0);
-  assert.ok(summary.passedTests >= 4);
+  assert.ok(summary.passedTests >= 6);
   execFileSync("xcrun", ["xcresulttool", "export", "attachments", "--path", result,
     "--filter", "Store-*", "--output-path", attachments]);
   return { passedTests: summary.passedTests, screenshotSize: collectScreenshots(device, attachments, write) };
+}
+
+// 文案与截图分开生成。更新说明时保留原截图对应的测试记录。
+function listingFiles(info, tests) {
+  const data = { ...listing, version, build: info.CFBundleVersion, status: "local draft",
+    developmentBundleID: info.CFBundleIdentifier, privacyURL: privacy.replace("{version}", version),
+    issueTracker: support, marketingURL: homepage + "/tree/safari/v1.0.1", tests };
+  const files = {
+    "submission.json": JSON.stringify(data, null, 2) + "\n",
+    "review-notes.txt": listing.reviewNotes.join("\n\n") + "\n"
+  };
+  for (const [locale, copy] of Object.entries(listing.localizations)) {
+    files[locale + "/listing.txt"] = [listing.name, copy.subtitle, copy.promotionalText,
+      copy.description.join("\n\n"), copy.keywords].join("\n\n") + "\n";
+  }
+  return files;
 }
 
 // 按本次生成的文件清单打包。签名、符号、设备标识和日志不进入商店文案包。
@@ -124,15 +140,7 @@ function prepare(iphone, ipad) {
   const ios = build("ios", archives);
   assert.equal(mac.CFBundleIdentifier, ios.CFBundleIdentifier);
   assert.equal(mac.CFBundleVersion, ios.CFBundleVersion);
-  const data = { ...listing, version, build: mac.CFBundleVersion, status: "local draft",
-    developmentBundleID: mac.CFBundleIdentifier, privacyURL: privacy.replace("{version}", version),
-    issueTracker: support, marketingURL: homepage + "/tree/safari/v1.0.1", tests };
-  write("submission.json", JSON.stringify(data, null, 2) + "\n");
-  write("review-notes.txt", listing.reviewNotes.join("\n\n") + "\n");
-  for (const [locale, copy] of Object.entries(listing.localizations)) {
-    write(locale + "/listing.txt", [listing.name, copy.subtitle, copy.promotionalText, copy.description.join("\n\n"),
-      copy.keywords].join("\n\n") + "\n");
-  }
+  for (const [name, data] of Object.entries(listingFiles(mac, tests))) write(name, data);
   files.sort();
   write("SHA256SUMS.txt", files.map(file => {
     const digest = createHash("sha256").update(fs.readFileSync(path.join(staging, file))).digest("hex");
@@ -146,5 +154,5 @@ function prepare(iphone, ipad) {
   console.log("Local verification archives only. No distribution signing or upload was performed.");
 }
 
-module.exports = { collectScreenshots, screenshotSize, validateListing };
+module.exports = { collectScreenshots, listingFiles, screenshotSize, validateListing };
 if (require.main === module) prepare(...process.argv.slice(2));

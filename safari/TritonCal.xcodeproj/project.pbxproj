@@ -6,6 +6,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		7F19D09601A8482A374B886F /* SampleBrowser.swift in App Sources */ = {isa = PBXBuildFile; fileRef = 8FC2CA49AF99792278676CCF /* SampleBrowser.swift */; };
+		FA222D5AB8D2292933A25260 /* SampleBrowser.swift in Test Sources */ = {isa = PBXBuildFile; fileRef = 8FC2CA49AF99792278676CCF /* SampleBrowser.swift */; };
+		BB445E83EB790C571C46087F /* SampleView.swift in App Sources */ = {isa = PBXBuildFile; fileRef = 4E6D2A3507E65C038C291840 /* SampleView.swift */; };
+		B87E570A80A2FCFBBF1A87CB /* Sample.html in App Resources */ = {isa = PBXBuildFile; fileRef = 4EC1EEB969E890A6A65AEC31 /* Sample.html */; };
+		BDCD78065114CD0F2C79B80C /* Sample.js in App Resources */ = {isa = PBXBuildFile; fileRef = 0EE7D2F46285088A0EBB7F58 /* Sample.js */; };
+		83691210AF845D26D1998177 /* term-events.json in App Resources */ = {isa = PBXBuildFile; fileRef = 8D112D296CC43235D4A2E745 /* term-events.json */; };
 		2EBDE4277C2A95BD0F96EA24 /* SafariTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B29A0857CA19F092E22EC35D /* SafariTests.swift */; };
 		E5FDDCEC95EAC6E808126874 /* EditorProbe.js in Test Resources */ = {isa = PBXBuildFile; fileRef = E701109D01AE01CC71F08FA2 /* EditorProbe.js */; };
 		5FAB5FC7AF4824B789193ECE /* term-events.json in Test Resources */ = {isa = PBXBuildFile; fileRef = 8D112D296CC43235D4A2E745 /* term-events.json */; };
@@ -242,6 +248,11 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		8FC2CA49AF99792278676CCF /* SampleBrowser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SampleBrowser.swift"; sourceTree = "<group>";};
+		4E6D2A3507E65C038C291840 /* SampleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SampleView.swift"; sourceTree = "<group>";};
+		4EC1EEB969E890A6A65AEC31 /* Sample.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "Sample.html"; sourceTree = "<group>";};
+		0EE7D2F46285088A0EBB7F58 /* Sample.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "Sample.js"; sourceTree = "<group>";};
+		44A8AED8CD354B9B0594DDA5 /* macOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "macOS.entitlements"; sourceTree = "<group>";};
 		9C37CC96FE4B819FF2B6A049 /* macOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = macOS.entitlements; sourceTree = "<group>"; };
 		ADF21CFE3CBD9235960F78E7 /* TritonCal.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "TritonCal.app"; sourceTree = BUILT_PRODUCTS_DIR;};
 		02B207CD72650A20C5176F98 /* TritonCal Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "TritonCal Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR;};
@@ -321,6 +332,11 @@
 		5CB5753284F3375002189556 /* App */ = {isa = PBXGroup;
 			children = (
 				7E85D8C2E6650EED14F6477C /* TritonCalApp.swift */,
+				8FC2CA49AF99792278676CCF /* SampleBrowser.swift */,
+				4E6D2A3507E65C038C291840 /* SampleView.swift */,
+				4EC1EEB969E890A6A65AEC31 /* Sample.html */,
+				0EE7D2F46285088A0EBB7F58 /* Sample.js */,
+				44A8AED8CD354B9B0594DDA5 /* macOS.entitlements */,
 				0310B2E08D19AB1BBB51799B /* Assets.xcassets */,
 				834EF91150774849A83CCD87 /* Localizable.xcstrings */,
 				4F1BE701251343BCBACC920A /* PrivacyInfo.xcprivacy */,
@@ -652,6 +668,9 @@
 				64054130DEB2E4C8CAE659CB /* Assets.xcassets in Resources */,
 				1A5A2679F92D0F92AB1AD7A0 /* Localizable.xcstrings in Resources */,
 				CFCA9B5833464AC9BDDD001E /* PrivacyInfo.xcprivacy in Resources */,
+				B87E570A80A2FCFBBF1A87CB /* Sample.html in App Resources */,
+				BDCD78065114CD0F2C79B80C /* Sample.js in App Resources */,
+				83691210AF845D26D1998177 /* term-events.json in App Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -670,6 +689,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				2EBDE4277C2A95BD0F96EA24 /* SafariTests.swift in Sources */,
+				FA222D5AB8D2292933A25260 /* SampleBrowser.swift in Test Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -677,6 +697,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				2CA50D60029676F75F1F237B /* TritonCalApp.swift in Sources */,
+				7F19D09601A8482A374B886F /* SampleBrowser.swift in App Sources */,
+				BB445E83EB790C571C46087F /* SampleView.swift in App Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -754,13 +776,14 @@
 		};
 		0232DED1F6CF41EE97FF0934 /* Debug */ = {isa = XCBuildConfiguration;
 			buildSettings = {
-				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = macOS.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = App/macOS.entitlements;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphone*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphone*]" = YES;
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphone*]" = YES;
 				"INFOPLIST_KEY_UISupportedInterfaceOrientations[sdk=iphone*]" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				INFOPLIST_KEY_CFBundleDisplayName = TritonCal;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				PRODUCT_BUNDLE_IDENTIFIER = "$(TRITONCAL_BUNDLE_ID)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -769,13 +792,14 @@
 		};
 		DE8FBA01ADE7261BD2CF4B38 /* Release */ = {isa = XCBuildConfiguration;
 			buildSettings = {
-				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = macOS.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = App/macOS.entitlements;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphone*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphone*]" = YES;
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphone*]" = YES;
 				"INFOPLIST_KEY_UISupportedInterfaceOrientations[sdk=iphone*]" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				INFOPLIST_KEY_CFBundleDisplayName = TritonCal;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				PRODUCT_BUNDLE_IDENTIFIER = "$(TRITONCAL_BUNDLE_ID)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -810,7 +834,7 @@
 		};
 		E07A4D810789C867965A7B09 /* Debug */ = {isa = XCBuildConfiguration;
 			buildSettings = {
-				"TEST_HOST[sdk=macosx*]" = "";
+				"TEST_HOST[sdk=macosx*]" = "$(BUILT_PRODUCTS_DIR)/TritonCal.app/Contents/MacOS/TritonCal";
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				PRODUCT_BUNDLE_IDENTIFIER = "$(TRITONCAL_BUNDLE_ID).Tests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -821,7 +845,7 @@
 		};
 		C806335915686B535CDA5B6E /* Release */ = {isa = XCBuildConfiguration;
 			buildSettings = {
-				"TEST_HOST[sdk=macosx*]" = "";
+				"TEST_HOST[sdk=macosx*]" = "$(BUILT_PRODUCTS_DIR)/TritonCal.app/Contents/MacOS/TritonCal";
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				PRODUCT_BUNDLE_IDENTIFIER = "$(TRITONCAL_BUNDLE_ID).Tests";
 				PRODUCT_NAME = "$(TARGET_NAME)";

@@ -16,9 +16,10 @@ const platforms = {
 };
 
 // 只接受白名单中的原始文件和 Release 版 iOS 扩展必需的包元数据。
-function verifyResources(directory, ios = false) {
+function verifyResources(directory, ios = false, signed = false) {
   const expected = new Set(names);
   const metadata = new Set(ios ? ["Info.plist", "TritonCal Extension", "_CodeSignature/CodeResources"] : []);
+  if (ios && signed) metadata.add("embedded.mobileprovision");
   function visit(prefix) {
     for (const entry of fs.readdirSync(path.join(directory, prefix), { withFileTypes: true })) {
       const name = prefix + entry.name;
@@ -63,12 +64,40 @@ function readInfo(directory, key) {
   return JSON.parse(execFileSync("/usr/bin/plutil", [...operation, "json", "-o", "-", path.join(directory, "Info.plist")]));
 }
 
-// 检查实际签名，确认本机包只保留应用沙盒，不带调试、联网或共享数据权限。
-function verifySandbox(bundle) {
+// 分开检查实际签名。扩展只有沙盒，主应用允许启动 WebKit 和系统保存面板。
+function verifySandbox(bundle, host = false) {
   const input = execFileSync("/usr/bin/codesign", ["--display", "--entitlements", "-", "--xml", bundle],
     { stdio: ["ignore", "pipe", "pipe"] });
   const rights = JSON.parse(execFileSync("/usr/bin/plutil", ["-convert", "json", "-o", "-", "-"], { input }));
-  assert.deepEqual(rights, { "com.apple.security.app-sandbox": true });
+  const allowed = { "com.apple.security.app-sandbox": true };
+  if (host) {
+    allowed["com.apple.security.files.user-selected.read-write"] = true;
+    allowed["com.apple.security.network.client"] = true;
+  }
+  assert.deepEqual(rights, allowed);
+}
+
+// 主程序只附带示例页与公开虚构学期，禁止打包测试探针和个人抓包。
+function verifySample(directory) {
+  const sample = new Set(["Sample.html", "Sample.js", "term-events.json"]);
+  for (const name of sample) {
+    const original = path.join(root, name === "term-events.json" ? "fixtures" : "safari/App", name);
+    assert(fs.lstatSync(path.join(directory, name)).isFile(), "Expected a regular file: " + name);
+    assert(fs.readFileSync(path.join(directory, name)).equals(fs.readFileSync(original)), "Changed sample: " + name);
+  }
+  // iOS 的 PlugIns 由 verifyResources 单独逐项核对。
+  function visit(prefix) {
+    for (const entry of fs.readdirSync(path.join(directory, prefix), { withFileTypes: true })) {
+      const name = prefix + entry.name;
+      if (entry.isDirectory()) {
+        if (name !== "PlugIns") visit(name + "/");
+      } else {
+        assert(entry.isFile(), "Unexpected link or special file: " + name);
+        if (/\.(?:json|html|js)$/i.test(name)) assert(sample.has(name), "Unexpected host resource: " + name);
+      }
+    }
+  }
+  visit("");
 }
 
 // 每个平台单独存放构建缓存。真机包需要由使用者在 Xcode 中选择自己的开发团队后签名。
@@ -91,13 +120,15 @@ function build(name, archiveDirectory) {
   const extension = path.join(plugins, "TritonCal Extension.appex", mac ? "Contents" : "");
   const info = readInfo(container);
   verifyMetadata(info, readInfo(extension), sdk);
+  assert.equal(info.ITSAppUsesNonExemptEncryption, false);
+  verifySample(path.join(container, mac ? "Resources" : ""));
   verifyResources(mac ? path.join(extension, "Resources") : extension, !mac);
   const privacy = path.join(container, mac ? "Resources" : "", "PrivacyInfo.xcprivacy");
   assert.deepEqual(JSON.parse(execFileSync("/usr/bin/plutil", ["-convert", "json", "-o", "-", privacy])),
     { NSPrivacyTracking: false });
   if (mac) {
     execFileSync("/usr/bin/codesign", ["--verify", "--deep", "--strict", app]);
-    verifySandbox(app);
+    verifySandbox(app, true);
     verifySandbox(path.dirname(extension));
     if (!xcarchive) execFileSync("/usr/bin/ditto", ["-c", "-k", "--keepParent", "--norsrc", app,
       path.join(output, "tritoncal-macos-local-" + version + ".zip")]);
@@ -120,7 +151,7 @@ function build(name, archiveDirectory) {
   return info;
 }
 
-module.exports = { build, verifyResources, verifyMetadata };
+module.exports = { build, verifyResources, verifyMetadata, verifySample };
 if (require.main === module) {
   const targets = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(platforms);
   for (const target of targets) assert(Object.hasOwn(platforms, target), "Expected macos, simulator or ios");

@@ -8,7 +8,14 @@ struct TritonCalApp: App {
         Window("TritonCal", id: "setup") {
             SetupView().frame(minWidth: 410, minHeight: 460)
         }
-        .defaultSize(width: 490, height: 530)
+        .defaultSize(width: 490, height: 640)
+        .windowResizability(.contentMinSize)
+        Window("Sample timetable", id: "sample") {
+            SampleView().frame(minWidth: 380, minHeight: 430)
+        }
+        .defaultLaunchBehavior(.suppressed)
+        .restorationBehavior(.disabled)
+        .defaultSize(width: 1120, height: 760)
         .windowResizability(.contentMinSize)
         #else
         WindowGroup { SetupView() }
@@ -16,12 +23,17 @@ struct TritonCalApp: App {
     }
 }
 
-// 容器只引导用户在 Safari 中启用扩展，所有偏好和课表操作仍由同一份网页代码处理。
+// 启用说明和离线示例使用同一套外观，用户的真实课表始终留在 Safari。
 private struct SetupView: View {
     @Environment(\.colorScheme) private var scheme
     @Environment(\.scenePhase) private var phase
     @State private var enabled: Bool?
     @State private var failed = false
+    #if os(macOS)
+    @Environment(\.openWindow) private var openWindow
+    #else
+    @State private var showingSample = false
+    #endif
 
     private let identifier = (Bundle.main.bundleIdentifier ?? "") + ".Extension"
     private let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
@@ -77,6 +89,30 @@ private struct SetupView: View {
                         Text("Couldn’t open Safari settings. Open the Extensions pane in Safari settings manually.")
                             .font(.callout).foregroundStyle(.secondary)
                     }
+                    Button {
+                        #if os(macOS)
+                        openWindow(id: "sample")
+                        #else
+                        showingSample = true
+                        #endif
+                    } label: {
+                        HStack(spacing: 12) {
+                            Image(systemName: "calendar").font(.title2).foregroundStyle(accent)
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text("Try a sample timetable").font(.headline)
+                                Text("Fictional classes, offline. No sign-in needed.")
+                                    .font(.callout).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right").foregroundStyle(.secondary)
+                        }
+                        .padding(14).contentShape(Rectangle())
+                        .overlay(RoundedRectangle(cornerRadius: 14).stroke(.secondary.opacity(0.35)))
+                    }
+                    .buttonStyle(.plain)
+                    #if os(iOS)
+                    .fullScreenCover(isPresented: $showingSample) { SampleView() }
+                    #endif
                     // 启用扩展前即可查看政策。只有用户点击时才由系统浏览器打开链接。
                     VStack(alignment: .leading, spacing: 6) {
                         Text("TritonCal processes your timetable on this device. Manage website access in Safari settings.")

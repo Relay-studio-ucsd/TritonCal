@@ -16,6 +16,7 @@ TritonCal 支持电脑端 Chrome 和 Arc。本分支还将同一份扩展打包�
 
   **认证前请注意**，实测 Safari 27.0.1 会在这一步为整个浏览器会话开启“允许未签名扩展”。手动关闭此项也会隐藏 TritonCal，退出 Safari 后此项会重置。如果需要始终禁止未签名扩展，请使用带开发者签名的版本。
 - 要**用 Xcode 运行应用**，请使用 Xcode 26.2 或更高版本打开 [TritonCal.xcodeproj](safari/TritonCal.xcodeproj)，选中 **TritonCal** 方案和目标设备，点击运行。iPhone／iPad 真机需要为主应用和扩展配置开发团队签名。真机要求和 Mac 本地签名说明见 [Apple 测试指南](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension)。
+- 打开 TritonCal 应用，选择**体验示例课表**，即可离线查看虚构课程、导出文件和切换网站主题。无需登录或启用扩展。关闭示例会清除示例设置，已保存的文件和 Safari 偏好保持不变。
 - 要**启用 TritonCal**，请在 Mac 上进入 Safari 浏览器的“设置 → 扩展”。iPhone 或 iPad 上进入“设置 → App → Safari 浏览器 → 扩展 → TritonCal”。如果引导按钮只打开设置首页，沿此路径继续。启用扩展，允许它访问所需网站，自行登录 [TSS](https://tss.ucsd.edu/fiori/)。刷新 Student Overview，点击 **Upcoming Classes** 卡片中 **More** 旁的**导出**。
 - 要**打开弹窗**，在 Mac 上点 Safari 工具栏中的 **TritonCal**。在 iPhone 上点地址栏的页面菜单，在 iPad 上点地址栏旁的拼图图标，再选择 **TritonCal**。选择**详细设置**可进入完整设置页。普通浏览时无需启用无痕浏览权限。
 
@@ -139,7 +140,7 @@ TritonCal 支持电脑端 Chrome 和 Arc。本分支还将同一份扩展打包�
 
 在本分支运行 `npm run build:safari` 可构建三个本地目标，并逐个校验内嵌的扩展文件。详见 [Safari 构建与测试](MAINDOC.md#83-safari-builds-and-tests)。
 
-[Apple App Store 上架准备](MAINDOC.md#103-apple-app-store-preparation)流程可生成本地验证用归档、英文和简体中文商店文案，以及使用虚构课程的截图。Safari 版仍在开发，尚未向 Apple 提交审核。
+[Apple App Store 上架准备](MAINDOC.md#103-apple-app-store-preparation)流程可生成本地验证用归档、英文和简体中文商店文案，以及使用虚构课程的截图。iOS 与 macOS 的 1.0.1 构建已关联到 App Store Connect 草稿，均未提交审核。
 
 ```sh
 git clone --branch safari/v1.0.1 https://github.com/Relay-studio-ucsd/TritonCal.git

@@ -2,7 +2,7 @@
 globalThis.TritonCalMessages = {
   "en": {
     "name": "TritonCal · UCSD Timetable & Themes",
-    "description": "Preview and export your UCSD TSS timetable, arrange dashboard cards, and customize supported campus sites with dark themes.",
+    "description": "Preview and export your UCSD TSS timetable, organize dashboard cards, and use dark themes on campus sites.",
     "actionTitle": "Open TritonCal",
     "schedule": "Schedule",
     "openWeek": "Open schedule",

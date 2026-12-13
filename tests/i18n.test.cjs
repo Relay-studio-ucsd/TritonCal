@@ -174,6 +174,16 @@ test("manifest messages resolve and the helper loads before consumers", () => {
   assert.ok(popup.indexOf('src="../shared/i18n.js"') < popup.indexOf('src="popup.js"'));
 });
 
+test("Safari's localized manifest descriptions fit the App Store limit", () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8"));
+  const key = manifest.description.match(/^__MSG_(\w+)__$/)[1];
+  for (const locale of ["en-US", "zh-CN"]) {
+    const message = getMessage(catalogFor(locale), key);
+    assert.equal(typeof message, "string");
+    assert.ok(message.trim() && [...message].length <= 112, locale);
+  }
+});
+
 for (const locale of ["en-US", "zh-CN"]) {
   test(`${locale}: dates stay on the requested day and offline output embeds its language`, async () => {
     const context = vm.createContext({ chrome: chromeFor(locale), Intl, Date });
