@@ -1,25 +1,40 @@
-# TritonCal — UCSD TSS 周课表
+# TritonCal · UCSD 课表与网站主题
 
 [English](README.md) | 简体中文
 
-TritonCal 是电脑端 Chrome / Arc 浏览器扩展。它读取 UCSD TSS 首页已经加载的课程，显示典型周、具体周和 Final 视图，完整显示课程代码、课名、时间和教室，并可导出日历文件（.ics）、独立的 HTML 课表或 PNG／SVG 图片。这是独立学生项目，与 UC San Diego 官方没有隶属或背书关系。
+**[从 Chrome 应用商店安装](https://chromewebstore.google.com/detail/tritoncal-%C2%B7-ucsd-timetabl/okpneegocipnhienihogbfeenjahfndk)** · [GitHub 发行版 1.1.0](https://github.com/Relay-studio-ucsd/TritonCal/releases/tag/v1.1.0)
 
-**[TritonCal 1.1.0](https://github.com/Relay-studio-ucsd/TritonCal/releases/tag/v1.1.0)** 将**导出**固定在 Upcoming Classes 标题栏右侧，无课日也能使用。可以选择图片宽高比、单独设置图片明暗，也可以在图片中显示视图和时区。期末结束后自动选中下一个已加载的学期。
+TritonCal 是一款适用于桌面版 Chrome 和 Arc 的 UCSD 校园网站增强扩展。它可以按窗口大小自动排列 TSS 首页卡片，预览和导出课表，并为多个校园网站提供深色主题。本项目独立开发，与 UC San Diego 官方无隶属关系。
 
 ## 安装
 
-不需要安装 Node、不需要打开开发者工具，也不需要复制接口响应。
+### 从 Chrome 应用商店安装
 
-1. 下载 [tritoncal-extension-preview-1.1.0.zip](https://github.com/Relay-studio-ucsd/TritonCal/releases/download/v1.1.0/tritoncal-extension-preview-1.1.0.zip) 并解压，得到 `extension` 文件夹。开发者也可以使用当前源码目录中的 `extension` 文件夹。
-2. 在浏览器地址栏输入 `chrome://extensions` 并回车（Arc 也可输入 `arc://extensions`）。
-3. 打开页面右上角的 **开发者模式 / Developer mode**。
-4. 点击 **加载已解压的扩展程序 / Load unpacked**，选择解压出来的 `extension` 文件夹；选中的文件夹里应直接有 `manifest.json`。
-5. 自己登录 [TSS 官网](https://tss.ucsd.edu/fiori/)，回到首页，**整页刷新一次**（Mac 按 `⌘R`，Windows 按 `Ctrl+R`）。
-6. 在 TSS Student Overview 中，点击 **Upcoming Classes** 标题栏最右侧的 **导出 / Export**，打开课表预览和导出界面。当天没有课程时，按钮也会保留在原位。工具栏弹窗控制该入口是否开启（默认开启）；`Ctrl+Shift+K`（Mac 为 `⌘⇧K`）打开控制弹窗。
+打开 [TritonCal 商店页面](https://chromewebstore.google.com/detail/tritoncal-%C2%B7-ucsd-timetabl/okpneegocipnhienihogbfeenjahfndk)，点击 **添加至 Chrome**，再确认 **添加扩展程序**。Chrome 会自动更新扩展。商店当前提供的版本可在页面的“详细信息 → 版本”中查看。
+
+### 手动安装 1.1.0
+
+如果需要使用指定版本，可以从 GitHub 下载安装包。请在同一浏览器中只启用一份 TritonCal。
+
+1. 下载并解压 [tritoncal-extension-preview-1.1.0.zip](https://github.com/Relay-studio-ucsd/TritonCal/releases/download/v1.1.0/tritoncal-extension-preview-1.1.0.zip)。开发者也可以使用源码中的 `extension` 文件夹。
+2. 在 Chrome 地址栏打开 `chrome://extensions`，Arc 则打开 `arc://extensions`。
+3. 打开 **开发者模式**。
+4. 点击 **加载已解压的扩展程序**，选择直接包含 `manifest.json` 的 `extension` 文件夹。
+
+## 打开课表
+
+登录 [TSS](https://tss.ucsd.edu/fiori/)，进入 **Student Overview** 并刷新一次页面，找到 **Upcoming Classes** 卡片。
+
+- **1.1.0** 的 **导出 / Export** 固定在卡片标题栏最右侧，无课日也能使用。这个版本还支持选择图片宽高比、单独调整图片明暗，以及按需显示视图和时区。
+- **1.0.1** 的 **导出 / Export** 位于 **More** 旁边。如果看不到这一行，请在卡片中选择有课的日期。
+
+工具栏弹窗中的 **课表导出** 开关默认开启。按 `Ctrl+Shift+K` 或 Mac 上的 `⌘⇧K` 可以打开弹窗。
 
 界面默认跟随浏览器界面语言：中文环境显示简体中文，其他语言显示英文。在工具栏弹窗中点击设置分类可直接进入对应区域，或点击 **详细设置** 打开完整设置页，使用 **界面语言** 选择 **跟随浏览器 / English / 简体中文**，修改后自动保存；导出面板不设语言菜单，课程内容始终保留 TSS 读取到的原文；此前手动选择会保留。浏览器会提示此扩展可在下方适配列表中的十六个明确主机运行，不覆盖其他子域名或第三方来源。只有 TSS 处理课表数据及已选课程的学期关联，其余站点仅调整外观。
 
 ## 功能
+
+以下功能说明以 **1.1.0** 为准。可在 `chrome://extensions` 的 TritonCal 卡片中查看已安装的版本号。
 
 弹窗随当前页面变化：适配页面显示当前域名、网页报告的外观状态和独立适配开关；TSS 另外显示默认开启的课表导出开关，与外观互不影响。课表操作位于 TSS 的 Export 入口；页面无法响应时会明确显示状态不可用。原有 SSO 开关包含 TSS Proxy 和明确的 UCSD Duo 主机，Duo 适配加载界面及已检查的安全密钥提示与失败页，包括标题、按钮、复选框、页脚和插图；已确认的 TSS ACS 中转页使用 TSS 开关且不显示课表操作。重载扩展并刷新相关页面后生效。
 
@@ -66,7 +81,7 @@ TritonCal 是电脑端 Chrome / Arc 浏览器扩展。它读取 UCSD TSS 首页�
 - **找不到扩展管理页**：在浏览器顶部地址栏输入 `chrome://extensions` 并回车，不要在网页的搜索框里输入。
 - **没有“加载已解压的扩展程序”**：先打开扩展管理页右上角的“开发者模式”。
 - **提示找不到清单文件**：ZIP 必须先解压，选择里面直接能看到 `manifest.json` 的文件夹。
-- **找不到入口**：打开 TSS Student Overview，在 Upcoming Classes 标题栏最右侧找到 **导出 / Export**；确认工具栏弹窗或“详细设置 → 网站设置 → TSS”中的“课表导出”已开启，重新加载扩展后刷新 TSS 首页。不会显示浮动入口。
+- **找不到导出按钮？** 请先核对[当前版本的按钮位置](#打开课表)，确认工具栏弹窗或“详细设置 → 网站设置 → TSS”中的“课表导出”已开启，然后刷新 Student Overview。
 - **导出按钮仍为灰色**：确认 TSS 自带的课程区域已正常加载，再完整刷新 TSS 首页。插件依赖页面本身收到的课表，无法替 TSS 补发请求。
 - **典型周为空**：确认 TSS 已加载完整学期，只有达到频次条件的常规时段才显示。
 - **Final 为空**：可能是期末日期尚未加载，或学期未被校历覆盖且 TSS 没有标记考试；请核对官网的 Final Examination。没有读取到课程不代表没有选课。
@@ -75,16 +90,17 @@ TritonCal 是电脑端 Chrome / Arc 浏览器扩展。它读取 UCSD TSS 首页�
 
 ## 更新和卸载
 
-- **更新**：用新版本的 `extension` 文件夹替换原文件夹内容，在扩展管理页点击 TritonCal 的重新加载按钮，再刷新受影响的网站标签页。修改源码后也需要重新加载扩展并刷新页面。使用期间不要移动或删除该文件夹。
+- **商店安装的扩展**由 Chrome [自动更新](https://developer.chrome.com/docs/extensions/develop/concepts/extensions-update-lifecycle)。更新后刷新已打开的校园网站标签页即可。
+- **手动安装的扩展**需要用新版本替换原 `extension` 文件夹的内容，在扩展管理页点击 TritonCal 的重新加载按钮，再刷新相关网站。使用期间请保留原文件夹。
 - **卸载**：在扩展管理页找到 TritonCal，点击 **移除 / Remove**，再刷新或关闭受影响的网站标签页。已下载的 `.ics` 和 `.html` 文件需自行删除。
 
 ## 分享与试用
 
-给别人试用时**只分享** Release 的 ZIP 或 `extension` 文件夹，不要分享项目的 `input/` 目录，它可能含个人课表和学号。对方需要用自己的账号登录 TSS，并在自己的浏览器手动加载。
+可以分享 [Chrome 应用商店链接](https://chromewebstore.google.com/detail/tritoncal-%C2%B7-ucsd-timetabl/okpneegocipnhienihogbfeenjahfndk)，或需要测试的 GitHub 发行版。每个人使用自己的账号登录 TSS。请勿分享个人课表文件或本地 `input/` 目录。
 
 试用时检查什么（先完成电脑端，日历导入可选）：
 
-- TSS Upcoming Classes 标题栏的“导出”在无课日也能打开课表预览和导出吗？弹窗和设置页的功能开关能否移除、恢复入口，并与外观设置保持独立？
+- 在 1.1.0 中，TSS Upcoming Classes 标题栏的“导出”在无课日也能打开课表预览和导出吗？弹窗和设置页的功能开关能否移除、恢复入口，并与外观设置保持独立？
 - 界面语言是否默认跟随浏览器，能否在设置页手动选择、同步到课表并更新弹窗摘要，还能恢复“跟随浏览器”？
 - 全局主题是否默认跟随系统，各站点能否独立选择“跟随全局 / 跟随系统 / 浅色 / 深色”而不影响其他网站？课表能否先取当前配色，再保留独立的浅色／深色选择？
 - 检查常用 TSS 子页的导航、课程表格、表单、日期选择器、弹层和内嵌 TSS 视图是否可读，浅色模式能否恢复原样且不清空输入。
@@ -110,7 +126,7 @@ TritonCal 是电脑端 Chrome / Arc 浏览器扩展。它读取 UCSD TSS 首页�
 - 实页检查覆盖已记录的 Canvas、Podcasts、a5 错误页与登录布局、部分校园页面、Parking/HDH 公共框架，以及代表性的住房公开首页、FAQ 和费率页。最新的临时源码预览还检查了 Parking 许可类别按钮颜色、PrairieLearn 代码块与语法颜色，以及 Pavo 旧版 RMS 背景、表头和导航，仅使用结构样式与不含私人记录或题目文本的裁切。预览需重载扩展并刷新页面才能持久生效，不代表安装版的所有状态均已验收。实际认证/MFA、付款、许可下单、住房申请、答题和提交均未作为业务流程执行；具体限制见 [MAINDOC.md §6.8](MAINDOC.md#68-site-wide-dark-appearance)。
 - TSS 的导航占位栏和骨架加载屏已适配深色背景与动画配色。逐帧记录确认：初始背景变黑后，这些后续加载层仍曾闪白；加载检查现已覆盖这些阶段。Chrome 在 DOM 出现之前的空白帧及手动偏好的异步读取属于另外的启动限制。
 
-## 上架准备
+## 商店发布材料
 
 商店文案、权限与隐私申报、审核说明位于 `store/listing.json`。使用外部 Playwright／Chrome 环境运行 `node scripts/prepare-store.cjs`，会在忽略的 `out/store/<version>/` 生成英中说明及虚构数据截图。上架上传使用 `tritoncal-store-candidate-<version>.zip`，手动安装使用 `extension-preview` 包；商店素材包不是可安装的扩展。发布包不代表已提交或通过商店审核。
 

@@ -28,7 +28,7 @@ The 0.8.0 and 0.9.0 documentation updates were written by GPT-6 (Codex), credite
 
 TritonCal is a Chrome Manifest V3 browser extension (used in Chrome and Arc on desktop). It passively reads the courses a UCSD student has booked in **TSS** (Triton Student System, `tss.ucsd.edu`), shows them as a typical, specific-week or finals timetable inside the TSS page, and exports an ICS calendar file, a standalone offline HTML timetable, or a PNG/SVG image of the selected view. It is an independent student project, not affiliated with or endorsed by UC San Diego.
 
-Current source version: **1.1.0** (2026-12-15). It also offers system-following dark themes for eight independently controlled groups on sixteen exact hosts: TSS, Canvas, UCSD Podcasts, UCSD SSO, selected UCSD campus websites, UCSD Parking, PrairieLearn and UCSD HDH. Only TSS processes timetable data; the other seven groups receive appearance changes only. The toolbar popup summarizes settings and opens a dedicated Settings page for language, theme and site switches. The release and Chrome Web Store preparation status are recorded in §10.
+Current source version: **1.1.0** (2026-12-15). It also offers system-following dark themes for eight independently controlled groups on sixteen exact hosts: TSS, Canvas, UCSD Podcasts, UCSD SSO, selected UCSD campus websites, UCSD Parking, PrairieLearn and UCSD HDH. Only TSS processes timetable data; the other seven groups receive appearance changes only. The toolbar popup summarizes settings and opens a dedicated Settings page for language, theme and site switches. Install from the [Chrome Web Store](https://chromewebstore.google.com/detail/tritoncal-%C2%B7-ucsd-timetabl/okpneegocipnhienihogbfeenjahfndk) or use a versioned GitHub package. See §10 for the release history of each channel.
 
 ### 1.2 Planned scope
 
@@ -522,16 +522,13 @@ The original plan (one VEVENT per weekly meeting with `RRULE` and holiday `EXDAT
 - Data and translations are serialized with `<`, `>` and `&` escaped, so course text cannot end the script block.
 - It navigates real calendar weeks. The file is a snapshot, does not update, and contains the user's personal schedule.
 
-### 6.6 Distribution: GitHub Releases, not the Chrome Web Store
+### 6.6 Distribution through the Chrome Web Store and GitHub
 
-Decided on 2026-10-23. The Chrome Web Store needs a paid developer registration (US$5 in Google's 2020 announcement; the dashboard shows the actual amount). Public, unlisted and private listings all need registration and review, so the fee was not paid and nothing was submitted. GitHub Releases is the official download.
+The [Chrome Web Store listing](https://chromewebstore.google.com/detail/tritoncal-%C2%B7-ucsd-timetabl/okpneegocipnhienihogbfeenjahfndk) is the primary installation link. Chrome [automatically updates store installations](https://developer.chrome.com/docs/extensions/develop/concepts/extensions-update-lifecycle). The listing’s **Details → Version** field identifies the build available through that channel.
 
-If the extension is listed later, prepare:
+[GitHub Releases](https://github.com/Relay-studio-ucsd/TritonCal/releases) provides versioned packages for manual installation and testing. Extract `tritoncal-extension-preview-<version>.zip` and load the enclosed `extension` directory as an unpacked extension. Keep only one copy enabled to avoid running the page integrations twice. Manual installations require replacing the files and reloading the extension. Refresh open TSS tabs after either type of update.
 
-- A public privacy URL (`extension/PRIVACY.md` on GitHub) and GitHub Issues as the support contact.
-- At least one 1280×800 screenshot of the real UI using fixture data, never a personal schedule. The 440×280 promo tile does not replace it.
-- The purpose statement must describe the loaded TSS timetable, local exports and optional local appearance changes on all eight groups in §6.8. Permission justifications: `activeTab` (find the current tab when the toolbar icon is clicked), the exact site matches (§6.7) and `storage` (language, theme and site-switch preferences only). Tick "no remote code".
-- Expect review to take days, sometimes weeks; contact support after three weeks. New publishers can initially publish two extensions.
+The two channels can offer different builds during store review. In 1.0.1 the Export button appears beside More, so a day without classes can hide both actions. In 1.1.0 the button stays in the Upcoming Classes header. See §10.1 for the verified store version and publisher materials.
 
 ### 6.7 Permissions
 
@@ -1113,24 +1110,24 @@ GPT-6 (Codex) updated this release record on 2026-12-15.
   - All 114 unit tests passed before packaging. The only attached asset is `tritoncal-extension-preview-0.10.0.zip`, containing 37 allowlisted files, each verified against that commit; SHA-256 `08de398054a7e5886af626342d30e95e84fca5fba0212dfe02b0691ad30fc8ea`. The store-candidate ZIP was built but not published.
   - The release tag, latest-release entry, asset digest, install instructions and versioned privacy link were verified. The manual acceptance items below remain open; publishing this desktop preview does not establish every live-site workflow.
 
-- **v1.0.0 is released** ([release page](https://github.com/Relay-studio-ucsd/TritonCal/releases/tag/v1.0.0)), published on 2026-12-11 from `e9111a1` after the quarter-aware editor feature commit `752674d`. Chrome Web Store submission and approval remain pending.
+- **v1.0.0 is released** ([release page](https://github.com/Relay-studio-ucsd/TritonCal/releases/tag/v1.0.0)), published on 2026-12-11 from `e9111a1` after the quarter-aware editor feature commit `752674d`. This GitHub release introduced the store submission materials.
   - All 133 unit tests and the complete bilingual UI/loading, quarter/date/week/timezone and image checks passed. The image run exercised 48 PNG/SVG downloads across languages, schemes, styles and layouts, plus four narrow SVG downloads. Store generation passed with ten 1280×800 screenshots, bundled icon, localized descriptions, permission/privacy fields and reviewer notes; representative screenshots were visually inspected.
   - Both installable archives have 38 allowlisted files. Downloaded GitHub assets were checked against `SHA256SUMS.txt`; every extension file in both ZIPs was compared byte-for-byte with tag `v1.0.0`. The tag, latest-release status and tagged privacy URL were verified.
   - Published SHA-256: preview `f9b984dca1bd74b781550b32952572613baba985d2202cb26bc51e544d0dcb73`; store candidate `da1264aa5b905f7827b67740e281312fbd0542d799ad20480bc129ca8cdeb4ea`; store materials `76b3ad28d8be0f929570935f5a40bbf28bb2e3e93099689f908685388361e0c7`. The separately attached materials ZIP is not an extension package.
 
-- **[v1.0.1](https://github.com/Relay-studio-ucsd/TritonCal/releases/tag/v1.0.1)** packages the icon changes described in §6.2. Both extension ZIPs contain 40 files. Store screenshots, listing icon, reviewer materials and tagged privacy link are refreshed for this patch.
+- **[v1.0.1](https://github.com/Relay-studio-ucsd/TritonCal/releases/tag/v1.0.1)** shipped on GitHub from `24e7505` on 2026-12-11. The Chrome Web Store lists the same version with an update date of 2026-12-12. It includes the icon changes described in §6.2. Both extension ZIPs contain 40 files. Store screenshots, listing icon, reviewer materials and tagged privacy link are refreshed for this patch.
 
-- **[v1.1.0](https://github.com/Relay-studio-ucsd/TritonCal/releases/tag/v1.1.0)** moves Export to the Upcoming Classes header and selects the next available quarter after finals. The editor adds fixed image proportions and an optional view and time zone caption. It keeps picture colours independent from the editor, preserves Neumorphism text insets and names downloads for the selected schedule. The release includes the manual installation ZIP, Chrome Web Store candidate, bilingual store materials and SHA-256 checksums. Permissions and supported hosts are unchanged. GPT-6 (Codex) implemented and documented these changes at zizha’s request.
+- **[v1.1.0](https://github.com/Relay-studio-ucsd/TritonCal/releases/tag/v1.1.0)** shipped on GitHub from `d30ea55` on 2026-12-15. It moves Export to the Upcoming Classes header and selects the next available quarter after finals. The editor adds fixed image proportions and an optional view and time zone caption. It keeps picture colours independent from the editor, preserves Neumorphism text insets and names downloads for the selected schedule. The release includes the manual installation ZIP, Chrome Web Store candidate, bilingual store materials and SHA-256 checksums. Permissions and supported hosts are unchanged. GPT-6 (Codex) implemented and documented these changes at zizha’s request.
   - All 135 unit tests passed. Browser checks using synthetic courses covered header placement on days without classes, quarter selection, the caption switch, image downloads and narrow layouts in both languages and colour schemes. Both extension archives contain 40 files checked against the release source. The materials ZIP contains ten 1280×800 RGB screenshots and reviewer notes within the 500-character dashboard limit.
   - The SHA-256 digests are `1fb9ff19f852fbc733a18573488d53c2099076695262241787508d1bbf8e9e31` for the preview, `ac40ef8121d4984bf475ecf4e1200b9bccb4e67eb9c4a71bdcd15572204e5c51` for the store candidate and `30ec9f877e80de8cc8b54147a3fd41da5ae45bf6252643a000377634007b4b10` for the store materials.
 
 Release procedure:
 
 1. On the commit being released, run `npm test` (all pass), then `npm run package`. This writes `out/tritoncal-extension-preview-<version>.zip` (files under an `extension/` folder) and `out/tritoncal-store-candidate-<version>.zip` (manifest at the root), each with 40 allowlisted files in the current source.
-2. Create tag `v<version>` and release title `TritonCal <version>`. Attach the preview ZIP, root-level store-candidate ZIP, store materials ZIP and SHA-256 checksums. The store materials are separate from the installable extension. The release notes contain the changes, the four-step install and the privacy link.
+2. Create tag `v<version>` and release title `TritonCal <version>`. Attach the preview ZIP, root-level store-candidate ZIP, store materials ZIP and SHA-256 checksums. The store materials are separate from the installable extension. The release notes include the changes, the Chrome Web Store link, manual installation steps for that version and the tagged privacy policy.
 3. Check the tag, every attachment and its checksum, and the links in both READMEs. Download both extension ZIPs and compare their contents with the tagged source. Update this section with the observed release status.
 
-Manual acceptance still open for public distribution; the read-only real-page checks in §6.8 do not replace installed-extension acceptance:
+The following hands-on checks remain open for the installed extension. Section 6.8 records the separate read-only checks.
 
 - Install from the release ZIP in a fresh browser profile and reload TSS.
 - Check the browser-language default, a manual language choice and return to automatic mode with the installed extension.
@@ -1140,9 +1137,11 @@ Manual acceptance still open for public distribution; the read-only real-page ch
 - Check the native scrollbars on Windows.
 - Check on a real phone (not a desktop release requirement).
 
-### 10.1 Chrome Web Store preparation
+### 10.1 Chrome Web Store listing and updates
 
-On 2026-12-11, zizha explicitly reversed the earlier decision to defer Chrome Web Store publication because of the registration fee. The 2026-10-23 history entry remains a historical record, not current policy. This release starts store preparation; no store item, submission or approval is claimed. Implementation, listing copy and this documentation were written by GPT-6 (Codex).
+[**TritonCal · UCSD Timetable & Themes**](https://chromewebstore.google.com/detail/tritoncal-%C2%B7-ucsd-timetabl/okpneegocipnhienihogbfeenjahfndk) is public under extension ID `okpneegocipnhienihogbfeenjahfndk`. On 2026-12-15 the public listing showed **1.0.1**, updated 2026-12-12. The latest GitHub release on that date was **1.1.0**. The [developer dashboard](https://chrome.google.com/webstore/devconsole) shows the review status of any newer submission.
+
+On 2026-12-11, zizha reversed the 2026-10-23 decision to defer store distribution. GPT-6 (Codex) prepared the listing materials and updated the installation guides and release notes for both versions.
 
 Submission copy is maintained as machine-readable store metadata in `store/listing.json`, with English and Simplified Chinese descriptions, a workspace-focused single-purpose statement, permission justifications, local-data disclosures and reviewer instructions. The localized manifest name and short description now cover timetable exports and website themes rather than calling the product an experimental schedule preview. Website access remains restricted to the same sixteen exact hosts; preparing a listing adds no permissions, tracking, server or runtime dependencies.
 
@@ -1163,7 +1162,7 @@ The prepared dashboard fields are:
 | Limited use | The policy now explicitly states compliance and limits data to the disclosed features; no sale, advertising, unrelated use or credit decisions |
 | Reviewer access | Public-site appearance and Settings are testable without a university account. Timetable acceptance requires authorized UCSD access; no credentials are bundled or requested from users. The publisher must arrange university-approved reviewer access or an accepted demonstration if requested. |
 
-GitHub publication and Chrome Web Store review are separate processes. The GitHub release includes the candidate ZIP and listing materials. Check the developer dashboard for the submission status. Once the store listing is public, both READMEs can link directly to it.
+For a store update, upload the new candidate ZIP to the existing item. Check that the listing and reviewer instructions describe the button location in that build. After approval, confirm the version on the public listing before updating the distribution record.
 
 Official requirements checked on 2026-12-11: [publishing flow](https://developer.chrome.com/docs/webstore/publish), [registration](https://developer.chrome.com/docs/webstore/register), [listing fields](https://developer.chrome.com/docs/webstore/cws-dashboard-listing), [image specifications](https://developer.chrome.com/docs/webstore/images), [privacy fields](https://developer.chrome.com/docs/webstore/cws-dashboard-privacy), [local-data disclosure FAQ](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq), and [Limited Use](https://developer.chrome.com/docs/webstore/program-policies/limited-use). Required artwork is a 128 px PNG icon and at least one screenshot (1280×800 or 640×400, up to five); optional promotional tiles have not been generated. Official review determines whether the submitted purpose, package and disclosures are accepted.
 
@@ -1188,3 +1187,5 @@ Official requirements checked on 2026-12-11: [publishing flow](https://developer
 | 2026-12-10 | zizha | 0.10.0: added local dark appearance for eight groups on fourteen exact hosts, independent site switches and a compact popup with a dedicated Settings page. Covered TSS/Canvas loading layers, Parking permit-category buttons, PrairieLearn code blocks and the Pavo RMS layout. Code and documentation co-authored by GPT-6 (Codex); inspection limits and synthetic/real evidence are recorded in §6.8 and §8. | `109de71` |
 | 2026-12-11 | zizha | 0.10.0 maintenance patch: refined popup status, retries and settings-section links; rounded the content shell and removed the local-storage footer. Added Proxy/Duo appearance, the exact TSS ACS handoff, Product Home loading skeletons and an early Proxy colour hint. Updated bilingual docs, privacy boundaries and regression fixtures. Version kept at 0.10.0; live Proxy first-frame acceptance remains pending. Code and documentation co-authored by GPT-6 (Codex). | `387077b` |
 | 2026-12-11 | zizha | Requested 1.0.0 and Chrome Web Store preparation, reversing the earlier fee-based deferral. Released the quarter-aware editor with custom dates, actual weeks, timezone controls, shared-canvas PNG/SVG and a Classic default. Store metadata, local-data disclosures and synthetic screenshots were prepared; store submission/approval remains separate. Code, copy and documentation co-authored by GPT-6 (Codex). | `752674d`, tag `v1.0.0` |
+| 2026-12-11 | zizha | Released the calendar and trident branding in 1.0.1 on GitHub. The public Chrome Web Store listing records 2026-12-12 as the update date for this version. Code and documentation co-authored by GPT-6 (Codex). | `24e7505`, tag `v1.0.1` |
+| 2026-12-15 | zizha | Released 1.1.0 on GitHub with the Upcoming Classes header entry, quarter rollover and new image controls. GPT-6 (Codex) co-authored the implementation and documentation. | `d30ea55`, tag `v1.1.0` |

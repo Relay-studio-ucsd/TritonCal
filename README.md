@@ -1,27 +1,42 @@
-# TritonCal — UCSD TSS schedule viewer
+# TritonCal · UCSD Timetable & Themes
 
 English | [简体中文](README.zh-CN.md)
 
-TritonCal is a desktop browser extension for Chrome and Arc. It takes the classes the UCSD TSS home page has already loaded and shows them as a typical week, a specific dated week and a finals view, with full course codes, titles, times and rooms. It can export a calendar file (.ics), a standalone offline HTML timetable, or PNG/SVG images. TritonCal is an independent student project, not affiliated with or endorsed by UC San Diego.
+**[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/tritoncal-%C2%B7-ucsd-timetabl/okpneegocipnhienihogbfeenjahfndk)** · [GitHub release 1.1.0](https://github.com/Relay-studio-ucsd/TritonCal/releases/tag/v1.1.0)
 
-**[TritonCal 1.1.0](https://github.com/Relay-studio-ucsd/TritonCal/releases/tag/v1.1.0)** keeps **Export** in the Upcoming Classes header even on days without classes. Choose an image aspect ratio, change the picture theme independently of the editor, and optionally include the view and time zone. After finals, the next available quarter is selected automatically.
+TritonCal is an independent extension for desktop Chrome and Arc. It adapts the TSS dashboard to your window, previews and exports your timetable, and adds dark themes to supported campus sites. It is unaffiliated with UC San Diego.
 
 ## Install
 
-You don't need Node.js, the developer tools or any copied TSS responses.
+### Chrome Web Store
 
-1. Download [tritoncal-extension-preview-1.1.0.zip](https://github.com/Relay-studio-ucsd/TritonCal/releases/download/v1.1.0/tritoncal-extension-preview-1.1.0.zip) and extract it to get the `extension` folder. Developers can also use this checkout's `extension` folder.
-2. Type `chrome://extensions` into the browser's address bar (Arc: `arc://extensions`) and press Enter.
-3. Turn on **Developer mode** (top right).
-4. Click **Load unpacked** and select the extracted `extension` folder. That folder must directly contain `manifest.json`.
-5. Sign in to [TSS](https://tss.ucsd.edu/fiori/) yourself, go to the home page and **fully reload it once** (`⌘R` on Mac, `Ctrl+R` on Windows).
-6. In TSS Student Overview, choose **Export** at the right end of the **Upcoming Classes** header to preview and export your schedule. The button stays there even on days without classes. The toolbar popup controls whether this entry is enabled (on by default); `Ctrl+Shift+K` (`⌘⇧K` on Mac) opens that popup.
+Open [TritonCal in the Chrome Web Store](https://chromewebstore.google.com/detail/tritoncal-%C2%B7-ucsd-timetabl/okpneegocipnhienihogbfeenjahfndk), select **Add to Chrome**, then confirm **Add extension**. Chrome handles updates automatically. Check **Details → Version** on the listing to see which version the store offers.
+
+### Manual installation of 1.1.0
+
+Use the GitHub package if you want this specific version. Keep only one copy of TritonCal enabled at a time.
+
+1. Download [tritoncal-extension-preview-1.1.0.zip](https://github.com/Relay-studio-ucsd/TritonCal/releases/download/v1.1.0/tritoncal-extension-preview-1.1.0.zip) and extract it. You can also use the `extension` folder from a source checkout.
+2. Open `chrome://extensions` in Chrome or `arc://extensions` in Arc.
+3. Turn on **Developer mode**.
+4. Choose **Load unpacked** and select the `extension` folder containing `manifest.json`.
+
+## Open your timetable
+
+Sign in to [TSS](https://tss.ucsd.edu/fiori/), open **Student Overview** and reload the page once. Find **Upcoming Classes**.
+
+- **1.1.0** keeps **Export** at the right end of the card header, even on days without classes. It also adds image aspect ratios, an independent picture theme and an optional view and time zone caption.
+- **1.0.1** shows **Export** beside **More**. If the row is missing, select a day with classes.
+
+The toolbar popup controls **Schedule export**, which is on by default. Open the popup with `Ctrl+Shift+K` or `⌘⇧K` on Mac.
 
 The interface follows your browser's UI language by default: Chinese locales use Simplified Chinese; other languages use English. Click a settings-category row in the toolbar popup to open that section directly, or choose **Detailed settings** for the full Settings page. Its **Language** selector offers English, Simplified Chinese and Follow browser; changes save automatically. The export dialog has no Language menu; course content always keeps the wording read from TSS. If you previously chose a language manually, that choice is preserved. The browser lists access to the sixteen exact hosts in the supported-sites table below; other subdomains and third-party origins are not covered. Only TSS processes timetable data and the booked-course quarter lookup; the other sites receive appearance changes only.
 
 ## Features
 
-The popup follows the active page: supported pages show their current host, reported appearance and a local appearance switch. TSS additionally shows the default-on Schedule export switch, independently of appearance. The popup does not open the timetable; use Export in the Upcoming Classes header on TSS. If the page cannot report its status, the popup says it is unavailable. The SSO switch includes TSS Proxy and the exact UCSD Duo tenant, whose adapter styles the loading shell and observed security-key/failure views, including titles, actions, checkbox, footer and illustration. The confirmed TSS ACS handoff follows the TSS switch and has no timetable controls. Reload the extension and refresh affected tabs to use them.
+This guide covers **1.1.0**. Check your installed version on the TritonCal card at `chrome://extensions`.
+
+The popup follows the active page: supported pages show their current host, reported appearance and a local appearance switch. TSS additionally shows the default-on Schedule export switch, independently of appearance. Use **Export** on the Upcoming Classes card in TSS to open the timetable. If the page cannot report its status, the popup says it is unavailable. The SSO switch includes TSS Proxy and the exact UCSD Duo tenant, whose adapter styles the loading shell and observed security-key/failure views, including titles, actions, checkbox, footer and illustration. The confirmed TSS ACS handoff follows the TSS switch and has no timetable controls. Reload the extension and refresh affected tabs to use them.
 
 - **Timetable preview & export** uses an inset Neumorphism interface. Its picture defaults to TritonLink Classic, with Fiori and Neumorphism also available, each with Light/Dark and a time axis or compact course lists. The default weekday range is at least Mon–Fri and expands to Mon–Sun for weekend classes; fixed/manual bounds stay available. Automatic/manual weekday and hour ranges control the preview and PNG/SVG downloads. The picture defaults to 16:9 on every device. You can also choose 4:3, square, portrait or the preview window’s proportions. Turn on **Show view and time zone** under Composition to include a caption below the title in the preview, PNG and SVG. It is off by default. The picture fits its preview without scrolling, and image downloads preserve the canvas aspect ratio, title, margins and course arrangement; PNG downloads default to 4× resolution; SVG keeps text, shapes and inset gradients as vectors. These picture bounds do not remove occurrences from ICS/offline exports; those follow the selected quarter or applied dates, and Specific week when chosen. The picture's initial colour resolves current appearance, then remains independent of website/global theme choices.
 
@@ -64,7 +79,7 @@ Send the file to your own phone and open it in a browser that supports local HTM
 - **Can't find the extensions page:** type `chrome://extensions` into the address bar and press Enter, not into a web page's search box.
 - **No "Load unpacked" button:** turn on **Developer mode** on the extensions page first.
 - **"Manifest file is missing":** extract the ZIP first, then select the folder that directly contains `manifest.json`.
-- **Can't find the entry:** open TSS Student Overview and find **Export** on the right side of the Upcoming Classes header. Ensure **Schedule export** is enabled in the toolbar popup or Settings → Website settings → TSS, and reload the TSS home page after reloading the extension. No floating entry is added.
+- **Can't find Export?** Check your [version’s button location](#open-your-timetable). Make sure **Schedule export** is enabled in the toolbar popup or Settings → Website settings → TSS, then reload Student Overview.
 - **Export is disabled:** make sure TSS's own course area has loaded, then fully reload the TSS home page. The extension relies on the schedule the page receives itself and cannot request it for TSS.
 - **The typical week is empty:** let TSS load the whole term. Only slots that meet the frequency threshold appear.
 - **Final is empty:** finals dates may not be loaded yet, or the term is outside the supported calendar and TSS has no exam flag. Check Final Examination in the TSS course details. Loading no events does not mean you have no courses.
@@ -73,16 +88,17 @@ If it still doesn't work, report the browser name and the status shown in the to
 
 ## Update and uninstall
 
-- **Update:** replace the contents of your `extension` folder with the new version, click the reload button for TritonCal on the extensions page, then refresh affected site tabs. Source edits need the same reload and refresh. Don't move or delete the folder while you use the extension.
+- **Chrome Web Store installations** receive [automatic updates](https://developer.chrome.com/docs/extensions/develop/concepts/extensions-update-lifecycle). Reload any open campus tabs after an update.
+- **Manual installations** use the files in your `extension` folder. Replace its contents, click **Reload** on the TritonCal card at `chrome://extensions`, then refresh the affected tabs. Keep the folder in place.
 - **Uninstall:** find TritonCal on the extensions page, click **Remove**, then refresh or close the affected site tabs. Delete any downloaded `.ics` and `.html` files yourself.
 
 ## Sharing and testing
 
-When letting someone try it, share **only** the release ZIP or the `extension` folder, never a project's `input/` folder, which may contain personal schedules and student IDs. Each person signs in to TSS with their own account and loads the extension in their own browser.
+Share the [Chrome Web Store listing](https://chromewebstore.google.com/detail/tritoncal-%C2%B7-ucsd-timetabl/okpneegocipnhienihogbfeenjahfndk) or the GitHub release for the version you want someone to test. Each person signs in to TSS with their own account. Keep personal schedule exports and the local `input/` folder private.
 
 What to check (desktop first; calendar import is optional):
 
-- Does **Export** in the TSS Upcoming Classes header open the timetable editor even on days without classes? Does the popup/Settings feature switch remove and restore the entry without affecting site appearance?
+- In 1.1.0, does **Export** in the TSS Upcoming Classes header open the timetable editor even on days without classes? Does the popup/Settings feature switch remove and restore the entry without affecting site appearance?
 - Does Language follow the browser by default, support manual selection on the Settings page, synchronize with the timetable and update the popup summary? Can it return to Follow browser?
 - Does the global theme follow the system by default, and can each site independently choose Follow global, Follow system, Light or Dark without changing other sites? Does the timetable initialize from current appearance, then keep its independent Light/Dark picture choice?
 - On the TSS subpages you use, are navigation, course tables, forms, date pickers, dialogs and embedded TSS views readable in dark mode? Does Light restore the original colours without clearing input?
