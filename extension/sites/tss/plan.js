@@ -88,7 +88,7 @@
     return [...groups.values()].sort((a, b) => a.firstDate.localeCompare(b.firstDate) || a.id.localeCompare(b.id));
   }
 
-  // 当前校历季度优先；其余情况选择距离今天最近的已读取学期。
+  // 当前校历季度优先；学期间隔优先下一学期，只有过去数据时选最近结束的一期。
   function defaultQuarter(groups, today = parser.todayInTimezone()) {
     if (!groups.length) return null;
     const calendar = terms.find(term => today >= term.start && today <= term.end);
@@ -96,10 +96,10 @@
       ? group.events.some(event => event.date >= calendar.start && event.date <= calendar.end)
       : today >= group.firstDate && today <= group.lastDate));
     if (current) return current.id;
-    const distance = group => today < group.firstDate ? Date.parse(group.firstDate) - Date.parse(today)
-      : today > group.lastDate ? Date.parse(today) - Date.parse(group.lastDate) : 0;
     const assigned = groups.filter(group => group.source !== "unassigned");
-    return (assigned.length ? assigned : groups).reduce((a, b) => distance(b) < distance(a) ? b : a).id;
+    const candidates = assigned.length ? assigned : groups;
+    const next = candidates.find(group => group.firstDate >= today);
+    return (next || candidates.reduce((a, b) => b.lastDate > a.lastDate ? b : a)).id;
   }
 
   // 日期范围由用户明确应用；非法日期或倒置区间不能悄悄替换成其他范围。

@@ -47,6 +47,21 @@ const rows = courses.flatMap((course, index) => {
       assert.equal(await view.locator('.event').count(), 1, 'Fall stays visible with failed metadata');
       assert.match(await view.locator('.event').textContent(), /TEST-FALL/);
       assert.equal(await view.locator('.range').textContent(), t('typicalRange', 1, 11), 'does not use the combined 26-week span');
+      const captionSwitch = view.getByRole('switch', { name: t('showPictureCaption'), exact: true });
+      const caption = view.locator('.picture-caption');
+      assert.equal(await captionSwitch.isChecked(), false);
+      assert.equal(await caption.count(), 0);
+      const titleOnly = await view.locator('.picture-heading').boundingBox();
+      await captionSwitch.click();
+      assert.equal(await caption.textContent(), `${t('typical')} · ${await view.locator('.timezone-value').textContent()}`);
+      assert.ok((await view.locator('.picture-heading').boundingBox()).height > titleOnly.height);
+      await captionSwitch.press('Space');
+      assert.equal(await caption.count(), 0);
+      assert.equal((await view.locator('.picture-heading').boundingBox()).height, titleOnly.height, 'the hidden caption reserves no space');
+      await page.evaluate(() => { TritonCalParser.todayInTimezone = () => '2026-12-15'; });
+      await view.locator('[data-focus="ratio"]').selectOption('4:3');
+      assert.match(await view.locator('.event').textContent(), /TEST-WINTER/, 'automatic quarter advances after finals');
+      await page.evaluate(() => { TritonCalParser.todayInTimezone = () => '2026-12-11'; });
       const winterFallback = await view.locator('.quarter-select option').nth(1).getAttribute('value');
       await view.locator('.quarter-select').selectOption(winterFallback);
       assert.match(await view.locator('.event').textContent(), /TEST-WINTER/);
@@ -59,6 +74,7 @@ const rows = courses.flatMap((course, index) => {
       await view.locator('.quarter-select').selectOption(JSON.stringify(['2026', '002']));
       assert.equal(await view.locator('.event').count(), 1); assert.match(await view.locator('.event').textContent(), /TEST-FALL/);
       const download = page.waitForEvent('download'); await view.locator('[data-focus="ics"]').click();
+      assert.equal((await download).suggestedFilename(), 'tritoncal-2026-2027-fall-quarter-schedule.ics');
       const calendar = fs.readFileSync(await (await download).path(), 'utf8');
       assert.equal((calendar.match(/BEGIN:VEVENT/g) || []).length, 11, 'quarter selection scopes exports but finals view does not discard regular meetings');
       assert.doesNotMatch(calendar, /TEST-WINTER/);
@@ -78,6 +94,7 @@ const rows = courses.flatMap((course, index) => {
       const scopedDownload = page.waitForEvent('download'); await view.locator('[data-focus="ics"]').click();
       assert.equal((fs.readFileSync(await (await scopedDownload).path(), 'utf8').match(/BEGIN:VEVENT/g) || []).length, 2, 'custom endpoints are inclusive for export');
       const htmlDownload = page.waitForEvent('download'); await view.locator('[data-focus="offline"]').click();
+      assert.equal((await htmlDownload).suggestedFilename(), 'tritoncal-2026-09-28-to-2026-10-05-schedule.html');
       const html = fs.readFileSync(await (await htmlDownload).path(), 'utf8'); assert.doesNotMatch(html, /TEST-WINTER/);
       await page.screenshot({ path: path.join(output, `${locale}-${colorScheme}-dates.png`) });
       await page.setViewportSize({ width: 390, height: 844 });
@@ -97,15 +114,19 @@ const rows = courses.flatMap((course, index) => {
       await view.locator('[data-focus="view:week"]').click();
       async function selectWeek(number) { await view.locator('[data-focus="week-number"]').fill(String(number)); await view.locator('[data-focus="week-number"]').press('Enter'); }
       await selectWeek(4);
+      assert.equal(await captionSwitch.isChecked(), false);
+      await captionSwitch.click();
       assert.equal(await view.locator('.event').count(), 3, 'actual week includes both one-off courses without recurrence filtering');
       assert.equal(await view.locator('.day-title').count(), 5);
       assert.ok((await view.locator('.range').textContent()).includes('10'));
       await view.locator('[data-focus="timezone"]').selectOption('utc');
       assert.equal(await view.locator('.timezone-value').textContent(), 'UTC');
+      assert.match(await caption.textContent(), /4 .* · UTC$/);
       assert.equal(await view.locator('.day-title').count(), 7, 'cross-midnight UTC fragment expands the default to weekends');
       assert.equal(await view.locator('.event').count(), 4);
       assert.equal(await view.locator('.event').filter({ hasText: 'TEST-LATE' }).count(), 2);
       const weekDownload = page.waitForEvent('download'); await view.locator('[data-focus="ics"]').click();
+      assert.match((await weekDownload).suggestedFilename(), /-week-\d+-2026-10-12\.ics$/);
       const weekCalendar = fs.readFileSync(await (await weekDownload).path(), 'utf8');
       assert.equal((weekCalendar.match(/BEGIN:VEVENT/g) || []).length, 3, 'split display fragments export one original occurrence');
       assert.match(weekCalendar, /DTSTART;TZID=America\/Los_Angeles:20261016T163000/);
@@ -117,6 +138,10 @@ const rows = courses.flatMap((course, index) => {
       await page.screenshot({ path: path.join(output, `${locale}-${colorScheme}-actual-week-utc.png`) });
       assert.equal(await view.locator('.controls [data-focus="timezone"]').count(), 0, 'time zone is selected from the existing heading badge');
       await view.locator('[data-focus="timezone"]').selectOption('utc:-480');
+      assert.equal(await view.locator('.timezone-value').textContent(), 'UTC-08:00');
+      assert.match(await caption.textContent(), / · UTC-08:00$/);
+      await captionSwitch.click();
+      assert.equal(await caption.count(), 0);
       assert.equal(await view.locator('.timezone-value').textContent(), 'UTC-08:00');
       assert.ok((await view.locator('.event-time').allTextContents()).includes('08:00–09:00'), 'fixed UTC-8 does not apply PDT');
       await view.locator('[data-focus="timezone"]').selectOption('utc:480');

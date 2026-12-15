@@ -1,6 +1,6 @@
 # TritonCal Privacy Policy
 
-Applies to version 1.0.1. Last updated: 2026-12-11.
+Applies to version 1.1.0. Last updated: 2026-12-15.
 
 TritonCal is an independent student project. It is not affiliated with or endorsed by UC San Diego.
 
@@ -43,7 +43,7 @@ Site theming changes a theme marker on the document root and applies bundled CSS
 
 When opened, the popup uses the current tab's URL locally to identify its supported origin and authentication-route policy, and displays only its hostname. It asks the top-frame extension scripts for the extension's own appearance state only; it does not ask for timetable readiness or open/export a timetable. These status replies contain no page content, course data or form values. Checking again repeats only these local status messages; it does not reload the website or request schedule data. The tab URL and status replies are not saved or transmitted to a server.
 
-The default-on schedule-export feature adds an Export button beside More in the TSS Upcoming Classes card. It identifies only that existing button and its parent layout, without reading card text or form values, and observes element replacement to keep its own entry attached. The popup and Settings → Website settings → TSS share the independent local boolean `tritoncal:feature:scheduleExport`. Disabling it removes the entry and closes an open timetable dialog; passive in-memory schedule observation and appearance preferences are unchanged. The button opens Timetable preview & export, an extension-owned inset Neumorphism editor. Its picture defaults to TritonLink Classic; UI styling does not change the website.
+The default-on schedule-export feature adds an Export button to the right side of the TSS Upcoming Classes header. It locates the header by its title element ID and layout classes and watches for replacement elements. This placement does not read card text or form values. The popup and Settings → Website settings → TSS share the independent local boolean `tritoncal:feature:scheduleExport`. Disabling it removes the entry and closes an open timetable dialog; passive in-memory schedule observation and appearance preferences are unchanged. The button opens Timetable preview & export, an extension-owned inset Neumorphism editor. Its picture defaults to TritonLink Classic; UI styling does not change the website.
 
 The default-on Smart card layout feature adjusts only the TSS Student Overview card arrangement. It identifies the known layout and card elements, measures their geometry, and reuses their original DOM nodes. It does not read their text, input values or records, invoke SAP layout APIs, trigger original actions, or request resources. Its separate local boolean `tritoncal:feature:smartLayout` synchronizes the popup and Settings switch. Turning it off removes owned layout styles and restores the original order/positioning without altering schedule-export or appearance preferences.
 

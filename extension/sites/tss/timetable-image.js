@@ -5,8 +5,15 @@
 
   // 只读取用户正在预览的画布，保留其中标题、边距、缩放与可见字段。
   function capture(canvas) {
+    // 同步测量画布原始坐标；预览缩放在浏览器下一次绘制前恢复。
+    const previewScale = canvas.style.scale;
+    canvas.style.scale = "1";
+    try { return measureCanvas(canvas); }
+    finally { canvas.style.scale = previewScale; }
+  }
+
+  function measureCanvas(canvas) {
     const grid = canvas.querySelector(".grid");
-    const scroll = canvas.parentElement;
     const box = canvas.getBoundingClientRect();
     const gridScale = grid.offsetWidth ? grid.getBoundingClientRect().width / grid.offsetWidth : 1;
     const paint = document.createElement("canvas"); paint.width = paint.height = 1;
@@ -16,11 +23,11 @@
       const [r, g, b, a] = context.getImageData(0, 0, 1, 1).data;
       return a ? `rgba(${r},${g},${b},${number(a / 255)})` : "none";
     };
-    const css = getComputedStyle(scroll);
+    const css = getComputedStyle(canvas);
     const scene = { width: Math.round(box.width), height: Math.round(box.height),
       background: color(css.backgroundColor), title: canvas.querySelector(".picture-title").textContent,
-      subtitle: canvas.querySelector(".picture-caption").textContent, headerIncluded: true,
-      color: color(css.getPropertyValue("--tc-text")), dark: scroll.getRootNode().host?.dataset.theme === "dark",
+      subtitle: canvas.querySelector(".picture-caption")?.textContent || "", headerIncluded: true,
+      color: color(css.getPropertyValue("--tc-text")), dark: canvas.dataset.theme === "dark",
       shadowColors: [color(css.getPropertyValue("--tc-shadow-dark") || "#c8c3d0"), color(css.getPropertyValue("--tc-shadow-light") || "#ffffff")], shapes: [] };
     const coordinates = node => {
       const rect = node.getBoundingClientRect();

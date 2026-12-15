@@ -570,7 +570,7 @@
     "message": "Schedule export"
   },
   "scheduleExportFeatureHint": {
-    "message": "Add Export next to More in TSS Upcoming Classes."
+    "message": "Show Export on the right side of the Upcoming Classes header in TSS."
   },
   "exportEntry": {
     "message": "Export"
@@ -805,6 +805,9 @@
     "message": "TritonLink Classic",
     "description": "week-view.js: timetable composition and image export"
   },
+  "pictureRatio": { "message": "Picture aspect ratio" },
+  "ratioWindow": { "message": "Fit preview window" },
+  "showPictureCaption": { "message": "Show view and time zone" },
   "pictureColorScheme": {
     "message": "Light / dark",
     "description": "week-view.js: timetable composition and image export"

@@ -35,13 +35,37 @@ const rows = Array.from({ length: 10 }, (_, week) => Array.from({ length: 7 }, (
       await capture(); await page.waitForFunction(() => !document.getElementById('tritoncal-export-button').disabled);
       await page.locator('#tritoncal-export-button').click();
       const view = page.locator('#tritoncal-week-root');
+      async function checkFrame() {
+        const edges = await view.locator('.picture-frame').evaluate(frame => {
+          const viewport = frame.querySelector('.picture-viewport');
+          const box = frame.getBoundingClientRect(), canvas = frame.querySelector('.picture-canvas').getBoundingClientRect();
+          const stage = frame.parentElement.getBoundingClientRect();
+          return {
+            inset: getComputedStyle(frame).boxShadow.includes('inset'),
+            rounded: parseFloat(getComputedStyle(viewport).borderRadius) > 0 && getComputedStyle(viewport).overflow === 'clip',
+            rim: [canvas.left - box.left, canvas.top - box.top, box.right - canvas.right, box.bottom - canvas.bottom],
+            space: [box.left - stage.left, box.top - stage.top, stage.right - box.right, stage.bottom - box.bottom]
+          };
+        });
+        assert.ok(edges.inset && edges.rounded, 'inset frame with rounded preview corners');
+        assert.ok(Math.min(...edges.rim) >= 7 && Math.max(...edges.rim) - Math.min(...edges.rim) < 1, 'uniform rim on all sides');
+        const icon = await view.locator('.ratio-field').evaluate(field => {
+          const style = getComputedStyle(field, '::after');
+          return parseFloat(style.width) / parseFloat(style.height);
+        });
+        const canvas = await view.locator('.picture-canvas').boundingBox();
+        assert.ok(Math.abs(canvas.width / canvas.height - icon) < .01, 'aspect icon matches the visible canvas');
+        const [left, top, right, bottom] = edges.space;
+        assert.ok(Math.min(...edges.space) >= -1 && Math.abs(left - right) < 1 && Math.abs(top - bottom) < 1, 'frame centred and fully visible');
+      }
+      await checkFrame();
       await page.evaluate(() => {
         window.__imageErrors = []; window.__downloadClicks = 0;
         document.addEventListener('click', event => { if (event.target.tagName === 'A' && event.target.download) window.__downloadClicks++; }, true);
         const original = TritonCalTimetableImage.capture;
         TritonCalTimetableImage.capture = (...args) => { try { return original(...args); } catch (error) { window.__imageErrors.push(error.stack); throw error; } };
       });
-      assert.equal(await view.getAttribute('data-theme'), scheme, 'initial picture scheme resolves current appearance');
+      assert.equal(await view.locator('.picture-canvas').getAttribute('data-theme'), scheme, 'initial picture scheme resolves current appearance');
       assert.deepEqual(await view.locator('.theme-select option').evaluateAll(nodes => nodes.map(node => node.value)), ['light', 'dark']);
       assert.equal(await view.locator('.day-title').count(), 7); assert.equal(await view.locator('.event').count(), 7);
       assert.equal(await view.locator('[data-focus="weekdays"]').inputValue(), 'default');
@@ -57,11 +81,16 @@ const rows = Array.from({ length: 10 }, (_, week) => Array.from({ length: 7 }, (
       assert.equal(await view.locator('[data-focus="time-mode"]').inputValue(), 'auto');
       assert.deepEqual(await view.locator('.hour-label').allTextContents(), Array.from({ length: 11 }, (_, i) => `${String(i + 9).padStart(2, '0')}:00`));
       await page.emulateMedia({ colorScheme: scheme === 'dark' ? 'light' : 'dark' });
-      assert.equal(await view.getAttribute('data-theme'), scheme, 'artifact choice is stable after initialization');
+      assert.equal(await view.locator('.picture-canvas').getAttribute('data-theme'), scheme, 'artifact choice is stable after initialization');
       const sitePreference = await page.evaluate(() => TritonCalSitePreferences.themePreference('tss'));
       await view.locator('.theme-select').selectOption(scheme === 'dark' ? 'light' : 'dark');
       assert.equal(await page.evaluate(() => TritonCalSitePreferences.themePreference('tss')), sitePreference, 'picture appearance cannot change TSS preference');
+      const controlsColor = await view.locator('.controls').evaluate(node => getComputedStyle(node).backgroundColor);
       await view.locator('.theme-select').selectOption(scheme);
+      assert.equal(await view.locator('.controls').evaluate(node => getComputedStyle(node).backgroundColor), controlsColor);
+      assert.equal(await view.locator('[data-focus="ratio"]').inputValue(), '16:9');
+      await view.locator('[data-focus="ratio"]').selectOption('window');
+      await checkFrame();
       await view.locator('[data-focus="weekdays"]').selectOption('auto'); assert.equal(await view.locator('.day-title').count(), 7);
       await capture(rows.filter(row => /INVENTED-[13]/.test(row.EventId)));
       await page.waitForFunction(() => document.getElementById('tritoncal-week-root').shadowRoot.querySelectorAll('.event').length === 2);
@@ -87,6 +116,30 @@ const rows = Array.from({ length: 10 }, (_, week) => Array.from({ length: 7 }, (
       assert.equal(await view.locator('[data-focus="png"]').isDisabled(), true);
       assert.equal(await view.locator('[data-focus="ics"]').isEnabled(), true);
       await view.locator('[data-focus="time-mode"]').selectOption('auto');
+      // 同一时间轴覆盖四档课程高度，核对新拟态卡片的文字起点和极短课程的可见性。
+      await view.locator('[data-focus="style"]').selectOption('neumorphism');
+      await view.locator('[data-focus="ratio"]').selectOption('16:9');
+      const slots = [['15H00', '17H50'], ['17H00', '18H20'], ['18H00', '18H50'], ['11H00', '11H10']];
+      await capture(rows.flatMap((row, i) => {
+        const slot = slots[i % 7];
+        return slot ? [{ ...row, StartTime: 'PT' + slot[0] + 'M00S', EndTime: 'PT' + slot[1] + 'M00S' }] : [];
+      }));
+      await view.locator('.event').nth(4).waitFor({ state: 'detached' });
+      const spacing = await view.locator('.event').evaluateAll(cards => cards.map(card => {
+        const title = card.querySelector('strong'), time = card.querySelector('.event-time');
+        return {
+          density: card.dataset.density, left: title.offsetLeft, top: title.offsetTop,
+          timeLeft: time.offsetWidth ? time.offsetLeft : null,
+          fits: card.scrollHeight <= card.clientHeight + 1 && title.offsetTop + title.offsetHeight <= card.clientHeight + 1
+        };
+      }));
+      assert.deepEqual(spacing.map(card => card.density), ['full', 'medium', 'short', 'mini']);
+      assert.ok(spacing.every(card => card.left === 12 && card.fits), 'all course codes share the horizontal inset and fit');
+      assert.ok(spacing.slice(0, 3).every(card => card.top === 11 && card.timeLeft === card.left), 'regular cards keep full insets and aligned times');
+      await view.locator('.picture-canvas').screenshot({ path: path.join(output, `${locale}-${scheme}-insets.png`) });
+      await capture();
+      await view.locator('.event').nth(6).waitFor();
+      await view.locator('[data-focus="ratio"]').selectOption('window');
       for (const style of ['fiori', 'neumorphism', 'classic']) for (const layout of ['auto', 'compact']) {
         const previousLayout = await view.locator('[data-focus="time-mode"]').inputValue();
         await view.locator('[data-focus="style"]').selectOption(style);
@@ -118,7 +171,7 @@ const rows = Array.from({ length: 10 }, (_, week) => Array.from({ length: 7 }, (
           throw new Error(`${name}: ${error.message}; ${JSON.stringify(await page.evaluate(() => ({ errors: window.__imageErrors, clicks: window.__downloadClicks, alerts: [...document.getElementById('tritoncal-week-root').shadowRoot.querySelectorAll('[role=alert]')].map(node => [node.hidden, node.textContent]) })))}`);
         });
         const vector = fs.readFileSync(await download.path(), 'utf8');
-        assert.equal(download.suggestedFilename(), 'tritoncal-timetable.svg');
+        assert.equal(download.suggestedFilename(), `tritoncal-fall-2026-typical-week-${style}-${scheme}-window.svg`);
         assert.doesNotMatch(vector, /foreignObject|<image|<script|href=|INVENTED|ModuleId|EventId/);
         assert.doesNotMatch(vector, /<filter|<fe[A-Z]/, 'vector output has no rasterizing filter');
         if (style === 'neumorphism') { assert.match(vector, /<linearGradient/); assert.match(vector, /clip-path="url\(#inner-/); }
@@ -137,6 +190,7 @@ const rows = Array.from({ length: 10 }, (_, week) => Array.from({ length: 7 }, (
         assert.equal(parsed.cards.length, preview.cards.length);
         parsed.cards.forEach((rect, index) => rect.forEach((value, axis) => assert.ok(Math.abs(value - preview.cards[index][axis]) < .02, 'export uses the preview course position and dimensions')));
         assert.doesNotMatch(vectorText, /A slot must occur|Exports include|同一时段至少出现|导出包含所选/);
+        assert.doesNotMatch(vectorText, /America\/Los_Angeles|Typical week|典型周/, 'the image caption is off by default');
         assert.match(vectorText, /Fall 2026/);
         let zoomClip = null;
         if (locale === 'en-US' && style === 'neumorphism' && layout === 'compact') {
@@ -175,11 +229,31 @@ const rows = Array.from({ length: 10 }, (_, week) => Array.from({ length: 7 }, (
       assert.ok(await view.locator('.shell').evaluate(node => node.scrollWidth <= node.clientWidth + 1));
       await page.waitForFunction(() => { const node = document.getElementById('tritoncal-week-root').shadowRoot.querySelector('.grid'); const a = node.getBoundingClientRect(), b = node.parentElement.getBoundingClientRect(); return a.right <= b.right + 1 && a.bottom <= b.bottom + 1; });
       await page.screenshot({ path: path.join(output, `${locale}-${scheme}-narrow.png`) });
+      await view.locator('[data-focus="ratio"]').selectOption('16:9');
+      await checkFrame();
       const narrow = await view.locator('.picture-canvas').boundingBox();
+      assert.ok(narrow.width <= 390 && Math.abs(narrow.width / narrow.height - 16 / 9) < .001);
       const narrowDownload = page.waitForEvent('download'); await view.locator('[data-focus="svg"]').click();
       const narrowVector = fs.readFileSync(await (await narrowDownload).path(), 'utf8');
       const narrowSize = await page.evaluate(vector => { const svg = new DOMParser().parseFromString(vector, 'image/svg+xml').documentElement; return [Number(svg.getAttribute('width')), Number(svg.getAttribute('height'))]; }, narrowVector);
-      assert.deepEqual(narrowSize, [Math.round(narrow.width), Math.round(narrow.height)], 'narrow previews and exports share their changed aspect ratio');
+      assert.deepEqual(narrowSize, [1296, 729], 'a phone previews the full landscape composition at a smaller scale');
+      if (locale === 'en-US' && scheme === 'light') {
+        const ratio = view.locator('[data-focus="ratio"]');
+        for (const preset of ['1:1', '3:4', '9:16', '4:3']) {
+          await ratio.selectOption(preset);
+          await checkFrame();
+          if (preset === '9:16') await page.screenshot({ path: path.join(output, 'portrait-narrow.png') });
+          const preview = await view.locator('.picture-canvas').boundingBox();
+          const [w, h] = preset.split(':').map(Number);
+          assert.ok(Math.abs(preview.width / preview.height - w / h) < .001);
+        }
+        const png = page.waitForEvent('download');
+        await view.locator('[data-focus="png"]').click();
+        const download = await png;
+        assert.match(download.suggestedFilename(), /-4x3\.png$/);
+        const bytes = fs.readFileSync(await download.path());
+        assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], [5184, 3888]);
+      }
       assert.deepEqual(errors, []); assert.deepEqual(foreignRequests, []);
       await context.close(); console.log(`${locale}/${scheme}: range, styles, both layouts and 12 real image downloads passed`);
     }

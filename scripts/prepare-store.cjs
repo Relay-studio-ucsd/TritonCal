@@ -25,6 +25,7 @@ const rows = courses.flatMap(([code, title, room, days, hour, minutes], module) 
 // 校验清单与权限说明，防止静态上架文案落后于安装包。
 function writeCopy() {
   fs.mkdirSync(output, { recursive: true });
+  assert.ok(listing.reviewerNotes.length <= 500, 'reviewer instructions must fit the dashboard field');
   assert.deepEqual([...manifest.permissions].sort(), Object.keys(listing.permissions).filter(key => key !== 'contentScriptMatches').sort());
   const hosts = [...new Set(manifest.content_scripts.flatMap(entry => entry.matches).map(pattern => new URL(pattern).hostname))].sort();
   assert.equal(hosts.length, 16);
@@ -80,6 +81,11 @@ function writeCopy() {
       for (const style of scheme === 'light' ? ['classic'] : ['fiori', 'neumorphism']) {
         await view.locator('[data-focus="style"]').selectOption(style);
         await view.locator('.event').first().waitFor();
+        // 避免焦点框截断。新拟态截图展示导出按钮，另外两张展示学期与画面范围。
+        await view.locator('.picture-title').click();
+        await view.locator('.controls').evaluate((panel, downloads) => {
+          panel.scrollTop = downloads ? panel.scrollHeight : 0;
+        }, style === 'neumorphism');
         await page.screenshot({ path: path.join(directory, `timetable-${style}-${scheme}.png`), animations: 'disabled' });
       }
       const settings = await context.newPage();

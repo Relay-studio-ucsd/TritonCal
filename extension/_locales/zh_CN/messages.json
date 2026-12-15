@@ -570,7 +570,7 @@
     "message": "课表导出"
   },
   "scheduleExportFeatureHint": {
-    "message": "在 TSS Upcoming Classes 卡片的 More 旁添加导出入口。"
+    "message": "在 TSS 的 Upcoming Classes 标题栏右侧显示导出按钮。"
   },
   "exportEntry": {
     "message": "导出"
@@ -805,6 +805,9 @@
     "message": "TritonLink Classic",
     "description": "week-view.js: timetable composition and image export"
   },
+  "pictureRatio": { "message": "图片宽高比" },
+  "ratioWindow": { "message": "跟随预览窗口" },
+  "showPictureCaption": { "message": "显示视图和时区" },
   "pictureColorScheme": {
     "message": "明暗配色",
     "description": "week-view.js: timetable composition and image export"

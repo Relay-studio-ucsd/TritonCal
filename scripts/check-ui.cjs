@@ -277,7 +277,7 @@ async function checkLoadingStages(browser, origin) {
     assert.deepEqual(await send({ type: "tritoncal:open-week-view" }), { opened: true });
     const view = page.locator("#tritoncal-week-root");
     assert.equal(await view.locator(".language-select, .language-field").count(), 0, "export dialog has no language selector");
-    assert.equal(await view.getAttribute("data-theme"), "light");
+    assert.equal(await view.locator(".picture-canvas").getAttribute("data-theme"), "light");
     assert.equal(await view.locator(".theme-select").inputValue(), "light");
     assert.equal(preferences["tritoncal:theme"], undefined, "inferred theme is not persisted");
     assert.equal(await view.locator(".brand").textContent(), t("dialogTitle"));
@@ -293,7 +293,7 @@ async function checkLoadingStages(browser, origin) {
       page.waitForEvent("download"),
       view.getByRole("button", { name: t("exportIcs", fixture.length), exact: true }).click()
     ]);
-    assert.equal(calendarDownload.suggestedFilename(), "tritoncal-courses.ics");
+    assert.equal(calendarDownload.suggestedFilename(), "tritoncal-fall-2026-schedule.ics");
     const calendarPath = path.join(output, "fixture-courses.ics");
     await calendarDownload.saveAs(calendarPath);
     assert.equal((fs.readFileSync(calendarPath, "utf8").match(/BEGIN:VEVENT\r\n/g) || []).length, fixture.length);
@@ -301,7 +301,7 @@ async function checkLoadingStages(browser, origin) {
       page.waitForEvent("download"),
       view.getByRole("button", { name: t("exportOffline"), exact: true }).click()
     ]);
-    assert.equal(offlineDownload.suggestedFilename(), "tritoncal-offline.html");
+    assert.equal(offlineDownload.suggestedFilename(), "tritoncal-fall-2026-schedule.html");
     const offlinePath = path.join(output, "fixture-offline.html");
     await offlineDownload.saveAs(offlinePath);
     const downloadedHtml = fs.readFileSync(offlinePath, "utf8");
@@ -315,7 +315,7 @@ async function checkLoadingStages(browser, origin) {
     await page.emulateMedia({ colorScheme: "dark" });
     await themePopup.emulateMedia({ colorScheme: "dark" });
     await settings.emulateMedia({ colorScheme: "dark" });
-    assert.equal(await view.getAttribute("data-theme"), "light", "picture default is a snapshot, not a live Auto option");
+    assert.equal(await view.locator(".picture-canvas").getAttribute("data-theme"), "light", "picture default is a snapshot, not a live Auto option");
     await view.locator(".theme-select").selectOption("dark");
     await themePopup.waitForFunction(() => document.documentElement.dataset.theme === "dark");
     assert.equal(await view.locator(".shell").evaluate(node => getComputedStyle(node).colorScheme), "dark");
@@ -349,11 +349,11 @@ async function checkLoadingStages(browser, origin) {
     await settings.screenshot({ path: path.join(output, "settings-dark.png"), fullPage: true });
     await settings.locator("#theme-select").selectOption("light");
     await themePopup.waitForFunction(() => document.documentElement.dataset.theme === "light");
-    assert.equal(await view.getAttribute("data-theme"), "dark", "global changes leave picture choice intact");
+    assert.equal(await view.locator(".picture-canvas").getAttribute("data-theme"), "dark", "global changes leave picture choice intact");
     await view.locator(".theme-select").selectOption("light");
     await page.emulateMedia({ colorScheme: "light" });
     await page.emulateMedia({ colorScheme: "dark" });
-    assert.equal(await view.getAttribute("data-theme"), "light", "manual light survives a dark system");
+    assert.equal(await view.locator(".picture-canvas").getAttribute("data-theme"), "light", "manual light survives a dark system");
     await view.locator(".theme-select").selectOption("dark");
     assert.equal(await themePopup.locator('html').getAttribute('data-theme'),'light','picture appearance leaves global popup appearance unchanged');
     await settings.reload();
@@ -369,7 +369,7 @@ async function checkLoadingStages(browser, origin) {
     await themePopup.emulateMedia({ colorScheme: "light" });
     await settings.emulateMedia({ colorScheme: "light" });
     await themePopup.waitForFunction(() => document.documentElement.dataset.theme === "light");
-    assert.equal(await view.getAttribute("data-theme"), "dark", "artifact never switches to automatic mode");
+    assert.equal(await view.locator(".picture-canvas").getAttribute("data-theme"), "dark", "artifact never switches to automatic mode");
     await view.locator(".theme-select").selectOption("light");
     assert.equal(preferences["tritoncal:theme"], "auto");
     await themePopup.close();

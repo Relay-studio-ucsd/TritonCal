@@ -42,12 +42,11 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  function downloadCalendar(events) {
-    downloadFile(ics.generateCalendar(events), "text/calendar;charset=utf-8", "tritoncal-courses.ics");
-  }
-
-  function downloadOffline(events) {
-    downloadFile(offline.generateOfflineHtml(events), "text/html;charset=utf-8", "tritoncal-offline.html");
+  // 文件名只用学期、日期和用户选择的画面参数，不包含课程或身份标识。
+  function exportName(parts, extension) {
+    const slug = parts.filter(Boolean).join("-").normalize("NFKC").toLowerCase()
+      .replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "");
+    return `tritoncal-${slug}.${extension}`;
   }
 
   function create() {
@@ -57,7 +56,7 @@
     host.dataset.theme = sites.resolvedTheme("tss");
     host.style.display = "none";
     const shadow = host.attachShadow({ mode: "closed" });
-    const style = element("style", theme.styles(true, "standalone") + theme.styles(true, "host", '.scroll[data-style="fiori"]') + `
+    const style = element("style", theme.styles(true, "standalone") + theme.styles(true, "standalone", ".picture-canvas") + theme.styles(true, "host", '.picture-canvas[data-style="fiori"]') + `
       :host { all: initial; color-scheme: var(--tc-scheme); position: fixed; inset: 0; z-index: 2147483647; color: var(--tc-text); font: 14px/1.5 "72", "72full", Arial, sans-serif; }
       * { box-sizing: border-box; } button, select, input { font: inherit; } button, select { cursor: pointer; }
       :is(button, select, input):focus-visible { outline: 2px solid var(--tc-focus); outline-offset: 3px; }
@@ -107,12 +106,15 @@
       .timezone select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
       .note { color: var(--tc-note-text); background: var(--tc-note); border-radius: 4px; font-size: 11px; margin: 0 26px 18px; padding: 10px 12px; }
       .final-disclaimer { color: var(--tc-muted); font-size: 11px; margin: -8px 26px 14px; }
-      .scroll { position: relative; overflow: clip; overscroll-behavior: contain; flex: 1; min-height: 0; background: var(--tc-surface); border: 1px solid var(--tc-border); border-radius: 4px; margin: 0 26px 24px; scrollbar-width: thin; }
+      .scroll { display: flex; align-items: center; justify-content: center; overflow: clip; flex: 1; min-height: 0; margin: 0 26px 24px; }
+      .picture-frame { --rim: 12px; position: relative; flex: none; width: 100%; height: 100%; background: var(--tc-surface); border-radius: calc(var(--rim) + 8px); box-shadow: var(--tc-inset); }
+      .picture-viewport { position: absolute; inset: var(--rim); overflow: clip; border-radius: 8px; box-shadow: 0 1px 4px var(--tc-shadow), 0 0 0 1px var(--tc-divider); }
       .grid { position: absolute; display: grid; width: 100%; transform-origin: top left; font-family: Arial, sans-serif; }
-      .picture-canvas { position: absolute; inset: 0; background: inherit; overflow: clip; font-family: Arial, sans-serif; }
+      .picture-canvas { position: absolute; inset: 0; transform-origin: top left; background: var(--tc-surface); color: var(--tc-text); overflow: clip; font-family: Arial, sans-serif; }
       .picture-heading { position: absolute; left: 24px; right: 24px; top: 20px; color: var(--tc-text); }
       .picture-title { font: 600 24px/1.25 Arial, sans-serif; margin: 0; overflow-wrap: anywhere; }
       .picture-caption { font: 13px/1.5 Arial, sans-serif; margin: 6px 0 0; overflow-wrap: anywhere; }
+      .grid[data-fitted] .event { height: var(--event-height); }
       .grid[data-fitted] .event strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .grid[data-fitted] .event[data-density="medium"] { padding: 4px 6px; font-size: 10px; line-height: 1.25; }
       .grid[data-fitted] .event[data-density="medium"] strong { font-size: 11px; }
@@ -150,6 +152,7 @@
         .export-group h2 { display: none; } .export-button { width: auto; flex: 1; } .export-button + .export-button { margin: 0; }
         .view-heading { padding: 16px 16px 10px; } h1 { font-size: 21px; } .view-heading { flex-wrap: wrap; }
         .note { margin: 0 16px 12px; } .scroll { margin: 0 16px 16px; }
+        .picture-frame { --rim: 8px; }
         .final-disclaimer { margin: -4px 16px 12px; }
       }
       @media (max-width: 500px) {
@@ -157,10 +160,21 @@
         .close { width: 28px; height: 28px; }
         .heading, .heading-actions { gap: 8px; } .brand { font-size: 16px; gap: 7px; } .brand-mark { width: 28px; height: 28px; font-size: 20px; }
       }
-      .theme-field { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--tc-muted); margin-bottom: 16px; }
+      .theme-field, .caption-field { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--tc-muted); }
+      .theme-field { margin-bottom: 16px; }
+      .caption-field { cursor: pointer; }
       .theme-select { max-width: 150px; }
       .color-label { font-size: 11px; font-weight: 500; color: var(--tc-muted); margin: 0 0 8px; }
       .composition-field { margin-bottom: 12px; }
+      .ratio-field { display: grid; grid-template-columns: 100%; row-gap: 8px; }
+      .ratio-field select { grid-area: 2 / 1; margin-top: 0; padding-inline-start: 34px; }
+      .ratio-field::after {
+        content: ""; grid-area: 2 / 1; place-self: center start; pointer-events: none;
+        box-sizing: border-box; width: min(16px, 16px * var(--ratio)); aspect-ratio: var(--ratio);
+        margin-inline-start: 20px; transform: translateX(-50%); border: 1px solid var(--tc-accent-text);
+        border-radius: 3px; background: var(--tc-soft);
+      }
+      .ratio-field.fit-window::after { border-style: dashed; }
       .week-navigation { display: flex; gap: 8px; margin-top: 10px; }
       .week-picker { display: flex; align-items: end; gap: 8px; margin-top: 12px; }
       .week-picker label { flex: 1; min-width: 0; margin: 0; }
@@ -169,23 +183,28 @@
       .week-navigation button:hover:not(:disabled) { background: var(--tc-hover); }
       .composition-field input[type="number"] { display: block; width: 100%; min-width: 0; margin-top: 8px; padding: 7px; color: var(--tc-text); background: var(--tc-surface); border: 1px solid var(--tc-border); border-radius: 4px; }
       .display-hint { margin: -4px 26px 12px; color: var(--tc-muted); font-size: 11px; }
-      .scroll[data-layout="compact"] .grid { align-items: stretch; }
-      .scroll[data-layout="compact"] .day { padding: 4px; display: flex; flex-direction: column; gap: 6px; }
-      .scroll[data-layout="compact"] .event { position: relative; flex-shrink: 0; min-height: 90px; }
-      .scroll[data-style="classic"] { background: #e6f5fd; --tc-grid-head: #e6f5fd; --tc-muted: #317b8e; --tc-text: #133651; --tc-divider: transparent; --tc-grid-line: #cbdfea; }
-      :host([data-theme="dark"]) .scroll[data-style="classic"] { background: #142b3b; --tc-grid-head: #142b3b; --tc-muted: #9bd3de; --tc-text: #e2f0fa; --tc-grid-line: #2c485b; }
-      .scroll[data-style="classic"] .event { border: 0; border-radius: 0; padding: 8px; font: 14px/1.35 Arial, sans-serif; }
-      .scroll[data-style="classic"] .event strong { font-size: inherit; font-weight: 400; }
-      .scroll[data-style="classic"] .event span { margin: 0; }
-      .scroll[data-style="classic"] .classic-room { text-decoration: underline; }
-      .scroll[data-style="classic"] .day-title { text-align: left; font-size: 17px; font-weight: 400; }
-      .scroll[data-style="classic"][data-layout="compact"] .day { gap: 5px; padding: 0 3px 3px; }
-      .scroll[data-style="classic"][data-layout="compact"] .event { min-height: 0; }
-      .scroll[data-style="neumorphism"] { background: #e9e7ed; --tc-grid-head: #e9e7ed; --tc-event-surface: 70%; --tc-surface: #e9e7ed; --tc-event-text: #292637; --tc-divider: #d1cbd9; --tc-grid-line: #d8d3df; --tc-shadow-dark: #c8c3d0; --tc-shadow-light: #ffffff; --tc-inset: inset 4px 4px 9px var(--tc-shadow-dark), inset -4px -4px 9px var(--tc-shadow-light); }
-      :host([data-theme="dark"]) .scroll[data-style="neumorphism"] { background: #282530; --tc-grid-head: #282530; --tc-event-surface: 82%; --tc-surface: #282530; --tc-event-text: #f0eaf5; --tc-divider: #392f44; --tc-grid-line: #3b3246; --tc-shadow-dark: #17141e; --tc-shadow-light: #393541; }
-      .scroll[data-style="neumorphism"] .event { border: 0; border-radius: 12px; padding: 11px 12px; box-shadow: var(--tc-inset); }
-      .scroll[data-style="neumorphism"] .day-title { box-shadow: var(--tc-inset); border: 0; border-radius: 8px; }
-      .scroll[data-style="neumorphism"][data-layout="compact"] .day { padding: 10px; gap: 12px; }
+      .picture-canvas[data-layout="compact"] .grid { align-items: stretch; }
+      .picture-canvas[data-layout="compact"] .day { padding: 4px; display: flex; flex-direction: column; gap: 6px; }
+      .picture-canvas[data-layout="compact"] .event { position: relative; flex-shrink: 0; min-height: 90px; }
+      .picture-canvas[data-style="classic"] { background: #e6f5fd; --tc-grid-head: #e6f5fd; --tc-muted: #317b8e; --tc-text: #133651; --tc-divider: transparent; --tc-grid-line: #cbdfea; }
+      .picture-canvas[data-theme="dark"][data-style="classic"] { background: #142b3b; --tc-grid-head: #142b3b; --tc-muted: #9bd3de; --tc-text: #e2f0fa; --tc-grid-line: #2c485b; }
+      .picture-canvas[data-style="classic"] .event { border: 0; border-radius: 0; padding: 8px; font: 14px/1.35 Arial, sans-serif; }
+      .picture-canvas[data-style="classic"] .event strong { font-size: inherit; font-weight: 400; }
+      .picture-canvas[data-style="classic"] .event span { margin: 0; }
+      .picture-canvas[data-style="classic"] .classic-room { text-decoration: underline; }
+      .picture-canvas[data-style="classic"] .day-title { text-align: left; font-size: 17px; font-weight: 400; }
+      .picture-canvas[data-style="classic"][data-layout="compact"] .day { gap: 5px; padding: 0 3px 3px; }
+      .picture-canvas[data-style="classic"][data-layout="compact"] .event { min-height: 0; }
+      .picture-canvas[data-style="neumorphism"] { background: #e9e7ed; --tc-grid-head: #e9e7ed; --tc-event-surface: 70%; --tc-surface: #e9e7ed; --tc-event-text: #292637; --tc-divider: #d1cbd9; --tc-grid-line: #d8d3df; --tc-shadow-dark: #c8c3d0; --tc-shadow-light: #ffffff; --tc-inset: inset 4px 4px 9px var(--tc-shadow-dark), inset -4px -4px 9px var(--tc-shadow-light); }
+      .picture-canvas[data-theme="dark"][data-style="neumorphism"] { background: #282530; --tc-grid-head: #282530; --tc-event-surface: 82%; --tc-surface: #282530; --tc-event-text: #f0eaf5; --tc-divider: #392f44; --tc-grid-line: #3b3246; --tc-shadow-dark: #17141e; --tc-shadow-light: #393541; }
+      /* 新拟态留白与信息密度无关。极短的时间块至少留出一行 10px 的课程代码。 */
+      .picture-canvas[data-style="neumorphism"] .grid .event {
+        border: 0; border-radius: 12px; box-shadow: var(--tc-inset);
+        padding: min(11px, (var(--event-height, 32px) - 10px) / 2) 12px;
+      }
+      .picture-canvas[data-style="neumorphism"] .grid .event .event-time { padding: 0; margin-top: 3px; }
+      .picture-canvas[data-style="neumorphism"] .day-title { box-shadow: var(--tc-inset); border: 0; border-radius: 8px; }
+      .picture-canvas[data-style="neumorphism"][data-layout="compact"] .day { padding: 10px; gap: 12px; }
       .shell { border-color: var(--tc-divider); border-radius: 20px; }
       .brand { letter-spacing: -.3px; line-height: 1.3; }
       .brand-mark { flex: 0 0 34px; border-radius: 10px; background: var(--tc-surface); box-shadow: var(--tc-raised); }
@@ -198,12 +217,12 @@
       .export-button, .date-range button, .week-picker button, .week-navigation button { border-color: var(--tc-divider); border-radius: 9px; box-shadow: var(--tc-inset-small); }
       .export-button.primary { border-color: var(--tc-accent); box-shadow: var(--tc-inset-accent); }
       .note, .timezone { background: var(--tc-surface); border: 1px solid var(--tc-divider); border-radius: 9px; box-shadow: var(--tc-inset-small); }
-      .scroll { border: 1px solid var(--tc-divider); border-radius: 12px; box-shadow: var(--tc-inset); }
       .close:active, .controls button:active:not(:disabled) { box-shadow: var(--tc-inset-pressed); }
       @media (max-width: 850px) { .controls { width: auto; margin: 12px; } .shell { border-radius: 14px; } }
       @media (max-width: 500px) { .shell { border-radius: 0; } .brand-mark { flex-basis: 28px; } .brand { font-size: 16px; } }
       @media (forced-colors: active) {
         * { box-shadow: none !important; }
+        .picture-viewport { outline: 1px solid CanvasText; }
         .shell, .controls, .note, .timezone, .export-button, .quarter-select, .setting-select, .theme-select { border: 1px solid CanvasText; }
         .segmented button.selected { border-color: Highlight; }
       }
@@ -217,7 +236,8 @@
     let courses = [], selectedQuarter = null, quarterAnchor = null, quarterState = "idle", quarterLoader = null;
     let appliedRange = null, dateDraft = { start: "", end: "" }, dateError = false;
     let viewMode = "typical", selectedWeekStart = null, timezoneChoice = "system";
-    let pictureTheme = null, scheduleStyle = "classic", timeMode = null;
+    let pictureRatio = "16:9", pictureTheme = null, scheduleStyle = "classic", timeMode = null;
+    let showPictureCaption = false;
     let weekdayMode = "default", weekdayStart = 0, weekdayEnd = 5, hourStart = 8, hourEnd = 22;
     let colorMode = "course";
     let returnFocus = null;
@@ -236,7 +256,7 @@
         : event.isExam ? ["#fff0df", "#b97831"] : courseColor(event);
       card.style.background = `color-mix(in srgb, ${background}, var(--tc-surface) var(--tc-event-surface))`;
       card.style.borderColor = border;
-      if (scheduleStyle === "neumorphism" && host.dataset.theme === "dark") {
+      if (scheduleStyle === "neumorphism" && pictureTheme === "dark") {
         card.style.background = `color-mix(in srgb, ${border} 18%, var(--tc-surface))`;
       }
       if (scheduleStyle === "classic") {
@@ -266,10 +286,10 @@
       const quarters = groupQuarters(events, courses);
       const eventKey = event => JSON.stringify([event.id, event.date, event.start, event.moduleId]);
       const custom = selectedQuarter === "custom";
-      const quarter = custom ? null : quarters.find(group => group.id === selectedQuarter)
+      const quarter = custom ? null : (selectedQuarter && quarters.find(group => group.id === selectedQuarter))
         || (quarterAnchor && quarters.find(group => group.events.some(event => eventKey(event) === quarterAnchor)))
         || quarters.find(group => group.id === defaultQuarter(quarters));
-      if (!custom) {
+      if (!custom && selectedQuarter) {
         selectedQuarter = quarter?.id || null;
         quarterAnchor = quarter?.events[0] ? eventKey(quarter.events[0]) : null;
       }
@@ -288,7 +308,7 @@
       const effectiveTimeMode = timeMode || (scheduleStyle === "classic" ? "compact" : "auto");
       const compact = effectiveTimeMode === "compact";
       const plan = displayHours(displayWeekdays(sourcePlan, weekdayMode, weekdayStart, weekdayEnd), effectiveTimeMode, hourStart, hourEnd);
-      host.dataset.theme = pictureTheme || sites.resolvedTheme("tss");
+      host.dataset.theme = sites.resolvedTheme("tss");
       shadow.replaceChildren(style);
       const backdrop = element("div", null, "backdrop");
       backdrop.addEventListener("click", close);
@@ -335,7 +355,7 @@
         }
         if (!quarters.length) { const empty = element("option", t("quarterUnknown")); empty.value = ""; quarterSelect.append(empty); }
         const customOption = element("option", t("customDateRange")); customOption.value = "custom"; quarterSelect.append(customOption);
-        quarterSelect.value = selectedQuarter || "";
+        quarterSelect.value = custom ? "custom" : quarter?.id || "";
         quarterSelect.addEventListener("change", () => {
           if (quarterSelect.value === "custom" && !appliedRange) {
             const dates = (quarter?.events || events).map(event => event.date).sort();
@@ -420,6 +440,7 @@
         select.value = String(value);
         select.addEventListener("change", () => { changed(select.value); render(focus); });
         label.append(select); composition.append(label);
+        return label;
       }
       const weekdays = Array.from({ length: 7 }, (_, day) => dayLabel(globalThis.TritonCalParser.addDays("2026-01-05", day), "typical"));
       selectField("weekdayRange", "weekdays", [["default", t("defaultWeekdays")], ["weekdays", t("weekdaysOnly")], ["full", t("wholeWeek")], ["auto", t("fitClasses")], ["custom", t("manualRange")]], weekdayMode, value => { weekdayMode = value; });
@@ -433,6 +454,22 @@
         selectField("rangeFrom", "hour-start", hours.slice(0, 24), hourStart, value => { hourStart = Number(value); if (hourEnd <= hourStart) hourEnd = hourStart + 1; });
         selectField("rangeUntil", "hour-end", hours.slice(hourStart + 1), hourEnd, value => { hourEnd = Number(value); });
       }
+      const ratios = ["16:9", "4:3", "1:1", "3:4", "9:16"];
+      const ratioField = selectField("pictureRatio", "ratio", [...ratios.map(ratio => [ratio, ratio]), ["window", t("ratioWindow")]], pictureRatio, value => { pictureRatio = value; });
+      const fitWindow = pictureRatio === "window";
+      const [ratioWidth, ratioHeight] = fitWindow ? [4, 3] : pictureRatio.split(":").map(Number);
+      ratioField.classList.toggle("fit-window", fitWindow);
+      ratioField.classList.add("ratio-field");
+      ratioField.style.setProperty("--ratio", String(ratioWidth / ratioHeight));
+      const captionField = element("label", t("showPictureCaption"), "caption-field");
+      const captionToggle = element("input", null, "tc-switch");
+      captionToggle.type = "checkbox";
+      captionToggle.setAttribute("role", "switch");
+      captionToggle.dataset.focus = "picture-caption";
+      captionToggle.checked = showPictureCaption;
+      captionToggle.addEventListener("change", () => { showPictureCaption = captionToggle.checked; render("picture-caption"); });
+      captionField.append(captionToggle);
+      composition.append(captionField);
       controls.append(composition);
       const appearance = element("section", null, "setting-group");
       appearance.append(element("h2", t("appearance")));
@@ -445,7 +482,7 @@
         option.value = value;
         themeSelect.append(option);
       }
-      themeSelect.value = host.dataset.theme;
+      themeSelect.value = pictureTheme;
       themeSelect.addEventListener("change", () => { pictureTheme = themeSelect.value; render("theme"); });
       themeField.append(themeSelect);
       const styleField = element("label", t("scheduleStyle"), "quarter-label composition-field");
@@ -498,17 +535,21 @@
       controls.append(appearance);
       const exports = element("section", null, "setting-group export-group");
       exports.append(element("h2", t("exportGroup")));
+      const scopeName = custom ? `${appliedRange.start}-to-${appliedRange.end}` : quarter?.name || `${sourceScope.scopeStart}-to-${sourceScope.scopeEnd}`;
+      const weekName = specificWeek && `week-${specificWeek.weekNumber}-${specificWeek.rangeStart}`;
+      const dataName = [scopeName, weekName || "schedule"];
+      const pictureName = [scopeName, weekName || (viewMode === "final" ? "finals" : "typical-week"), scheduleStyle, pictureTheme, pictureRatio.replace(":", "x")];
       const exportButton = element("button", t("exportIcs", downloadEvents.length), "export-button");
       exportButton.type = "button";
       exportButton.dataset.focus = "ics";
       exportButton.disabled = downloadEvents.length === 0;
-      exportButton.addEventListener("click", () => downloadCalendar(downloadEvents));
+      exportButton.addEventListener("click", () => downloadFile(ics.generateCalendar(downloadEvents), "text/calendar;charset=utf-8", exportName(dataName, "ics")));
       exports.append(exportButton);
       const offlineButton = element("button", t("exportOffline"), "export-button");
       offlineButton.type = "button";
       offlineButton.dataset.focus = "offline";
       offlineButton.disabled = downloadEvents.length === 0;
-      offlineButton.addEventListener("click", () => downloadOffline(downloadEvents));
+      offlineButton.addEventListener("click", () => downloadFile(offline.generateOfflineHtml(downloadEvents), "text/html;charset=utf-8", exportName(dataName, "html")));
       exports.append(offlineButton);
       const imageError = element("p", "", "date-error"); imageError.setAttribute("role", "alert"); imageError.hidden = true;
       for (const format of ["png", "svg"]) {
@@ -522,8 +563,8 @@
             const image = globalThis.TritonCalTimetableImage;
             const scene = image.capture(picture);
             const vector = image.svg(scene);
-            if (format === "svg") downloadFile(vector, "image/svg+xml;charset=utf-8", "tritoncal-timetable.svg");
-            else downloadFile(await image.png(vector, scene.width, scene.height), "image/png", "tritoncal-timetable.png");
+            if (format === "svg") downloadFile(vector, "image/svg+xml;charset=utf-8", exportName(pictureName, format));
+            else downloadFile(await image.png(vector, scene.width, scene.height), "image/png", exportName(pictureName, format));
           } catch { imageError.textContent = t("imageExportError"); imageError.hidden = false; }
           finally { button.disabled = !plan.count; }
         });
@@ -553,12 +594,19 @@
 
       if (plan.hiddenCount || plan.clippedCount) main.append(element("p", t("displayRangeHint", plan.hiddenCount, plan.clippedCount), "display-hint"));
       const scroll = element("div", null, "scroll");
-      scroll.dataset.style = scheduleStyle; scroll.dataset.layout = compact ? "compact" : "timeline";
+      const frame = element("div", null, "picture-frame");
+      const viewport = element("div", null, "picture-viewport");
       const picture = element("div", null, "picture-canvas");
+      picture.dataset.style = scheduleStyle;
+      picture.dataset.theme = pictureTheme;
+      picture.dataset.layout = compact ? "compact" : "timeline";
       const pictureHeading = element("div", null, "picture-heading");
       const scope = custom ? `${appliedRange.start} – ${appliedRange.end}` : quarter?.name || t("quarterUnknown");
-      const caption = `${specificWeek ? t("specificWeekCaption", specificWeek.weekNumber, i18n.date(specificWeek.rangeStart), i18n.date(specificWeek.rangeEnd)) : t(viewKey)} · ${displayZone}`;
-      pictureHeading.append(element("h2", scope, "picture-title"), element("p", caption, "picture-caption"));
+      pictureHeading.append(element("h2", scope, "picture-title"));
+      if (showPictureCaption) {
+        const viewLabel = specificWeek ? t("specificWeekCaption", specificWeek.weekNumber, i18n.date(specificWeek.rangeStart), i18n.date(specificWeek.rangeEnd)) : t(viewKey);
+        pictureHeading.append(element("p", `${viewLabel} · ${displayZone}`, "picture-caption"));
+      }
       picture.append(pictureHeading);
       if (!sourcePlan.count || !plan.count) scroll.append(element("p", t(custom && !selectedEvents.length ? "dateRangeEmpty" : viewMode === "week" ? "specificWeekEmpty" : viewMode === "typical" ? "typicalEmpty" : "finalEmpty"), "empty"));
       const grid = element("div", null, "grid");
@@ -590,8 +638,6 @@
           cardEvents.set(card, item.event);
           paintCard(card, item.event);
           if (!compact) {
-            card.style.top = `${timeInset + (item.start - plan.startHour * 60) * pixelsPerMinute + 2}px`;
-            card.style.height = `${(item.end - item.start) * pixelsPerMinute - 4}px`;
             card.style.left = `calc(${item.column * 100 / item.columns}% + 2px)`;
             card.style.width = `calc(${100 / item.columns}% - 4px)`;
           }
@@ -609,10 +655,27 @@
         }
         grid.append(column);
       }
-      if (plan.count && plan.days.length) { picture.append(grid); scroll.append(picture); }
+      if (plan.count && plan.days.length) {
+        picture.append(grid);
+        viewport.append(picture);
+        frame.append(viewport);
+        scroll.append(frame);
+      }
       main.append(scroll);
       // 预览和导出只使用这一张画布；尺寸适配与字段密度都在这里统一计算。
       if (plan.count && grid.offsetWidth && grid.offsetHeight) {
+        if (fitWindow) {
+          ratioField.style.setProperty("--ratio", String(picture.clientWidth / Math.max(1, picture.clientHeight)));
+        } else {
+          const width = 1296, height = width * ratioHeight / ratioWidth;
+          // 只缩放画布，内凹边框保持等宽，窗外的装饰不参与图片导出。
+          const rim = parseFloat(getComputedStyle(viewport).left);
+          const bounds = viewport.getBoundingClientRect();
+          const scale = Math.min(bounds.width / width, bounds.height / height);
+          frame.style.width = `${width * scale + 2 * rim}px`;
+          frame.style.height = `${height * scale + 2 * rim}px`;
+          Object.assign(picture.style, { width: `${width}px`, height: `${height}px`, scale: String(scale) });
+        }
         const areaWidth = Math.max(1, picture.clientWidth - 48);
         const areaTop = 20 + pictureHeading.offsetHeight + 16;
         const areaHeight = Math.max(1, picture.clientHeight - areaTop - 24);
@@ -648,7 +711,8 @@
             const item = ordered[index];
             const height = Math.max(12, (item.end - item.start) * ppm - 2);
             const top = Math.min(bodyHeight - height, timeInset + (item.start - plan.startHour * 60) * ppm + 1);
-            card.style.top = `${Math.max(0, top)}px`; card.style.height = `${height}px`;
+            card.style.top = `${Math.max(0, top)}px`;
+            card.style.setProperty("--event-height", `${height}px`);
             const levels = ["full", "medium", "short", "mini"];
             let density = height < 32 ? 3 : height < 64 ? 2 : height < 110 ? 1 : 0;
             card.dataset.density = levels[density];
@@ -673,11 +737,7 @@
     }
     i18n.onChange(refresh);
     function applyTheme() {
-      if (!pictureTheme) {
-        host.dataset.theme = sites.resolvedTheme("tss");
-        const select = shadow.querySelector(".theme-select");
-        if (select) select.value = host.dataset.theme;
-      }
+      host.dataset.theme = sites.resolvedTheme("tss");
     }
     theme.onChange(applyTheme);
     sites.onChange(applyTheme);

@@ -34,7 +34,7 @@
     weekView.open(latest.events);
     if (!coursesLoaded) loadQuarters();
   }
-  // 入口嵌入 Upcoming Classes 原有按钮行，不添加浮动入口。
+  // 入口嵌入 Upcoming Classes 标题行，无课日也可导出。
   function mountWeekView() {
     if (!document.body || weekView) return;
     globalThis.TritonCalDashboard.start();

@@ -28,6 +28,9 @@ test("跨 Fall/Winter 的输入先分学期，寒假不抬高每学期的典型�
     assert.equal(plan.weeks, 10); assert.equal(plan.threshold, 5); assert.equal(plan.count, 1);
   }
   assert.equal(defaultQuarter(groups, "2026-12-11"), groups[0].id);
+  assert.equal(defaultQuarter(groups, "2026-12-12"), groups[0].id);
+  assert.equal(defaultQuarter(groups, "2026-12-13"), groups[1].id);
+  assert.equal(defaultQuarter(groups.slice(0, 1), "2026-12-15"), groups[0].id);
   assert.equal(defaultQuarter(groups, "2027-01-05"), groups[1].id);
   assert.equal(groups[1].name, "2026/2027 · Winter Quarter");
   const fallback = groupQuarters([...fall, ...winter]);

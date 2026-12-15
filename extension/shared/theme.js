@@ -115,13 +115,13 @@
   // 编辑器虽在影子根中，仍可使用自身材质；课表风格可单独作用于画布。
   function styles(shadow = false, profile = shadow ? "host" : "standalone", selector = null) {
     const root = selector || (shadow ? ":host" : ":root");
-    const forcedDark = selector ? `:host([data-theme="dark"]) ${selector}` : shadow ? ':host([data-theme="dark"])' : ':root[data-theme="dark"]';
-    const automatic = selector ? `:host(:not([data-theme="light"]):not([data-theme="dark"])) ${selector}` : shadow ? ':host(:not([data-theme="light"]):not([data-theme="dark"]))' : ':root:not([data-theme="light"]):not([data-theme="dark"])';
+    const forcedDark = selector ? `${selector}[data-theme="dark"]` : shadow ? ':host([data-theme="dark"])' : ':root[data-theme="dark"]';
+    const automatic = selector ? `${selector}:not([data-theme="light"]):not([data-theme="dark"])` : shadow ? ':host(:not([data-theme="light"]):not([data-theme="dark"]))' : ':root:not([data-theme="light"]):not([data-theme="dark"])';
     const brandDark = { "brand-paper": "#25364c", "brand-header": "#14243a", "brand-border": "#60758e", "brand-trident": "#ffcd00" };
     const declarations = tokens => Object.entries({ ...tokens, ...Object.fromEntries(Object.entries(brandDark).map(([key, value]) => [key, tokens.scheme === "dark" ? value : "initial"])) }).map(([key, value]) => `--tc-${key}:${value};`).join("") + "color-scheme:var(--tc-scheme);";
     const lightTokens = profile === "host" ? tssLight : { ...light, ...material.light };
     const darkTokens = profile === "host" ? tssDark : { ...dark, ...material.dark };
-    const switches = shadow ? "" : `
+    const switches = selector || profile !== "standalone" ? "" : `
       input.tc-switch { appearance:none; flex:0 0 34px; width:34px; height:20px; margin:0; border:1px solid var(--tc-border); border-radius:12px; background:var(--tc-surface); box-shadow:var(--tc-inset-small); cursor:pointer; }
       input.tc-switch::before { content:""; display:block; width:12px; height:12px; margin:3px; border-radius:50%; background:var(--tc-muted); }
       input.tc-switch:checked { background:var(--tc-accent); border-color:var(--tc-accent); box-shadow:var(--tc-inset-accent); }
