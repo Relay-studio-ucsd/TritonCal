@@ -2,9 +2,9 @@
 
 [English](README.md) | 简体中文
 
-**[从 Chrome 应用商店安装](https://chromewebstore.google.com/detail/tritoncal-%C2%B7-ucsd-timetabl/okpneegocipnhienihogbfeenjahfndk)** · [GitHub 发行版 1.1.0](https://github.com/Relay-studio-ucsd/TritonCal/releases/tag/v1.1.0)
+**[从 Chrome 应用商店安装](https://chromewebstore.google.com/detail/tritoncal-%C2%B7-ucsd-timetabl/okpneegocipnhienihogbfeenjahfndk)** · [GitHub 发行版 1.2.0](https://github.com/Relay-studio-ucsd/TritonCal/releases/tag/v1.2.0)
 
-TritonCal 是一款适用于桌面版 Chrome 和 Arc 的 UCSD 校园网站增强扩展。它可以按窗口大小自动排列 TSS 首页卡片，预览和导出课表，并为多个校园网站提供深色主题。本项目独立开发，与 UC San Diego 官方无隶属关系。
+TritonCal 是一款适用于桌面版 Chrome 和 Arc 的 UCSD 校园网站增强扩展。它可以按窗口大小自动排列 TSS 首页卡片，预览和导出课表，改善 Podcast 播放操作，并为多个校园网站提供深色主题。本项目独立开发，与 UC San Diego 官方无隶属关系。
 
 ## 安装
 
@@ -12,11 +12,11 @@ TritonCal 是一款适用于桌面版 Chrome 和 Arc 的 UCSD 校园网站增强
 
 打开 [TritonCal 商店页面](https://chromewebstore.google.com/detail/tritoncal-%C2%B7-ucsd-timetabl/okpneegocipnhienihogbfeenjahfndk)，点击 **添加至 Chrome**，再确认 **添加扩展程序**。Chrome 会自动更新扩展。商店当前提供的版本可在页面的“详细信息 → 版本”中查看。
 
-### 手动安装 1.1.0
+### 手动安装 1.2.0
 
 如果需要使用指定版本，可以从 GitHub 下载安装包。请在同一浏览器中只启用一份 TritonCal。
 
-1. 下载并解压 [tritoncal-extension-preview-1.1.0.zip](https://github.com/Relay-studio-ucsd/TritonCal/releases/download/v1.1.0/tritoncal-extension-preview-1.1.0.zip)。开发者也可以使用源码中的 `extension` 文件夹。
+1. 下载并解压 [tritoncal-extension-preview-1.2.0.zip](https://github.com/Relay-studio-ucsd/TritonCal/releases/download/v1.2.0/tritoncal-extension-preview-1.2.0.zip)。开发者也可以使用源码中的 `extension` 文件夹。
 2. 在 Chrome 地址栏打开 `chrome://extensions`，Arc 则打开 `arc://extensions`。
 3. 打开 **开发者模式**。
 4. 点击 **加载已解压的扩展程序**，选择直接包含 `manifest.json` 的 `extension` 文件夹。
@@ -25,24 +25,24 @@ TritonCal 是一款适用于桌面版 Chrome 和 Arc 的 UCSD 校园网站增强
 
 登录 [TSS](https://tss.ucsd.edu/fiori/)，进入 **Student Overview** 并刷新一次页面，找到 **Upcoming Classes** 卡片。
 
-- **1.1.0** 的 **导出 / Export** 固定在卡片标题栏最右侧，无课日也能使用。这个版本还支持选择图片宽高比、单独调整图片明暗，以及按需显示视图和时区。
+- 自 **1.1.0** 起，**Export** 固定在卡片标题栏最右侧，无课日也能使用。自 1.2.0 起，这个按钮在所有界面语言下都保留英文。
 - **1.0.1** 的 **导出 / Export** 位于 **More** 旁边。如果看不到这一行，请在卡片中选择有课的日期。
 
 工具栏弹窗中的 **课表导出** 开关默认开启。按 `Ctrl+Shift+K` 或 Mac 上的 `⌘⇧K` 可以打开弹窗。
 
-在 **详细设置 → 常规 → 界面语言** 中可以跟随浏览器或手动选择语言。已发布的 1.1.0 支持英语和简体中文，源码版新增西班牙语、繁体中文、韩语、越南语、日语和菲律宾语。每种语言都用自己的名称显示，之前手动选择的语言会保留。
+在 **详细设置 → 常规 → 界面语言** 中可以跟随浏览器或手动选择语言。可选英语、简体中文、西班牙语、繁体中文、韩语、越南语、日语和菲律宾语。每种语言都用自己的名称显示，之前手动选择的语言会保留。
 
-源码版嵌入 TSS 的 **Export**、**Show**、**Hide**、复制提示和顶栏卡片沿用原站的英文与样式。弹窗、设置、课表编辑器、日期和离线导航使用你选择的语言。课程名称、类型和教室保留 TSS 原文。
+嵌入 TSS 的 **Export**、**Show**、**Hide**、复制提示和顶栏卡片沿用原站的英文与样式。弹窗、设置、课表编辑器、日期和离线导航使用你选择的语言。课程名称、类型和教室保留 TSS 原文。
 
 浏览器会提示此扩展可在下方适配列表中的十六个明确主机运行。只有 TSS 处理课表数据及已选课程的学期关联。
 
 ## 功能
 
-以下功能说明以 **1.1.0** 为准。可在 `chrome://extensions` 的 TritonCal 卡片中查看已安装的版本号。
+以下功能说明以 **1.2.0** 为准。可在 `chrome://extensions` 的 TritonCal 卡片中查看已安装的版本号。
 
-**源码版新增，尚未发布。** 「顶栏卡片」默认关闭。在 TSS 工具栏弹窗开启后，首页的 **DES** 和 **校友** 会收纳到顶栏。点击名称展开原卡片，按 Esc 或点击外部收起。窄窗口下，入口合并为「卡片」菜单。在「详细设置 → TSS → 页面功能」中可逐张选择七张卡片。关闭功能会恢复卡片并保留选择。
+「顶栏卡片」默认关闭。在 TSS 工具栏弹窗开启后，首页的 **DES** 和 **Alumni** 会收纳到顶栏。点击名称展开原卡片，按 Esc 或点击外部收起。窄窗口下，入口合并为 **Cards** 菜单。在「详细设置 → TSS → 页面功能」中可逐张选择七张卡片。关闭功能会恢复卡片并保留选择。
 
-源码版在 **UCSD Podcasts** 弹窗中提供「按键修复」总开关。在「详细设置 → UCSD Podcasts」中可分别选择以下三项。总开关和三个子项默认开启，关闭总开关会保留子项选择。
+**UCSD Podcasts** 弹窗提供「按键修复」总开关。在「详细设置 → UCSD Podcasts」中可分别选择以下三项。总开关和三个子项默认开启，关闭总开关会保留子项选择。
 
 - **全屏操作** 保持按钮位置稳定，让字幕避开进度条。点击画面、CC 或快进快退按钮后，仍可用空格播放或暂停，用左右方向键跳转。
 - **非全屏快捷键** 在播放页直接按空格播放或暂停，按 ← / → 快退或快进，无需先点击播放器。搜索框、滑块等控件获得焦点时仍保留原有键盘操作。
@@ -114,7 +114,7 @@ TSS 首页个人信息卡默认模糊头像并收起通讯地址。鼠标悬停�
 
 试用时检查什么（先完成电脑端，日历导入可选）：
 
-- 在 1.1.0 中，TSS Upcoming Classes 标题栏的“导出”在无课日也能打开课表预览和导出吗？弹窗和设置页的功能开关能否移除、恢复入口，并与外观设置保持独立？
+- 在 1.2.0 中，TSS Upcoming Classes 标题栏的 **Export** 在无课日也能打开课表预览和导出吗？弹窗和设置页的功能开关能否移除、恢复入口，并与外观设置保持独立？
 - 界面语言是否默认跟随浏览器，能否在设置页手动选择、同步到课表并更新弹窗摘要，还能恢复“跟随浏览器”？
 - 全局主题是否默认跟随系统，各站点能否独立选择“跟随全局 / 跟随系统 / 浅色 / 深色”而不影响其他网站？课表能否先取当前配色，再保留独立的浅色／深色选择？
 - 检查常用 TSS 子页的导航、课程表格、表单、日期选择器、弹层和内嵌 TSS 视图是否可读，浅色模式能否恢复原样且不清空输入。
@@ -155,6 +155,6 @@ npm run package
 
 需要 Node.js ≥ 20，无 npm 依赖。`npm run package` 重新生成内置翻译与内联图标，并按白名单在 `out/` 生成预览包和商店候选包。
 
-`scripts/check-site-themes.cjs` 保留最初五站的合成页面，此前五组完整通过属于历史结果。当前 TSS 定向检查（`--tss-only`）、新增的 a5/Parking/PrairieLearn/HDH 检查 `scripts/check-additional-themes.cjs`，以及完整中英 `scripts/check-ui.cjs` 均已通过。新增检查用假数据覆盖简洁弹窗、详细设置入口、八组开关/域名、默认值、同步、恢复、对比度及图片保留。所有浏览器检查使用独立无头浏览器和本地服务，不访问真实站点或个人浏览器资料。两个 ZIP 均包含 40 个白名单文件，其中包含独立的 Duo 加载界面样式。命令和准确范围见 [MAINDOC.md §8](MAINDOC.md#8-fixtures-and-tests)；合成截图不代表已完成全站视觉验收。
+`scripts/check-site-themes.cjs` 保留最初五站的合成页面，此前五组完整通过属于历史结果。当前 TSS 定向检查（`--tss-only`）、新增的 a5/Parking/PrairieLearn/HDH 检查 `scripts/check-additional-themes.cjs`，以及完整中英 `scripts/check-ui.cjs` 均已通过。新增检查用假数据覆盖简洁弹窗、详细设置入口、八组开关/域名、默认值、同步、恢复、对比度及图片保留。所有浏览器检查使用独立无头浏览器和本地服务，不访问真实站点或个人浏览器资料。两个安装包各含 50 个白名单文件，包括八种语言的翻译文件和 Podcast 播放控制脚本。命令和准确范围见 [MAINDOC.md §8](MAINDOC.md#8-fixtures-and-tests)；合成截图不代表已完成全站视觉验收。
 
 全部技术文档（英文）见 [MAINDOC.md](MAINDOC.md)，AI 助手从 [AGENTS.md](AGENTS.md) 开始。个人抓取数据放在被忽略的 `input/`，生成物放在被忽略的 `out/`。

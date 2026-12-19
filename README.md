@@ -2,9 +2,9 @@
 
 English | [简体中文](README.zh-CN.md)
 
-**[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/tritoncal-%C2%B7-ucsd-timetabl/okpneegocipnhienihogbfeenjahfndk)** · [GitHub release 1.1.0](https://github.com/Relay-studio-ucsd/TritonCal/releases/tag/v1.1.0)
+**[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/tritoncal-%C2%B7-ucsd-timetabl/okpneegocipnhienihogbfeenjahfndk)** · [GitHub release 1.2.0](https://github.com/Relay-studio-ucsd/TritonCal/releases/tag/v1.2.0)
 
-TritonCal is an independent extension for desktop Chrome and Arc. It adapts the TSS dashboard to your window, previews and exports your timetable, and adds dark themes to supported campus sites. It is unaffiliated with UC San Diego.
+TritonCal is an independent extension for desktop Chrome and Arc. It adapts the TSS dashboard to your window, previews and exports your timetable, improves Podcast playback controls and adds dark themes to supported campus sites. It is unaffiliated with UC San Diego.
 
 ## Install
 
@@ -12,11 +12,11 @@ TritonCal is an independent extension for desktop Chrome and Arc. It adapts the 
 
 Open [TritonCal in the Chrome Web Store](https://chromewebstore.google.com/detail/tritoncal-%C2%B7-ucsd-timetabl/okpneegocipnhienihogbfeenjahfndk), select **Add to Chrome**, then confirm **Add extension**. Chrome handles updates automatically. Check **Details → Version** on the listing to see which version the store offers.
 
-### Manual installation of 1.1.0
+### Manual installation of 1.2.0
 
 Use the GitHub package if you want this specific version. Keep only one copy of TritonCal enabled at a time.
 
-1. Download [tritoncal-extension-preview-1.1.0.zip](https://github.com/Relay-studio-ucsd/TritonCal/releases/download/v1.1.0/tritoncal-extension-preview-1.1.0.zip) and extract it. You can also use the `extension` folder from a source checkout.
+1. Download [tritoncal-extension-preview-1.2.0.zip](https://github.com/Relay-studio-ucsd/TritonCal/releases/download/v1.2.0/tritoncal-extension-preview-1.2.0.zip) and extract it. You can also use the `extension` folder from a source checkout.
 2. Open `chrome://extensions` in Chrome or `arc://extensions` in Arc.
 3. Turn on **Developer mode**.
 4. Choose **Load unpacked** and select the `extension` folder containing `manifest.json`.
@@ -25,24 +25,24 @@ Use the GitHub package if you want this specific version. Keep only one copy of 
 
 Sign in to [TSS](https://tss.ucsd.edu/fiori/), open **Student Overview** and reload the page once. Find **Upcoming Classes**.
 
-- **1.1.0** keeps **Export** at the right end of the card header, even on days without classes. It also adds image aspect ratios, an independent picture theme and an optional view and time zone caption.
+- **1.1.0 and later** keep **Export** at the right end of the card header, even on days without classes. In 1.2.0, this button stays in English in every interface language.
 - **1.0.1** shows **Export** beside **More**. If the row is missing, select a day with classes.
 
 The toolbar popup controls **Schedule export**, which is on by default. Open the popup with `Ctrl+Shift+K` or `⌘⇧K` on Mac.
 
-**Language.** Open **Detailed settings → General → Language** to follow the browser or choose a language. The released 1.1.0 build supports English and Simplified Chinese. The unreleased source also supports Spanish, Traditional Chinese, Korean, Vietnamese, Japanese and Filipino. Language names appear in their own language. Your manual choice persists.
+**Language.** Open **Detailed settings → General → Language** to follow the browser or select one of eight languages. The options are English, Simplified Chinese, Spanish, Traditional Chinese, Korean, Vietnamese, Japanese and Filipino. Language names appear in their own language. Your manual choice persists.
 
-In the source build, buttons embedded in TSS use the site's English labels and styling. **Export**, **Show**, **Hide**, the copy action and header cards stay in English. The popup, settings, timetable editor, dates and offline navigation use your chosen language. Course names, types and rooms keep the original TSS wording.
+Buttons embedded in TSS use the site's English labels and styling. **Export**, **Show**, **Hide**, the copy action and header cards stay in English. The popup, settings, timetable editor, dates and offline navigation use your chosen language. Course names, types and rooms keep the original TSS wording.
 
 The browser lists access to the sixteen exact hosts in the supported-sites table below. Only TSS processes timetable data and the booked-course quarter lookup.
 
 ## Features
 
-This guide covers **1.1.0**. Check your installed version on the TritonCal card at `chrome://extensions`.
+This guide covers **1.2.0**. Check your installed version on the TritonCal card at `chrome://extensions`.
 
-**Unreleased source build.** **Header cards** is off by default. Turn it on in the TSS popup to move **DES** and **Alumni** to the top bar of Student Overview. Click a name to open the original card. Press Esc or click outside to close it. Narrow windows group the buttons under **Cards**. Choose any of the seven cards under **Detailed settings → TSS → Page features**. Turning the feature off restores the cards and keeps your selection.
+**Header cards** is off by default. Turn it on in the TSS popup to move **DES** and **Alumni** to the top bar of Student Overview. Click a name to open the original card. Press Esc or click outside to close it. Narrow windows group the buttons under **Cards**. Choose any of the seven cards under **Detailed settings → TSS → Page features**. Turning the feature off restores the cards and keeps your selection.
 
-In the unreleased source build, the **UCSD Podcasts** popup has one **Button & shortcut fixes** switch. Under **Detailed settings → UCSD Podcasts**, choose which fixes to use. The main switch and all three options default on. Turning off the main switch preserves your selections.
+The **UCSD Podcasts** popup has one **Button & shortcut fixes** switch. Under **Detailed settings → UCSD Podcasts**, choose which fixes to use. The main switch and all three options default on. Turning off the main switch preserves your selections.
 
 - **Fullscreen controls** keeps buttons in place and captions clear of the seek bar. Space and the arrow keys work after you click the video, CC or a skip button.
 - **Windowed shortcuts** lets you press Space to play or pause and ← / → to seek without clicking the player first. Search fields, sliders and other focused controls keep their own keyboard behavior.
@@ -112,7 +112,7 @@ Share the [Chrome Web Store listing](https://chromewebstore.google.com/detail/tr
 
 What to check (desktop first; calendar import is optional):
 
-- In 1.1.0, does **Export** in the TSS Upcoming Classes header open the timetable editor even on days without classes? Does the popup/Settings feature switch remove and restore the entry without affecting site appearance?
+- In 1.2.0, does **Export** in the TSS Upcoming Classes header open the timetable editor even on days without classes? Does the popup/Settings feature switch remove and restore the entry without affecting site appearance?
 - Does Language follow the browser by default, support manual selection on the Settings page, synchronize with the timetable and update the popup summary? Can it return to Follow browser?
 - Does the global theme follow the system by default, and can each site independently choose Follow global, Follow system, Light or Dark without changing other sites? Does the timetable initialize from current appearance, then keep its independent Light/Dark picture choice?
 - On the TSS subpages you use, are navigation, course tables, forms, date pickers, dialogs and embedded TSS views readable in dark mode? Does Light restore the original colours without clearing input?
@@ -149,6 +149,6 @@ npm run package
 
 Requires Node.js 20 or newer, with no npm dependencies. `npm test` runs `tests/`. `npm run package` regenerates the bundled translations and inline brand SVG, then writes preview and store-candidate ZIPs to `out/` from an explicit file allowlist. Store metadata and reviewer instructions live in `store/listing.json`; `scripts/prepare-store.cjs` uses the same external browser environment to generate localized listing copy and synthetic screenshots under ignored `out/store/<version>/`. The optional `scripts/check-ui.cjs` browser check uses a separately installed Playwright and Chrome with fake data; it never opens TSS.
 
-`scripts/check-site-themes.cjs` retains the original five-site synthetic fixtures; its earlier full five-group pass is historical. The current focused TSS check (`--tss-only`), `scripts/check-additional-themes.cjs` for a5/Parking/PrairieLearn/HDH, and the complete bilingual `scripts/check-ui.cjs` run passed. The additional check covers the compact popup, Detailed settings entry, eight switches/domains, defaults, synchronization, restoration, contrast and preserved assets with fake data. All browser checks use isolated headless browsers and local servers, never real sites or your signed-in profile. Generated ZIPs contain 40 allowlisted files, including a separate Duo loading-shell stylesheet. See [MAINDOC.md §8](MAINDOC.md#8-fixtures-and-tests) for commands and exact scope; synthetic screenshots do not establish full real-site acceptance.
+`scripts/check-site-themes.cjs` retains the original five-site synthetic fixtures; its earlier full five-group pass is historical. The current focused TSS check (`--tss-only`), `scripts/check-additional-themes.cjs` for a5/Parking/PrairieLearn/HDH, and the complete bilingual `scripts/check-ui.cjs` run passed. The additional check covers the compact popup, Detailed settings entry, eight switches/domains, defaults, synchronization, restoration, contrast and preserved assets with fake data. All browser checks use isolated headless browsers and local servers, never real sites or your signed-in profile. The two installation ZIPs each contain 50 allowlisted files, including all eight language catalogs and the Podcast controller. See [MAINDOC.md §8](MAINDOC.md#8-fixtures-and-tests) for commands and exact scope; synthetic screenshots do not establish full real-site acceptance.
 
 All technical documentation (TSS interfaces, data model, architecture, decisions, versioning, release status and history) is in [MAINDOC.md](MAINDOC.md). AI agents start from [AGENTS.md](AGENTS.md). Keep personal captures in the ignored `input/` folder and build output in the ignored `out/` folder.

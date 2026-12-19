@@ -1,6 +1,6 @@
 # TritonCal Privacy Policy
 
-Applies to the source build based on 1.1.0. Updated December 18, 2026.
+Version 1.2.0 · Updated December 19, 2026.
 
 TritonCal is an independent student project. It is not affiliated with or endorsed by UC San Diego.
 
