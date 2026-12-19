@@ -1,5 +1,5 @@
 (() => {
-  const i18n = globalThis.TritonCalI18n;
+  const { tssLabel } = globalThis.TritonCalI18n;
   const features = globalThis.TritonCalFeatures;
   const sites = globalThis.TritonCalSitePreferences;
   const titleId = "application-YStudent-Overview-component---card12Original--myUpcomingEventsCardOriginal--ovpHeaderTitle";
@@ -10,12 +10,12 @@
     function eligible() { return features.scheduleExport() && !sites.excludedRoute(location.href) && !sites.isTssRelay(location.href); }
     function paint() {
       if (!button) return;
-      const text = i18n.t("exportEntry");
+      const text = tssLabel("exportEntry");
       if (label.textContent !== text) label.textContent = text;
       button.disabled = !isReady();
       button.classList.toggle("sapMBtnDisabled", button.disabled);
-      button.title = i18n.t(button.disabled ? "exportEntryWaiting" : "exportEntryHint");
-      button.setAttribute("aria-label", i18n.t("exportEntryHint"));
+      button.title = tssLabel(button.disabled ? "exportEntryWaiting" : "exportEntryHint");
+      button.setAttribute("aria-label", tssLabel("exportEntryHint"));
     }
     function reconcile() {
       scheduled = false;
@@ -72,7 +72,6 @@
       } else { observer?.disconnect(); observer = null; wrapper?.remove(); }
     }
     window.addEventListener("hashchange", sync);
-    i18n.onChange(paint);
     sync();
     return { sync, update: paint };
   }

@@ -30,7 +30,11 @@ Sign in to [TSS](https://tss.ucsd.edu/fiori/), open **Student Overview** and rel
 
 The toolbar popup controls **Schedule export**, which is on by default. Open the popup with `Ctrl+Shift+K` or `⌘⇧K` on Mac.
 
-The interface follows your browser's UI language by default: Chinese locales use Simplified Chinese; other languages use English. Click a settings-category row in the toolbar popup to open that section directly, or choose **Detailed settings** for the full Settings page. Its **Language** selector offers English, Simplified Chinese and Follow browser; changes save automatically. The export dialog has no Language menu; course content always keeps the wording read from TSS. If you previously chose a language manually, that choice is preserved. The browser lists access to the sixteen exact hosts in the supported-sites table below; other subdomains and third-party origins are not covered. Only TSS processes timetable data and the booked-course quarter lookup; the other sites receive appearance changes only.
+**Language.** Open **Detailed settings → General → Language** to follow the browser or choose a language. The released 1.1.0 build supports English and Simplified Chinese. The unreleased source also supports Spanish, Traditional Chinese, Korean, Vietnamese, Japanese and Filipino. Language names appear in their own language. Your manual choice persists.
+
+In the source build, buttons embedded in TSS use the site's English labels and styling. **Export**, **Show**, **Hide**, the copy action and header cards stay in English. The popup, settings, timetable editor, dates and offline navigation use your chosen language. Course names, types and rooms keep the original TSS wording.
+
+The browser lists access to the sixteen exact hosts in the supported-sites table below. Only TSS processes timetable data and the booked-course quarter lookup.
 
 ## Features
 

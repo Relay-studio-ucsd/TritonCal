@@ -1,0 +1,1021 @@
+{
+  "name": {
+    "message": "TritonCal · Horarios y temas para UCSD",
+    "description": "manifest.json"
+  },
+  "description": {
+    "message": "Consulta y exporta tu horario de TSS, organiza las tarjetas del panel y usa temas oscuros en sitios de UCSD.",
+    "description": "manifest.json"
+  },
+  "actionTitle": {
+    "message": "Abrir TritonCal",
+    "description": "manifest.json"
+  },
+  "schedule": {
+    "message": "Horario",
+    "description": "content.js"
+  },
+  "openWeek": {
+    "message": "Abrir horario",
+    "description": "content.js, popup.html"
+  },
+  "typical": {
+    "message": "Semana típica",
+    "description": "content.js, week-view.js"
+  },
+  "final": {
+    "message": "Finales",
+    "description": "content.js, week-view.js"
+  },
+  "loadingTab": {
+    "message": "Leyendo la pestaña actual…",
+    "description": "popup.html"
+  },
+  "openTss": {
+    "message": "Abre el sitio de TSS y haz clic en el icono de la extensión.",
+    "description": "popup.js"
+  },
+  "popupHint": {
+    "message": "Consulta tus clases y exámenes finales o exporta tu calendario.",
+    "description": "popup.js"
+  },
+  "tabError": {
+    "message": "No se puede leer esta pestaña. Actualiza la página de inicio de TSS e inténtalo de nuevo.",
+    "description": "popup.js"
+  },
+  "waitingRetry": {
+    "message": "Aún no se ha recibido el horario. Mantén activa la extensión, actualiza el inicio de TSS e inténtalo de nuevo.",
+    "description": "popup.js"
+  },
+  "openError": {
+    "message": "No se pudo abrir el horario. Actualiza el inicio de TSS e inténtalo de nuevo.",
+    "description": "popup.js"
+  },
+  "roomUnknown": {
+    "message": "Aula por confirmar",
+    "description": "content.js, week-view.js, offline.js"
+  },
+  "titleUnknown": {
+    "message": "Título del curso por confirmar",
+    "description": "week-view.js, offline.js"
+  },
+  "unnamedCourse": {
+    "message": "Curso sin nombre",
+    "description": "parser.js"
+  },
+  "dialogTitle": {
+    "message": "Vista previa y exportación del horario",
+    "description": "week-view.js"
+  },
+  "typicalRange": {
+    "message": "$ARG1$ sesiones por semana · datos de $ARG2$ semanas",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "finalRange": {
+    "message": "$ARG1$ — $ARG2$ · $ARG3$ eventos",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "noFinalLoaded": {
+    "message": "Aún no se han cargado eventos del periodo de finales",
+    "description": "week-view.js"
+  },
+  "closeWeek": {
+    "message": "Cerrar vista semanal",
+    "description": "week-view.js"
+  },
+  "palette": {
+    "message": "Paleta de color único",
+    "description": "week-view.js"
+  },
+  "mist": {
+    "message": "Azul bruma",
+    "description": "week-view.js"
+  },
+  "ocean": {
+    "message": "Azul océano",
+    "description": "week-view.js"
+  },
+  "lavender": {
+    "message": "Lavanda",
+    "description": "week-view.js"
+  },
+  "sage": {
+    "message": "Verde salvia",
+    "description": "week-view.js"
+  },
+  "olive": {
+    "message": "Verde oliva",
+    "description": "week-view.js"
+  },
+  "sand": {
+    "message": "Arena",
+    "description": "week-view.js"
+  },
+  "rose": {
+    "message": "Rosa",
+    "description": "week-view.js"
+  },
+  "swatchLabel": {
+    "message": "Color único: $ARG1$",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "custom": {
+    "message": "Personalizado",
+    "description": "week-view.js"
+  },
+  "customColor": {
+    "message": "Color personalizado",
+    "description": "week-view.js"
+  },
+  "courseColors": {
+    "message": "Por curso",
+    "description": "week-view.js, offline.js"
+  },
+  "mono": {
+    "message": "Un color",
+    "description": "week-view.js, offline.js"
+  },
+  "exportIcs": {
+    "message": "Descargar ICS · $ARG1$ eventos",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportOffline": {
+    "message": "Descargar HTML",
+    "description": "week-view.js"
+  },
+  "typicalNote": {
+    "message": "Se muestran las clases que se repiten al menos $ARG1$ semanas. La exportación incluye todas las fechas del trimestre o intervalo seleccionado.",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "finalNote": {
+    "message": "Se muestran los eventos cargados durante los periodos oficiales de finales de UCSD, desde otoño de 2026 hasta primavera de 2027.",
+    "description": "week-view.js"
+  },
+  "unmarkedNote": {
+    "message": "TSS no marca $ARG1$ eventos como exámenes. Consulta Final Examination en los detalles de cada curso.",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "unknownTermNote": {
+    "message": "También se incluyen exámenes de otros trimestres marcados en TSS. Consulta los detalles del curso para confirmar si son finales.",
+    "description": "week-view.js"
+  },
+  "typicalEmpty": {
+    "message": "Ninguna clase alcanza la frecuencia mínima.",
+    "description": "week-view.js"
+  },
+  "finalEmpty": {
+    "message": "Aún no se han cargado eventos de finales. Podrías tener exámenes. Consulta Final Examination en los detalles del curso en TSS y espera a que se cargue todo el trimestre.",
+    "description": "week-view.js"
+  },
+  "exam": {
+    "message": "Examen",
+    "description": "week-view.js, offline.js"
+  },
+  "finalEvent": {
+    "message": "Evento del periodo de finales",
+    "description": "week-view.js"
+  },
+  "offlineTitle": {
+    "message": "TritonCal · Horario",
+    "description": "offline.js"
+  },
+  "offlineHeading": {
+    "message": "Horario",
+    "description": "offline.js"
+  },
+  "previousWeek": {
+    "message": "← Semana anterior",
+    "description": "offline.js"
+  },
+  "thisWeek": {
+    "message": "Esta semana",
+    "description": "offline.js"
+  },
+  "nextWeek": {
+    "message": "Semana siguiente →",
+    "description": "offline.js"
+  },
+  "offlineSource": {
+    "message": "$ARG1$ eventos al descargar · $ARG2$–$ARG3$ · Esta copia sin conexión no se actualiza automáticamente.",
+    "description": "offline.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "offlineEmpty": {
+    "message": "Este archivo no contiene eventos.",
+    "description": "offline.js"
+  },
+  "offlineRange": {
+    "message": "$ARG1$ — $ARG2$ · $ARG3$ eventos",
+    "description": "offline.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "noClasses": {
+    "message": "Sin clases",
+    "description": "offline.js"
+  },
+  "interfaceLanguage": {
+    "message": "Idioma",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "followBrowser": {
+    "message": "Usar el del navegador",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "languageEnglish": {
+    "message": "Inglés",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "languageChinese": {
+    "message": "Chino simplificado",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "yourSchedule": {
+    "message": "Tu horario",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "scheduleSettings": {
+    "message": "Ajustes del horario",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "viewGroup": {
+    "message": "Vista del horario",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "appearance": {
+    "message": "Apariencia",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "exportGroup": {
+    "message": "Descargas",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "pacificTime": {
+    "message": "Hora del Pacífico",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "localOnly": {
+    "message": "Tu horario se guarda en este dispositivo",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "themeLabel": {
+    "message": "Tema",
+    "description": "popup.js, week-view.js, offline.js: theme preferences"
+  },
+  "followSystem": {
+    "message": "Seguir al sistema",
+    "description": "popup.js, week-view.js, offline.js: theme preferences"
+  },
+  "themeLight": {
+    "message": "Claro",
+    "description": "popup.js, week-view.js, offline.js: theme preferences"
+  },
+  "themeDark": {
+    "message": "Oscuro",
+    "description": "popup.js, week-view.js, offline.js: theme preferences"
+  },
+  "colorSettings": {
+    "message": "Colores de los cursos",
+    "description": "week-view.js: course colour controls"
+  },
+  "siteThemeLegend": {
+    "message": "Apariencia de los sitios",
+    "description": "popup.js: independent website theme switches"
+  },
+  "siteThemeHint": {
+    "message": "Los sitios activos usan el tema elegido. Desactiva un grupo para recuperar su apariencia original.",
+    "description": "options.js: independent website theme switches"
+  },
+  "siteThemeSso": {
+    "message": "UCSD SSO",
+    "description": "popup.js: website appearance group label"
+  },
+  "siteThemeCampus": {
+    "message": "Sitios de UCSD",
+    "description": "popup.js: website appearance group label"
+  },
+  "siteThemeParking": {
+    "message": "UCSD Parking",
+    "description": "popup.js: website appearance group label"
+  },
+  "settingsTitle": {
+    "message": "Ajustes",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsPageTitle": {
+    "message": "Ajustes de TritonCal",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsIntro": {
+    "message": "Configura las funciones, el idioma, el tema y la apariencia de los sitios.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "interfaceAppearance": {
+    "message": "Apariencia de la interfaz",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "detailedSettings": {
+    "message": "Ajustes detallados",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "openSettingsError": {
+    "message": "No se pudieron abrir los ajustes. Inténtalo de nuevo.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "browserLanguageSummary": {
+    "message": "Navegador: $ARG1$",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "systemThemeSummary": {
+    "message": "Sistema: $ARG1$",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "appearanceSummary": {
+    "message": "$ARG1$ · $ARG2$",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "siteThemeCount": {
+    "message": "$ARG1$ de $ARG2$ grupos activos",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "settingsAppearanceHint": {
+    "message": "Elige la apariencia de TritonCal. Los sitios activos usan el mismo tema.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsLanguageHint": {
+    "message": "La opción automática usa el idioma de la interfaz del navegador.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsThemeHint": {
+    "message": "El tema se actualiza cuando cambia el del sistema.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsAbout": {
+    "message": "Acerca de TritonCal",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsAboutDescription": {
+    "message": "Vista previa del horario de TSS y ajustes de apariencia de los sitios.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsLocalNote": {
+    "message": "Los cambios se aplican automáticamente y se guardan solo en este navegador.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsVersion": {
+    "message": "Versión $ARG1$",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteDescriptionTss": {
+    "message": "Páginas del portal estudiantil.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionCanvas": {
+    "message": "Páginas de cursos y herramientas de aprendizaje.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionPodcast": {
+    "message": "Catálogo de cursos y reproductor.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionSso": {
+    "message": "Inicio de sesión y errores de UCSD.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionCampus": {
+    "message": "Sitios informativos seleccionados de UCSD.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionParking": {
+    "message": "Apariencia del portal de estacionamiento de UCSD.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionPrairielearn": {
+    "message": "Diseño de cursos y evaluaciones.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionHdh": {
+    "message": "Portal de vivienda y alojamiento de pregrado.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "popupCurrentPage": {
+    "message": "Página actual",
+    "description": "popup.js"
+  },
+  "popupBrowserPage": {
+    "message": "La apariencia no se puede cambiar en esta página del navegador.",
+    "description": "popup.js"
+  },
+  "popupTabUnavailable": {
+    "message": "No se pudo identificar la página. Vuelve a comprobarlo.",
+    "description": "popup.js"
+  },
+  "popupSiteUnsupported": {
+    "message": "Este sitio no admite cambios de apariencia.",
+    "description": "popup.js"
+  },
+  "popupSiteDark": {
+    "message": "Tema oscuro aplicado",
+    "description": "popup.js"
+  },
+  "popupSiteDarkAuto": {
+    "message": "Oscuro · Según el sistema",
+    "description": "popup.js"
+  },
+  "popupSiteOriginal": {
+    "message": "Apariencia original",
+    "description": "popup.js"
+  },
+  "popupSiteOriginalAuto": {
+    "message": "Original · Según el sistema",
+    "description": "popup.js"
+  },
+  "popupSiteDisabled": {
+    "message": "La apariencia está desactivada para este grupo.",
+    "description": "popup.js"
+  },
+  "popupSiteExcluded": {
+    "message": "Esta página de acceso conserva su apariencia original.",
+    "description": "popup.js"
+  },
+  "popupSiteLoading": {
+    "message": "Esperando la apariencia del sitio…",
+    "description": "popup.js"
+  },
+  "popupSiteUnavailable": {
+    "message": "No se pudo confirmar la apariencia del sitio.",
+    "description": "popup.js"
+  },
+  "popupSiteLoadingHint": {
+    "message": "Espera a que la página termine de cargar y vuelve a comprobarlo.",
+    "description": "popup.js"
+  },
+  "popupSiteUnavailableHint": {
+    "message": "Tras actualizar la extensión, recarga la página para volver a conectar.",
+    "description": "popup.js"
+  },
+  "popupCheckAgain": {
+    "message": "Volver a comprobar",
+    "description": "popup.js"
+  },
+  "popupScheduleChecking": {
+    "message": "Comprobando el horario…",
+    "description": "popup.js"
+  },
+  "popupScheduleUnavailable": {
+    "message": "Horario no disponible. Actualiza la página de inicio de TSS y vuelve a comprobarlo.",
+    "description": "popup.js"
+  },
+  "popupScheduleOpenError": {
+    "message": "No se pudo abrir el horario. Comprueba su estado e inténtalo de nuevo.",
+    "description": "popup.js"
+  },
+  "popupScheduleReady": {
+    "message": "Horario listo.",
+    "description": "popup.js"
+  },
+  "featureSettings": {
+    "message": "Funciones de la página"
+  },
+  "scheduleExportFeature": {
+    "message": "Exportar horario"
+  },
+  "scheduleExportFeatureHint": {
+    "message": "Muestra Export a la derecha del encabezado Upcoming Classes en TSS."
+  },
+  "exportEntry": {
+    "message": "Export"
+  },
+  "exportEntryHint": {
+    "message": "Preview and export schedule"
+  },
+  "exportEntryWaiting": {
+    "message": "Waiting for TSS to load your schedule."
+  },
+  "pageAppearanceToggle": {
+    "message": "Tema oscuro"
+  },
+  "addressShowShort": {
+    "message": "Show"
+  },
+  "addressHideShort": {
+    "message": "Hide"
+  },
+  "showAddress": {
+    "message": "Show address"
+  },
+  "hideAddress": {
+    "message": "Hide address"
+  },
+  "profilePrivacyFeature": {
+    "message": "Privacidad mejorada"
+  },
+  "profilePrivacyFeatureHint": {
+    "message": "Difumina tu foto y oculta tu dirección postal en Student Overview. Pasa el cursor sobre la foto para verla o pulsa Show para ver la dirección."
+  },
+  "copyStudentId": {
+    "message": "Copy student ID"
+  },
+  "copyStudentIdFeature": {
+    "message": "Copiar ID de estudiante"
+  },
+  "copyStudentIdFeatureHint": {
+    "message": "Añade un botón para copiar tu ID de estudiante y permite seleccionar el número manualmente."
+  },
+  "studentIdCopied": {
+    "message": "Copied"
+  },
+  "studentIdCopyFailed": {
+    "message": "Copy failed"
+  },
+  "podcastPlayerFeature": {
+    "message": "Botones y atajos"
+  },
+  "podcastPlayerFeatureHint": {
+    "message": "Aplica las correcciones elegidas a todas las clases."
+  },
+  "podcastFullscreenFeature": {
+    "message": "Pantalla completa"
+  },
+  "podcastFullscreenFeatureHint": {
+    "message": "Mantiene fijos los botones y subtítulos. Usa la barra espaciadora y las flechas tras hacer clic en el video o en CC."
+  },
+  "podcastVolumeFeature": {
+    "message": "Recordar volumen"
+  },
+  "podcastVolumeFeatureHint": {
+    "message": "Conserva el volumen recuperado al reactivar el sonido cuando recargas la página o cambias de clase."
+  },
+  "headerCardsFeature": {
+    "message": "Tarjetas en la barra superior"
+  },
+  "headerCardsFeatureHint": {
+    "message": "Mueve las tarjetas seleccionadas de Student Overview a la barra superior. Haz clic en su nombre para abrirlas."
+  },
+  "headerCardSelection": {
+    "message": "Tarjetas que se moverán al activar la función"
+  },
+  "headerCardsMenu": {
+    "message": "Cards"
+  },
+  "headerCard02": {
+    "message": "Estudios de extensión (DES)"
+  },
+  "headerCard00": {
+    "message": "Exalumnos de UCSD"
+  },
+  "headerCard01": {
+    "message": "Aplicaciones de TSS"
+  },
+  "headerCard03": {
+    "message": "Más enlaces"
+  },
+  "headerCard12": {
+    "message": "Próximas clases"
+  },
+  "headerCard05": {
+    "message": "Cursos inscritos"
+  },
+  "headerCard08": {
+    "message": "Datos personales"
+  },
+  "headerCardShort00": {
+    "message": "Alumni"
+  },
+  "headerCardShort02": {
+    "message": "DES"
+  },
+  "smartLayoutFeature": {
+    "message": "Diseño inteligente"
+  },
+  "smartLayoutFeatureHint": {
+    "message": "Organiza las tarjetas de TSS según el ancho disponible y la altura del contenido."
+  },
+  "globalSettings": {
+    "message": "Ajustes globales"
+  },
+  "globalSettingsHint": {
+    "message": "Personaliza las preferencias predeterminadas de TritonCal."
+  },
+  "settingsGeneral": {
+    "message": "General"
+  },
+  "siteSettings": {
+    "message": "Ajustes por sitio"
+  },
+  "settingsNavigation": {
+    "message": "Navegación de ajustes"
+  },
+  "globalTheme": {
+    "message": "Tema global"
+  },
+  "globalThemeHint": {
+    "message": "Lo usan TritonCal y los sitios que siguen el tema global."
+  },
+  "followGlobal": {
+    "message": "Usar tema global"
+  },
+  "siteAppearanceEnabled": {
+    "message": "Adaptar apariencia"
+  },
+  "siteAppearanceEnabledHint": {
+    "message": "Desactiva esta opción para usar la apariencia original del sitio."
+  },
+  "siteResolvedTheme": {
+    "message": "Actual: $THEME$",
+    "placeholders": {
+      "theme": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOriginalAppearance": {
+    "message": "Se usa la apariencia original del sitio."
+  },
+  "coveredWebsites": {
+    "message": "Sitios incluidos"
+  },
+  "projectLink": {
+    "message": "Proyecto en GitHub"
+  },
+  "privacyLink": {
+    "message": "Política de privacidad"
+  },
+  "popupSiteDarkGlobal": {
+    "message": "Oscuro · Tema global"
+  },
+  "popupSiteOriginalGlobal": {
+    "message": "Original · Tema global"
+  },
+  "otherWebsites": {
+    "message": "Otros sitios"
+  },
+  "finalReliabilityNote": {
+    "message": "Las marcas de examen y el filtro de finales pueden contener errores u omisiones. Confirma las fechas en el calendario de cada curso.",
+    "description": "Small-print reliability note in the Final view"
+  },
+  "quarterLabel": {
+    "message": "Trimestre",
+    "description": "Export quarter selection"
+  },
+  "quarterUnknown": {
+    "message": "Eventos sin asignar",
+    "description": "Export quarter selection"
+  },
+  "quarterLoading": {
+    "message": "Cargando trimestres…",
+    "description": "Export quarter selection"
+  },
+  "quarterLoadError": {
+    "message": "No se pudieron cargar los trimestres.",
+    "description": "Export quarter selection"
+  },
+  "quarterCalendarHint": {
+    "message": "Trimestre determinado por las fechas del calendario.",
+    "description": "Export quarter selection"
+  },
+  "quarterUnassignedHint": {
+    "message": "Algunos eventos no se pudieron asignar a un trimestre.",
+    "description": "Export quarter selection"
+  },
+  "quarterRetry": {
+    "message": "Reintentar",
+    "description": "Export quarter selection"
+  },
+  "customDateRange": {
+    "message": "Fechas personalizadas",
+    "description": "Export date range selection"
+  },
+  "dateRangeStart": {
+    "message": "Fecha de inicio",
+    "description": "Export date range selection"
+  },
+  "dateRangeEnd": {
+    "message": "Fecha de fin",
+    "description": "Export date range selection"
+  },
+  "applyDateRange": {
+    "message": "Aplicar fechas",
+    "description": "Export date range selection"
+  },
+  "invalidDateRange": {
+    "message": "Ingresa fechas válidas. La fecha de inicio debe ser anterior o igual a la de fin.",
+    "description": "Export date range selection"
+  },
+  "appliedDateRange": {
+    "message": "Aplicado: $ARG1$ – $ARG2$",
+    "description": "Export date range selection",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "dateRangeEmpty": {
+    "message": "No hay eventos cargados en este intervalo.",
+    "description": "Export date range selection"
+  },
+  "typicalMultiQuarterRange": {
+    "message": "$ARG1$ sesiones habituales en $ARG2$ trimestres",
+    "description": "Export date range selection",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "typicalMultiQuarterNote": {
+    "message": "Las sesiones recurrentes se calculan por trimestre. La exportación incluye todas las fechas de la selección.",
+    "description": "Export date range selection"
+  },
+  "composition": {
+    "message": "Diseño",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "weekdayRange": {
+    "message": "Días de la semana",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "weekdaysOnly": {
+    "message": "Lun–vie",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "wholeWeek": {
+    "message": "Lun–dom",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "fitClasses": {
+    "message": "Ajustar a las clases",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "manualRange": {
+    "message": "Elegir días",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "rangeFrom": {
+    "message": "Desde",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "rangeThrough": {
+    "message": "Hasta",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "rangeUntil": {
+    "message": "Hasta",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "timeArrangement": {
+    "message": "Distribución horaria",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "fitTime": {
+    "message": "Ajustar a las clases",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "allHours": {
+    "message": "Día completo · 00:00–24:00",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "manualTime": {
+    "message": "Elegir horario",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "compactTime": {
+    "message": "Compacto · sin huecos",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "scheduleStyle": {
+    "message": "Estilo del horario",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "styleFiori": {
+    "message": "Fiori",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "styleNeumorphism": {
+    "message": "Neumorphism",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "styleClassic": {
+    "message": "TritonLink Classic",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "pictureRatio": {
+    "message": "Proporción de imagen"
+  },
+  "ratioWindow": {
+    "message": "Ajustar a la vista previa"
+  },
+  "showPictureCaption": {
+    "message": "Mostrar vista y zona horaria"
+  },
+  "pictureColorScheme": {
+    "message": "Claro / oscuro",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "exportPng": {
+    "message": "Descargar PNG",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "exportSvg": {
+    "message": "Descargar SVG",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "imageExportError": {
+    "message": "No se pudo exportar la imagen. Inténtalo de nuevo.",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "displayRangeHint": {
+    "message": "$ARG1$ sesiones fuera de la vista · $ARG2$ recortadas por los límites horarios",
+    "description": "week-view.js: timetable composition and image export",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultWeekdays": {
+    "message": "Por defecto · 5 o 7 días",
+    "description": "week-view.js: Mon–Fri minimum, expand to Mon–Sun for weekend classes"
+  },
+  "specificWeek": {
+    "message": "Semana concreta",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "weekNumber": {
+    "message": "Número de semana",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "goToWeek": {
+    "message": "Ir",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "weekCount": {
+    "message": "$ARG1$ semanas · La semana 1 empieza el $ARG2$",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "specificWeekRange": {
+    "message": "Semana $ARG1$ · $ARG2$–$ARG3$ · $ARG4$ sesiones",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "specificWeekCaption": {
+    "message": "Semana $ARG1$ · $ARG2$–$ARG3$",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "specificWeekNote": {
+    "message": "Muestra las sesiones de esta semana sin filtrar por frecuencia. Las descargas usan las fechas de esta semana.",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "specificWeekEmpty": {
+    "message": "No se han cargado sesiones para esta semana.",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "displayTimezone": {
+    "message": "Zona horaria",
+    "description": "week-view.js: local display timezone; source calendar timezone remains unchanged"
+  },
+  "systemTimezone": {
+    "message": "Sistema · $ARG1$",
+    "description": "week-view.js: local display timezone; source calendar timezone remains unchanged",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "timezoneError": {
+    "message": "No se puede convertir la hora. Se usa America/Los_Angeles.",
+    "description": "week-view.js: local display timezone; source calendar timezone remains unchanged"
+  }
+}

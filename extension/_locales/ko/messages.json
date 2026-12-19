@@ -1,0 +1,1021 @@
+{
+  "name": {
+    "message": "TritonCal · UCSD 시간표 및 테마",
+    "description": "manifest.json"
+  },
+  "description": {
+    "message": "UCSD TSS 시간표를 미리 보고 내보내세요. 대시보드 카드를 정리하고 지원되는 캠퍼스 사이트에 다크 테마를 적용할 수 있습니다.",
+    "description": "manifest.json"
+  },
+  "actionTitle": {
+    "message": "TritonCal 열기",
+    "description": "manifest.json"
+  },
+  "schedule": {
+    "message": "시간표",
+    "description": "content.js"
+  },
+  "openWeek": {
+    "message": "시간표 열기",
+    "description": "content.js, popup.html"
+  },
+  "typical": {
+    "message": "주간 시간표",
+    "description": "content.js, week-view.js"
+  },
+  "final": {
+    "message": "기말고사",
+    "description": "content.js, week-view.js"
+  },
+  "loadingTab": {
+    "message": "현재 탭을 읽는 중…",
+    "description": "popup.html"
+  },
+  "openTss": {
+    "message": "TSS 사이트를 열고 확장 프로그램 아이콘을 클릭하세요.",
+    "description": "popup.js"
+  },
+  "popupHint": {
+    "message": "주간 수업과 기말고사를 확인하거나 일정을 내보내세요.",
+    "description": "popup.js"
+  },
+  "tabError": {
+    "message": "이 탭을 읽을 수 없습니다. TSS 홈을 새로고침하고 다시 시도하세요.",
+    "description": "popup.js"
+  },
+  "waitingRetry": {
+    "message": "아직 시간표를 받지 못했습니다. 확장 프로그램을 켠 상태로 TSS 홈을 새로고침하고 다시 시도하세요.",
+    "description": "popup.js"
+  },
+  "openError": {
+    "message": "시간표를 열 수 없습니다. TSS 홈을 새로고침하고 다시 시도하세요.",
+    "description": "popup.js"
+  },
+  "roomUnknown": {
+    "message": "강의실 미정",
+    "description": "content.js, week-view.js, offline.js"
+  },
+  "titleUnknown": {
+    "message": "강의명 미정",
+    "description": "week-view.js, offline.js"
+  },
+  "unnamedCourse": {
+    "message": "이름 없는 강의",
+    "description": "parser.js"
+  },
+  "dialogTitle": {
+    "message": "시간표 미리보기 및 내보내기",
+    "description": "week-view.js"
+  },
+  "typicalRange": {
+    "message": "주당 정규 시간대 $ARG1$개 · 불러온 $ARG2$주 자료 기준",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "finalRange": {
+    "message": "$ARG1$ — $ARG2$ · 일정 $ARG3$개",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "noFinalLoaded": {
+    "message": "불러온 기말고사 기간 일정이 없습니다",
+    "description": "week-view.js"
+  },
+  "closeWeek": {
+    "message": "주간 보기 닫기",
+    "description": "week-view.js"
+  },
+  "palette": {
+    "message": "단색 팔레트",
+    "description": "week-view.js"
+  },
+  "mist": {
+    "message": "안개색",
+    "description": "week-view.js"
+  },
+  "ocean": {
+    "message": "바다색",
+    "description": "week-view.js"
+  },
+  "lavender": {
+    "message": "라벤더",
+    "description": "week-view.js"
+  },
+  "sage": {
+    "message": "세이지",
+    "description": "week-view.js"
+  },
+  "olive": {
+    "message": "올리브",
+    "description": "week-view.js"
+  },
+  "sand": {
+    "message": "모래색",
+    "description": "week-view.js"
+  },
+  "rose": {
+    "message": "장미색",
+    "description": "week-view.js"
+  },
+  "swatchLabel": {
+    "message": "단색: $ARG1$",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "custom": {
+    "message": "사용자 지정",
+    "description": "week-view.js"
+  },
+  "customColor": {
+    "message": "사용자 지정 색상",
+    "description": "week-view.js"
+  },
+  "courseColors": {
+    "message": "과목별",
+    "description": "week-view.js, offline.js"
+  },
+  "mono": {
+    "message": "단색",
+    "description": "week-view.js, offline.js"
+  },
+  "exportIcs": {
+    "message": "ICS 다운로드 · 일정 $ARG1$개",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportOffline": {
+    "message": "HTML 다운로드",
+    "description": "week-view.js"
+  },
+  "typicalNote": {
+    "message": "최소 $ARG1$주에 걸쳐 반복되는 시간대만 표시합니다. 내보낼 때는 선택한 학기 또는 범위의 실제 날짜를 모두 포함합니다.",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "finalNote": {
+    "message": "UCSD 공식 기말고사 기간에 해당하는 일정을 표시합니다(2026년 가을~2027년 봄).",
+    "description": "week-view.js"
+  },
+  "unmarkedNote": {
+    "message": "TSS에 시험으로 표시되지 않은 일정이 $ARG1$개 있습니다. 강의 세부 정보의 Final Examination을 확인하세요.",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "unknownTermNote": {
+    "message": "이 달력에 없는 학기에서 TSS가 시험으로 표시한 일정도 포함됩니다. 기말고사 여부는 강의 세부 정보에서 확인하세요.",
+    "description": "week-view.js"
+  },
+  "typicalEmpty": {
+    "message": "반복 횟수 조건을 만족하는 수업이 없습니다.",
+    "description": "week-view.js"
+  },
+  "finalEmpty": {
+    "message": "아직 불러온 기말고사 기간 일정이 없습니다. 시험이 있을 수 있으니 TSS 강의 세부 정보의 Final Examination을 확인하고 홈에서 학기 전체를 불러올 때까지 기다리세요.",
+    "description": "week-view.js"
+  },
+  "exam": {
+    "message": "시험",
+    "description": "week-view.js, offline.js"
+  },
+  "finalEvent": {
+    "message": "기말고사 기간 일정",
+    "description": "week-view.js"
+  },
+  "offlineTitle": {
+    "message": "TritonCal · 시간표",
+    "description": "offline.js"
+  },
+  "offlineHeading": {
+    "message": "시간표",
+    "description": "offline.js"
+  },
+  "previousWeek": {
+    "message": "← 지난주",
+    "description": "offline.js"
+  },
+  "thisWeek": {
+    "message": "이번 주",
+    "description": "offline.js"
+  },
+  "nextWeek": {
+    "message": "다음 주 →",
+    "description": "offline.js"
+  },
+  "offlineSource": {
+    "message": "다운로드 시 일정 $ARG1$개 · $ARG2$–$ARG3$ · 이 오프라인 사본은 자동으로 갱신되지 않습니다.",
+    "description": "offline.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "offlineEmpty": {
+    "message": "이 파일에 일정이 없습니다.",
+    "description": "offline.js"
+  },
+  "offlineRange": {
+    "message": "$ARG1$ — $ARG2$ · 일정 $ARG3$개",
+    "description": "offline.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "noClasses": {
+    "message": "수업 없음",
+    "description": "offline.js"
+  },
+  "interfaceLanguage": {
+    "message": "언어",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "followBrowser": {
+    "message": "브라우저 언어 사용",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "languageEnglish": {
+    "message": "영어",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "languageChinese": {
+    "message": "중국어 간체",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "yourSchedule": {
+    "message": "내 시간표",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "scheduleSettings": {
+    "message": "시간표 설정",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "viewGroup": {
+    "message": "시간표 보기",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "appearance": {
+    "message": "화면 설정",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "exportGroup": {
+    "message": "다운로드",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "pacificTime": {
+    "message": "태평양 시간",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "localOnly": {
+    "message": "시간표는 이 기기에만 저장됩니다",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "themeLabel": {
+    "message": "테마",
+    "description": "popup.js, week-view.js, offline.js: theme preferences"
+  },
+  "followSystem": {
+    "message": "시스템 설정 따르기",
+    "description": "popup.js, week-view.js, offline.js: theme preferences"
+  },
+  "themeLight": {
+    "message": "라이트",
+    "description": "popup.js, week-view.js, offline.js: theme preferences"
+  },
+  "themeDark": {
+    "message": "다크",
+    "description": "popup.js, week-view.js, offline.js: theme preferences"
+  },
+  "colorSettings": {
+    "message": "강의 색상",
+    "description": "week-view.js: course colour controls"
+  },
+  "siteThemeLegend": {
+    "message": "웹사이트 화면 설정",
+    "description": "popup.js: independent website theme switches"
+  },
+  "siteThemeHint": {
+    "message": "활성화된 웹사이트에는 선택한 테마가 적용됩니다. 그룹을 끄면 원래 화면으로 돌아갑니다.",
+    "description": "options.js: independent website theme switches"
+  },
+  "siteThemeSso": {
+    "message": "UCSD SSO",
+    "description": "popup.js: website appearance group label"
+  },
+  "siteThemeCampus": {
+    "message": "UCSD 웹사이트",
+    "description": "popup.js: website appearance group label"
+  },
+  "siteThemeParking": {
+    "message": "UCSD Parking",
+    "description": "popup.js: website appearance group label"
+  },
+  "settingsTitle": {
+    "message": "설정",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsPageTitle": {
+    "message": "TritonCal 설정",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsIntro": {
+    "message": "페이지 기능, 언어, 테마 및 웹사이트 화면을 설정합니다.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "interfaceAppearance": {
+    "message": "인터페이스 설정",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "detailedSettings": {
+    "message": "상세 설정",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "openSettingsError": {
+    "message": "설정을 열 수 없습니다. 다시 시도하세요.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "browserLanguageSummary": {
+    "message": "브라우저: $ARG1$",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "systemThemeSummary": {
+    "message": "시스템: $ARG1$",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "appearanceSummary": {
+    "message": "$ARG1$ · $ARG2$",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "siteThemeCount": {
+    "message": "$ARG2$개 그룹 중 $ARG1$개 사용 중",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "settingsAppearanceHint": {
+    "message": "TritonCal의 화면을 설정합니다. 활성화된 웹사이트에도 같은 테마가 적용됩니다.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsLanguageHint": {
+    "message": "브라우저 언어 사용을 선택하면 브라우저 인터페이스 언어를 따릅니다.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsThemeHint": {
+    "message": "시스템 테마가 바뀌면 자동으로 반영됩니다.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsAbout": {
+    "message": "TritonCal 정보",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsAboutDescription": {
+    "message": "TSS 시간표를 미리 보고 이 기기에서 웹사이트 화면을 설정합니다.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsLocalNote": {
+    "message": "변경 사항은 자동으로 적용되며 이 브라우저에만 저장됩니다.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsVersion": {
+    "message": "버전 $ARG1$",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteDescriptionTss": {
+    "message": "학생 포털 페이지",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionCanvas": {
+    "message": "강의 페이지 및 학습 도구",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionPodcast": {
+    "message": "강의 목록 및 재생 페이지",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionSso": {
+    "message": "UCSD 로그인 및 오류 화면",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionCampus": {
+    "message": "일부 UCSD 정보 사이트",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionParking": {
+    "message": "UCSD 주차 포털 화면",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionPrairielearn": {
+    "message": "강의 및 평가 화면 구성",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionHdh": {
+    "message": "기숙사 포털 및 학부생 기숙사 사이트",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "popupCurrentPage": {
+    "message": "현재 페이지",
+    "description": "popup.js"
+  },
+  "popupBrowserPage": {
+    "message": "이 브라우저 페이지에서는 화면 설정을 사용할 수 없습니다.",
+    "description": "popup.js"
+  },
+  "popupTabUnavailable": {
+    "message": "현재 페이지를 확인하지 못했습니다. 다시 확인하세요.",
+    "description": "popup.js"
+  },
+  "popupSiteUnsupported": {
+    "message": "이 사이트는 화면 설정을 지원하지 않습니다.",
+    "description": "popup.js"
+  },
+  "popupSiteDark": {
+    "message": "다크 테마 적용됨",
+    "description": "popup.js"
+  },
+  "popupSiteDarkAuto": {
+    "message": "다크 · 시스템 설정",
+    "description": "popup.js"
+  },
+  "popupSiteOriginal": {
+    "message": "사이트 원래 화면",
+    "description": "popup.js"
+  },
+  "popupSiteOriginalAuto": {
+    "message": "원래 화면 · 시스템 설정",
+    "description": "popup.js"
+  },
+  "popupSiteDisabled": {
+    "message": "이 웹사이트 그룹의 화면 설정이 꺼져 있습니다.",
+    "description": "popup.js"
+  },
+  "popupSiteExcluded": {
+    "message": "이 로그인 페이지는 원래 화면을 유지합니다.",
+    "description": "popup.js"
+  },
+  "popupSiteLoading": {
+    "message": "사이트 화면 설정을 기다리는 중…",
+    "description": "popup.js"
+  },
+  "popupSiteUnavailable": {
+    "message": "사이트 화면 설정을 확인하지 못했습니다.",
+    "description": "popup.js"
+  },
+  "popupSiteLoadingHint": {
+    "message": "페이지가 모두 로드되면 다시 확인하세요.",
+    "description": "popup.js"
+  },
+  "popupSiteUnavailableHint": {
+    "message": "확장 프로그램을 업데이트한 후 이 페이지를 새로고침해 다시 연결하세요.",
+    "description": "popup.js"
+  },
+  "popupCheckAgain": {
+    "message": "다시 확인",
+    "description": "popup.js"
+  },
+  "popupScheduleChecking": {
+    "message": "시간표 준비 상태 확인 중…",
+    "description": "popup.js"
+  },
+  "popupScheduleUnavailable": {
+    "message": "시간표를 사용할 수 없습니다. TSS 홈을 새로고침하고 다시 확인하세요.",
+    "description": "popup.js"
+  },
+  "popupScheduleOpenError": {
+    "message": "시간표를 열 수 없습니다. 상태를 확인한 후 다시 시도하세요.",
+    "description": "popup.js"
+  },
+  "popupScheduleReady": {
+    "message": "시간표가 준비되었습니다.",
+    "description": "popup.js"
+  },
+  "featureSettings": {
+    "message": "페이지 기능"
+  },
+  "scheduleExportFeature": {
+    "message": "시간표 내보내기"
+  },
+  "scheduleExportFeatureHint": {
+    "message": "TSS의 Upcoming Classes 제목 표시줄 오른쪽에 Export 버튼을 표시합니다."
+  },
+  "exportEntry": {
+    "message": "Export"
+  },
+  "exportEntryHint": {
+    "message": "Preview and export schedule"
+  },
+  "exportEntryWaiting": {
+    "message": "Waiting for TSS to load your schedule."
+  },
+  "pageAppearanceToggle": {
+    "message": "다크 모드"
+  },
+  "addressShowShort": {
+    "message": "Show"
+  },
+  "addressHideShort": {
+    "message": "Hide"
+  },
+  "showAddress": {
+    "message": "Show address"
+  },
+  "hideAddress": {
+    "message": "Hide address"
+  },
+  "profilePrivacyFeature": {
+    "message": "개인정보 보호 강화"
+  },
+  "profilePrivacyFeatureHint": {
+    "message": "Student Overview에서 사진을 흐리게 처리하고 우편 주소를 숨깁니다. 사진에 마우스를 올리면 원본이 보이고 Show를 누르면 주소가 표시됩니다."
+  },
+  "copyStudentId": {
+    "message": "Copy student ID"
+  },
+  "copyStudentIdFeature": {
+    "message": "학번 복사"
+  },
+  "copyStudentIdFeatureHint": {
+    "message": "학번 옆에 복사 버튼을 추가하고 직접 선택할 수 있게 합니다."
+  },
+  "studentIdCopied": {
+    "message": "Copied"
+  },
+  "studentIdCopyFailed": {
+    "message": "Copy failed"
+  },
+  "podcastPlayerFeature": {
+    "message": "버튼 및 단축키 수정"
+  },
+  "podcastPlayerFeatureHint": {
+    "message": "선택한 수정 사항을 모든 강의에 적용합니다."
+  },
+  "podcastFullscreenFeature": {
+    "message": "전체 화면 조작"
+  },
+  "podcastFullscreenFeatureHint": {
+    "message": "버튼과 자막 위치를 고정합니다. 영상이나 CC를 클릭한 뒤에도 스페이스바와 방향키를 사용할 수 있습니다."
+  },
+  "podcastVolumeFeature": {
+    "message": "음량 기억"
+  },
+  "podcastVolumeFeatureHint": {
+    "message": "음소거를 해제한 뒤 새로고침하거나 강의를 바꿔도 복원된 음량을 유지합니다."
+  },
+  "headerCardsFeature": {
+    "message": "상단 바 카드"
+  },
+  "headerCardsFeatureHint": {
+    "message": "선택한 Student Overview 카드를 상단 바로 이동합니다. 카드 이름을 클릭하면 열립니다."
+  },
+  "headerCardSelection": {
+    "message": "기능을 켜면 이동할 카드"
+  },
+  "headerCardsMenu": {
+    "message": "Cards"
+  },
+  "headerCard02": {
+    "message": "평생교육원(DES)"
+  },
+  "headerCard00": {
+    "message": "UCSD 동문"
+  },
+  "headerCard01": {
+    "message": "TSS 앱"
+  },
+  "headerCard03": {
+    "message": "추가 링크"
+  },
+  "headerCard12": {
+    "message": "예정된 수업"
+  },
+  "headerCard05": {
+    "message": "신청한 강의"
+  },
+  "headerCard08": {
+    "message": "개인정보"
+  },
+  "headerCardShort00": {
+    "message": "Alumni"
+  },
+  "headerCardShort02": {
+    "message": "DES"
+  },
+  "smartLayoutFeature": {
+    "message": "스마트 카드 배치"
+  },
+  "smartLayoutFeatureHint": {
+    "message": "화면 너비와 콘텐츠 높이에 맞춰 TSS 카드를 배치합니다."
+  },
+  "globalSettings": {
+    "message": "전체 설정"
+  },
+  "globalSettingsHint": {
+    "message": "TritonCal의 기본값을 설정합니다."
+  },
+  "settingsGeneral": {
+    "message": "일반"
+  },
+  "siteSettings": {
+    "message": "웹사이트 설정"
+  },
+  "settingsNavigation": {
+    "message": "설정 탐색"
+  },
+  "globalTheme": {
+    "message": "전체 테마"
+  },
+  "globalThemeHint": {
+    "message": "TritonCal과 전체 테마를 따르는 웹사이트에 적용됩니다."
+  },
+  "followGlobal": {
+    "message": "전체 테마 따르기"
+  },
+  "siteAppearanceEnabled": {
+    "message": "화면 맞춤 설정"
+  },
+  "siteAppearanceEnabledHint": {
+    "message": "끄면 웹사이트의 원래 화면을 사용합니다."
+  },
+  "siteResolvedTheme": {
+    "message": "현재: $THEME$",
+    "placeholders": {
+      "theme": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOriginalAppearance": {
+    "message": "웹사이트의 원래 화면을 사용하고 있습니다."
+  },
+  "coveredWebsites": {
+    "message": "지원 웹사이트"
+  },
+  "projectLink": {
+    "message": "GitHub 프로젝트"
+  },
+  "privacyLink": {
+    "message": "개인정보 처리방침"
+  },
+  "popupSiteDarkGlobal": {
+    "message": "다크 · 전체 테마"
+  },
+  "popupSiteOriginalGlobal": {
+    "message": "원래 화면 · 전체 테마"
+  },
+  "otherWebsites": {
+    "message": "기타 웹사이트"
+  },
+  "finalReliabilityNote": {
+    "message": "시험 표시와 기말고사 기간 필터에 오류나 누락이 있을 수 있습니다. 실제 강의별 시험 일정을 따르세요.",
+    "description": "Small-print reliability note in the Final view"
+  },
+  "quarterLabel": {
+    "message": "학기",
+    "description": "Export quarter selection"
+  },
+  "quarterUnknown": {
+    "message": "미분류 일정",
+    "description": "Export quarter selection"
+  },
+  "quarterLoading": {
+    "message": "학기 정보를 불러오는 중…",
+    "description": "Export quarter selection"
+  },
+  "quarterLoadError": {
+    "message": "학기 정보를 불러오지 못했습니다.",
+    "description": "Export quarter selection"
+  },
+  "quarterCalendarHint": {
+    "message": "학사 일정에 따라 학기를 구분했습니다.",
+    "description": "Export quarter selection"
+  },
+  "quarterUnassignedHint": {
+    "message": "일부 일정의 학기를 확인하지 못했습니다.",
+    "description": "Export quarter selection"
+  },
+  "quarterRetry": {
+    "message": "다시 시도",
+    "description": "Export quarter selection"
+  },
+  "customDateRange": {
+    "message": "날짜 범위 지정",
+    "description": "Export date range selection"
+  },
+  "dateRangeStart": {
+    "message": "시작일",
+    "description": "Export date range selection"
+  },
+  "dateRangeEnd": {
+    "message": "종료일",
+    "description": "Export date range selection"
+  },
+  "applyDateRange": {
+    "message": "날짜 적용",
+    "description": "Export date range selection"
+  },
+  "invalidDateRange": {
+    "message": "올바른 날짜를 입력하세요. 시작일은 종료일보다 늦을 수 없습니다.",
+    "description": "Export date range selection"
+  },
+  "appliedDateRange": {
+    "message": "적용됨: $ARG1$ – $ARG2$",
+    "description": "Export date range selection",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "dateRangeEmpty": {
+    "message": "선택한 날짜 범위에 불러온 일정이 없습니다.",
+    "description": "Export date range selection"
+  },
+  "typicalMultiQuarterRange": {
+    "message": "$ARG2$개 학기에 정규 시간대 $ARG1$개",
+    "description": "Export date range selection",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "typicalMultiQuarterNote": {
+    "message": "반복되는 시간대는 학기별로 계산합니다. 내보낼 때는 선택한 모든 실제 날짜가 포함됩니다.",
+    "description": "Export date range selection"
+  },
+  "composition": {
+    "message": "구성",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "weekdayRange": {
+    "message": "요일 범위",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "weekdaysOnly": {
+    "message": "월~금",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "wholeWeek": {
+    "message": "월~일",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "fitClasses": {
+    "message": "수업에 맞춤",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "manualRange": {
+    "message": "요일 선택",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "rangeFrom": {
+    "message": "시작",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "rangeThrough": {
+    "message": "끝",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "rangeUntil": {
+    "message": "종료",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "timeArrangement": {
+    "message": "시간 배치",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "fitTime": {
+    "message": "수업에 맞춰 시간축 조정",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "allHours": {
+    "message": "하루 전체 · 00:00–24:00",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "manualTime": {
+    "message": "시간 범위 선택",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "compactTime": {
+    "message": "빈 시간 없이 배치",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "scheduleStyle": {
+    "message": "시간표 스타일",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "styleFiori": {
+    "message": "Fiori",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "styleNeumorphism": {
+    "message": "Neumorphism",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "styleClassic": {
+    "message": "TritonLink Classic",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "pictureRatio": {
+    "message": "이미지 비율"
+  },
+  "ratioWindow": {
+    "message": "미리보기 창에 맞춤"
+  },
+  "showPictureCaption": {
+    "message": "보기 및 시간대 표시"
+  },
+  "pictureColorScheme": {
+    "message": "라이트 / 다크",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "exportPng": {
+    "message": "PNG 다운로드",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "exportSvg": {
+    "message": "SVG 다운로드",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "imageExportError": {
+    "message": "이미지를 내보내지 못했습니다. 다시 시도하세요.",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "displayRangeHint": {
+    "message": "화면 밖 시간대 $ARG1$개 · 일부 잘린 시간대 $ARG2$개",
+    "description": "week-view.js: timetable composition and image export",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultWeekdays": {
+    "message": "기본 · 5일 또는 7일",
+    "description": "week-view.js: Mon–Fri minimum, expand to Mon–Sun for weekend classes"
+  },
+  "specificWeek": {
+    "message": "특정 주",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "weekNumber": {
+    "message": "주차",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "goToWeek": {
+    "message": "이동",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "weekCount": {
+    "message": "총 $ARG1$주 · 1주 차 시작일 $ARG2$",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "specificWeekRange": {
+    "message": "$ARG1$주 차 · $ARG2$–$ARG3$ · 수업 $ARG4$개",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "specificWeekCaption": {
+    "message": "$ARG1$주 차 · $ARG2$–$ARG3$",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "specificWeekNote": {
+    "message": "반복 횟수와 상관없이 이번 주에 실제로 있는 수업을 표시합니다. 다운로드는 이번 주 날짜로 제한됩니다.",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "specificWeekEmpty": {
+    "message": "이번 주에 불러온 수업이 없습니다.",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "displayTimezone": {
+    "message": "표시 시간대",
+    "description": "week-view.js: local display timezone; source calendar timezone remains unchanged"
+  },
+  "systemTimezone": {
+    "message": "시스템 · $ARG1$",
+    "description": "week-view.js: local display timezone; source calendar timezone remains unchanged",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "timezoneError": {
+    "message": "시간 변환을 사용할 수 없어 America/Los_Angeles로 표시합니다.",
+    "description": "week-view.js: local display timezone; source calendar timezone remains unchanged"
+  }
+}

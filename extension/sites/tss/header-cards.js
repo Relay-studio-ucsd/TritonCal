@@ -1,6 +1,6 @@
 (() => {
   const features = globalThis.TritonCalFeatures;
-  const i18n = globalThis.TritonCalI18n;
+  const { tssLabel } = globalThis.TritonCalI18n;
   const sites = globalThis.TritonCalSitePreferences;
   const layoutId = "application-YStudent-Overview-component---mainView--ovpLayout";
   const marker = "data-tritoncal-header-card";
@@ -78,11 +78,11 @@
     const bar = document.createElement("div");
     bar.id = barId;
     bar.setAttribute("role", "group");
-    bar.setAttribute("aria-label", i18n.t("headerCardsFeature"));
+    bar.setAttribute("aria-label", tssLabel("headerCardsFeature"));
     const more = document.createElement("button");
     more.type = "button";
     more.hidden = true;
-    more.title = i18n.t("headerCardsMenu");
+    more.title = tssLabel("headerCardsMenu");
     more.setAttribute("aria-label", more.title);
     more.innerHTML = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg>';
     const tray = document.createElement("div");
@@ -106,8 +106,8 @@
       const trigger = document.createElement("button");
       trigger.type = "button";
       trigger.className = "tc-card-trigger";
-      trigger.title = i18n.t("headerCard" + code);
-      trigger.textContent = i18n.t("headerCardShort" + code) || trigger.title;
+      trigger.title = tssLabel("headerCard" + code);
+      trigger.textContent = tssLabel("headerCardShort" + code) || trigger.title;
       trigger.setAttribute("aria-label", trigger.title);
       trigger.setAttribute("aria-controls", node.id);
       trigger.setAttribute("aria-expanded", "false");
@@ -216,7 +216,6 @@
       reconcile();
     }
     features.onChange(sync);
-    i18n.onChange(() => { reset(); sync(); });
     window.addEventListener("hashchange", sync);
     sync();
   }

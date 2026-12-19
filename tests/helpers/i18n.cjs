@@ -2,7 +2,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 function catalogFor(locale) {
-  const folder = locale === "zh-CN" ? "zh_CN" : "en";
+  const folder = ({ "zh-CN":"zh_CN", "zh-TW":"zh_TW", "es-US":"es", "ko-KR":"ko",
+    "ja-JP":"ja", "vi-VN":"vi", "fil-PH":"fil" })[locale] || "en";
   return JSON.parse(fs.readFileSync(path.join(__dirname, "../../extension/_locales", folder, "messages.json"), "utf8"));
 }
 

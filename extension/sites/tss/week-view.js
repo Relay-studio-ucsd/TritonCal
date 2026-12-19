@@ -86,7 +86,8 @@
       .date-range button:hover { background: var(--tc-hover); }
       .date-error { color: var(--tc-note-text); font-size: 11px; margin: 0; }
       .segmented { display: flex; padding: 4px; gap: 3px; border-radius: 4px; background: var(--tc-segment); }
-      .segmented button { flex: 1; border: 0; border-radius: 3px; background: transparent; color: var(--tc-muted); padding: 8px 4px; font-size: 12px; line-height: 1.3; }
+      :host(:lang(ko)) .segmented button { word-break: keep-all; }
+      .segmented button { text-wrap: balance; flex: 1; border: 0; border-radius: 3px; background: transparent; color: var(--tc-muted); padding: 8px 4px; font-size: 12px; line-height: 1.3; }
       .segmented button.selected { background: var(--tc-surface); color: var(--tc-accent-text); font-weight: 650; box-shadow: inset 0 0 0 1px var(--tc-accent-text); }
       .segmented button:hover { color: var(--tc-accent-text); }
       .export-group { margin-top: auto; }

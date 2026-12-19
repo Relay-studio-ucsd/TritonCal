@@ -12,6 +12,7 @@ test("打包白名单排除私人数据，ZIP 清单与扩展版本一致", () =
     fs.cpSync(path.join(root, "extension"), path.join(temp, "extension"), { recursive: true });
     fs.mkdirSync(path.join(temp, "scripts"));
     fs.copyFileSync(path.join(root, "scripts/package.cjs"), path.join(temp, "scripts/package.cjs"));
+    fs.copyFileSync(path.join(root, "scripts/build-locales.cjs"), path.join(temp, "scripts/build-locales.cjs"));
     fs.writeFileSync(path.join(temp, "extension/private.json"), "do-not-distribute");
     fs.writeFileSync(path.join(temp, "extension/.DS_Store"), "finder metadata");
     execFileSync(process.execPath, [path.join(temp, "scripts/package.cjs")]);
@@ -20,7 +21,7 @@ test("打包白名单排除私人数据，ZIP 清单与扩展版本一致", () =
       const zip = fs.readFileSync(path.join(temp, "out", `tritoncal-${kind}-${version}.zip`));
       const end = zip.subarray(-22);
       assert.equal(end.readUInt32LE(0), 0x06054b50);
-      assert.equal(end.readUInt16LE(10), 44);
+      assert.equal(end.readUInt16LE(10), 50);
       let cursor = end.readUInt32LE(16);
       const names = [];
       while (cursor < zip.length - 22) {
@@ -35,12 +36,12 @@ test("打包白名单排除私人数据，ZIP 清单与扩展版本一致", () =
         names.push(name);
         cursor += 46 + length;
       }
-      assert.equal(names.length, 44);
+      assert.equal(names.length, 50);
       assert.ok(names.includes(prefix + "sites/podcast/player.css"));
       assert.ok(names.includes(prefix + "sites/podcast/player.js"));
       assert.ok(names.includes(prefix + "sites/tss/header-cards.js"));
       assert.ok(names.includes(prefix + "sites/tss/personal-details.js"));
-      for (const name of ["sites/tss/dashboard.js", "shared/features.js", "sites/tss/export-entry.js", "shared/locales.js", "shared/i18n.js", "shared/theme.js", "shared/site-preferences.js", "shared/site-theme.js", "sites/tss/site-theme.css", "sites/canvas/site-theme.css", "sites/podcast/site-theme.css", "sites/sso/site-theme.css", "sites/campus/site-theme.css", "sites/parking/site-theme.css", "sites/prairielearn/site-theme.css", "sites/hdh/site-theme.css", "sites/tss/plan.js", "sites/tss/timetable-image.js", "_locales/en/messages.json", "_locales/zh_CN/messages.json", "PRIVACY.md"]) {
+      for (const name of ["sites/tss/dashboard.js", "shared/features.js", "sites/tss/export-entry.js", "shared/locales.js", "shared/i18n.js", "shared/theme.js", "shared/site-preferences.js", "shared/site-theme.js", "sites/tss/site-theme.css", "sites/canvas/site-theme.css", "sites/podcast/site-theme.css", "sites/sso/site-theme.css", "sites/campus/site-theme.css", "sites/parking/site-theme.css", "sites/prairielearn/site-theme.css", "sites/hdh/site-theme.css", "sites/tss/plan.js", "sites/tss/timetable-image.js", ...["en","zh_CN","es","zh_TW","ko","vi","ja","fil"].map(id => `_locales/${id}/messages.json`), "PRIVACY.md"]) {
         assert.ok(names.includes(prefix + name));
       }
       assert.ok(names.includes(`${prefix}manifest.json`));

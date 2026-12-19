@@ -570,7 +570,7 @@
     "message": "课表导出"
   },
   "scheduleExportFeatureHint": {
-    "message": "在 TSS 的 Upcoming Classes 标题栏右侧显示导出按钮。"
+    "message": "在 TSS 的 Upcoming Classes 标题栏右侧显示 Export 按钮。"
   },
   "exportEntry": {
     "message": "导出"
@@ -589,7 +589,7 @@
   "showAddress": { "message": "显示地址" },
   "hideAddress": { "message": "隐藏地址" },
   "profilePrivacyFeature": { "message": "隐私增强" },
-  "profilePrivacyFeatureHint": { "message": "在 TSS 首页模糊头像并收起通讯地址。鼠标悬停在头像上可临时查看原图，点击「显示」可展开地址。" },
+  "profilePrivacyFeatureHint": { "message": "在 TSS 首页模糊头像并收起通讯地址。鼠标悬停在头像上可临时查看原图，点击 Show 可展开地址。" },
   "copyStudentId": { "message": "复制学号" },
   "copyStudentIdFeature": { "message": "学号复制" },
   "copyStudentIdFeatureHint": { "message": "在学号旁添加复制按钮，也可手动选中学号。" },

@@ -1,5 +1,5 @@
 (() => {
-  const i18n = globalThis.TritonCalI18n;
+  const { tssLabel } = globalThis.TritonCalI18n;
   const sites = globalThis.TritonCalSitePreferences;
   const features = globalThis.TritonCalFeatures;
   const cardId = "application-YStudent-Overview-component---card08Original--quickViewCard";
@@ -102,12 +102,12 @@
     function showAddress(show) {
       expanded = show;
       toggle.button.setAttribute("aria-expanded", String(show));
-      toggle.paint(show ? "hide" : "show", i18n.t(show ? "hideAddress" : "showAddress"),
-        i18n.t(show ? "addressHideShort" : "addressShowShort"));
+      toggle.paint(show ? "hide" : "show", tssLabel(show ? "hideAddress" : "showAddress"),
+        tssLabel(show ? "addressHideShort" : "addressShowShort"));
     }
     function resetCopy() {
       clearTimeout(timer);
-      copy.paint("copy", i18n.t("copyStudentId"));
+      copy.paint("copy", tssLabel("copyStudentId"));
     }
     toggle.button.addEventListener("click", event => {
       if (event.isTrusted) showAddress(!expanded);
@@ -125,7 +125,7 @@
         }
       } catch { /* 被浏览器拒绝时仍可手动选择编号。 */ }
       if (source !== studentId) return;
-      const message = i18n.t(success ? "studentIdCopied" : "studentIdCopyFailed");
+      const message = tssLabel(success ? "studentIdCopied" : "studentIdCopyFailed");
       copy.paint(success ? "done" : "error", message, message);
       clearTimeout(timer);
       timer = setTimeout(resetCopy, 1800);
@@ -173,13 +173,11 @@
     }
     const observer = new MutationObserver(reconcile);
     observer.observe(document, { childList: true, subtree: true });
-    const unsubscribe = i18n.onChange(() => { showAddress(expanded); resetCopy(); });
     const collapse = () => showAddress(false);
     window.addEventListener("pagehide", collapse);
     reconcile();
     function stop() {
       observer.disconnect();
-      unsubscribe();
       window.removeEventListener("pagehide", collapse);
       clearTimeout(timer);
       toggle.button.remove();

@@ -1,0 +1,1021 @@
+{
+  "name": {
+    "message": "TritonCal · UCSD 時間割とテーマ",
+    "description": "manifest.json"
+  },
+  "description": {
+    "message": "UCSD TSS の時間割のプレビューと書き出し、ダッシュボードのカード整理、対応する学内サイトのダークテーマ設定ができます。",
+    "description": "manifest.json"
+  },
+  "actionTitle": {
+    "message": "TritonCal を開く",
+    "description": "manifest.json"
+  },
+  "schedule": {
+    "message": "時間割",
+    "description": "content.js"
+  },
+  "openWeek": {
+    "message": "時間割を開く",
+    "description": "content.js, popup.html"
+  },
+  "typical": {
+    "message": "通常週",
+    "description": "content.js, week-view.js"
+  },
+  "final": {
+    "message": "期末試験",
+    "description": "content.js, week-view.js"
+  },
+  "loadingTab": {
+    "message": "現在のタブを読み込み中…",
+    "description": "popup.html"
+  },
+  "openTss": {
+    "message": "TSS サイトを開き、拡張機能のアイコンをクリックしてください。",
+    "description": "popup.js"
+  },
+  "popupHint": {
+    "message": "毎週の授業や期末試験を確認し、予定をカレンダーに書き出せます。",
+    "description": "popup.js"
+  },
+  "tabError": {
+    "message": "このタブを読み取れません。TSS ホームを再読み込みしてからもう一度お試しください。",
+    "description": "popup.js"
+  },
+  "waitingRetry": {
+    "message": "時間割をまだ受信していません。拡張機能を有効にしたまま TSS ホームを再読み込みしてください。",
+    "description": "popup.js"
+  },
+  "openError": {
+    "message": "時間割を開けません。TSS ホームを再読み込みしてからもう一度お試しください。",
+    "description": "popup.js"
+  },
+  "roomUnknown": {
+    "message": "教室未定",
+    "description": "content.js, week-view.js, offline.js"
+  },
+  "titleUnknown": {
+    "message": "科目名未定",
+    "description": "week-view.js, offline.js"
+  },
+  "unnamedCourse": {
+    "message": "名称未設定の科目",
+    "description": "parser.js"
+  },
+  "dialogTitle": {
+    "message": "時間割のプレビューと書き出し",
+    "description": "week-view.js"
+  },
+  "typicalRange": {
+    "message": "週 $ARG1$ コマ · 読み込み済みの $ARG2$ 週間に基づく",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "finalRange": {
+    "message": "$ARG1$ — $ARG2$ · 予定 $ARG3$ 件",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "noFinalLoaded": {
+    "message": "期末試験期間の予定はまだ読み込まれていません",
+    "description": "week-view.js"
+  },
+  "closeWeek": {
+    "message": "週間表示を閉じる",
+    "description": "week-view.js"
+  },
+  "palette": {
+    "message": "単色パレット",
+    "description": "week-view.js"
+  },
+  "mist": {
+    "message": "ミストブルー",
+    "description": "week-view.js"
+  },
+  "ocean": {
+    "message": "オーシャンブルー",
+    "description": "week-view.js"
+  },
+  "lavender": {
+    "message": "ラベンダー",
+    "description": "week-view.js"
+  },
+  "sage": {
+    "message": "セージ",
+    "description": "week-view.js"
+  },
+  "olive": {
+    "message": "オリーブ",
+    "description": "week-view.js"
+  },
+  "sand": {
+    "message": "サンド",
+    "description": "week-view.js"
+  },
+  "rose": {
+    "message": "ローズ",
+    "description": "week-view.js"
+  },
+  "swatchLabel": {
+    "message": "単色：$ARG1$",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "custom": {
+    "message": "カスタム",
+    "description": "week-view.js"
+  },
+  "customColor": {
+    "message": "カスタムカラー",
+    "description": "week-view.js"
+  },
+  "courseColors": {
+    "message": "科目別",
+    "description": "week-view.js, offline.js"
+  },
+  "mono": {
+    "message": "単色",
+    "description": "week-view.js, offline.js"
+  },
+  "exportIcs": {
+    "message": "ICS をダウンロード · $ARG1$ 件",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportOffline": {
+    "message": "HTML をダウンロード",
+    "description": "week-view.js"
+  },
+  "typicalNote": {
+    "message": "同じ時間帯に $ARG1$ 週以上ある授業を表示します。書き出しには選択した学期または期間の実際の日付がすべて含まれます。",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "finalNote": {
+    "message": "UCSD 公式の期末試験期間（2026 年秋学期〜2027 年春学期）に該当する予定を表示します。",
+    "description": "week-view.js"
+  },
+  "unmarkedNote": {
+    "message": "$ARG1$ 件の予定に TSS の試験マークがありません。科目詳細の Final Examination をご確認ください。",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "unknownTermNote": {
+    "message": "このカレンダーにない学期でも TSS で試験と記された予定を含みます。期末試験かどうかは科目詳細をご確認ください。",
+    "description": "week-view.js"
+  },
+  "typicalEmpty": {
+    "message": "表示回数の条件を満たす授業はありません。",
+    "description": "week-view.js"
+  },
+  "finalEmpty": {
+    "message": "期末試験期間の予定はまだ読み込まれていません。試験がある場合もあります。TSS の科目詳細で Final Examination を確認し、ホームで学期全体が読み込まれるまでお待ちください。",
+    "description": "week-view.js"
+  },
+  "exam": {
+    "message": "試験",
+    "description": "week-view.js, offline.js"
+  },
+  "finalEvent": {
+    "message": "期末試験期間の予定",
+    "description": "week-view.js"
+  },
+  "offlineTitle": {
+    "message": "TritonCal · 時間割",
+    "description": "offline.js"
+  },
+  "offlineHeading": {
+    "message": "時間割",
+    "description": "offline.js"
+  },
+  "previousWeek": {
+    "message": "← 前の週",
+    "description": "offline.js"
+  },
+  "thisWeek": {
+    "message": "今週",
+    "description": "offline.js"
+  },
+  "nextWeek": {
+    "message": "次の週 →",
+    "description": "offline.js"
+  },
+  "offlineSource": {
+    "message": "ダウンロード時の予定 $ARG1$ 件 · $ARG2$–$ARG3$ · このオフライン版は自動更新されません。",
+    "description": "offline.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "offlineEmpty": {
+    "message": "このファイルには予定がありません。",
+    "description": "offline.js"
+  },
+  "offlineRange": {
+    "message": "$ARG1$ — $ARG2$ · 予定 $ARG3$ 件",
+    "description": "offline.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "noClasses": {
+    "message": "授業なし",
+    "description": "offline.js"
+  },
+  "interfaceLanguage": {
+    "message": "言語",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "followBrowser": {
+    "message": "ブラウザに合わせる",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "languageEnglish": {
+    "message": "英語",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "languageChinese": {
+    "message": "簡体字中国語",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "yourSchedule": {
+    "message": "自分の時間割",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "scheduleSettings": {
+    "message": "時間割の設定",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "viewGroup": {
+    "message": "時間割の表示",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "appearance": {
+    "message": "外観",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "exportGroup": {
+    "message": "ダウンロード",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "pacificTime": {
+    "message": "太平洋時間",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "localOnly": {
+    "message": "時間割はこの端末にのみ保存されます",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "themeLabel": {
+    "message": "テーマ",
+    "description": "popup.js, week-view.js, offline.js: theme preferences"
+  },
+  "followSystem": {
+    "message": "システムに合わせる",
+    "description": "popup.js, week-view.js, offline.js: theme preferences"
+  },
+  "themeLight": {
+    "message": "ライト",
+    "description": "popup.js, week-view.js, offline.js: theme preferences"
+  },
+  "themeDark": {
+    "message": "ダーク",
+    "description": "popup.js, week-view.js, offline.js: theme preferences"
+  },
+  "colorSettings": {
+    "message": "科目の色",
+    "description": "week-view.js: course colour controls"
+  },
+  "siteThemeLegend": {
+    "message": "サイトの外観",
+    "description": "popup.js: independent website theme switches"
+  },
+  "siteThemeHint": {
+    "message": "有効なサイトには選択したテーマが適用されます。グループをオフにすると元の外観に戻ります。",
+    "description": "options.js: independent website theme switches"
+  },
+  "siteThemeSso": {
+    "message": "UCSD SSO",
+    "description": "popup.js: website appearance group label"
+  },
+  "siteThemeCampus": {
+    "message": "UCSD サイト",
+    "description": "popup.js: website appearance group label"
+  },
+  "siteThemeParking": {
+    "message": "UCSD Parking",
+    "description": "popup.js: website appearance group label"
+  },
+  "settingsTitle": {
+    "message": "設定",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsPageTitle": {
+    "message": "TritonCal の設定",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsIntro": {
+    "message": "ページ機能、言語、テーマ、サイトの外観を設定します。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "interfaceAppearance": {
+    "message": "インターフェースの外観",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "detailedSettings": {
+    "message": "詳細設定",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "openSettingsError": {
+    "message": "設定を開けません。もう一度お試しください。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "browserLanguageSummary": {
+    "message": "ブラウザ：$ARG1$",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "systemThemeSummary": {
+    "message": "システム：$ARG1$",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "appearanceSummary": {
+    "message": "$ARG1$ · $ARG2$",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "siteThemeCount": {
+    "message": "$ARG2$ グループ中 $ARG1$ グループが有効",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "settingsAppearanceHint": {
+    "message": "TritonCal の外観を選択します。有効なサイトにも同じテーマが適用されます。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsLanguageHint": {
+    "message": "「ブラウザに合わせる」ではブラウザの表示言語を使います。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsThemeHint": {
+    "message": "システムのテーマを変更すると自動で切り替わります。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsAbout": {
+    "message": "TritonCal について",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsAboutDescription": {
+    "message": "TSS 時間割のプレビューと、この端末でのサイトの外観設定。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsLocalNote": {
+    "message": "変更は自動で適用され、このブラウザにのみ保存されます。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsVersion": {
+    "message": "バージョン $ARG1$",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteDescriptionTss": {
+    "message": "学生ポータル。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionCanvas": {
+    "message": "授業ページと学習ツール。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionPodcast": {
+    "message": "講義一覧と再生ページ。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionSso": {
+    "message": "UCSD のログイン画面とエラー画面。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionCampus": {
+    "message": "一部の UCSD 情報サイト。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionParking": {
+    "message": "UCSD 駐車場ポータルの外観。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionPrairielearn": {
+    "message": "授業と課題のレイアウト。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionHdh": {
+    "message": "学生寮ポータルと学部生向け住居サイト。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "popupCurrentPage": {
+    "message": "現在のページ",
+    "description": "popup.js"
+  },
+  "popupBrowserPage": {
+    "message": "このブラウザページでは外観を変更できません。",
+    "description": "popup.js"
+  },
+  "popupTabUnavailable": {
+    "message": "現在のページを特定できません。もう一度確認してください。",
+    "description": "popup.js"
+  },
+  "popupSiteUnsupported": {
+    "message": "このサイトは外観の変更に対応していません。",
+    "description": "popup.js"
+  },
+  "popupSiteDark": {
+    "message": "ダークテーマを適用中",
+    "description": "popup.js"
+  },
+  "popupSiteDarkAuto": {
+    "message": "ダーク · システム設定",
+    "description": "popup.js"
+  },
+  "popupSiteOriginal": {
+    "message": "サイト本来の外観",
+    "description": "popup.js"
+  },
+  "popupSiteOriginalAuto": {
+    "message": "元の外観 · システム設定",
+    "description": "popup.js"
+  },
+  "popupSiteDisabled": {
+    "message": "このグループの外観変更はオフです。",
+    "description": "popup.js"
+  },
+  "popupSiteExcluded": {
+    "message": "このログインページでは元の外観を維持します。",
+    "description": "popup.js"
+  },
+  "popupSiteLoading": {
+    "message": "サイトの外観を確認中…",
+    "description": "popup.js"
+  },
+  "popupSiteUnavailable": {
+    "message": "サイトの外観を確認できませんでした。",
+    "description": "popup.js"
+  },
+  "popupSiteLoadingHint": {
+    "message": "ページの読み込み後にもう一度確認してください。",
+    "description": "popup.js"
+  },
+  "popupSiteUnavailableHint": {
+    "message": "拡張機能の更新後、このページを再読み込みして再接続してください。",
+    "description": "popup.js"
+  },
+  "popupCheckAgain": {
+    "message": "再確認",
+    "description": "popup.js"
+  },
+  "popupScheduleChecking": {
+    "message": "時間割の準備状況を確認中…",
+    "description": "popup.js"
+  },
+  "popupScheduleUnavailable": {
+    "message": "時間割がありません。TSS ホームを再読み込みして再確認してください。",
+    "description": "popup.js"
+  },
+  "popupScheduleOpenError": {
+    "message": "時間割を開けません。状態を確認してもう一度お試しください。",
+    "description": "popup.js"
+  },
+  "popupScheduleReady": {
+    "message": "時間割の準備ができました。",
+    "description": "popup.js"
+  },
+  "featureSettings": {
+    "message": "ページ機能"
+  },
+  "scheduleExportFeature": {
+    "message": "時間割の書き出し"
+  },
+  "scheduleExportFeatureHint": {
+    "message": "TSS の Upcoming Classes 見出しの右側に Export ボタンを表示します。"
+  },
+  "exportEntry": {
+    "message": "Export"
+  },
+  "exportEntryHint": {
+    "message": "Preview and export schedule"
+  },
+  "exportEntryWaiting": {
+    "message": "Waiting for TSS to load your schedule."
+  },
+  "pageAppearanceToggle": {
+    "message": "ダークモード"
+  },
+  "addressShowShort": {
+    "message": "Show"
+  },
+  "addressHideShort": {
+    "message": "Hide"
+  },
+  "showAddress": {
+    "message": "Show address"
+  },
+  "hideAddress": {
+    "message": "Hide address"
+  },
+  "profilePrivacyFeature": {
+    "message": "プライバシー保護"
+  },
+  "profilePrivacyFeatureHint": {
+    "message": "Student Overview で顔写真をぼかし、連絡先住所を隠します。写真にポインターを合わせると元の写真が見え、Show を押すと住所が表示されます。"
+  },
+  "copyStudentId": {
+    "message": "Copy student ID"
+  },
+  "copyStudentIdFeature": {
+    "message": "学籍番号のコピー"
+  },
+  "copyStudentIdFeatureHint": {
+    "message": "学籍番号の横にコピーボタンを追加し、番号を手動でも選択できるようにします。"
+  },
+  "studentIdCopied": {
+    "message": "Copied"
+  },
+  "studentIdCopyFailed": {
+    "message": "Copy failed"
+  },
+  "podcastPlayerFeature": {
+    "message": "ボタンとキーの修正"
+  },
+  "podcastPlayerFeatureHint": {
+    "message": "すべての講義に選択した修正を適用します。"
+  },
+  "podcastFullscreenFeature": {
+    "message": "全画面操作"
+  },
+  "podcastFullscreenFeatureHint": {
+    "message": "ボタンと字幕の位置を固定します。映像や CC をクリックした後もスペースキーと矢印キーを使えます。"
+  },
+  "podcastVolumeFeature": {
+    "message": "音量を記憶"
+  },
+  "podcastVolumeFeatureHint": {
+    "message": "ミュート解除時の音量を、再読み込みや講義の切り替え後も維持します。"
+  },
+  "headerCardsFeature": {
+    "message": "ヘッダーのカード"
+  },
+  "headerCardsFeatureHint": {
+    "message": "選択した Student Overview のカードを上部バーに移します。カード名をクリックすると開きます。"
+  },
+  "headerCardSelection": {
+    "message": "有効にすると移動するカード"
+  },
+  "headerCardsMenu": {
+    "message": "Cards"
+  },
+  "headerCard02": {
+    "message": "生涯学習部門（DES）"
+  },
+  "headerCard00": {
+    "message": "UCSD 卒業生"
+  },
+  "headerCard01": {
+    "message": "TSS アプリ"
+  },
+  "headerCard03": {
+    "message": "その他のリンク"
+  },
+  "headerCard12": {
+    "message": "直近の授業"
+  },
+  "headerCard05": {
+    "message": "履修登録済みの科目"
+  },
+  "headerCard08": {
+    "message": "個人情報"
+  },
+  "headerCardShort00": {
+    "message": "Alumni"
+  },
+  "headerCardShort02": {
+    "message": "DES"
+  },
+  "smartLayoutFeature": {
+    "message": "カードの自動配置"
+  },
+  "smartLayoutFeatureHint": {
+    "message": "表示幅と内容の高さに合わせて TSS のカードを配置します。"
+  },
+  "globalSettings": {
+    "message": "全体設定"
+  },
+  "globalSettingsHint": {
+    "message": "TritonCal の既定値を変更します。"
+  },
+  "settingsGeneral": {
+    "message": "一般"
+  },
+  "siteSettings": {
+    "message": "サイト別設定"
+  },
+  "settingsNavigation": {
+    "message": "設定のナビゲーション"
+  },
+  "globalTheme": {
+    "message": "全体テーマ"
+  },
+  "globalThemeHint": {
+    "message": "TritonCal と「全体設定に合わせる」を選んだサイトで使います。"
+  },
+  "followGlobal": {
+    "message": "全体設定に合わせる"
+  },
+  "siteAppearanceEnabled": {
+    "message": "外観の調整"
+  },
+  "siteAppearanceEnabledHint": {
+    "message": "オフにするとサイト本来の外観に戻ります。"
+  },
+  "siteResolvedTheme": {
+    "message": "現在：$THEME$",
+    "placeholders": {
+      "theme": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOriginalAppearance": {
+    "message": "サイト本来の外観を使用中です。"
+  },
+  "coveredWebsites": {
+    "message": "対象サイト"
+  },
+  "projectLink": {
+    "message": "GitHub プロジェクト"
+  },
+  "privacyLink": {
+    "message": "プライバシーポリシー"
+  },
+  "popupSiteDarkGlobal": {
+    "message": "ダーク · 全体設定"
+  },
+  "popupSiteOriginalGlobal": {
+    "message": "元の外観 · 全体設定"
+  },
+  "otherWebsites": {
+    "message": "その他のサイト"
+  },
+  "finalReliabilityNote": {
+    "message": "試験マークや期末試験期間の絞り込みには誤りや漏れがあり得ます。各科目の正式な試験日程をご確認ください。",
+    "description": "Small-print reliability note in the Final view"
+  },
+  "quarterLabel": {
+    "message": "学期",
+    "description": "Export quarter selection"
+  },
+  "quarterUnknown": {
+    "message": "学期未設定の予定",
+    "description": "Export quarter selection"
+  },
+  "quarterLoading": {
+    "message": "学期情報を読み込み中…",
+    "description": "Export quarter selection"
+  },
+  "quarterLoadError": {
+    "message": "学期情報を読み込めませんでした。",
+    "description": "Export quarter selection"
+  },
+  "quarterCalendarHint": {
+    "message": "カレンダーの日付で学期を分類しました。",
+    "description": "Export quarter selection"
+  },
+  "quarterUnassignedHint": {
+    "message": "学期を特定できない予定があります。",
+    "description": "Export quarter selection"
+  },
+  "quarterRetry": {
+    "message": "再試行",
+    "description": "Export quarter selection"
+  },
+  "customDateRange": {
+    "message": "期間を指定",
+    "description": "Export date range selection"
+  },
+  "dateRangeStart": {
+    "message": "開始日",
+    "description": "Export date range selection"
+  },
+  "dateRangeEnd": {
+    "message": "終了日",
+    "description": "Export date range selection"
+  },
+  "applyDateRange": {
+    "message": "日付を適用",
+    "description": "Export date range selection"
+  },
+  "invalidDateRange": {
+    "message": "有効な日付を入力してください。開始日は終了日以前にしてください。",
+    "description": "Export date range selection"
+  },
+  "appliedDateRange": {
+    "message": "適用中：$ARG1$ – $ARG2$",
+    "description": "Export date range selection",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "dateRangeEmpty": {
+    "message": "指定した期間に読み込み済みの予定はありません。",
+    "description": "Export date range selection"
+  },
+  "typicalMultiQuarterRange": {
+    "message": "$ARG2$ 学期分の定期授業 $ARG1$ コマ",
+    "description": "Export date range selection",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "typicalMultiQuarterNote": {
+    "message": "繰り返しの判定は学期ごとに行います。選択範囲の実際の日付をすべて書き出します。",
+    "description": "Export date range selection"
+  },
+  "composition": {
+    "message": "レイアウト",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "weekdayRange": {
+    "message": "曜日の範囲",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "weekdaysOnly": {
+    "message": "月〜金",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "wholeWeek": {
+    "message": "月〜日",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "fitClasses": {
+    "message": "授業に合わせる",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "manualRange": {
+    "message": "曜日を選択",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "rangeFrom": {
+    "message": "開始",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "rangeThrough": {
+    "message": "終了",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "rangeUntil": {
+    "message": "終了",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "timeArrangement": {
+    "message": "時間の配置",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "fitTime": {
+    "message": "授業に時間軸を合わせる",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "allHours": {
+    "message": "終日 · 00:00–24:00",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "manualTime": {
+    "message": "時間帯を指定",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "compactTime": {
+    "message": "空き時間を詰める",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "scheduleStyle": {
+    "message": "時間割のスタイル",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "styleFiori": {
+    "message": "Fiori",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "styleNeumorphism": {
+    "message": "Neumorphism",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "styleClassic": {
+    "message": "TritonLink Classic",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "pictureRatio": {
+    "message": "画像の縦横比"
+  },
+  "ratioWindow": {
+    "message": "プレビューに合わせる"
+  },
+  "showPictureCaption": {
+    "message": "表示形式と時間帯を表示"
+  },
+  "pictureColorScheme": {
+    "message": "ライト / ダーク",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "exportPng": {
+    "message": "PNG をダウンロード",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "exportSvg": {
+    "message": "SVG をダウンロード",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "imageExportError": {
+    "message": "画像の書き出しに失敗しました。もう一度お試しください。",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "displayRangeHint": {
+    "message": "表示範囲外 $ARG1$ コマ · 時間の境界で一部非表示 $ARG2$ コマ",
+    "description": "week-view.js: timetable composition and image export",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultWeekdays": {
+    "message": "既定 · 5 日または 7 日",
+    "description": "week-view.js: Mon–Fri minimum, expand to Mon–Sun for weekend classes"
+  },
+  "specificWeek": {
+    "message": "週を指定",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "weekNumber": {
+    "message": "週番号",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "goToWeek": {
+    "message": "移動",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "weekCount": {
+    "message": "全 $ARG1$ 週 · 第 1 週の開始日 $ARG2$",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "specificWeekRange": {
+    "message": "第 $ARG1$ 週 · $ARG2$–$ARG3$ · 授業 $ARG4$ 件",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "specificWeekCaption": {
+    "message": "第 $ARG1$ 週 · $ARG2$–$ARG3$",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "specificWeekNote": {
+    "message": "回数で絞り込まず、この週の実際の授業を表示します。ダウンロードはこの週の日付に限ります。",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "specificWeekEmpty": {
+    "message": "この週の授業は読み込まれていません。",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "displayTimezone": {
+    "message": "表示タイムゾーン",
+    "description": "week-view.js: local display timezone; source calendar timezone remains unchanged"
+  },
+  "systemTimezone": {
+    "message": "システム · $ARG1$",
+    "description": "week-view.js: local display timezone; source calendar timezone remains unchanged",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "timezoneError": {
+    "message": "時刻を変換できないため America/Los_Angeles で表示します。",
+    "description": "week-view.js: local display timezone; source calendar timezone remains unchanged"
+  }
+}

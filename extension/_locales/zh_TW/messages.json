@@ -1,0 +1,1021 @@
+{
+  "name": {
+    "message": "TritonCal · UCSD 課表與主題",
+    "description": "manifest.json"
+  },
+  "description": {
+    "message": "預覽及匯出 UCSD TSS 課表、自動排列首頁卡片，並為支援的校園網站套用深色主題。",
+    "description": "manifest.json"
+  },
+  "actionTitle": {
+    "message": "開啟 TritonCal",
+    "description": "manifest.json"
+  },
+  "schedule": {
+    "message": "課表",
+    "description": "content.js"
+  },
+  "openWeek": {
+    "message": "開啟課表",
+    "description": "content.js, popup.html"
+  },
+  "typical": {
+    "message": "典型週",
+    "description": "content.js, week-view.js"
+  },
+  "final": {
+    "message": "期末考",
+    "description": "content.js, week-view.js"
+  },
+  "loadingTab": {
+    "message": "正在讀取目前的分頁…",
+    "description": "popup.html"
+  },
+  "openTss": {
+    "message": "請開啟 TSS 網站，再按一下擴充功能圖示。",
+    "description": "popup.js"
+  },
+  "popupHint": {
+    "message": "查看每週課程與期末考，或匯出行事曆。",
+    "description": "popup.js"
+  },
+  "tabError": {
+    "message": "無法讀取此分頁。請重新整理 TSS 首頁後再試一次。",
+    "description": "popup.js"
+  },
+  "waitingRetry": {
+    "message": "尚未收到課表。請保持擴充功能啟用，重新整理 TSS 首頁後再試一次。",
+    "description": "popup.js"
+  },
+  "openError": {
+    "message": "無法開啟課表。請重新整理 TSS 首頁後再試一次。",
+    "description": "popup.js"
+  },
+  "roomUnknown": {
+    "message": "教室待確認",
+    "description": "content.js, week-view.js, offline.js"
+  },
+  "titleUnknown": {
+    "message": "課程名稱待確認",
+    "description": "week-view.js, offline.js"
+  },
+  "unnamedCourse": {
+    "message": "未命名課程",
+    "description": "parser.js"
+  },
+  "dialogTitle": {
+    "message": "課表預覽與匯出",
+    "description": "week-view.js"
+  },
+  "typicalRange": {
+    "message": "每週 $ARG1$ 個固定時段 · 依已載入的 $ARG2$ 週資料計算",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "finalRange": {
+    "message": "$ARG1$ — $ARG2$ · $ARG3$ 筆活動",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "noFinalLoaded": {
+    "message": "尚未載入期末考期間的活動",
+    "description": "week-view.js"
+  },
+  "closeWeek": {
+    "message": "關閉週課表",
+    "description": "week-view.js"
+  },
+  "palette": {
+    "message": "單色調色盤",
+    "description": "week-view.js"
+  },
+  "mist": {
+    "message": "霧藍",
+    "description": "week-view.js"
+  },
+  "ocean": {
+    "message": "海洋藍",
+    "description": "week-view.js"
+  },
+  "lavender": {
+    "message": "薰衣草紫",
+    "description": "week-view.js"
+  },
+  "sage": {
+    "message": "鼠尾草綠",
+    "description": "week-view.js"
+  },
+  "olive": {
+    "message": "橄欖綠",
+    "description": "week-view.js"
+  },
+  "sand": {
+    "message": "沙色",
+    "description": "week-view.js"
+  },
+  "rose": {
+    "message": "玫瑰粉",
+    "description": "week-view.js"
+  },
+  "swatchLabel": {
+    "message": "單色：$ARG1$",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "custom": {
+    "message": "自訂",
+    "description": "week-view.js"
+  },
+  "customColor": {
+    "message": "自訂單色",
+    "description": "week-view.js"
+  },
+  "courseColors": {
+    "message": "依課程配色",
+    "description": "week-view.js, offline.js"
+  },
+  "mono": {
+    "message": "單色",
+    "description": "week-view.js, offline.js"
+  },
+  "exportIcs": {
+    "message": "下載 ICS · $ARG1$ 筆活動",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportOffline": {
+    "message": "下載 HTML",
+    "description": "week-view.js"
+  },
+  "typicalNote": {
+    "message": "同一時段至少出現 $ARG1$ 週才會顯示。匯出時會包含所選學季或範圍內的所有實際日期。",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "finalNote": {
+    "message": "顯示 UCSD 官方期末考期間已載入的活動（2026 年秋季至 2027 年春季）。",
+    "description": "week-view.js"
+  },
+  "unmarkedNote": {
+    "message": "有 $ARG1$ 筆活動未在 TSS 標示為考試。請至課程詳細資料的 Final Examination 確認。",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "unknownTermNote": {
+    "message": "也包含 TSS 在此行事曆範圍外標示的考試。請查看課程詳細資料，確認是否為期末考。",
+    "description": "week-view.js"
+  },
+  "typicalEmpty": {
+    "message": "沒有課程達到最低出現次數。",
+    "description": "week-view.js"
+  },
+  "finalEmpty": {
+    "message": "尚未載入期末考期間的活動，你仍可能有考試。請查看 TSS 課程詳細資料的 Final Examination，並等待首頁載入整個學季。",
+    "description": "week-view.js"
+  },
+  "exam": {
+    "message": "考試",
+    "description": "week-view.js, offline.js"
+  },
+  "finalEvent": {
+    "message": "期末考期間活動",
+    "description": "week-view.js"
+  },
+  "offlineTitle": {
+    "message": "TritonCal · 課表",
+    "description": "offline.js"
+  },
+  "offlineHeading": {
+    "message": "課表",
+    "description": "offline.js"
+  },
+  "previousWeek": {
+    "message": "← 上週",
+    "description": "offline.js"
+  },
+  "thisWeek": {
+    "message": "本週",
+    "description": "offline.js"
+  },
+  "nextWeek": {
+    "message": "下週 →",
+    "description": "offline.js"
+  },
+  "offlineSource": {
+    "message": "下載時已載入 $ARG1$ 筆活動 · $ARG2$–$ARG3$ · 此離線副本不會自動更新。",
+    "description": "offline.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "offlineEmpty": {
+    "message": "此檔案未包含任何活動。",
+    "description": "offline.js"
+  },
+  "offlineRange": {
+    "message": "$ARG1$ — $ARG2$ · $ARG3$ 筆活動",
+    "description": "offline.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "noClasses": {
+    "message": "沒有課程",
+    "description": "offline.js"
+  },
+  "interfaceLanguage": {
+    "message": "語言",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "followBrowser": {
+    "message": "跟隨瀏覽器",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "languageEnglish": {
+    "message": "英文",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "languageChinese": {
+    "message": "簡體中文",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "yourSchedule": {
+    "message": "你的課表",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "scheduleSettings": {
+    "message": "課表設定",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "viewGroup": {
+    "message": "課表檢視",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "appearance": {
+    "message": "外觀",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "exportGroup": {
+    "message": "下載",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "pacificTime": {
+    "message": "太平洋時間",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "localOnly": {
+    "message": "課表僅保存在此裝置",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "themeLabel": {
+    "message": "主題",
+    "description": "popup.js, week-view.js, offline.js: theme preferences"
+  },
+  "followSystem": {
+    "message": "跟隨系統",
+    "description": "popup.js, week-view.js, offline.js: theme preferences"
+  },
+  "themeLight": {
+    "message": "淺色",
+    "description": "popup.js, week-view.js, offline.js: theme preferences"
+  },
+  "themeDark": {
+    "message": "深色",
+    "description": "popup.js, week-view.js, offline.js: theme preferences"
+  },
+  "colorSettings": {
+    "message": "課程配色",
+    "description": "week-view.js: course colour controls"
+  },
+  "siteThemeLegend": {
+    "message": "網站外觀",
+    "description": "popup.js: independent website theme switches"
+  },
+  "siteThemeHint": {
+    "message": "已啟用的網站會套用所選主題。關閉群組即可還原原始外觀。",
+    "description": "options.js: independent website theme switches"
+  },
+  "siteThemeSso": {
+    "message": "UCSD SSO",
+    "description": "popup.js: website appearance group label"
+  },
+  "siteThemeCampus": {
+    "message": "UCSD 校園網站",
+    "description": "popup.js: website appearance group label"
+  },
+  "siteThemeParking": {
+    "message": "UCSD Parking",
+    "description": "popup.js: website appearance group label"
+  },
+  "settingsTitle": {
+    "message": "設定",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsPageTitle": {
+    "message": "TritonCal 設定",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsIntro": {
+    "message": "管理頁面功能、語言、主題及網站外觀。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "interfaceAppearance": {
+    "message": "介面外觀",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "detailedSettings": {
+    "message": "詳細設定",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "openSettingsError": {
+    "message": "無法開啟設定，請再試一次。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "browserLanguageSummary": {
+    "message": "瀏覽器：$ARG1$",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "systemThemeSummary": {
+    "message": "系統：$ARG1$",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "appearanceSummary": {
+    "message": "$ARG1$ · $ARG2$",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "siteThemeCount": {
+    "message": "已啟用 $ARG1$ / $ARG2$ 個群組",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "settingsAppearanceHint": {
+    "message": "選擇 TritonCal 的外觀，已啟用的網站會套用相同主題。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsLanguageHint": {
+    "message": "選擇「跟隨瀏覽器」會使用瀏覽器的介面語言。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsThemeHint": {
+    "message": "選擇「跟隨系統」會隨系統主題自動切換。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsAbout": {
+    "message": "關於 TritonCal",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsAboutDescription": {
+    "message": "預覽 TSS 課表並在本機調整網站外觀。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsLocalNote": {
+    "message": "變更會自動套用，僅儲存在此瀏覽器中。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsVersion": {
+    "message": "版本 $ARG1$",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteDescriptionTss": {
+    "message": "學生入口網站。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionCanvas": {
+    "message": "課程頁面與學習工具。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionPodcast": {
+    "message": "課程目錄與播放頁面。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionSso": {
+    "message": "UCSD 登入與錯誤頁面。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionCampus": {
+    "message": "部分 UCSD 資訊網站。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionParking": {
+    "message": "UCSD 停車入口網站外觀。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionPrairielearn": {
+    "message": "課程與測驗版面配置。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionHdh": {
+    "message": "住宿入口網站及大學部住宿網站。",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "popupCurrentPage": {
+    "message": "目前頁面",
+    "description": "popup.js"
+  },
+  "popupBrowserPage": {
+    "message": "此瀏覽器頁面無法套用網站外觀。",
+    "description": "popup.js"
+  },
+  "popupTabUnavailable": {
+    "message": "無法辨識目前頁面，請重新檢查。",
+    "description": "popup.js"
+  },
+  "popupSiteUnsupported": {
+    "message": "此網站不支援外觀調整。",
+    "description": "popup.js"
+  },
+  "popupSiteDark": {
+    "message": "已套用深色外觀",
+    "description": "popup.js"
+  },
+  "popupSiteDarkAuto": {
+    "message": "深色外觀 · 跟隨系統",
+    "description": "popup.js"
+  },
+  "popupSiteOriginal": {
+    "message": "網站原始外觀",
+    "description": "popup.js"
+  },
+  "popupSiteOriginalAuto": {
+    "message": "原始外觀 · 跟隨系統",
+    "description": "popup.js"
+  },
+  "popupSiteDisabled": {
+    "message": "此網站群組的外觀調整已關閉。",
+    "description": "popup.js"
+  },
+  "popupSiteExcluded": {
+    "message": "此登入頁面保留原始外觀。",
+    "description": "popup.js"
+  },
+  "popupSiteLoading": {
+    "message": "正在等待網站套用外觀…",
+    "description": "popup.js"
+  },
+  "popupSiteUnavailable": {
+    "message": "無法確認網站外觀。",
+    "description": "popup.js"
+  },
+  "popupSiteLoadingHint": {
+    "message": "請等待頁面載入完成後再檢查。",
+    "description": "popup.js"
+  },
+  "popupSiteUnavailableHint": {
+    "message": "更新擴充功能後，請重新整理此頁面以重新連線。",
+    "description": "popup.js"
+  },
+  "popupCheckAgain": {
+    "message": "重新檢查",
+    "description": "popup.js"
+  },
+  "popupScheduleChecking": {
+    "message": "正在檢查課表是否就緒…",
+    "description": "popup.js"
+  },
+  "popupScheduleUnavailable": {
+    "message": "課表無法使用。請重新整理 TSS 首頁後再檢查。",
+    "description": "popup.js"
+  },
+  "popupScheduleOpenError": {
+    "message": "無法開啟課表。請檢查狀態後再試一次。",
+    "description": "popup.js"
+  },
+  "popupScheduleReady": {
+    "message": "課表已就緒。",
+    "description": "popup.js"
+  },
+  "featureSettings": {
+    "message": "頁面功能"
+  },
+  "scheduleExportFeature": {
+    "message": "課表匯出"
+  },
+  "scheduleExportFeatureHint": {
+    "message": "在 TSS 的 Upcoming Classes 標題列右側顯示 Export 按鈕。"
+  },
+  "exportEntry": {
+    "message": "Export"
+  },
+  "exportEntryHint": {
+    "message": "Preview and export schedule"
+  },
+  "exportEntryWaiting": {
+    "message": "Waiting for TSS to load your schedule."
+  },
+  "pageAppearanceToggle": {
+    "message": "深色外觀"
+  },
+  "addressShowShort": {
+    "message": "Show"
+  },
+  "addressHideShort": {
+    "message": "Hide"
+  },
+  "showAddress": {
+    "message": "Show address"
+  },
+  "hideAddress": {
+    "message": "Hide address"
+  },
+  "profilePrivacyFeature": {
+    "message": "隱私加強"
+  },
+  "profilePrivacyFeatureHint": {
+    "message": "在 Student Overview 模糊個人相片並隱藏通訊地址。將游標移至相片上即可檢視原圖，按一下 Show 即可顯示地址。"
+  },
+  "copyStudentId": {
+    "message": "Copy student ID"
+  },
+  "copyStudentIdFeature": {
+    "message": "複製學號"
+  },
+  "copyStudentIdFeatureHint": {
+    "message": "在學號旁新增複製按鈕，並允許手動選取學號。"
+  },
+  "studentIdCopied": {
+    "message": "Copied"
+  },
+  "studentIdCopyFailed": {
+    "message": "Copy failed"
+  },
+  "podcastPlayerFeature": {
+    "message": "按鍵修正"
+  },
+  "podcastPlayerFeatureHint": {
+    "message": "將以下選取的修正套用至所有課堂錄影。"
+  },
+  "podcastFullscreenFeature": {
+    "message": "全螢幕操作"
+  },
+  "podcastFullscreenFeatureHint": {
+    "message": "固定按鈕與字幕位置。點選畫面或 CC 後，仍可用空白鍵播放或暫停，用左右方向鍵快轉或倒轉。"
+  },
+  "podcastVolumeFeature": {
+    "message": "記住音量"
+  },
+  "podcastVolumeFeatureHint": {
+    "message": "解除靜音後，重新整理或切換課堂錄影時保留恢復的音量。"
+  },
+  "headerCardsFeature": {
+    "message": "頂端列卡片"
+  },
+  "headerCardsFeatureHint": {
+    "message": "將選取的 Student Overview 卡片移至頂端列。按一下卡片名稱即可開啟。"
+  },
+  "headerCardSelection": {
+    "message": "啟用時要移動的卡片"
+  },
+  "headerCardsMenu": {
+    "message": "Cards"
+  },
+  "headerCard02": {
+    "message": "推廣教育（DES）"
+  },
+  "headerCard00": {
+    "message": "UCSD 校友"
+  },
+  "headerCard01": {
+    "message": "TSS 應用程式"
+  },
+  "headerCard03": {
+    "message": "更多連結"
+  },
+  "headerCard12": {
+    "message": "近期課程"
+  },
+  "headerCard05": {
+    "message": "已選課程"
+  },
+  "headerCard08": {
+    "message": "個人資料"
+  },
+  "headerCardShort00": {
+    "message": "Alumni"
+  },
+  "headerCardShort02": {
+    "message": "DES"
+  },
+  "smartLayoutFeature": {
+    "message": "智慧卡片排列"
+  },
+  "smartLayoutFeatureHint": {
+    "message": "依可用寬度與內容高度排列 TSS 卡片。"
+  },
+  "globalSettings": {
+    "message": "全域設定"
+  },
+  "globalSettingsHint": {
+    "message": "自訂 TritonCal 的預設值。"
+  },
+  "settingsGeneral": {
+    "message": "一般"
+  },
+  "siteSettings": {
+    "message": "網站設定"
+  },
+  "settingsNavigation": {
+    "message": "設定導覽"
+  },
+  "globalTheme": {
+    "message": "全域主題"
+  },
+  "globalThemeHint": {
+    "message": "適用於 TritonCal 及選擇「跟隨全域」的網站。"
+  },
+  "followGlobal": {
+    "message": "跟隨全域"
+  },
+  "siteAppearanceEnabled": {
+    "message": "調整外觀"
+  },
+  "siteAppearanceEnabledHint": {
+    "message": "關閉後使用網站原始外觀。"
+  },
+  "siteResolvedTheme": {
+    "message": "目前：$THEME$",
+    "placeholders": {
+      "theme": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOriginalAppearance": {
+    "message": "目前使用網站原始外觀。"
+  },
+  "coveredWebsites": {
+    "message": "支援的網站"
+  },
+  "projectLink": {
+    "message": "GitHub 專案"
+  },
+  "privacyLink": {
+    "message": "隱私權政策"
+  },
+  "popupSiteDarkGlobal": {
+    "message": "深色 · 跟隨全域"
+  },
+  "popupSiteOriginalGlobal": {
+    "message": "原始外觀 · 跟隨全域"
+  },
+  "otherWebsites": {
+    "message": "其他網站"
+  },
+  "finalReliabilityNote": {
+    "message": "考試標記與期末考期間篩選結果可能有誤或遺漏，請以各課程實際考試安排為準。",
+    "description": "Small-print reliability note in the Final view"
+  },
+  "quarterLabel": {
+    "message": "學季",
+    "description": "Export quarter selection"
+  },
+  "quarterUnknown": {
+    "message": "未歸類的活動",
+    "description": "Export quarter selection"
+  },
+  "quarterLoading": {
+    "message": "正在載入學季資料…",
+    "description": "Export quarter selection"
+  },
+  "quarterLoadError": {
+    "message": "無法載入學季資料。",
+    "description": "Export quarter selection"
+  },
+  "quarterCalendarHint": {
+    "message": "依行事曆日期區分學季。",
+    "description": "Export quarter selection"
+  },
+  "quarterUnassignedHint": {
+    "message": "部分活動無法歸入學季。",
+    "description": "Export quarter selection"
+  },
+  "quarterRetry": {
+    "message": "重試",
+    "description": "Export quarter selection"
+  },
+  "customDateRange": {
+    "message": "自訂日期範圍",
+    "description": "Export date range selection"
+  },
+  "dateRangeStart": {
+    "message": "開始日期",
+    "description": "Export date range selection"
+  },
+  "dateRangeEnd": {
+    "message": "結束日期",
+    "description": "Export date range selection"
+  },
+  "applyDateRange": {
+    "message": "套用日期",
+    "description": "Export date range selection"
+  },
+  "invalidDateRange": {
+    "message": "請輸入有效日期，開始日期不得晚於結束日期。",
+    "description": "Export date range selection"
+  },
+  "appliedDateRange": {
+    "message": "已套用：$ARG1$ – $ARG2$",
+    "description": "Export date range selection",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "dateRangeEmpty": {
+    "message": "所選日期範圍內沒有已載入的活動。",
+    "description": "Export date range selection"
+  },
+  "typicalMultiQuarterRange": {
+    "message": "$ARG2$ 個學季共有 $ARG1$ 個固定時段",
+    "description": "Export date range selection",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "typicalMultiQuarterNote": {
+    "message": "各學季分別計算重複時段。匯出時會包含所選範圍內的所有實際日期。",
+    "description": "Export date range selection"
+  },
+  "composition": {
+    "message": "版面配置",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "weekdayRange": {
+    "message": "星期範圍",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "weekdaysOnly": {
+    "message": "週一至週五",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "wholeWeek": {
+    "message": "週一至週日",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "fitClasses": {
+    "message": "依課程調整",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "manualRange": {
+    "message": "自訂星期",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "rangeFrom": {
+    "message": "從",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "rangeThrough": {
+    "message": "至",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "rangeUntil": {
+    "message": "到",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "timeArrangement": {
+    "message": "時間排列",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "fitTime": {
+    "message": "依課程調整時間軸",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "allHours": {
+    "message": "全天 · 00:00–24:00",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "manualTime": {
+    "message": "自訂時間範圍",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "compactTime": {
+    "message": "緊湊 · 移除空堂",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "scheduleStyle": {
+    "message": "課表樣式",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "styleFiori": {
+    "message": "Fiori",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "styleNeumorphism": {
+    "message": "Neumorphism",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "styleClassic": {
+    "message": "TritonLink Classic",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "pictureRatio": {
+    "message": "圖片比例"
+  },
+  "ratioWindow": {
+    "message": "符合預覽視窗"
+  },
+  "showPictureCaption": {
+    "message": "顯示檢視模式與時區"
+  },
+  "pictureColorScheme": {
+    "message": "淺色／深色",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "exportPng": {
+    "message": "下載 PNG",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "exportSvg": {
+    "message": "下載 SVG",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "imageExportError": {
+    "message": "圖片匯出失敗，請再試一次。",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "displayRangeHint": {
+    "message": "$ARG1$ 個時段不在檢視範圍內 · $ARG2$ 個時段因時間範圍而截短",
+    "description": "week-view.js: timetable composition and image export",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultWeekdays": {
+    "message": "預設 · 5 或 7 天",
+    "description": "week-view.js: Mon–Fri minimum, expand to Mon–Sun for weekend classes"
+  },
+  "specificWeek": {
+    "message": "指定週次",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "weekNumber": {
+    "message": "週次",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "goToWeek": {
+    "message": "前往",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "weekCount": {
+    "message": "共 $ARG1$ 週 · 第 1 週始於 $ARG2$",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "specificWeekRange": {
+    "message": "第 $ARG1$ 週 · $ARG2$–$ARG3$ · $ARG4$ 堂課",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "specificWeekCaption": {
+    "message": "第 $ARG1$ 週 · $ARG2$–$ARG3$",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "specificWeekNote": {
+    "message": "顯示本週實際載入的課程，不依出現次數篩選。下載範圍限於本週。",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "specificWeekEmpty": {
+    "message": "本週沒有已載入的課程。",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "displayTimezone": {
+    "message": "顯示時區",
+    "description": "week-view.js: local display timezone; source calendar timezone remains unchanged"
+  },
+  "systemTimezone": {
+    "message": "系統 · $ARG1$",
+    "description": "week-view.js: local display timezone; source calendar timezone remains unchanged",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "timezoneError": {
+    "message": "無法轉換時間，將使用 America/Los_Angeles。",
+    "description": "week-view.js: local display timezone; source calendar timezone remains unchanged"
+  }
+}

@@ -1,0 +1,1021 @@
+{
+  "name": {
+    "message": "TritonCal · Thời khóa biểu và giao diện UCSD",
+    "description": "manifest.json"
+  },
+  "description": {
+    "message": "Xem trước và xuất thời khóa biểu TSS, sắp xếp thẻ trên trang chủ và dùng giao diện tối trên các trang UCSD được hỗ trợ.",
+    "description": "manifest.json"
+  },
+  "actionTitle": {
+    "message": "Mở TritonCal",
+    "description": "manifest.json"
+  },
+  "schedule": {
+    "message": "Thời khóa biểu",
+    "description": "content.js"
+  },
+  "openWeek": {
+    "message": "Mở thời khóa biểu",
+    "description": "content.js, popup.html"
+  },
+  "typical": {
+    "message": "Tuần điển hình",
+    "description": "content.js, week-view.js"
+  },
+  "final": {
+    "message": "Thi cuối kỳ",
+    "description": "content.js, week-view.js"
+  },
+  "loadingTab": {
+    "message": "Đang đọc thẻ hiện tại…",
+    "description": "popup.html"
+  },
+  "openTss": {
+    "message": "Mở trang TSS rồi nhấp vào biểu tượng tiện ích.",
+    "description": "popup.js"
+  },
+  "popupHint": {
+    "message": "Xem lịch học hằng tuần, lịch thi cuối kỳ hoặc xuất lịch.",
+    "description": "popup.js"
+  },
+  "tabError": {
+    "message": "Không đọc được thẻ này. Hãy tải lại trang chủ TSS rồi thử lại.",
+    "description": "popup.js"
+  },
+  "waitingRetry": {
+    "message": "Chưa nhận được thời khóa biểu. Hãy bật tiện ích, tải lại trang chủ TSS rồi thử lại.",
+    "description": "popup.js"
+  },
+  "openError": {
+    "message": "Không thể mở thời khóa biểu. Hãy tải lại trang chủ TSS rồi thử lại.",
+    "description": "popup.js"
+  },
+  "roomUnknown": {
+    "message": "Chưa xác định phòng học",
+    "description": "content.js, week-view.js, offline.js"
+  },
+  "titleUnknown": {
+    "message": "Chưa xác định tên môn học",
+    "description": "week-view.js, offline.js"
+  },
+  "unnamedCourse": {
+    "message": "Môn học chưa có tên",
+    "description": "parser.js"
+  },
+  "dialogTitle": {
+    "message": "Xem trước và xuất thời khóa biểu",
+    "description": "week-view.js"
+  },
+  "typicalRange": {
+    "message": "$ARG1$ khung giờ mỗi tuần · dựa trên $ARG2$ tuần đã tải",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "finalRange": {
+    "message": "$ARG1$ — $ARG2$ · $ARG3$ sự kiện",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "noFinalLoaded": {
+    "message": "Chưa tải được sự kiện nào trong kỳ thi cuối kỳ",
+    "description": "week-view.js"
+  },
+  "closeWeek": {
+    "message": "Đóng lịch tuần",
+    "description": "week-view.js"
+  },
+  "palette": {
+    "message": "Bảng màu đơn sắc",
+    "description": "week-view.js"
+  },
+  "mist": {
+    "message": "Xanh sương",
+    "description": "week-view.js"
+  },
+  "ocean": {
+    "message": "Xanh biển",
+    "description": "week-view.js"
+  },
+  "lavender": {
+    "message": "Tím oải hương",
+    "description": "week-view.js"
+  },
+  "sage": {
+    "message": "Xanh xô thơm",
+    "description": "week-view.js"
+  },
+  "olive": {
+    "message": "Xanh ô liu",
+    "description": "week-view.js"
+  },
+  "sand": {
+    "message": "Vàng cát",
+    "description": "week-view.js"
+  },
+  "rose": {
+    "message": "Hồng",
+    "description": "week-view.js"
+  },
+  "swatchLabel": {
+    "message": "Đơn sắc: $ARG1$",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "custom": {
+    "message": "Tùy chỉnh",
+    "description": "week-view.js"
+  },
+  "customColor": {
+    "message": "Màu tùy chỉnh",
+    "description": "week-view.js"
+  },
+  "courseColors": {
+    "message": "Theo môn",
+    "description": "week-view.js, offline.js"
+  },
+  "mono": {
+    "message": "Một màu",
+    "description": "week-view.js, offline.js"
+  },
+  "exportIcs": {
+    "message": "Tải ICS · $ARG1$ sự kiện",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportOffline": {
+    "message": "Tải HTML",
+    "description": "week-view.js"
+  },
+  "typicalNote": {
+    "message": "Chỉ hiện khung giờ lặp lại trong ít nhất $ARG1$ tuần. Tệp xuất bao gồm mọi ngày thực tế trong học kỳ hoặc khoảng đã chọn.",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "finalNote": {
+    "message": "Hiển thị sự kiện đã tải trong các kỳ thi cuối kỳ chính thức của UCSD từ mùa thu 2026 đến mùa xuân 2027.",
+    "description": "week-view.js"
+  },
+  "unmarkedNote": {
+    "message": "TSS chưa đánh dấu $ARG1$ sự kiện là bài thi. Hãy xem mục Final Examination trong thông tin môn học.",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "unknownTermNote": {
+    "message": "Bao gồm cả bài thi TSS đánh dấu ở các học kỳ ngoài lịch này. Hãy xem thông tin môn học để xác nhận bài thi cuối kỳ.",
+    "description": "week-view.js"
+  },
+  "typicalEmpty": {
+    "message": "Không có lớp nào đạt số tuần tối thiểu.",
+    "description": "week-view.js"
+  },
+  "finalEmpty": {
+    "message": "Chưa tải được sự kiện cuối kỳ nào. Bạn vẫn có thể có lịch thi. Hãy xem mục Final Examination trong thông tin môn học trên TSS và đợi trang chủ tải hết học kỳ.",
+    "description": "week-view.js"
+  },
+  "exam": {
+    "message": "Bài thi",
+    "description": "week-view.js, offline.js"
+  },
+  "finalEvent": {
+    "message": "Sự kiện trong kỳ thi",
+    "description": "week-view.js"
+  },
+  "offlineTitle": {
+    "message": "TritonCal · Thời khóa biểu",
+    "description": "offline.js"
+  },
+  "offlineHeading": {
+    "message": "Thời khóa biểu",
+    "description": "offline.js"
+  },
+  "previousWeek": {
+    "message": "← Tuần trước",
+    "description": "offline.js"
+  },
+  "thisWeek": {
+    "message": "Tuần này",
+    "description": "offline.js"
+  },
+  "nextWeek": {
+    "message": "Tuần sau →",
+    "description": "offline.js"
+  },
+  "offlineSource": {
+    "message": "$ARG1$ sự kiện khi tải xuống · $ARG2$–$ARG3$ · Bản ngoại tuyến này không tự cập nhật.",
+    "description": "offline.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "offlineEmpty": {
+    "message": "Tệp này không có sự kiện nào.",
+    "description": "offline.js"
+  },
+  "offlineRange": {
+    "message": "$ARG1$ — $ARG2$ · $ARG3$ sự kiện",
+    "description": "offline.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "noClasses": {
+    "message": "Không có lớp",
+    "description": "offline.js"
+  },
+  "interfaceLanguage": {
+    "message": "Ngôn ngữ",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "followBrowser": {
+    "message": "Theo trình duyệt",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "languageEnglish": {
+    "message": "Tiếng Anh",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "languageChinese": {
+    "message": "Tiếng Trung giản thể",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "yourSchedule": {
+    "message": "Lịch học của bạn",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "scheduleSettings": {
+    "message": "Cài đặt thời khóa biểu",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "viewGroup": {
+    "message": "Chế độ xem lịch",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "appearance": {
+    "message": "Giao diện",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "exportGroup": {
+    "message": "Tải xuống",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "pacificTime": {
+    "message": "Giờ Thái Bình Dương",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "localOnly": {
+    "message": "Lịch học được lưu trên thiết bị này",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "themeLabel": {
+    "message": "Chủ đề",
+    "description": "popup.js, week-view.js, offline.js: theme preferences"
+  },
+  "followSystem": {
+    "message": "Theo hệ thống",
+    "description": "popup.js, week-view.js, offline.js: theme preferences"
+  },
+  "themeLight": {
+    "message": "Sáng",
+    "description": "popup.js, week-view.js, offline.js: theme preferences"
+  },
+  "themeDark": {
+    "message": "Tối",
+    "description": "popup.js, week-view.js, offline.js: theme preferences"
+  },
+  "colorSettings": {
+    "message": "Màu môn học",
+    "description": "week-view.js: course colour controls"
+  },
+  "siteThemeLegend": {
+    "message": "Giao diện trang web",
+    "description": "popup.js: independent website theme switches"
+  },
+  "siteThemeHint": {
+    "message": "Trang web đã bật sẽ dùng chủ đề bạn chọn. Tắt nhóm để trở về giao diện gốc.",
+    "description": "options.js: independent website theme switches"
+  },
+  "siteThemeSso": {
+    "message": "UCSD SSO",
+    "description": "popup.js: website appearance group label"
+  },
+  "siteThemeCampus": {
+    "message": "Trang web UCSD",
+    "description": "popup.js: website appearance group label"
+  },
+  "siteThemeParking": {
+    "message": "UCSD Parking",
+    "description": "popup.js: website appearance group label"
+  },
+  "settingsTitle": {
+    "message": "Cài đặt",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsPageTitle": {
+    "message": "Cài đặt TritonCal",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsIntro": {
+    "message": "Quản lý tính năng, ngôn ngữ, chủ đề và giao diện trang web.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "interfaceAppearance": {
+    "message": "Giao diện tiện ích",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "detailedSettings": {
+    "message": "Cài đặt chi tiết",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "openSettingsError": {
+    "message": "Không mở được cài đặt. Hãy thử lại.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "browserLanguageSummary": {
+    "message": "Trình duyệt: $ARG1$",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "systemThemeSummary": {
+    "message": "Hệ thống: $ARG1$",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "appearanceSummary": {
+    "message": "$ARG1$ · $ARG2$",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "siteThemeCount": {
+    "message": "Đã bật $ARG1$/$ARG2$ nhóm",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "settingsAppearanceHint": {
+    "message": "Chọn giao diện cho TritonCal. Các trang đã bật sẽ dùng cùng chủ đề.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsLanguageHint": {
+    "message": "Chế độ Theo trình duyệt dùng ngôn ngữ giao diện của trình duyệt.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsThemeHint": {
+    "message": "Chế độ Theo hệ thống tự đổi theo chủ đề hệ thống.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsAbout": {
+    "message": "Giới thiệu TritonCal",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsAboutDescription": {
+    "message": "Xem trước lịch học TSS và chỉnh giao diện trang web trên thiết bị.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsLocalNote": {
+    "message": "Thay đổi được áp dụng tự động và chỉ lưu trong trình duyệt này.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsVersion": {
+    "message": "Phiên bản $ARG1$",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteDescriptionTss": {
+    "message": "Cổng thông tin sinh viên.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionCanvas": {
+    "message": "Trang môn học và công cụ học tập.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionPodcast": {
+    "message": "Danh sách môn học và trang phát video.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionSso": {
+    "message": "Màn hình đăng nhập và báo lỗi UCSD.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionCampus": {
+    "message": "Một số trang thông tin UCSD.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionParking": {
+    "message": "Giao diện cổng đỗ xe UCSD.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionPrairielearn": {
+    "message": "Bố cục môn học và bài kiểm tra.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionHdh": {
+    "message": "Cổng nhà ở và trang nhà ở sinh viên đại học.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "popupCurrentPage": {
+    "message": "Trang hiện tại",
+    "description": "popup.js"
+  },
+  "popupBrowserPage": {
+    "message": "Không thể chỉnh giao diện cho trang trình duyệt này.",
+    "description": "popup.js"
+  },
+  "popupTabUnavailable": {
+    "message": "Không xác định được trang hiện tại. Hãy kiểm tra lại.",
+    "description": "popup.js"
+  },
+  "popupSiteUnsupported": {
+    "message": "Trang này chưa hỗ trợ chỉnh giao diện.",
+    "description": "popup.js"
+  },
+  "popupSiteDark": {
+    "message": "Đã áp dụng giao diện tối",
+    "description": "popup.js"
+  },
+  "popupSiteDarkAuto": {
+    "message": "Tối · Theo hệ thống",
+    "description": "popup.js"
+  },
+  "popupSiteOriginal": {
+    "message": "Giao diện gốc của trang",
+    "description": "popup.js"
+  },
+  "popupSiteOriginalAuto": {
+    "message": "Gốc · Theo hệ thống",
+    "description": "popup.js"
+  },
+  "popupSiteDisabled": {
+    "message": "Đã tắt chỉnh giao diện cho nhóm trang này.",
+    "description": "popup.js"
+  },
+  "popupSiteExcluded": {
+    "message": "Trang đăng nhập này giữ giao diện gốc.",
+    "description": "popup.js"
+  },
+  "popupSiteLoading": {
+    "message": "Đang chờ giao diện trang web…",
+    "description": "popup.js"
+  },
+  "popupSiteUnavailable": {
+    "message": "Không xác nhận được giao diện trang web.",
+    "description": "popup.js"
+  },
+  "popupSiteLoadingHint": {
+    "message": "Đợi trang tải xong rồi kiểm tra lại.",
+    "description": "popup.js"
+  },
+  "popupSiteUnavailableHint": {
+    "message": "Sau khi cập nhật tiện ích, hãy tải lại trang này để kết nối lại.",
+    "description": "popup.js"
+  },
+  "popupCheckAgain": {
+    "message": "Kiểm tra lại",
+    "description": "popup.js"
+  },
+  "popupScheduleChecking": {
+    "message": "Đang kiểm tra lịch học…",
+    "description": "popup.js"
+  },
+  "popupScheduleUnavailable": {
+    "message": "Chưa có lịch học. Hãy tải lại trang chủ TSS rồi kiểm tra lại.",
+    "description": "popup.js"
+  },
+  "popupScheduleOpenError": {
+    "message": "Không mở được lịch học. Hãy kiểm tra trạng thái rồi thử lại.",
+    "description": "popup.js"
+  },
+  "popupScheduleReady": {
+    "message": "Lịch học đã sẵn sàng.",
+    "description": "popup.js"
+  },
+  "featureSettings": {
+    "message": "Tính năng trang"
+  },
+  "scheduleExportFeature": {
+    "message": "Xuất lịch học"
+  },
+  "scheduleExportFeatureHint": {
+    "message": "Hiện nút Export ở bên phải tiêu đề Upcoming Classes trên TSS."
+  },
+  "exportEntry": {
+    "message": "Export"
+  },
+  "exportEntryHint": {
+    "message": "Preview and export schedule"
+  },
+  "exportEntryWaiting": {
+    "message": "Waiting for TSS to load your schedule."
+  },
+  "pageAppearanceToggle": {
+    "message": "Giao diện tối"
+  },
+  "addressShowShort": {
+    "message": "Show"
+  },
+  "addressHideShort": {
+    "message": "Hide"
+  },
+  "showAddress": {
+    "message": "Show address"
+  },
+  "hideAddress": {
+    "message": "Hide address"
+  },
+  "profilePrivacyFeature": {
+    "message": "Tăng quyền riêng tư"
+  },
+  "profilePrivacyFeatureHint": {
+    "message": "Làm mờ ảnh và ẩn địa chỉ nhận thư trên Student Overview. Di chuột lên ảnh để xem rõ hoặc nhấn Show để xem địa chỉ."
+  },
+  "copyStudentId": {
+    "message": "Copy student ID"
+  },
+  "copyStudentIdFeature": {
+    "message": "Sao chép mã sinh viên"
+  },
+  "copyStudentIdFeatureHint": {
+    "message": "Thêm nút sao chép cạnh mã sinh viên và cho phép chọn mã theo cách thủ công."
+  },
+  "studentIdCopied": {
+    "message": "Copied"
+  },
+  "studentIdCopyFailed": {
+    "message": "Copy failed"
+  },
+  "podcastPlayerFeature": {
+    "message": "Sửa nút và phím tắt"
+  },
+  "podcastPlayerFeatureHint": {
+    "message": "Áp dụng các bản sửa đã chọn cho mọi bài giảng."
+  },
+  "podcastFullscreenFeature": {
+    "message": "Điều khiển toàn màn hình"
+  },
+  "podcastFullscreenFeatureHint": {
+    "message": "Giữ nguyên vị trí nút và phụ đề. Vẫn dùng được phím cách và phím mũi tên sau khi nhấp vào video hoặc CC."
+  },
+  "podcastVolumeFeature": {
+    "message": "Ghi nhớ âm lượng"
+  },
+  "podcastVolumeFeatureHint": {
+    "message": "Giữ mức âm lượng sau khi bật lại tiếng, kể cả khi tải lại hoặc chuyển bài giảng."
+  },
+  "headerCardsFeature": {
+    "message": "Thẻ trên thanh đầu trang"
+  },
+  "headerCardsFeatureHint": {
+    "message": "Đưa các thẻ đã chọn trên Student Overview lên thanh đầu trang. Nhấp vào tên thẻ để mở."
+  },
+  "headerCardSelection": {
+    "message": "Thẻ cần di chuyển khi bật"
+  },
+  "headerCardsMenu": {
+    "message": "Cards"
+  },
+  "headerCard02": {
+    "message": "Đào tạo mở rộng (DES)"
+  },
+  "headerCard00": {
+    "message": "Cựu sinh viên UCSD"
+  },
+  "headerCard01": {
+    "message": "Ứng dụng TSS"
+  },
+  "headerCard03": {
+    "message": "Liên kết khác"
+  },
+  "headerCard12": {
+    "message": "Lớp sắp tới"
+  },
+  "headerCard05": {
+    "message": "Môn đã đăng ký"
+  },
+  "headerCard08": {
+    "message": "Thông tin cá nhân"
+  },
+  "headerCardShort00": {
+    "message": "Alumni"
+  },
+  "headerCardShort02": {
+    "message": "DES"
+  },
+  "smartLayoutFeature": {
+    "message": "Xếp thẻ thông minh"
+  },
+  "smartLayoutFeatureHint": {
+    "message": "Sắp xếp thẻ TSS theo chiều rộng hiện có và chiều cao nội dung."
+  },
+  "globalSettings": {
+    "message": "Cài đặt chung"
+  },
+  "globalSettingsHint": {
+    "message": "Tùy chỉnh giá trị mặc định cho TritonCal."
+  },
+  "settingsGeneral": {
+    "message": "Chung"
+  },
+  "siteSettings": {
+    "message": "Cài đặt trang web"
+  },
+  "settingsNavigation": {
+    "message": "Điều hướng cài đặt"
+  },
+  "globalTheme": {
+    "message": "Chủ đề chung"
+  },
+  "globalThemeHint": {
+    "message": "Áp dụng cho TritonCal và các trang dùng chủ đề chung."
+  },
+  "followGlobal": {
+    "message": "Theo chủ đề chung"
+  },
+  "siteAppearanceEnabled": {
+    "message": "Điều chỉnh giao diện"
+  },
+  "siteAppearanceEnabledHint": {
+    "message": "Tắt để dùng giao diện gốc của trang."
+  },
+  "siteResolvedTheme": {
+    "message": "Hiện tại: $THEME$",
+    "placeholders": {
+      "theme": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOriginalAppearance": {
+    "message": "Đang dùng giao diện gốc của trang."
+  },
+  "coveredWebsites": {
+    "message": "Trang được hỗ trợ"
+  },
+  "projectLink": {
+    "message": "Dự án trên GitHub"
+  },
+  "privacyLink": {
+    "message": "Chính sách quyền riêng tư"
+  },
+  "popupSiteDarkGlobal": {
+    "message": "Tối · Theo chủ đề chung"
+  },
+  "popupSiteOriginalGlobal": {
+    "message": "Gốc · Theo chủ đề chung"
+  },
+  "otherWebsites": {
+    "message": "Trang web khác"
+  },
+  "finalReliabilityNote": {
+    "message": "Dấu hiệu bài thi và bộ lọc kỳ thi có thể thiếu hoặc sai. Hãy kiểm tra lịch thi thực tế của từng môn.",
+    "description": "Small-print reliability note in the Final view"
+  },
+  "quarterLabel": {
+    "message": "Học kỳ",
+    "description": "Export quarter selection"
+  },
+  "quarterUnknown": {
+    "message": "Sự kiện chưa phân kỳ",
+    "description": "Export quarter selection"
+  },
+  "quarterLoading": {
+    "message": "Đang tải thông tin học kỳ…",
+    "description": "Export quarter selection"
+  },
+  "quarterLoadError": {
+    "message": "Không tải được thông tin học kỳ.",
+    "description": "Export quarter selection"
+  },
+  "quarterCalendarHint": {
+    "message": "Phân học kỳ theo ngày trên lịch.",
+    "description": "Export quarter selection"
+  },
+  "quarterUnassignedHint": {
+    "message": "Một số sự kiện chưa xác định được học kỳ.",
+    "description": "Export quarter selection"
+  },
+  "quarterRetry": {
+    "message": "Thử lại",
+    "description": "Export quarter selection"
+  },
+  "customDateRange": {
+    "message": "Khoảng ngày tùy chỉnh",
+    "description": "Export date range selection"
+  },
+  "dateRangeStart": {
+    "message": "Ngày bắt đầu",
+    "description": "Export date range selection"
+  },
+  "dateRangeEnd": {
+    "message": "Ngày kết thúc",
+    "description": "Export date range selection"
+  },
+  "applyDateRange": {
+    "message": "Áp dụng",
+    "description": "Export date range selection"
+  },
+  "invalidDateRange": {
+    "message": "Nhập ngày hợp lệ. Ngày bắt đầu không được sau ngày kết thúc.",
+    "description": "Export date range selection"
+  },
+  "appliedDateRange": {
+    "message": "Đã áp dụng: $ARG1$ – $ARG2$",
+    "description": "Export date range selection",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "dateRangeEmpty": {
+    "message": "Không có sự kiện đã tải trong khoảng ngày đã chọn.",
+    "description": "Export date range selection"
+  },
+  "typicalMultiQuarterRange": {
+    "message": "$ARG1$ khung giờ cố định trong $ARG2$ học kỳ",
+    "description": "Export date range selection",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "typicalMultiQuarterNote": {
+    "message": "Các khung giờ lặp lại được tính riêng cho từng học kỳ. Tệp xuất gồm mọi ngày thực tế đã chọn.",
+    "description": "Export date range selection"
+  },
+  "composition": {
+    "message": "Bố cục",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "weekdayRange": {
+    "message": "Ngày trong tuần",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "weekdaysOnly": {
+    "message": "Thứ Hai–Thứ Sáu",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "wholeWeek": {
+    "message": "Thứ Hai–Chủ nhật",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "fitClasses": {
+    "message": "Theo lịch học",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "manualRange": {
+    "message": "Chọn ngày",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "rangeFrom": {
+    "message": "Từ",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "rangeThrough": {
+    "message": "Đến",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "rangeUntil": {
+    "message": "Đến",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "timeArrangement": {
+    "message": "Sắp xếp thời gian",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "fitTime": {
+    "message": "Khớp với lịch học",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "allHours": {
+    "message": "Cả ngày · 00:00–24:00",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "manualTime": {
+    "message": "Chọn khoảng giờ",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "compactTime": {
+    "message": "Gọn · bỏ giờ trống",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "scheduleStyle": {
+    "message": "Kiểu thời khóa biểu",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "styleFiori": {
+    "message": "Fiori",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "styleNeumorphism": {
+    "message": "Neumorphism",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "styleClassic": {
+    "message": "TritonLink Classic",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "pictureRatio": {
+    "message": "Tỷ lệ ảnh"
+  },
+  "ratioWindow": {
+    "message": "Theo khung xem trước"
+  },
+  "showPictureCaption": {
+    "message": "Hiện chế độ xem và múi giờ"
+  },
+  "pictureColorScheme": {
+    "message": "Sáng / tối",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "exportPng": {
+    "message": "Tải PNG",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "exportSvg": {
+    "message": "Tải SVG",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "imageExportError": {
+    "message": "Không xuất được ảnh. Hãy thử lại.",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "displayRangeHint": {
+    "message": "$ARG1$ khung giờ ngoài chế độ xem · $ARG2$ khung bị cắt ở giới hạn giờ",
+    "description": "week-view.js: timetable composition and image export",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultWeekdays": {
+    "message": "Mặc định · 5 hoặc 7 ngày",
+    "description": "week-view.js: Mon–Fri minimum, expand to Mon–Sun for weekend classes"
+  },
+  "specificWeek": {
+    "message": "Tuần cụ thể",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "weekNumber": {
+    "message": "Số tuần học",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "goToWeek": {
+    "message": "Đi",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "weekCount": {
+    "message": "$ARG1$ tuần · Tuần 1 bắt đầu $ARG2$",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "specificWeekRange": {
+    "message": "Tuần $ARG1$ · $ARG2$–$ARG3$ · $ARG4$ buổi",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "specificWeekCaption": {
+    "message": "Tuần $ARG1$ · $ARG2$–$ARG3$",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "specificWeekNote": {
+    "message": "Hiển thị các buổi học thực tế đã tải trong tuần, không lọc theo tần suất. Tệp tải xuống chỉ gồm tuần này.",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "specificWeekEmpty": {
+    "message": "Không có buổi học đã tải cho tuần này.",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "displayTimezone": {
+    "message": "Múi giờ hiển thị",
+    "description": "week-view.js: local display timezone; source calendar timezone remains unchanged"
+  },
+  "systemTimezone": {
+    "message": "Hệ thống · $ARG1$",
+    "description": "week-view.js: local display timezone; source calendar timezone remains unchanged",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "timezoneError": {
+    "message": "Không đổi được múi giờ. Đang dùng America/Los_Angeles.",
+    "description": "week-view.js: local display timezone; source calendar timezone remains unchanged"
+  }
+}

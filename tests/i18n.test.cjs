@@ -6,6 +6,8 @@ const vm = require("node:vm");
 const { catalogFor, getMessage, chromeFor } = require("./helpers/i18n.cjs");
 const root = path.join(__dirname, "../extension");
 
+const locales = {en:"en-US", zh_CN:"zh-CN", es:"es-US", zh_TW:"zh-TW", ko:"ko-KR", vi:"vi-VN", ja:"ja-JP", fil:"fil-PH"};
+
 function createI18n(chrome, globals = {}) {
   const context = vm.createContext({ chrome, Intl, Date, ...globals });
   for (const file of ["shared/locales.js", "shared/i18n.js"]) vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), context);
@@ -54,8 +56,12 @@ test("missing or unavailable storage follows the browser, with working session o
   assert.equal(failed.locale(), "en-US");
 });
 
-test("browser language maps Chinese variants to Chinese and unsupported languages to English", async () => {
-  for (const [browser, expected] of [["zh-CN", "zh-CN"], ["zh-TW", "zh-CN"], ["zh_HK", "zh-CN"], ["en-GB", "en-US"], ["de-DE", "en-US"]]) {
+test("browser language respects scripts, regions, Filipino aliases and English fallback", async () => {
+  for (const [browser, expected] of [
+    ["zh","zh-CN"], ["zh_TW","zh-TW"], ["zh_HK","zh-TW"], ["zh-MO","zh-TW"], ["zh-Hant-CN","zh-TW"],
+    ["zh-Hans-HK","zh-CN"], ["zh-SG","zh-CN"], ["es-419","es-US"], ["es-MX","es-US"], ["tl-PH","fil-PH"],
+    ["fil","fil-PH"], ["ja","ja-JP"], ["ko","ko-KR"], ["vi","vi-VN"], ["en-GB","en-US"], ["de-DE","en-US"]
+  ]) {
     const current = createI18n(chromeFor(browser));
     await current.ready;
     assert.equal(current.locale(), expected, browser);
@@ -145,16 +151,22 @@ test("a slow initial read cannot overwrite a new language choice", async () => {
 });
 
 test("language catalogs have matching keys and resolvable placeholders", () => {
-  const en = catalogFor("en-US"), zh = catalogFor("zh-CN");
-  assert.deepEqual(Object.keys(en).sort(), Object.keys(zh).sort());
-  for (const key of Object.keys(en)) {
-    assert.deepEqual(en[key].placeholders, zh[key].placeholders, key);
-    for (const catalog of [en, zh]) {
-      assert.ok(catalog[key].message.trim(), key);
-      const result = getMessage(catalog, key, ["ONE", "TWO", "THREE"]);
+  const en = catalogFor("en-US");
+  const tokens = entry => (entry.message.match(/\$[a-z0-9_]+\$/gi) || []).sort();
+  const args = ["ONE", "TWO", "THREE", "FOUR"];
+  for (const tag of Object.values(locales)) {
+    const catalog = catalogFor(tag);
+    assert.deepEqual(Object.keys(catalog).sort(), Object.keys(en).sort(), tag);
+    assert.ok(catalog.description.message.length <= 132, tag);
+    for (const key of Object.keys(en)) {
+      const label = tag + " " + key;
+      assert.ok(catalog[key].message.trim(), label);
+      assert.deepEqual(catalog[key].placeholders, en[key].placeholders, label);
+      assert.deepEqual(tokens(catalog[key]), tokens(en[key]), label);
+      const result = getMessage(catalog, key, args);
       assert.doesNotMatch(result, /\$[a-z0-9_]+\$/i);
-      for (const [index, value] of ["ONE", "TWO", "THREE"].entries()) {
-        if (catalog[key].placeholders?.[`arg${index + 1}`]) assert.ok(result.includes(value), key);
+      for (const def of Object.values(catalog[key].placeholders || {})) {
+        assert.ok(result.includes(args[Number(def.content.slice(1)) - 1]), label);
       }
     }
   }
@@ -166,7 +178,7 @@ test("manifest messages resolve and the helper loads before consumers", () => {
   assert.equal(manifest.default_locale, "en");
   for (const value of [manifest.name, manifest.description, manifest.action.default_title]) {
     const key = value.match(/^__MSG_(\w+)__$/)[1];
-    for (const locale of ["en-US", "zh-CN"]) assert.ok(getMessage(catalogFor(locale), key));
+    for (const locale of Object.values(locales)) assert.ok(getMessage(catalogFor(locale), key));
   }
   const timetable = manifest.content_scripts.find(script => script.js.includes("sites/tss/content.js"));
   assert.deepEqual(timetable.js.slice(0, 2), ["shared/locales.js", "shared/i18n.js"]);
@@ -174,12 +186,12 @@ test("manifest messages resolve and the helper loads before consumers", () => {
   assert.ok(popup.indexOf('src="../shared/i18n.js"') < popup.indexOf('src="popup.js"'));
 });
 
-for (const locale of ["en-US", "zh-CN"]) {
+for (const locale of Object.values(locales)) {
   test(`${locale}: dates stay on the requested day and offline output embeds its language`, async () => {
     const context = vm.createContext({ chrome: chromeFor(locale), Intl, Date });
     for (const file of ["shared/locales.js", "shared/i18n.js", "shared/theme.js", "shared/offline.js"]) vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), context);
     await context.TritonCalI18n.ready;
-    assert.equal(context.TritonCalI18n.date("2026-12-07", { weekday: "short" }), locale === "en-US" ? "Mon" : "周一");
+    assert.equal(context.TritonCalI18n.date("2026-12-07", { weekday: "short" }), new Intl.DateTimeFormat(locale, { weekday:"short", timeZone:"UTC" }).format(new Date("2026-12-07T12:00Z")));
     const html = context.TritonCalOffline.generateOfflineHtml([]);
     assert.ok(html.includes(`<html lang="${locale}" data-theme="auto">`));
     const translations = JSON.parse(html.match(/id="schedule-i18n">([^<]*)<\/script>/)[1]);
@@ -189,3 +201,26 @@ for (const locale of ["en-US", "zh-CN"]) {
     if (locale === "en-US") assert.doesNotMatch(html, /\p{Script=Han}/u);
   });
 }
+
+test("all manual languages sync while native-style TSS controls stay in English", async () => {
+  const chrome = chromeFor("ja-JP");
+  const settings = createI18n(chrome), view = createI18n(chrome);
+  await Promise.all([settings.ready, view.ready]);
+  assert.deepEqual(Object.keys(settings.languages), Object.keys(locales));
+  assert.deepEqual(require("../scripts/build-locales.cjs").languages, Object.keys(locales));
+  for (const [id, tag] of Object.entries(locales)) {
+    await settings.setLanguage(id);
+    const fresh = createI18n(chrome);
+    await fresh.ready;
+    for (const current of [view, fresh]) {
+      assert.equal(current.locale(), tag);
+      assert.equal(current.t("dialogTitle"), catalogFor(tag).dialogTitle.message);
+      assert.equal(current.languageName(), current.languages[id][1]);
+      for (const key of ["exportEntry","showAddress","addressHideShort","copyStudentId","studentIdCopied","headerCard05","headerCardsMenu"]) {
+        assert.equal(current.tssLabel(key), catalogFor("en-US")[key].message);
+      }
+    }
+  }
+  await settings.setLanguage("auto");
+  assert.equal(view.locale(), "ja-JP");
+});

@@ -1,5 +1,5 @@
 (() => {
-  const { t, locale, ready, onChange, languagePreference } = globalThis.TritonCalI18n;
+  const { t, locale, ready, onChange, languageName, languagePreference } = globalThis.TritonCalI18n;
   const theme = globalThis.TritonCalTheme;
   document.querySelector(".brand-mark").innerHTML = theme.brandMark;
   const sites = globalThis.TritonCalSitePreferences;
@@ -30,7 +30,7 @@
 
   // 弹窗展示当前页状态与设置摘要；详细控件仍留在独立设置页。
   function renderSummary() {
-    const language = t(locale().startsWith("zh") ? "languageChinese" : "languageEnglish");
+    const language = languageName();
     const languageSummary = languagePreference() === "auto" ? t("browserLanguageSummary", language) : language;
     const currentTheme = t(theme.resolved() === "dark" ? "themeDark" : "themeLight");
     const themeSummary = theme.preference() === "auto" ? t("systemThemeSummary", currentTheme) : currentTheme;

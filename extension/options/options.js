@@ -1,5 +1,5 @@
 (() => {
-  const { t, locale, ready, onChange, setLanguage, languagePreference } = globalThis.TritonCalI18n;
+  const { t, locale, ready, onChange, setLanguage, languages, languagePreference } = globalThis.TritonCalI18n;
   const theme = globalThis.TritonCalTheme;
   document.querySelector(".brand-mark").innerHTML = theme.brandMark;
   const sites = globalThis.TritonCalSitePreferences;
@@ -25,6 +25,11 @@
   themeStyle.textContent = theme.styles();
   document.head.append(themeStyle);
   const languageSelect = document.querySelector("#language-select");
+  for (const [id, [tag, name]] of Object.entries(languages)) {
+    const option = new Option(name, id);
+    option.lang = tag;
+    languageSelect.add(option);
+  }
   const themeSelect = document.querySelector("#theme-select");
   let settingsReady = false;
   let activeSection = "global", readingFrame = null, smoothNavigation = false;
@@ -204,9 +209,7 @@
       for (const [part,key] of [["label","siteAppearanceEnabled"],["enabled-hint","siteAppearanceEnabledHint"],["theme-label","themeLabel"],["domains-label","coveredWebsites"]]) document.querySelector(`#site-${id}-${part}`).textContent = t(key);
       for (const [value,key] of [["global","followGlobal"],["auto","followSystem"],["light","themeLight"],["dark","themeDark"]]) document.querySelector(`#site-theme-${id} option[value="${value}"]`).textContent = t(key);
     }
-    for (const [value, key] of [["auto", "followBrowser"], ["en", "languageEnglish"], ["zh_CN", "languageChinese"]]) {
-      languageSelect.querySelector(`option[value="${value}"]`).textContent = t(key);
-    }
+    languageSelect.querySelector('option[value="auto"]').textContent = t("followBrowser");
     languageSelect.value = languagePreference();
     for (const [value, key] of [["auto", "followSystem"], ["light", "themeLight"], ["dark", "themeDark"]]) {
       themeSelect.querySelector(`option[value="${value}"]`).textContent = t(key);

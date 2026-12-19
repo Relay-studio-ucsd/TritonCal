@@ -4,8 +4,9 @@ const path = require("node:path");
 const root = path.join(__dirname, "..");
 const extension = path.join(root, "extension");
 const version = JSON.parse(fs.readFileSync(path.join(extension, "manifest.json"), "utf8")).version;
+const { languages } = require("./build-locales.cjs");
 const names = [
-  "shared/locales.js", "shared/i18n.js", "shared/theme.js", "_locales/en/messages.json", "_locales/zh_CN/messages.json",
+  "shared/locales.js", "shared/i18n.js", "shared/theme.js", ...languages.map(id => `_locales/${id}/messages.json`),
   "manifest.json", "shared/ics.js", "shared/offline.js",
   "sites/tss/capture.js", "sites/tss/parser.js", "sites/tss/plan.js", "sites/tss/timetable-image.js", "sites/tss/week-view.js", "sites/tss/content.js",
   "shared/features.js", "sites/tss/export-entry.js", "sites/tss/dashboard.js", "sites/tss/header-cards.js", "sites/tss/personal-details.js",

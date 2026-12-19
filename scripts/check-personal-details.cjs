@@ -36,8 +36,8 @@ async function check(browser, origin, colorScheme, locale, width) {
   const copy = page.locator("#tritoncal-copy-id");
   const zh = locale === "zh-CN";
   assert.equal(await toggle.getAttribute("aria-controls"), "__form0--FC-NoHead--Grid-wrapperfor-__text28");
-  assert.equal(await toggle.getAttribute("aria-label"), zh ? "显示地址" : "Show address");
-  assert.equal(await copy.getAttribute("aria-label"), zh ? "复制学号" : "Copy student ID");
+  assert.equal(await toggle.getAttribute("aria-label"), "Show address");
+  assert.equal(await copy.getAttribute("aria-label"), "Copy student ID");
   await checkPhoto(true);
   await photo.hover();
   await checkPhoto(false);
@@ -71,7 +71,7 @@ async function check(browser, origin, colorScheme, locale, width) {
   assert.deepEqual(await page.evaluate(() => window.copies), [], "no automatic or synthetic copy");
   await copy.click();
   assert.deepEqual(await page.evaluate(() => window.copies), ["001234567"]);
-  assert.equal(await copy.innerText(), zh ? "已复制" : "Copied");
+  assert.equal(await copy.innerText(), "Copied");
   assert.equal(await page.evaluate(() => window.cardClicks), 0);
   assert.equal(await address.isVisible(), false);
   await toggle.click();
@@ -89,11 +89,12 @@ async function check(browser, origin, colorScheme, locale, width) {
   assert.deepEqual(await page.evaluate(() => window.copies), ["001234567", "009876543"]);
   await page.evaluate(() => { window.deny = true; });
   await copy.click();
-  assert.equal(await copy.innerText(), zh ? "复制失败" : "Copy failed");
+  assert.equal(await copy.innerText(), "Copy failed");
   await page.evaluate(() => TritonCalI18n.setLanguage("zh_CN"));
-  assert.equal(await copy.getAttribute("aria-label"), "复制学号");
+  await page.locator('#tritoncal-copy-id[aria-label="Copy student ID"]').waitFor();
+  assert.equal(await copy.getAttribute("aria-label"), "Copy student ID");
   await toggle.click();
-  assert.equal(await toggle.innerText(), "隐藏");
+  assert.equal(await toggle.innerText(), "Hide");
   await page.evaluate(() => { location.hash = "#YOther-page"; });
   await toggle.waitFor({ state: "detached" });
   assert.equal(await copy.count(), 0);

@@ -1,0 +1,1021 @@
+{
+  "name": {
+    "message": "TritonCal · Iskedyul at mga tema ng UCSD",
+    "description": "manifest.json"
+  },
+  "description": {
+    "message": "Tingnan at i-export ang iskedyul sa TSS, ayusin ang mga card, at gumamit ng madilim na tema sa mga site ng UCSD.",
+    "description": "manifest.json"
+  },
+  "actionTitle": {
+    "message": "Buksan ang TritonCal",
+    "description": "manifest.json"
+  },
+  "schedule": {
+    "message": "Iskedyul",
+    "description": "content.js"
+  },
+  "openWeek": {
+    "message": "Buksan ang iskedyul",
+    "description": "content.js, popup.html"
+  },
+  "typical": {
+    "message": "Karaniwang linggo",
+    "description": "content.js, week-view.js"
+  },
+  "final": {
+    "message": "Mga finals",
+    "description": "content.js, week-view.js"
+  },
+  "loadingTab": {
+    "message": "Binabasa ang kasalukuyang tab…",
+    "description": "popup.html"
+  },
+  "openTss": {
+    "message": "Buksan ang TSS at i-click ang icon ng extension.",
+    "description": "popup.js"
+  },
+  "popupHint": {
+    "message": "Tingnan ang mga klase at finals o i-export ang iyong kalendaryo.",
+    "description": "popup.js"
+  },
+  "tabError": {
+    "message": "Hindi mabasa ang tab na ito. I-refresh ang home page ng TSS at subukang muli.",
+    "description": "popup.js"
+  },
+  "waitingRetry": {
+    "message": "Wala pang iskedyul. Panatilihing naka-on ang extension, i-refresh ang home page ng TSS at subukang muli.",
+    "description": "popup.js"
+  },
+  "openError": {
+    "message": "Hindi mabuksan ang iskedyul. I-refresh ang home page ng TSS at subukang muli.",
+    "description": "popup.js"
+  },
+  "roomUnknown": {
+    "message": "Kukumpirmahin pa ang silid",
+    "description": "content.js, week-view.js, offline.js"
+  },
+  "titleUnknown": {
+    "message": "Kukumpirmahin pa ang pamagat",
+    "description": "week-view.js, offline.js"
+  },
+  "unnamedCourse": {
+    "message": "Kursong walang pangalan",
+    "description": "parser.js"
+  },
+  "dialogTitle": {
+    "message": "Silipin at i-export ang iskedyul",
+    "description": "week-view.js"
+  },
+  "typicalRange": {
+    "message": "$ARG1$ regular na oras ng klase bawat linggo · mula sa $ARG2$ linggo ng datos",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "finalRange": {
+    "message": "$ARG1$ — $ARG2$ · $ARG3$ na kaganapan",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "noFinalLoaded": {
+    "message": "Wala pang na-load na kaganapan sa panahon ng finals",
+    "description": "week-view.js"
+  },
+  "closeWeek": {
+    "message": "Isara ang lingguhang iskedyul",
+    "description": "week-view.js"
+  },
+  "palette": {
+    "message": "Mga pagpipilian sa kulay",
+    "description": "week-view.js"
+  },
+  "mist": {
+    "message": "Mapusyaw na asul",
+    "description": "week-view.js"
+  },
+  "ocean": {
+    "message": "Asul-dagat",
+    "description": "week-view.js"
+  },
+  "lavender": {
+    "message": "Lavender",
+    "description": "week-view.js"
+  },
+  "sage": {
+    "message": "Berdeng sage",
+    "description": "week-view.js"
+  },
+  "olive": {
+    "message": "Berdeng oliba",
+    "description": "week-view.js"
+  },
+  "sand": {
+    "message": "Buhangin",
+    "description": "week-view.js"
+  },
+  "rose": {
+    "message": "Rosas",
+    "description": "week-view.js"
+  },
+  "swatchLabel": {
+    "message": "Iisang kulay: $ARG1$",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "custom": {
+    "message": "Pasadya",
+    "description": "week-view.js"
+  },
+  "customColor": {
+    "message": "Pasadyang kulay",
+    "description": "week-view.js"
+  },
+  "courseColors": {
+    "message": "Bawat kurso",
+    "description": "week-view.js, offline.js"
+  },
+  "mono": {
+    "message": "Iisang kulay",
+    "description": "week-view.js, offline.js"
+  },
+  "exportIcs": {
+    "message": "I-download ang ICS · $ARG1$ na kaganapan",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportOffline": {
+    "message": "I-download ang HTML",
+    "description": "week-view.js"
+  },
+  "typicalNote": {
+    "message": "Makikita lang ang oras ng klaseng nauulit sa loob ng hindi bababa sa $ARG1$ linggo. Kasama sa export ang lahat ng aktuwal na petsa sa napiling quarter o saklaw.",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "finalNote": {
+    "message": "Mga na-load na kaganapan sa opisyal na panahon ng finals ng UCSD mula Fall 2026 hanggang Spring 2027.",
+    "description": "week-view.js"
+  },
+  "unmarkedNote": {
+    "message": "May $ARG1$ na kaganapang walang markang pagsusulit sa TSS. Tingnan ang Final Examination sa detalye ng kurso.",
+    "description": "week-view.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "unknownTermNote": {
+    "message": "Kasama rin ang minarkahang pagsusulit sa TSS mula sa ibang quarter. Tiyakin sa detalye ng kurso kung finals ang mga ito.",
+    "description": "week-view.js"
+  },
+  "typicalEmpty": {
+    "message": "Walang klaseng umabot sa minimum na dalas.",
+    "description": "week-view.js"
+  },
+  "finalEmpty": {
+    "message": "Wala pang na-load na kaganapan sa panahon ng finals. Maaaring may pagsusulit ka pa rin. Tingnan ang Final Examination sa detalye ng kurso sa TSS at hintaying ma-load ang buong quarter sa home page.",
+    "description": "week-view.js"
+  },
+  "exam": {
+    "message": "Pagsusulit",
+    "description": "week-view.js, offline.js"
+  },
+  "finalEvent": {
+    "message": "Kaganapan sa finals",
+    "description": "week-view.js"
+  },
+  "offlineTitle": {
+    "message": "TritonCal · Iskedyul",
+    "description": "offline.js"
+  },
+  "offlineHeading": {
+    "message": "Iskedyul",
+    "description": "offline.js"
+  },
+  "previousWeek": {
+    "message": "← Nakaraang linggo",
+    "description": "offline.js"
+  },
+  "thisWeek": {
+    "message": "Linggong ito",
+    "description": "offline.js"
+  },
+  "nextWeek": {
+    "message": "Susunod na linggo →",
+    "description": "offline.js"
+  },
+  "offlineSource": {
+    "message": "$ARG1$ na kaganapan noong na-download · $ARG2$–$ARG3$ · Hindi awtomatikong maa-update ang offline na kopyang ito.",
+    "description": "offline.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "offlineEmpty": {
+    "message": "Walang na-load na kaganapan sa file na ito.",
+    "description": "offline.js"
+  },
+  "offlineRange": {
+    "message": "$ARG1$ — $ARG2$ · $ARG3$ na kaganapan",
+    "description": "offline.js",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "noClasses": {
+    "message": "Walang klase",
+    "description": "offline.js"
+  },
+  "interfaceLanguage": {
+    "message": "Wika",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "followBrowser": {
+    "message": "Sundin ang browser",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "languageEnglish": {
+    "message": "Ingles",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "languageChinese": {
+    "message": "Pinasimpleng Tsino",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "yourSchedule": {
+    "message": "Iskedyul mo",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "scheduleSettings": {
+    "message": "Mga setting ng iskedyul",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "viewGroup": {
+    "message": "View ng iskedyul",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "appearance": {
+    "message": "Hitsura",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "exportGroup": {
+    "message": "Mga download",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "pacificTime": {
+    "message": "Oras sa Pasipiko",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "localOnly": {
+    "message": "Sa device na ito lang nakatago ang iskedyul mo",
+    "description": "popup.js, week-view.js: interface labels and language preferences"
+  },
+  "themeLabel": {
+    "message": "Tema",
+    "description": "popup.js, week-view.js, offline.js: theme preferences"
+  },
+  "followSystem": {
+    "message": "Sundin ang system",
+    "description": "popup.js, week-view.js, offline.js: theme preferences"
+  },
+  "themeLight": {
+    "message": "Maliwanag",
+    "description": "popup.js, week-view.js, offline.js: theme preferences"
+  },
+  "themeDark": {
+    "message": "Madilim",
+    "description": "popup.js, week-view.js, offline.js: theme preferences"
+  },
+  "colorSettings": {
+    "message": "Mga kulay ng kurso",
+    "description": "week-view.js: course colour controls"
+  },
+  "siteThemeLegend": {
+    "message": "Hitsura ng mga site",
+    "description": "popup.js: independent website theme switches"
+  },
+  "siteThemeHint": {
+    "message": "Gagamitin ng mga naka-on na site ang napiling tema. I-off ang grupo para maibalik ang orihinal na hitsura.",
+    "description": "options.js: independent website theme switches"
+  },
+  "siteThemeSso": {
+    "message": "UCSD SSO",
+    "description": "popup.js: website appearance group label"
+  },
+  "siteThemeCampus": {
+    "message": "Mga site ng UCSD",
+    "description": "popup.js: website appearance group label"
+  },
+  "siteThemeParking": {
+    "message": "UCSD Parking",
+    "description": "popup.js: website appearance group label"
+  },
+  "settingsTitle": {
+    "message": "Mga setting",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsPageTitle": {
+    "message": "Mga setting ng TritonCal",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsIntro": {
+    "message": "Pamahalaan ang mga feature, wika, tema at hitsura ng mga site.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "interfaceAppearance": {
+    "message": "Hitsura ng interface",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "detailedSettings": {
+    "message": "Detalyadong mga setting",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "openSettingsError": {
+    "message": "Hindi mabuksan ang mga setting. Subukang muli.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "browserLanguageSummary": {
+    "message": "Browser: $ARG1$",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "systemThemeSummary": {
+    "message": "System: $ARG1$",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "appearanceSummary": {
+    "message": "$ARG1$ · $ARG2$",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "siteThemeCount": {
+    "message": "$ARG1$ sa $ARG2$ grupo ang naka-on",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "settingsAppearanceHint": {
+    "message": "Piliin ang hitsura ng TritonCal. Ito rin ang tema ng mga naka-on na site.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsLanguageHint": {
+    "message": "Ang “Sundin ang browser” ay gumagamit ng wika ng iyong browser.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsThemeHint": {
+    "message": "Kusang magbabago ang tema kapag nagbago ang tema ng system.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsAbout": {
+    "message": "Tungkol sa TritonCal",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsAboutDescription": {
+    "message": "Silipin ang iskedyul sa TSS at ayusin ang hitsura ng mga site sa device na ito.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsLocalNote": {
+    "message": "Kusang inilalapat ang mga pagbabago at dito lang sa browser iniimbak.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "settingsVersion": {
+    "message": "Bersyon $ARG1$",
+    "description": "popup.js, options.js: settings page and compact overview",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteDescriptionTss": {
+    "message": "Portal ng mga estudyante.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionCanvas": {
+    "message": "Mga pahina ng kurso at tool sa pag-aaral.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionPodcast": {
+    "message": "Listahan ng mga kurso at video ng klase.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionSso": {
+    "message": "Mga pahina ng pag-sign in at error ng UCSD.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionCampus": {
+    "message": "Mga piling site ng impormasyon ng UCSD.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionParking": {
+    "message": "Hitsura ng portal ng paradahan ng UCSD.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionPrairielearn": {
+    "message": "Ayos ng mga kurso at pagsusulit.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "siteDescriptionHdh": {
+    "message": "Portal ng pabahay at site ng tirahan para sa mga undergraduate.",
+    "description": "popup.js, options.js: settings page and compact overview"
+  },
+  "popupCurrentPage": {
+    "message": "Kasalukuyang pahina",
+    "description": "popup.js"
+  },
+  "popupBrowserPage": {
+    "message": "Hindi mababago ang hitsura ng pahinang ito ng browser.",
+    "description": "popup.js"
+  },
+  "popupTabUnavailable": {
+    "message": "Hindi matukoy ang pahina. Suriin ulit.",
+    "description": "popup.js"
+  },
+  "popupSiteUnsupported": {
+    "message": "Hindi suportado ang pagbabago ng hitsura sa site na ito.",
+    "description": "popup.js"
+  },
+  "popupSiteDark": {
+    "message": "Madilim na tema ang gamit",
+    "description": "popup.js"
+  },
+  "popupSiteDarkAuto": {
+    "message": "Madilim · Ayon sa system",
+    "description": "popup.js"
+  },
+  "popupSiteOriginal": {
+    "message": "Orihinal na hitsura",
+    "description": "popup.js"
+  },
+  "popupSiteOriginalAuto": {
+    "message": "Orihinal · Ayon sa system",
+    "description": "popup.js"
+  },
+  "popupSiteDisabled": {
+    "message": "Naka-off ang pagbabago ng hitsura para sa grupong ito.",
+    "description": "popup.js"
+  },
+  "popupSiteExcluded": {
+    "message": "Mananatili ang orihinal na hitsura ng pahina ng pag-sign in.",
+    "description": "popup.js"
+  },
+  "popupSiteLoading": {
+    "message": "Hinihintay ang hitsura ng site…",
+    "description": "popup.js"
+  },
+  "popupSiteUnavailable": {
+    "message": "Hindi matiyak ang hitsura ng site.",
+    "description": "popup.js"
+  },
+  "popupSiteLoadingHint": {
+    "message": "Hintaying ma-load ang pahina at suriin ulit.",
+    "description": "popup.js"
+  },
+  "popupSiteUnavailableHint": {
+    "message": "Pagka-update ng extension, i-refresh ang pahina para makakonekta muli.",
+    "description": "popup.js"
+  },
+  "popupCheckAgain": {
+    "message": "Suriin ulit",
+    "description": "popup.js"
+  },
+  "popupScheduleChecking": {
+    "message": "Sinusuri kung handa na ang iskedyul…",
+    "description": "popup.js"
+  },
+  "popupScheduleUnavailable": {
+    "message": "Walang iskedyul. I-refresh ang home page ng TSS at suriin ulit.",
+    "description": "popup.js"
+  },
+  "popupScheduleOpenError": {
+    "message": "Hindi mabuksan ang iskedyul. Suriin ang katayuan at subukang muli.",
+    "description": "popup.js"
+  },
+  "popupScheduleReady": {
+    "message": "Handa na ang iskedyul.",
+    "description": "popup.js"
+  },
+  "featureSettings": {
+    "message": "Mga feature ng pahina"
+  },
+  "scheduleExportFeature": {
+    "message": "I-export ang iskedyul"
+  },
+  "scheduleExportFeatureHint": {
+    "message": "Ipakita ang Export sa kanan ng pamagat na Upcoming Classes sa TSS."
+  },
+  "exportEntry": {
+    "message": "Export"
+  },
+  "exportEntryHint": {
+    "message": "Preview and export schedule"
+  },
+  "exportEntryWaiting": {
+    "message": "Waiting for TSS to load your schedule."
+  },
+  "pageAppearanceToggle": {
+    "message": "Madilim na tema"
+  },
+  "addressShowShort": {
+    "message": "Show"
+  },
+  "addressHideShort": {
+    "message": "Hide"
+  },
+  "showAddress": {
+    "message": "Show address"
+  },
+  "hideAddress": {
+    "message": "Hide address"
+  },
+  "profilePrivacyFeature": {
+    "message": "Dagdag na privacy"
+  },
+  "profilePrivacyFeatureHint": {
+    "message": "Palabuin ang larawan at itago ang adres sa Student Overview. Itapat ang pointer sa larawan para luminaw o piliin ang Show para makita ang adres."
+  },
+  "copyStudentId": {
+    "message": "Copy student ID"
+  },
+  "copyStudentIdFeature": {
+    "message": "Kopyahin ang student ID"
+  },
+  "copyStudentIdFeatureHint": {
+    "message": "Magdagdag ng pindutan sa tabi ng student ID para makopya ito. Puwede ring piliin ang numero nang mano-mano."
+  },
+  "studentIdCopied": {
+    "message": "Copied"
+  },
+  "studentIdCopyFailed": {
+    "message": "Copy failed"
+  },
+  "podcastPlayerFeature": {
+    "message": "Mga pindutan at shortcut"
+  },
+  "podcastPlayerFeatureHint": {
+    "message": "Ilapat ang mga napiling pag-aayos sa lahat ng lektura."
+  },
+  "podcastFullscreenFeature": {
+    "message": "Mga kontrol sa fullscreen"
+  },
+  "podcastFullscreenFeatureHint": {
+    "message": "Panatilihin sa puwesto ang mga pindutan at subtitle. Magagamit pa rin ang Space at mga arrow key pagkaklik sa video o CC."
+  },
+  "podcastVolumeFeature": {
+    "message": "Tandaan ang lakas ng tunog"
+  },
+  "podcastVolumeFeatureHint": {
+    "message": "Panatilihin ang lakas ng tunog matapos mag-unmute, mag-refresh o lumipat ng lektura."
+  },
+  "headerCardsFeature": {
+    "message": "Mga card sa itaas"
+  },
+  "headerCardsFeatureHint": {
+    "message": "Ilipat ang mga napiling card ng Student Overview sa bar sa itaas. I-click ang pangalan para buksan ang card."
+  },
+  "headerCardSelection": {
+    "message": "Mga card na ililipat kapag naka-on"
+  },
+  "headerCardsMenu": {
+    "message": "Cards"
+  },
+  "headerCard02": {
+    "message": "Mga karagdagang pag-aaral (DES)"
+  },
+  "headerCard00": {
+    "message": "Mga alumni ng UCSD"
+  },
+  "headerCard01": {
+    "message": "Mga app ng TSS"
+  },
+  "headerCard03": {
+    "message": "Iba pang link"
+  },
+  "headerCard12": {
+    "message": "Mga susunod na klase"
+  },
+  "headerCard05": {
+    "message": "Mga kursong kinuha"
+  },
+  "headerCard08": {
+    "message": "Personal na detalye"
+  },
+  "headerCardShort00": {
+    "message": "Alumni"
+  },
+  "headerCardShort02": {
+    "message": "DES"
+  },
+  "smartLayoutFeature": {
+    "message": "Awtomatikong ayos ng mga card"
+  },
+  "smartLayoutFeatureHint": {
+    "message": "Ayusin ang mga card ng TSS ayon sa lapad ng pahina at taas ng nilalaman."
+  },
+  "globalSettings": {
+    "message": "Pangkalahatang mga setting"
+  },
+  "globalSettingsHint": {
+    "message": "Iangkop ang mga default ng TritonCal."
+  },
+  "settingsGeneral": {
+    "message": "Pangkalahatan"
+  },
+  "siteSettings": {
+    "message": "Mga setting ng site"
+  },
+  "settingsNavigation": {
+    "message": "Pag-navigate sa mga setting"
+  },
+  "globalTheme": {
+    "message": "Temang global"
+  },
+  "globalThemeHint": {
+    "message": "Gamit ng TritonCal at mga site na gumagamit ng temang global."
+  },
+  "followGlobal": {
+    "message": "Temang global"
+  },
+  "siteAppearanceEnabled": {
+    "message": "Iangkop ang hitsura"
+  },
+  "siteAppearanceEnabledHint": {
+    "message": "I-off para gamitin ang orihinal na hitsura ng site."
+  },
+  "siteResolvedTheme": {
+    "message": "Kasalukuyan: $THEME$",
+    "placeholders": {
+      "theme": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOriginalAppearance": {
+    "message": "Orihinal na hitsura ng site ang gamit."
+  },
+  "coveredWebsites": {
+    "message": "Mga sakop na site"
+  },
+  "projectLink": {
+    "message": "Proyekto sa GitHub"
+  },
+  "privacyLink": {
+    "message": "Patakaran sa privacy"
+  },
+  "popupSiteDarkGlobal": {
+    "message": "Madilim · Pangkalahatan"
+  },
+  "popupSiteOriginalGlobal": {
+    "message": "Orihinal · Pangkalahatan"
+  },
+  "otherWebsites": {
+    "message": "Iba pang site"
+  },
+  "finalReliabilityNote": {
+    "message": "Maaaring may kulang o mali sa mga marka ng pagsusulit at sa pag-filter ng finals. Sundin ang aktuwal na iskedyul ng pagsusulit ng kurso.",
+    "description": "Small-print reliability note in the Final view"
+  },
+  "quarterLabel": {
+    "message": "Quarter",
+    "description": "Export quarter selection"
+  },
+  "quarterUnknown": {
+    "message": "Walang nakatalagang quarter",
+    "description": "Export quarter selection"
+  },
+  "quarterLoading": {
+    "message": "Nilo-load ang mga quarter…",
+    "description": "Export quarter selection"
+  },
+  "quarterLoadError": {
+    "message": "Hindi ma-load ang mga quarter.",
+    "description": "Export quarter selection"
+  },
+  "quarterCalendarHint": {
+    "message": "Ayon sa mga petsa sa kalendaryo ang quarter.",
+    "description": "Export quarter selection"
+  },
+  "quarterUnassignedHint": {
+    "message": "May mga kaganapang walang matukoy na quarter.",
+    "description": "Export quarter selection"
+  },
+  "quarterRetry": {
+    "message": "Subukang muli",
+    "description": "Export quarter selection"
+  },
+  "customDateRange": {
+    "message": "Pumili ng mga petsa",
+    "description": "Export date range selection"
+  },
+  "dateRangeStart": {
+    "message": "Unang petsa",
+    "description": "Export date range selection"
+  },
+  "dateRangeEnd": {
+    "message": "Huling petsa",
+    "description": "Export date range selection"
+  },
+  "applyDateRange": {
+    "message": "Ilapat ang mga petsa",
+    "description": "Export date range selection"
+  },
+  "invalidDateRange": {
+    "message": "Maglagay ng mga wastong petsa. Hindi puwedeng mas huli ang unang petsa kaysa sa huling petsa.",
+    "description": "Export date range selection"
+  },
+  "appliedDateRange": {
+    "message": "Inilapat: $ARG1$ – $ARG2$",
+    "description": "Export date range selection",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "dateRangeEmpty": {
+    "message": "Walang na-load na kaganapan sa mga napiling petsa.",
+    "description": "Export date range selection"
+  },
+  "typicalMultiQuarterRange": {
+    "message": "$ARG1$ regular na oras ng klase sa $ARG2$ quarter",
+    "description": "Export date range selection",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "typicalMultiQuarterNote": {
+    "message": "Kinakalkula ang mga umuulit na klase sa bawat quarter. Kasama sa export ang lahat ng aktuwal na petsa sa saklaw.",
+    "description": "Export date range selection"
+  },
+  "composition": {
+    "message": "Ayos",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "weekdayRange": {
+    "message": "Mga araw",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "weekdaysOnly": {
+    "message": "Lun–Biy",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "wholeWeek": {
+    "message": "Lun–Lin",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "fitClasses": {
+    "message": "Ayon sa klase",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "manualRange": {
+    "message": "Pumili ng mga araw",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "rangeFrom": {
+    "message": "Mula",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "rangeThrough": {
+    "message": "Hanggang",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "rangeUntil": {
+    "message": "Hanggang",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "timeArrangement": {
+    "message": "Ayos ng oras",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "fitTime": {
+    "message": "Itugma sa klase",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "allHours": {
+    "message": "Buong araw · 00:00–24:00",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "manualTime": {
+    "message": "Pumili ng oras",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "compactTime": {
+    "message": "Siksik · walang puwang",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "scheduleStyle": {
+    "message": "Estilo ng iskedyul",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "styleFiori": {
+    "message": "Fiori",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "styleNeumorphism": {
+    "message": "Neumorphism",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "styleClassic": {
+    "message": "TritonLink Classic",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "pictureRatio": {
+    "message": "Proporsyon ng larawan"
+  },
+  "ratioWindow": {
+    "message": "Kasya sa preview"
+  },
+  "showPictureCaption": {
+    "message": "Ipakita ang view at time zone"
+  },
+  "pictureColorScheme": {
+    "message": "Maliwanag / madilim",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "exportPng": {
+    "message": "I-download ang PNG",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "exportSvg": {
+    "message": "I-download ang SVG",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "imageExportError": {
+    "message": "Hindi ma-export ang larawan. Subukang muli.",
+    "description": "week-view.js: timetable composition and image export"
+  },
+  "displayRangeHint": {
+    "message": "$ARG1$ oras ng klase ang wala sa view · $ARG2$ ang naputol sa hangganan ng oras",
+    "description": "week-view.js: timetable composition and image export",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultWeekdays": {
+    "message": "Default · 5 o 7 araw",
+    "description": "week-view.js: Mon–Fri minimum, expand to Mon–Sun for weekend classes"
+  },
+  "specificWeek": {
+    "message": "Piling linggo",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "weekNumber": {
+    "message": "Bilang ng linggo",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "goToWeek": {
+    "message": "Pumunta",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "weekCount": {
+    "message": "$ARG1$ linggo · Simula ng linggo 1: $ARG2$",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "specificWeekRange": {
+    "message": "Linggo $ARG1$ · $ARG2$–$ARG3$ · $ARG4$ na klase",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "specificWeekCaption": {
+    "message": "Linggo $ARG1$ · $ARG2$–$ARG3$",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "specificWeekNote": {
+    "message": "Lahat ng klase sa linggong ito, anuman ang dalas. Ang mga petsa ng linggong ito ang gagamitin sa mga download.",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "specificWeekEmpty": {
+    "message": "Walang na-load na klase sa linggong ito.",
+    "description": "week-view.js: actual dated week, independent of recurrence filtering"
+  },
+  "displayTimezone": {
+    "message": "Time zone ng display",
+    "description": "week-view.js: local display timezone; source calendar timezone remains unchanged"
+  },
+  "systemTimezone": {
+    "message": "System · $ARG1$",
+    "description": "week-view.js: local display timezone; source calendar timezone remains unchanged",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "timezoneError": {
+    "message": "Hindi makonbert ang oras. America/Los_Angeles ang ginagamit.",
+    "description": "week-view.js: local display timezone; source calendar timezone remains unchanged"
+  }
+}
