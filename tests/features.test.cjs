@@ -43,3 +43,24 @@ test('smart layout is default-on and its changes cannot overwrite schedule expor
  await a.setSmartLayout(true);assert.equal(b.smartLayout(),true);assert.equal(a.scheduleExport(),false);
  assert.deepEqual(await chrome.storage.local.get(),{'tritoncal:feature:scheduleExport':false,'tritoncal:feature:smartLayout':true});
 });
+
+test('photo and address privacy and student ID switches load, change and reset independently', async () => {
+  const chrome = chromeFor(), features = create(chrome);
+  const hide = 'tritoncal:feature:hideAddress', copy = 'tritoncal:feature:copyStudentId';
+  await features.ready;
+  assert.equal(features.profilePrivacy(), true);
+  assert.equal(features.copyStudentId(), true);
+  await chrome.storage.local.set({ [hide]: false });
+  assert.equal(features.profilePrivacy(), false);
+  assert.equal(features.copyStudentId(), true);
+  await chrome.storage.local.set({ [copy]: false });
+  const reopened = create(chrome);
+  await reopened.ready;
+  assert.equal(reopened.profilePrivacy(), false);
+  assert.equal(reopened.copyStudentId(), false);
+  await chrome.storage.local.set({ [hide]: undefined });
+  assert.equal(features.profilePrivacy(), true);
+  assert.equal(reopened.copyStudentId(), false);
+  assert.equal(features.smartLayout(), true);
+  assert.equal(features.scheduleExport(), true);
+});

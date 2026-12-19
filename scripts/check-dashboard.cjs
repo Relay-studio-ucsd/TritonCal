@@ -52,12 +52,54 @@ async function checkGeometry(page) {
  return state;
 }
 function signature(state){const round=value=>Math.round(value*100)/100;return state.cards.map(n=>[n.id,round(n.x-state.originX),round(n.y-state.originY),round(n.w),round(n.h)]);}
+
+// 三列概览中，DES 临时改占一列会让滚动容器在测量时截断 scrollTop。
+async function checkPersonalScroll(context, origin) {
+ const page = await context.newPage();
+ await page.setViewportSize({width:1202, height:1142});
+ await page.goto(`${origin}/tss/overview#YStudent-Overview`);
+ const fixture = fs.readFileSync(path.join(__dirname, '../fixtures/tss-personal-details.html'), 'utf8');
+ await page.evaluate(html => {
+   const sample = new DOMParser().parseFromString(html, 'text/html');
+   document.querySelector('.profile').replaceChildren(sample.querySelector('.personalDetClass'));
+   Object.defineProperty(navigator, 'clipboard', {value:{writeText:async () => {}}});
+   const frame = document.querySelector('.frame');
+   frame.style.cssText = 'overflow:auto;overflow-anchor:none';
+ }, fixture);
+ const frame = page.locator('.frame'), toggle = page.locator('#tritoncal-address-toggle'), copy = page.locator('#tritoncal-copy-id');
+ await toggle.waitFor();
+ await settle(page);
+ assert.equal(await page.locator('[id$="--card02"]').getAttribute('data-tritoncal-card-columns'), '2');
+ const start = await frame.evaluate(n => {
+   n.style.height = (n.scrollHeight - 280) + 'px';
+   n.scrollTop = 240;
+   return n.scrollTop;
+ });
+ assert.equal(start, 240);
+ async function checkPosition(action) {
+   await settle(page);
+   assert.equal(await frame.evaluate(n => n.scrollTop), start, action + ' must not move the overview');
+ }
+ await checkPosition('Initial scroll');
+ await toggle.click();
+ await checkPosition('Showing address');
+ await toggle.click();
+ await checkPosition('Hiding address');
+ await copy.click();
+ assert.equal(await copy.innerText(), 'Copied');
+ await checkPosition('Copy feedback');
+ await copy.locator('span').waitFor({state:'hidden'});
+ await checkPosition('Clearing copy feedback');
+ await page.close();
+}
+
 (async()=>{
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const origin=`http://127.0.0.1:${server.address().port}`;
  const browser=await chromium.launch({headless:true,...(process.env.TRITONCAL_CHROME?{executablePath:process.env.TRITONCAL_CHROME}:{})});
  try{
  for(const scheme of ['light','dark']){
   const {context,preferences,errors,foreignRequests}=await createThemeContext(browser,origin,{locale:'en-US',colorScheme:scheme,viewport:{width:1920,height:1080}});
+  await checkPersonalScroll(context,origin);
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));await page.goto(`${origin}/tss/overview#YStudent-Overview`);
   await page.waitForFunction(id=>document.getElementById(id)?.hasAttribute('data-tritoncal-layout'),id);
   const backdrop=await page.evaluate(()=>{

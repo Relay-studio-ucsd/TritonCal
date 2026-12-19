@@ -13,7 +13,8 @@
     ${scope} .sapOvpDashboardLayoutItem { position:relative!important; inset:auto!important; transform:none!important; width:auto!important; height:auto!important; padding:0 0 16px!important; margin:0!important; transition:none!important; min-width:0; overflow:visible!important; box-sizing:border-box; }
     ${scope} .sapUiComponentContainer, ${scope} .sapOvpBaseCard, ${scope} .sapOvpBaseCardWrapper { height:auto!important; min-height:0!important; min-width:0!important; }
     ${scope} [id$="--card12"] { grid-column:span var(--tc-layout-wide,1); width:100%!important; max-width:624px!important; justify-self:start; container:tritoncal-upcoming / inline-size; }
-    ${scope} .sapOvpDashboardLayoutItem[data-tritoncal-card-columns="2"] { grid-column:span 2; }
+    ${scope} .sapOvpDashboardLayoutItem:is([data-tritoncal-card-columns="2"],[data-tritoncal-card-columns="measure"]) { grid-column:span 2; }
+    ${scope} .sapOvpDashboardLayoutItem[data-tritoncal-card-columns="measure"] { width:calc((100% - 16px) / 2)!important; }
     ${scope} .sapOvpDashboardLayoutItem[data-tritoncal-card-columns="2"] .sapMListUl { display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:12px; align-items:stretch; }
     ${scope} [id$="card12Original"] .columns { width:100%!important; flex-wrap:wrap!important; align-items:flex-start!important; }
     ${scope} [id$="card12Original"] .columns>.sapMVBox { flex:1 1 240px!important; min-width:0!important; width:auto!important; max-width:100%; box-sizing:border-box; }
@@ -193,8 +194,11 @@
       const columnWidth = (layout.getBoundingClientRect().width - (columns - 1) * 16) / columns;
       const wideWidth = columns > 1 ? columnWidth * 2 + 16 : columnWidth;
       const candidates = ordered.filter(node => /--card(?:05|02)$/.test(node.id));
-      // 在同一帧内先还原单栏再测量；判断不依赖上一次分栏后的宽度或换行结果。
-      for (const node of candidates) if (node.getAttribute(cardColumns) !== "1") node.setAttribute(cardColumns, "1");
+      // 测量单栏内容时保留双栏占位，否则网格短暂变矮会使浏览器截断滚动位置。
+      for (const node of candidates) {
+        const previous = node.getAttribute(cardColumns);
+        if (previous !== "1") node.setAttribute(cardColumns, columns > 1 && previous === "2" ? "measure" : "1");
+      }
       const variants = candidates.map(node => {
         const list = node.querySelector(".sapMListUl");
         const rows = list ? [...list.children].filter(row => row.classList.contains("sapMLIB")) : [];

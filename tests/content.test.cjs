@@ -9,7 +9,7 @@ const source = fs.readFileSync(path.join(__dirname, "../extension/sites/tss/cont
 function setup({ body = {}, pending = false, events = [{ title: "Invented lesson" }], fetcher = () => { throw Error("Content status must never issue requests"); }, parseCourses = () => [] } = {}) {
   const pageListeners = new Map(), documentListeners = new Map(), messageListeners = [];
   const opened = [], updated = [], closed = [], featureListeners = [], courseStates = [], requests = [];
-  let retryQuarters;
+  let retryQuarters, personalStarts = 0;
   let featureEnabled = true;
   let resolvePreferences;
   const ready = pending ? new Promise(resolve => { resolvePreferences = resolve; }) : Promise.resolve();
@@ -21,6 +21,7 @@ function setup({ body = {}, pending = false, events = [{ title: "Invented lesson
     TritonCalI18n: { ready }, TritonCalTheme: { ready },
     TritonCalFeatures: { ready, scheduleExport: () => featureEnabled, onChange: fn => featureListeners.push(fn) },
     TritonCalDashboard: { start() {} },
+    TritonCalPersonalDetails: { start() { personalStarts++; } },
     TritonCalExportEntry: { create: () => ({ sync() {}, update() {} }) },
     TritonCalParser: { parseTimetable: () => ({ events, syntheticOnly: "must not appear in status" }), parseBookedModules: parseCourses },
     TritonCalWeekView: { create: () => ({ open: value => opened.push(value), update: value => updated.push(value), close: () => closed.push(true), setCourses: (value, state = "ready") => courseStates.push({ value, state }), setQuarterLoader: loader => { retryQuarters = loader; } }) },
@@ -30,13 +31,26 @@ function setup({ body = {}, pending = false, events = [{ title: "Invented lesson
   vm.runInContext(source, context);
   return {
     context, document, opened, updated, closed, messageListeners, documentListeners, courseStates, requests,
-    retryQuarters: () => retryQuarters(),
+    retryQuarters: () => retryQuarters(), personalStarts: () => personalStarts,
     setFeature(value) { featureEnabled = value; featureListeners.forEach(fn => fn()); },
     ready: Promise.all([ready, ready]).then(() => new Promise(resolve => setImmediate(resolve))), resolvePreferences,
     request: message => { const responses = []; for (const listener of messageListeners) listener(message, {}, value => responses.push(JSON.parse(JSON.stringify(value)))); return responses; },
     capture: (overrides = {}) => pageListeners.get("message")({ source: page, origin: "https://tss.ucsd.edu", data: { channel: "tritoncal:timetable:v1", url: "https://tss.ucsd.edu/sap/opu/odata/FAKE/EVENT_TIMETABLE_SRV/EventListSet", body: "invented response" }, ...overrides })
   };
 }
+
+test("个人信息保护在 DOM 和设置就绪前启动，课表开关不重复挂载", async () => {
+  const state = setup({ body: null, pending: true });
+  assert.equal(state.personalStarts(), 1);
+  state.resolvePreferences();
+  await state.ready;
+  state.document.body = {};
+  state.documentListeners.get("DOMContentLoaded")();
+  state.setFeature(false);
+  state.setFeature(true);
+  assert.equal(state.personalStarts(), 1);
+  assert.deepEqual(state.requests, []);
+});
 
 test("学期读取仅由打开 Export 触发，并发合并、成功缓存且不影响课表状态", async () => {
   let resolveResponse;

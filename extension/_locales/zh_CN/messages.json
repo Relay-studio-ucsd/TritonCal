@@ -584,6 +584,17 @@
   "pageAppearanceToggle": {
     "message": "深色适配"
   },
+  "addressShowShort": { "message": "显示" },
+  "addressHideShort": { "message": "隐藏" },
+  "showAddress": { "message": "显示地址" },
+  "hideAddress": { "message": "隐藏地址" },
+  "profilePrivacyFeature": { "message": "隐私增强" },
+  "profilePrivacyFeatureHint": { "message": "在 TSS 首页模糊头像并收起通讯地址。鼠标悬停在头像上可临时查看原图，点击「显示」可展开地址。" },
+  "copyStudentId": { "message": "复制学号" },
+  "copyStudentIdFeature": { "message": "学号复制" },
+  "copyStudentIdFeatureHint": { "message": "在学号旁添加复制按钮，也可手动选中学号。" },
+  "studentIdCopied": { "message": "已复制" },
+  "studentIdCopyFailed": { "message": "复制失败" },
   "smartLayoutFeature": {
     "message": "智能卡片布局"
   },

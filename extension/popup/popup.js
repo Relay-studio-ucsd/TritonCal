@@ -7,7 +7,8 @@
   themeStyle.textContent = theme.styles();
   document.head.append(themeStyle);
   const features = globalThis.TritonCalFeatures;
-  const exportToggle = document.querySelector("#schedule-export");
+  const tssFeatures = document.querySelector("#tss-features");
+  features.bindSwitches(tssFeatures);
   const optionsButton = document.querySelector("#open-options");
   let tabId = null;
   let site = null;
@@ -16,7 +17,7 @@
   let siteState = "loading";
   let sitePreference = "global";
   let excluded = false;
-  let scheduleEligible = false;
+  let tssEligible = false;
   let pageCheckingRetry = false;
   let checkingPage = false;
   let optionsError = false;
@@ -68,13 +69,9 @@
     checkPage.hidden = !(pageState === "loading" && pageCheckingRetry) && pageState !== "unavailable" && (!site || excluded || !["unavailable", "loading"].includes(siteState));
     checkPage.disabled = checkingPage;
     document.querySelector("#page-controls").hidden = !site || excluded || siteState === "excluded";
-    document.querySelector("#schedule-export-control").hidden = !scheduleEligible || siteState === "excluded";
+    tssFeatures.hidden = !tssEligible || siteState === "excluded";
     document.querySelector("#page-appearance-label").textContent = t("pageAppearanceToggle");
     document.querySelector("#page-appearance-toggle").checked = sites.enabled(site);
-    exportToggle.checked = features.scheduleExport();
-    document.querySelector("#smart-layout").checked = features.smartLayout();
-    document.querySelector("#smart-layout-label").textContent = t("smartLayoutFeature");
-    document.querySelector("#schedule-export-label").textContent = t("scheduleExportFeature");
     document.querySelector("#settings-title").textContent = t("settingsTitle");
     document.querySelector("#interface-appearance-label").textContent = t("globalSettings");
     document.querySelector("#website-appearance-label").textContent = t("siteSettings");
@@ -123,7 +120,7 @@
     site = null;
     hostname = "";
     excluded = false;
-    scheduleEligible = false;
+    tssEligible = false;
     pageState = "loading";
     siteState = "loading";
     document.documentElement.dataset.popupReady = "false";
@@ -137,7 +134,7 @@
       site = sites.forUrl(tab.url);
       tabId = tab.id;
       excluded = Boolean(site && site !== "sso" && sites.excludedRoute(tab.url));
-      scheduleEligible = site === "tss" && !excluded && !sites.isTssRelay(tab.url);
+      tssEligible = site === "tss" && !excluded && !sites.isTssRelay(tab.url);
       pageState = "known";
       siteState = excluded ? "excluded" : "loading";
       render();
@@ -153,10 +150,7 @@
     }
   }
   document.querySelector("#check-page").addEventListener("click", load);
-  exportToggle.addEventListener("change", () => features.setScheduleExport(exportToggle.checked));
   document.querySelector("#page-appearance-toggle").addEventListener("change", event => { if (site) sites.setEnabled(site, event.target.checked); });
-  document.querySelector("#smart-layout").addEventListener("change", event => features.setSmartLayout(event.target.checked));
-  features.onChange(render);
 
   render();
   Promise.all([ready, theme.ready, sites.ready, features.ready]).then(() => { render(); load(); });

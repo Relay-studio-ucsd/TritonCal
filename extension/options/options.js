@@ -4,11 +4,7 @@
   document.querySelector(".brand-mark").innerHTML = theme.brandMark;
   const sites = globalThis.TritonCalSitePreferences;
   const features = globalThis.TritonCalFeatures;
-  const exportToggle = document.querySelector("#schedule-export");
-  exportToggle.addEventListener("change", () => features.setScheduleExport(exportToggle.checked));
-  const layoutToggle = document.querySelector("#smart-layout");
-  layoutToggle.addEventListener("change", () => features.setSmartLayout(layoutToggle.checked));
-  features.onChange(() => { exportToggle.checked = features.scheduleExport(); layoutToggle.checked = features.smartLayout(); });
+  features.bindSwitches(document.querySelector("#feature-settings"));
   const themeStyle = document.createElement("style");
   themeStyle.textContent = theme.styles();
   document.head.append(themeStyle);
@@ -153,9 +149,7 @@
     document.documentElement.lang = locale();
     document.title = t("settingsPageTitle");
     for (const [id, key] of [
-      ["smart-layout-label", "smartLayoutFeature"], ["smart-layout-hint", "smartLayoutFeatureHint"],
       ["features-title", "featureSettings"], ["features-legend", "featureSettings"],
-      ["schedule-export-label", "scheduleExportFeature"], ["schedule-export-hint", "scheduleExportFeatureHint"],
       ["settings-label", "settingsTitle"], ["options-title", "settingsTitle"], ["options-intro", "settingsIntro"], ["global-title", "globalSettings"], ["other-title", "otherWebsites"], ["nav-global-heading", "globalSettings"], ["nav-global", "settingsGeneral"],
       ["nav-about", "settingsAbout"], ["site-section-title", "siteSettings"], ["site-theme-legend", "siteSettings"],
       ["appearance-legend", "globalSettings"], ["language-label", "interfaceLanguage"], ["language-hint", "settingsLanguageHint"],
@@ -189,8 +183,6 @@
     const versionLabel = document.querySelector("#extension-version");
     versionLabel.hidden = !version;
     versionLabel.textContent = version ? t("settingsVersion", version) : "";
-    exportToggle.checked = features.scheduleExport();
-    layoutToggle.checked = features.smartLayout();
     applyTheme();
     applySitePreferences();
     renderNavigation();

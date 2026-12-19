@@ -1,6 +1,6 @@
 # TritonCal Privacy Policy
 
-Applies to version 1.1.0. Last updated: 2026-12-15.
+Applies to the source build based on 1.1.0. Updated December 18, 2026.
 
 TritonCal is an independent student project. It is not affiliated with or endorsed by UC San Diego.
 
@@ -23,6 +23,8 @@ Only the top-level TSS page observes timetable responses and hosts the timetable
 
 ## What information it processes
 
+By default, TritonCal blurs the profile photo and hides the correspondence address on TSS Student Overview. The photo is clear while you hover over it. **Show** reveals only the address. These are visual changes made with CSS. The extension does not read the photo, its URL or the address. When you activate the copy icon beside your student ID, TritonCal reads the displayed number and writes it to your device's clipboard. It never reads the clipboard, saves the ID in extension storage, sends it over the network or includes it in timetable downloads. Your device manages the copied text and its clipboard history.
+
 On TSS only, the extension passively observes the schedule responses the current page receives on its own. From them it parses dates, start and end times, course codes and names, teaching types, rooms, exam flags, and the event and module numbers that identify each course. It does not process page content, assignments, answers, grades, parking/vehicle/payment records, housing applications/contracts/room or address records, media, credentials or form input on the other supported sites.
 
 If the schedule arrives together with other responses in an OData batch response, the extension temporarily inspects that response within the current page, passes on only the schedule records and discards the rest. When you open Export, the extension may make one same-origin authenticated GET to `BC_OVP_BOOKED_MODULES_SRV/ModuleSet` to obtain the complete course-to-quarter mapping. It retains only module IDs and academic-year/session codes and descriptions in page memory, discarding other response fields. Concurrent opens share one request, a successful result is cached until another timetable response arrives, and a failed read offers an explicit retry. Quarter selection and optional inclusive custom dates restrict the preview and downloads; Specific week further restricts downloads to complete meetings intersecting that displayed week. Custom dates and numbered weeks use the chosen display timezone. Display conversion runs locally, with date-aware PST/PDT, fixed UTC offsets and midnight splitting; ICS retains the original America/Los_Angeles occurrence times. These filters and display operations do not request additional timetable data. The read times out after ten seconds; it does not poll, perform authentication or change university records. Calendar dates provide a fallback for the three bundled quarters when course metadata is unavailable.
@@ -43,6 +45,8 @@ Site theming changes a theme marker on the document root and applies bundled CSS
 
 When opened, the popup uses the current tab's URL locally to identify its supported origin and authentication-route policy, and displays only its hostname. It asks the top-frame extension scripts for the extension's own appearance state only; it does not ask for timetable readiness or open/export a timetable. These status replies contain no page content, course data or form values. Checking again repeats only these local status messages; it does not reload the website or request schedule data. The tab URL and status replies are not saved or transmitted to a server.
 
+The TSS popup and Settings offer two independent switches, **Enhanced privacy** and **Student ID copy**. Both start on. The extension saves only their on/off preferences in `chrome.storage.local` under `tritoncal:feature:hideAddress` and `tritoncal:feature:copyStudentId`. Turning off **Enhanced privacy** restores both the original photo and the address row.
+
 The default-on schedule-export feature adds an Export button to the right side of the TSS Upcoming Classes header. It locates the header by its title element ID and layout classes and watches for replacement elements. This placement does not read card text or form values. The popup and Settings → Website settings → TSS share the independent local boolean `tritoncal:feature:scheduleExport`. Disabling it removes the entry and closes an open timetable dialog; passive in-memory schedule observation and appearance preferences are unchanged. The button opens Timetable preview & export, an extension-owned inset Neumorphism editor. Its picture defaults to TritonLink Classic; UI styling does not change the website.
 
 The default-on Smart card layout feature adjusts only the TSS Student Overview card arrangement. It identifies the known layout and card elements, measures their geometry, and reuses their original DOM nodes. It does not read their text, input values or records, invoke SAP layout APIs, trigger original actions, or request resources. Its separate local boolean `tritoncal:feature:smartLayout` synchronizes the popup and Settings switch. Turning it off removes owned layout styles and restores the original order/positioning without altering schedule-export or appearance preferences.
@@ -51,19 +55,19 @@ When you click export, the browser downloads a file locally. PNG and SVG contain
 
 ## Browser permissions
 
-- Site match `https://tss.ucsd.edu/*`: lets the page scripts observe the schedule TSS has received, show the weekly timetable, and apply local site-wide theme styles, including matching child frames.
+- Site match `https://tss.ucsd.edu/*` lets TritonCal display and export the timetable, arrange dashboard cards, blur the profile photo and add address and ID controls on Student Overview. Only local appearance styles also apply to matching child frames.
 - Site matches `https://canvas.ucsd.edu/*` and `https://podcast.ucsd.edu/*`: local appearance only, including matching child frames; no page-content capture or processing.
 - Site matches `https://a5.ucsd.edu/*` and `https://tssproxy.ucsd.edu/*`: local SSO appearance only, including CSS styling of authentication forms; no credential/form-value reads or authentication actions.
 - Site match `https://api-ce13a1a7.duosecurity.com/*`: loading-shell and observed security-key-view colours on this exact UCSD Duo tenant, under the SSO switch. Its separate stylesheet targets the document canvas, observed prompt/card containers, semantic text/illustration colours, observed primary/link/copy controls and checkbox appearance, the diagnostic strip and only the wordmark image. It does not style text/password fields or iframe/form containers. No credential, device or verification-value reads, MFA approvals or authentication actions. Other Duo tenants are not matched.
 - Site matches on the five campus hosts listed above: local campus-site appearance only, including matching child frames; no page-content capture or arbitrary subdomain access.
 - Site matches `https://ucsd.aimsparking.com/*` and `https://us.prairielearn.com/*`: local appearance only, including matching child frames; no parking, payment, assessment, answer or other page-content capture. Other AIMS Parking and PrairieLearn hosts are not matched.
 - Site matches `https://hdh-web.ucsd.edu/*`, `https://hdhughousing.ucsd.edu/*` and `https://pavo.ucsd.edu/*`: local HDH appearance only, including matching child frames; no housing, application, contract, room, address or account-content capture. Other HDH hosts are not matched.
-- `storage`: saves only language, global and per-site theme preferences, the schedule-export and smart-layout feature switches and per-site appearance preferences, so the popup, Settings page, site pages and timetable share those choices.
+- `storage`: saves only language, global and per-site theme preferences, the four TSS feature switches and per-site appearance preferences, so the popup, Settings page, site pages and timetable share those choices.
 - `activeTab`: identifies the current supported origin when the extension icon is clicked and queries its top-frame appearance state.
 
 ## Limited use
 
-TritonCal complies with the Chrome Web Store User Data Policy, including its Limited Use requirements. It uses timetable content and the current tab URL only for the disclosed timetable, layout and appearance features. It does not sell data, use it for advertising, transfer it to developers or third parties, or use it to determine creditworthiness or lending eligibility. Local processing is still data handling: the extension processes TSS course content and uses the active tab URL to show supported-site controls, without recording browsing history.
+TritonCal complies with the Chrome Web Store User Data Policy, including its Limited Use requirements. It uses timetable content, the current tab URL and the student ID only for the features described above. It does not sell data, use it for advertising, transfer it to developers or third parties, or use it to determine creditworthiness or lending eligibility. The extension processes TSS course content locally and uses the active tab URL to show supported-site controls without recording browsing history.
 
 ## Removal and feedback
 

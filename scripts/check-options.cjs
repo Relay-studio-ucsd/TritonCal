@@ -77,7 +77,10 @@ async function run(){
   await tss.waitForFunction(()=>document.documentElement.dataset.tritoncalSiteTheme==='dark');
   await settings.locator('#site-theme-tss').selectOption('light');await settings.locator('#site-tss').uncheck();
   await tss.waitForFunction(()=>!document.documentElement.hasAttribute('data-tritoncal-site-theme'));
-  assert.equal(await settings.locator('#schedule-export').isChecked(),true);assert.equal(await settings.locator('#smart-layout').isChecked(),true);
+  for(const id of ['schedule-export','smart-layout','hide-address','copy-student-id']){
+   assert.equal(await settings.locator('#'+id).isChecked(),true);
+   assert.ok((await settings.locator('#'+id+'-hint').innerText()).trim());
+  }
   await settings.locator('#site-tss').check();await tss.waitForFunction(()=>document.documentElement.dataset.tritoncalSiteTheme==='light');
   await settings.reload();await settings.waitForFunction(()=>document.documentElement.dataset.settingsReady==='true');assert.equal(await settings.locator('#site-theme-tss').inputValue(),'light');
   await settingsPanel(settings,'global');await settings.locator('#language-select').focus();await settings.locator('#language-select').selectOption(locale==='en-US'?'zh_CN':'en');
@@ -86,7 +89,7 @@ async function run(){
   for(const [hash,control]of [['appearance-settings','language-select'],['feature-settings','schedule-export'],['site-theme-settings','site-tss']]){
    await settings.evaluate(hash=>{location.hash=hash},hash);await settings.waitForFunction(control=>document.activeElement.id===control,control);
   }
-  await settingsPanel(settings,'about');assert.ok((await settings.locator('#extension-version').textContent()).includes('0.10.0'));
+  await settingsPanel(settings,'about');assert.ok((await settings.locator('#extension-version').textContent()).includes(require('../extension/manifest.json').version));
   await settings.screenshot({path:path.join(output,`${locale}-${scheme}-about.png`)});
   await settings.setViewportSize({width:390,height:844});assert.equal(await settings.locator('#section-select').isVisible(),true);assert.equal(await settings.locator('.desktop-nav').isVisible(),false);
   await settings.locator('#section-select').selectOption('tss');await settings.waitForFunction(()=>Math.abs(document.querySelector('#panel-tss').getBoundingClientRect().top-190)<2);

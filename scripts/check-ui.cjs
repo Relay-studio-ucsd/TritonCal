@@ -432,7 +432,7 @@ async function checkLoadingStages(browser, origin) {
     assert.deepEqual(await view.locator(".event").allTextContents(), sourceFinalCards, "changing interface language leaves course text untouched");
     assert.equal(await settings.locator("#language-select").evaluate(select => document.activeElement === select), true);
     assert.equal(await languagePopup.locator("#site-status").textContent(), otherT("popupSiteUnsupported"));
-    assert.equal(await languagePopup.locator("#schedule-export-control").isVisible(), false);
+    assert.equal(await languagePopup.locator("#tss-features").isVisible(), false);
     assert.equal(await view.locator(".event").first().evaluate(node => node.style.borderColor), "rgb(56, 106, 89)");
     const switchedHtml = await page.evaluate(events => TritonCalOffline.generateOfflineHtml(events), fixture);
     assert.ok(switchedHtml.includes(`<html lang="${otherLocale}"`));

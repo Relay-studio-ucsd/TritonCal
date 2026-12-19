@@ -1,7 +1,14 @@
 (() => {
   if (globalThis.TritonCalFeatures) return;
-  const choices = { scheduleExport: true, smartLayout: true };
-  const ids = Object.keys(choices);
+  const controls = {
+    scheduleExport: ["schedule-export", "scheduleExportFeature"],
+    smartLayout: ["smart-layout", "smartLayoutFeature"],
+    // 头像和地址共用原有开关，保留已保存的 hideAddress 偏好。
+    hideAddress: ["hide-address", "profilePrivacyFeature"],
+    copyStudentId: ["copy-student-id", "copyStudentIdFeature"]
+  };
+  const ids = Object.keys(controls);
+  const choices = Object.fromEntries(ids.map(id => [id, true]));
   const revisions = Object.fromEntries(ids.map(id => [id, 0]));
   const keyFor = id => `tritoncal:feature:${id}`;
   const listeners = new Set();
@@ -37,6 +44,39 @@
   function setScheduleExport(value) { return set("scheduleExport", value); }
   function smartLayout() { return choices.smartLayout; }
   function setSmartLayout(value) { return set("smartLayout", value); }
+  function profilePrivacy() { return choices.hideAddress; }
+  function copyStudentId() { return choices.copyStudentId; }
   function onChange(listener) { listeners.add(listener); return () => listeners.delete(listener); }
-  globalThis.TritonCalFeatures = { ready, scheduleExport, setScheduleExport, smartLayout, setSmartLayout, onChange };
+
+  // 弹窗和设置页共用开关绑定，只有详细设置显示说明。内容脚本不调用此函数。
+  function bindSwitches(container) {
+    const i18n = globalThis.TritonCalI18n;
+    const template = container.querySelector("template");
+    for (const id of ids) {
+      const [name, key] = controls[id];
+      const row = template.content.firstElementChild.cloneNode(true);
+      const input = row.querySelector("input");
+      const label = row.querySelector("[data-label]");
+      const hint = row.querySelector("[data-hint]");
+      input.id = name;
+      label.id = name + "-label";
+      input.setAttribute("aria-labelledby", label.id);
+      if (hint) {
+        hint.id = name + "-hint";
+        input.setAttribute("aria-describedby", hint.id);
+      }
+      input.addEventListener("change", () => set(id, input.checked));
+      const sync = () => { input.checked = choices[id]; };
+      const translate = () => {
+        label.textContent = i18n.t(key);
+        if (hint) hint.textContent = i18n.t(key + "Hint");
+      };
+      onChange(sync);
+      i18n.onChange(translate);
+      sync();
+      translate();
+      container.append(row);
+    }
+  }
+  globalThis.TritonCalFeatures = { ready, scheduleExport, setScheduleExport, smartLayout, setSmartLayout, profilePrivacy, copyStudentId, onChange, bindSwitches };
 })();

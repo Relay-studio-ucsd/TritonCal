@@ -52,9 +52,16 @@ async function runCase(browser, origin, locale, item) {
     await page.goto(`${origin}/extension/popup/popup.html`);
     await page.waitForFunction(() => document.documentElement.dataset.popupReady === "true");
     await waitState(page, item.appearance);
-    assert.equal(await page.locator("#schedule-export-control").isVisible(), Boolean(item.feature));
-    if (item.feature) assert.equal(await page.locator("#schedule-export").isChecked(), item.saved?.["tritoncal:feature:scheduleExport"] !== false);
+    assert.equal(await page.locator("#tss-features").isVisible(), Boolean(item.feature));
     const t = (key, ...values) => getMessage(catalogFor(locale), key, values);
+    if (item.feature) {
+      for (const [id, key] of [["scheduleExport", "scheduleExportFeature"], ["smartLayout", "smartLayoutFeature"],
+        ["hideAddress", "profilePrivacyFeature"], ["copyStudentId", "copyStudentIdFeature"]]) {
+        const control = page.getByRole("switch", { name: t(key), exact: true });
+        assert.equal(await control.isVisible(), true);
+        assert.equal(await control.isChecked(), item.saved?.["tritoncal:feature:" + id] !== false);
+      }
+    }
     const appearanceKeys = { unsupported: "popupSiteUnsupported", browser: "popupBrowserPage", excluded: "popupSiteExcluded", disabled: "popupSiteDisabled", loading: "popupSiteLoading" };
     const preference = item.mock.siteReply?.preference ?? item.preference ?? "global";
     const appearanceKey = appearanceKeys[item.appearance] ?? (item.appearance === "unavailable" ? (item.mock.queryError || item.mock.tab === null || item.invalidTab ? "popupTabUnavailable" : "popupSiteUnavailable") : `popupSite${item.appearance === "dark" ? "Dark" : "Original"}${preference === "global" ? "Global" : preference === "auto" ? "Auto" : ""}`);
@@ -227,7 +234,7 @@ async function checkSynchronization(browser, origin, locale) {
       { id: "appearance-invalid-preference", mock: { tab: canvas, siteReply: { site: "canvas", state: "dark", preference: "invented" } }, appearance: "unavailable" },
       { id: "appearance-unknown-state", mock: { tab: canvas, siteReply: { site: "canvas", state: "invented", preference: "auto" } }, appearance: "unavailable" },
       { id: "tss-enabled", mock: { tab: tss }, appearance: "dark", feature: true, host: "tss.ucsd.edu", name: "TSS", preview: true },
-      { id: "tss-feature-off", mock: { tab: tss }, saved: { "tritoncal:feature:scheduleExport": false }, appearance: "dark", feature: true, preview: true },
+      { id: "tss-feature-off", mock: { tab: tss }, saved: { "tritoncal:feature:scheduleExport": false, "tritoncal:feature:hideAddress": false, "tritoncal:feature:copyStudentId": false }, appearance: "dark", feature: true, preview: true },
       { id: "tss-original", mock: { tab: tss }, saved: { "tritoncal:siteTheme:tss": false }, appearance: "disabled", feature: true, preview: true },
       { id: "tss-unavailable", mock: { tab: tss, siteError: true }, appearance: "unavailable", feature: true, preview: true }
 

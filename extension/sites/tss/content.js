@@ -6,6 +6,9 @@
   let weekView = null, entry = null;
   let courses = [], courseRequest = null, coursesLoaded = false;
   let captureRevision = 0;
+  // 通讯地址随 SAP 节点一起折叠，不等待课表或偏好读取完成。
+  globalThis.TritonCalPersonalDetails.start();
+
   // 用户打开 Export 时最多进行一次并发只读查询，取得卡片裁切前的完整学期关联。
   function loadQuarters() {
     if (courseRequest) return courseRequest;

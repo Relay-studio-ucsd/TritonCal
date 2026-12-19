@@ -584,6 +584,17 @@
   "pageAppearanceToggle": {
     "message": "Dark appearance"
   },
+  "addressShowShort": { "message": "Show" },
+  "addressHideShort": { "message": "Hide" },
+  "showAddress": { "message": "Show address" },
+  "hideAddress": { "message": "Hide address" },
+  "profilePrivacyFeature": { "message": "Enhanced privacy" },
+  "profilePrivacyFeatureHint": { "message": "Blur your photo and hide your correspondence address on Student Overview. Hover over the photo to see it or select Show to reveal the address." },
+  "copyStudentId": { "message": "Copy student ID" },
+  "copyStudentIdFeature": { "message": "Student ID copy" },
+  "copyStudentIdFeatureHint": { "message": "Add a copy button beside your student ID and let you select the number manually." },
+  "studentIdCopied": { "message": "Copied" },
+  "studentIdCopyFailed": { "message": "Copy failed" },
   "smartLayoutFeature": {
     "message": "Smart card layout"
   },
