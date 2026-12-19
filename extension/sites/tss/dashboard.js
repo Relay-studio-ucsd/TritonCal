@@ -7,10 +7,11 @@
   const navigation = ':is([id$="card00Original"],[id$="card01Original"],[id$="card02Original"],[id$="card03Original"])';
   const booked = '[id="application-YStudent-Overview-component---card05Original--ovpCardControl"]';
   const cardColumns = "data-tritoncal-card-columns";
+  const headerCard = "data-tritoncal-header-card";
   const css = `@media screen {
     ${scope} { height:auto!important; width:calc(100% - 32px)!important; max-width:1560px!important; margin:0 auto!important; transform:none!important; overflow:clip!important; overflow-clip-margin:8px; }
     ${scope}>.sapUshellEasyScanLayoutInner { display:grid!important; grid-template-columns:repeat(var(--tc-layout-columns,1),minmax(0,1fr)); grid-auto-rows:4px; column-gap:16px; row-gap:0; align-items:start; height:auto!important; }
-    ${scope} .sapOvpDashboardLayoutItem { position:relative!important; inset:auto!important; transform:none!important; width:auto!important; height:auto!important; padding:0 0 16px!important; margin:0!important; transition:none!important; min-width:0; overflow:visible!important; box-sizing:border-box; }
+    ${scope} .sapOvpDashboardLayoutItem:where(:not([${headerCard}])) { position:relative!important; inset:auto!important; transform:none!important; width:auto!important; height:auto!important; padding:0 0 16px!important; margin:0!important; transition:none!important; min-width:0; overflow:visible!important; box-sizing:border-box; }
     ${scope} .sapUiComponentContainer, ${scope} .sapOvpBaseCard, ${scope} .sapOvpBaseCardWrapper { height:auto!important; min-height:0!important; min-width:0!important; }
     ${scope} [id$="--card12"] { grid-column:span var(--tc-layout-wide,1); width:100%!important; max-width:624px!important; justify-self:start; container:tritoncal-upcoming / inline-size; }
     ${scope} .sapOvpDashboardLayoutItem:is([data-tritoncal-card-columns="2"],[data-tritoncal-card-columns="measure"]) { grid-column:span 2; }
@@ -121,16 +122,22 @@
       }
       if (retain && focused.isConnected && document.activeElement !== focused) focused.focus({ preventScroll:true });
     }
+    // 移到顶栏时立即交还原尺寸，返回网格时重新测量。
+    function releaseCard(node, saved) {
+      if (saved.component) resize?.unobserve(saved.component);
+      if (saved.value) node.style.setProperty("grid-row-end", saved.value, saved.priority);
+      else node.style.removeProperty("grid-row-end");
+      node.removeAttribute(cardColumns);
+      desiredRows.delete(node);
+      desiredColumns.delete(node);
+      rowValues.delete(node);
+    }
     // 关闭时只移除自己写入的属性，保留 SAP 的尺寸、定位与事件处理器。
     function restore() {
       stopMoves(); positions.clear();
       resize?.disconnect(); resize = null;
       integrity?.disconnect(); integrity = null;
-      for (const [node, saved] of rowValues) {
-        if (saved.value) node.style.setProperty("grid-row-end", saved.value, saved.priority);
-        else node.style.removeProperty("grid-row-end");
-        node.removeAttribute(cardColumns);
-      }
+      for (const [node, saved] of rowValues) releaseCard(node, saved);
       if (inner?.isConnected) place(original);
       if (layout) {
         layout.removeAttribute("data-tritoncal-layout");
@@ -175,16 +182,24 @@
       if (!style.isConnected) document.head.append(style);
       if (layout.getAttribute("data-tritoncal-layout") !== "smart") layout.setAttribute("data-tritoncal-layout", "smart");
       const items = cards();
-      for (const node of items) if (!rowValues.has(node)) {
+      for (const node of items) {
+        const saved = rowValues.get(node);
+        if (saved) {
+          if (node.hasAttribute(headerCard)) releaseCard(node, saved);
+          continue;
+        }
         const previous = original.findIndex(item => item.id === node.id);
         if (previous < 0) original.push(node); else original[previous] = node;
-        rowValues.set(node, { value:node.style.getPropertyValue("grid-row-end"), priority:node.style.getPropertyPriority("grid-row-end") });
+        if (node.hasAttribute(headerCard)) continue;
+        rowValues.set(node, { component:node.firstElementChild, value:node.style.getPropertyValue("grid-row-end"), priority:node.style.getPropertyPriority("grid-row-end") });
         integrity.observe(node, { attributes:true, attributeFilter:["style", cardColumns] });
         if (node.firstElementChild) resize?.observe(node.firstElementChild);
       }
       const rank = node => { const index = priorities.indexOf(node.id.match(/--card(\d+)$/)?.[1]); return index < 0 ? 1000 + original.indexOf(node) : index; };
-      const ordered = [...items].sort((a,b) => rank(a)-rank(b));
-      if (ordered.some((node,index) => node !== items[index])) place(ordered);
+      // 顶栏面板打开期间，网格重排不能搬动面板节点。
+      const grid = items.filter(node => !node.hasAttribute(headerCard));
+      const ordered = [...grid].sort((a,b) => rank(a)-rank(b));
+      if (ordered.some((node,index) => node !== grid[index])) place(ordered);
       const columns = columnsFor(layout.getBoundingClientRect().width);
       expectedColumns = columns;
       if (layout.getAttribute("data-tritoncal-columns") !== String(columns)) layout.setAttribute("data-tritoncal-columns", String(columns));
@@ -225,7 +240,7 @@
       if (!eligible()) { mutations?.disconnect(); mutations = null; if (frame !== null) cancelAnimationFrame(frame); frame = null; restore(); return; }
       if (!mutations && document.body) {
         mutations = new MutationObserver(schedule);
-        mutations.observe(document.body, { childList:true, subtree:true });
+        mutations.observe(document.body, { childList:true, subtree:true, attributes:true, attributeFilter:[headerCard] });
       }
       schedule();
     }

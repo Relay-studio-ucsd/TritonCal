@@ -51,6 +51,11 @@
     .hint,.site-description { display:block; margin-top:4px; color:var(--tc-muted); font-size:12px; line-height:1.6; }
     .toggle-row { cursor:pointer; }
     .toggle-row input { order:2; }
+    #header-card-settings { padding:0 0 12px; }
+    #header-card-settings legend { font-size:12px; font-weight:600; color:var(--tc-muted); margin-bottom:8px; }
+    #header-card-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr)); column-gap:28px; }
+    #header-card-list label { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0; font-size:13px; cursor:pointer; }
+    #header-card-list label:hover { color:var(--tc-accent-text); }
     select { flex:0 0 200px; width:200px; max-width:100%; padding:10px 12px; border:1px solid var(--tc-border); border-radius:10px; background:var(--tc-surface); box-shadow:var(--tc-inset-small); color:var(--tc-text); font:inherit; font-size:14px; cursor:pointer; }
     select:hover:not(:disabled) { border-color:var(--tc-focus); }
     fieldset:disabled { opacity:.6; }
@@ -103,6 +108,10 @@
             <span class="site-copy"><span class="site-name" data-label></span><span class="site-description" data-hint></span></span>
           </label>
         </template>
+      </fieldset>
+      <fieldset id="header-card-settings">
+        <legend id="header-card-legend"></legend>
+        <div id="header-card-list"></div>
       </fieldset></div></section>
       </div></fieldset>
 

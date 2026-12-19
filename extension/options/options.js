@@ -5,6 +5,22 @@
   const sites = globalThis.TritonCalSitePreferences;
   const features = globalThis.TritonCalFeatures;
   features.bindSwitches(document.querySelector("#feature-settings"));
+  // 即使总开关关闭也可预选卡片。弹窗不渲染逐卡设置。
+  const headerCardList = document.querySelector("#header-card-list");
+  for (const code of features.cardIds) {
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.className = "tc-switch";
+    input.id = "header-card-" + code;
+    input.setAttribute("role", "switch");
+    input.addEventListener("change", () => features.setInHeader(code, input.checked));
+    const sync = () => { input.checked = features.inHeader(code); };
+    features.onChange(sync);
+    sync();
+    label.append(document.createElement("span"), input);
+    headerCardList.append(label);
+  }
   const themeStyle = document.createElement("style");
   themeStyle.textContent = theme.styles();
   document.head.append(themeStyle);
@@ -148,6 +164,10 @@
   function render() {
     document.documentElement.lang = locale();
     document.title = t("settingsPageTitle");
+    document.querySelector("#header-card-legend").textContent = t("headerCardSelection");
+    for (const code of features.cardIds) {
+      document.getElementById("header-card-" + code).previousElementSibling.textContent = t("headerCard" + code);
+    }
     for (const [id, key] of [
       ["features-title", "featureSettings"], ["features-legend", "featureSettings"],
       ["settings-label", "settingsTitle"], ["options-title", "settingsTitle"], ["options-intro", "settingsIntro"], ["global-title", "globalSettings"], ["other-title", "otherWebsites"], ["nav-global-heading", "globalSettings"], ["nav-global", "settingsGeneral"],

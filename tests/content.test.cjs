@@ -21,6 +21,7 @@ function setup({ body = {}, pending = false, events = [{ title: "Invented lesson
     TritonCalI18n: { ready }, TritonCalTheme: { ready },
     TritonCalFeatures: { ready, scheduleExport: () => featureEnabled, onChange: fn => featureListeners.push(fn) },
     TritonCalDashboard: { start() {} },
+    TritonCalHeaderCards: { start() {} },
     TritonCalPersonalDetails: { start() { personalStarts++; } },
     TritonCalExportEntry: { create: () => ({ sync() {}, update() {} }) },
     TritonCalParser: { parseTimetable: () => ({ events, syntheticOnly: "must not appear in status" }), parseBookedModules: parseCourses },

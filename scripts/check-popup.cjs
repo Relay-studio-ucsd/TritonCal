@@ -55,6 +55,9 @@ async function runCase(browser, origin, locale, item) {
     assert.equal(await page.locator("#tss-features").isVisible(), Boolean(item.feature));
     const t = (key, ...values) => getMessage(catalogFor(locale), key, values);
     if (item.feature) {
+      assert.equal(await page.getByRole("switch", { name:t("headerCardsFeature"), exact:true }).isChecked(),
+        item.saved?.["tritoncal:feature:headerCards"] === true);
+      assert.equal(await page.locator("#header-card-list, [id^='header-card-']").count(), 0);
       for (const [id, key] of [["scheduleExport", "scheduleExportFeature"], ["smartLayout", "smartLayoutFeature"],
         ["hideAddress", "profilePrivacyFeature"], ["copyStudentId", "copyStudentIdFeature"]]) {
         const control = page.getByRole("switch", { name: t(key), exact: true });
@@ -234,7 +237,7 @@ async function checkSynchronization(browser, origin, locale) {
       { id: "appearance-invalid-preference", mock: { tab: canvas, siteReply: { site: "canvas", state: "dark", preference: "invented" } }, appearance: "unavailable" },
       { id: "appearance-unknown-state", mock: { tab: canvas, siteReply: { site: "canvas", state: "invented", preference: "auto" } }, appearance: "unavailable" },
       { id: "tss-enabled", mock: { tab: tss }, appearance: "dark", feature: true, host: "tss.ucsd.edu", name: "TSS", preview: true },
-      { id: "tss-feature-off", mock: { tab: tss }, saved: { "tritoncal:feature:scheduleExport": false, "tritoncal:feature:hideAddress": false, "tritoncal:feature:copyStudentId": false }, appearance: "dark", feature: true, preview: true },
+      { id: "tss-feature-off", mock: { tab: tss }, saved: { "tritoncal:feature:scheduleExport": false, "tritoncal:feature:hideAddress": false, "tritoncal:feature:copyStudentId": false, "tritoncal:feature:headerCards": true }, appearance: "dark", feature: true, preview: true },
       { id: "tss-original", mock: { tab: tss }, saved: { "tritoncal:siteTheme:tss": false }, appearance: "disabled", feature: true, preview: true },
       { id: "tss-unavailable", mock: { tab: tss, siteError: true }, appearance: "unavailable", feature: true, preview: true }
 

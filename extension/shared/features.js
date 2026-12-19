@@ -5,15 +5,21 @@
     smartLayout: ["smart-layout", "smartLayoutFeature"],
     // 头像和地址共用原有开关，保留已保存的 hideAddress 偏好。
     hideAddress: ["hide-address", "profilePrivacyFeature"],
-    copyStudentId: ["copy-student-id", "copyStudentIdFeature"]
+    copyStudentId: ["copy-student-id", "copyStudentIdFeature"],
+    headerCards: ["header-cards", "headerCardsFeature"]
   };
-  const ids = Object.keys(controls);
-  const choices = Object.fromEntries(ids.map(id => [id, true]));
+  // 总开关和每张卡片单独存储，关闭总开关时保留用户的卡片选择。
+  const cardIds = Object.freeze(["02", "00", "01", "03", "12", "05", "08"]);
+  const cardKey = code => `headerCard:${code}`;
+  const defaults = { scheduleExport:true, smartLayout:true, hideAddress:true, copyStudentId:true, headerCards:false };
+  for (const code of cardIds) defaults[cardKey(code)] = code === "02" || code === "00";
+  const ids = Object.keys(defaults);
+  const choices = { ...defaults };
   const revisions = Object.fromEntries(ids.map(id => [id, 0]));
   const keyFor = id => `tritoncal:feature:${id}`;
   const listeners = new Set();
   function apply(id, value) {
-    const next = typeof value === "boolean" ? value : true;
+    const next = typeof value === "boolean" ? value : defaults[id];
     if (next === choices[id]) return;
     choices[id] = next;
     listeners.forEach(listener => listener());
@@ -30,7 +36,7 @@
     try {
       const saved = await chrome.storage.local.get(ids.map(keyFor));
       for (const id of ids) if (initial[id] === revisions[id]) apply(id, saved[keyFor(id)]);
-    } catch { /* 存储不可用时默认开启，本次会话仍能操作。 */ }
+    } catch { /* 存储不可用时保留各项默认值，本次会话仍能操作。 */ }
   })();
   // 每项功能独立保存，不覆盖另一页面刚刚修改的开关。
   async function set(id, value) {
@@ -46,13 +52,18 @@
   function setSmartLayout(value) { return set("smartLayout", value); }
   function profilePrivacy() { return choices.hideAddress; }
   function copyStudentId() { return choices.copyStudentId; }
+  function headerCards() { return choices.headerCards; }
+  function inHeader(code) { return choices[cardKey(code)] === true; }
+  function setInHeader(code, value) {
+    if (cardIds.includes(code)) return set(cardKey(code), value);
+  }
   function onChange(listener) { listeners.add(listener); return () => listeners.delete(listener); }
 
   // 弹窗和设置页共用开关绑定，只有详细设置显示说明。内容脚本不调用此函数。
   function bindSwitches(container) {
     const i18n = globalThis.TritonCalI18n;
     const template = container.querySelector("template");
-    for (const id of ids) {
+    for (const id of Object.keys(controls)) {
       const [name, key] = controls[id];
       const row = template.content.firstElementChild.cloneNode(true);
       const input = row.querySelector("input");
@@ -78,5 +89,6 @@
       container.append(row);
     }
   }
-  globalThis.TritonCalFeatures = { ready, scheduleExport, setScheduleExport, smartLayout, setSmartLayout, profilePrivacy, copyStudentId, onChange, bindSwitches };
+  globalThis.TritonCalFeatures = { ready, scheduleExport, setScheduleExport, smartLayout, setSmartLayout, profilePrivacy, copyStudentId,
+    headerCards, cardIds, inHeader, setInHeader, onChange, bindSwitches };
 })();

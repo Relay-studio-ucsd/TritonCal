@@ -64,3 +64,31 @@ test('photo and address privacy and student ID switches load, change and reset i
   assert.equal(features.smartLayout(), true);
   assert.equal(features.scheduleExport(), true);
 });
+
+test('header cards default off and remember independent selections across views', async () => {
+  const chrome = chromeFor(), a = create(chrome), b = create(chrome);
+  await Promise.all([a.ready, b.ready]);
+  const selected = view => Array.from(view.cardIds).filter(view.inHeader);
+  const master = 'tritoncal:feature:headerCards';
+  assert.equal(a.headerCards(), false);
+  assert.deepEqual(selected(a), ['02', '00']);
+  assert.deepEqual(await chrome.storage.local.get(), {});
+  await chrome.storage.local.set({ [master]: true });
+  assert.equal(b.headerCards(), true);
+  await a.setInHeader('02', false);
+  await b.setInHeader('12', true);
+  await b.setInHeader('99', true);
+  assert.deepEqual(selected(a), ['00', '12']);
+  await chrome.storage.local.set({ [master]: false });
+  const reopened = create(chrome);
+  await reopened.ready;
+  assert.equal(reopened.headerCards(), false);
+  assert.deepEqual(selected(reopened), ['00', '12']);
+  assert.equal(reopened.smartLayout(), true);
+  assert.deepEqual(await chrome.storage.local.get(), {
+    [master]:false, 'tritoncal:feature:headerCard:02':false, 'tritoncal:feature:headerCard:12':true
+  });
+  await chrome.storage.local.set({ [master]:'invalid', 'tritoncal:feature:headerCard:02':undefined, 'tritoncal:feature:headerCard:12':'invalid' });
+  assert.deepEqual(selected(b), ['02','00']);
+  assert.equal(b.headerCards(), false);
+});

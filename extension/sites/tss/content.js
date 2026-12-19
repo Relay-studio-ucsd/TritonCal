@@ -40,6 +40,7 @@
   // 入口嵌入 Upcoming Classes 标题行，无课日也可导出。
   function mountWeekView() {
     if (!document.body || weekView) return;
+    globalThis.TritonCalHeaderCards.start();
     globalThis.TritonCalDashboard.start();
     weekView = globalThis.TritonCalWeekView.create();
     weekView.setQuarterLoader?.(loadQuarters);
