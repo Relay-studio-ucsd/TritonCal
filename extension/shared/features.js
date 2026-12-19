@@ -10,12 +10,17 @@
   };
   const controls = {
     tss: tssControls,
-    podcast: { podcastPlayer: ["podcast-player", "podcastPlayerFeature"] }
+    podcast: { podcastPlayer: ["podcast-player", "podcastPlayerFeature"] },
+    podcastFixes: {
+      podcastFullscreen: ["podcast-fullscreen", "podcastFullscreenFeature"],
+      podcastVolume: ["podcast-volume", "podcastVolumeFeature"]
+    }
   };
   // 总开关和每张卡片单独存储，关闭总开关时保留用户的卡片选择。
   const cardIds = Object.freeze(["02", "00", "01", "03", "12", "05", "08"]);
   const cardKey = code => `headerCard:${code}`;
-  const defaults = { scheduleExport:true, smartLayout:true, hideAddress:true, copyStudentId:true, headerCards:false, podcastPlayer:true };
+  const defaults = { scheduleExport:true, smartLayout:true, hideAddress:true, copyStudentId:true, headerCards:false,
+    podcastPlayer:true, podcastFullscreen:true, podcastVolume:true };
   for (const code of cardIds) defaults[cardKey(code)] = code === "02" || code === "00";
   const ids = Object.keys(defaults);
   const choices = { ...defaults };
@@ -58,6 +63,9 @@
   function copyStudentId() { return choices.copyStudentId; }
   function headerCards() { return choices.headerCards; }
   function podcastPlayer() { return choices.podcastPlayer; }
+  // 设置页直接显示子项选择，播放器同时检查沿用旧偏好的总开关。
+  function podcastFullscreen() { return podcastPlayer() && choices.podcastFullscreen; }
+  function podcastVolume() { return podcastPlayer() && choices.podcastVolume; }
   function inHeader(code) { return choices[cardKey(code)] === true; }
   function setInHeader(code, value) {
     if (cardIds.includes(code)) return set(cardKey(code), value);
@@ -94,5 +102,5 @@
     }
   }
   globalThis.TritonCalFeatures = { ready, scheduleExport, setScheduleExport, smartLayout, setSmartLayout, profilePrivacy, copyStudentId,
-    headerCards, podcastPlayer, cardIds, inHeader, setInHeader, onChange, bindSwitches };
+    headerCards, podcastPlayer, podcastFullscreen, podcastVolume, cardIds, inHeader, setInHeader, onChange, bindSwitches };
 })();

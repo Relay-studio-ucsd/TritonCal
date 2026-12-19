@@ -23,7 +23,13 @@ async function run(browser, origin, locale, colorScheme) {
     assert.equal(await quick.isChecked(), true);
     assert.equal(await pref.isChecked(), true);
     assert.equal(await popup.locator("#tss-features").isVisible(), false);
-    assert.equal(await popup.locator("#podcast-player-label").textContent(), locale === "en-US" ? "Enhanced fullscreen controls" : "全屏播放增强");
+    const english = locale === "en-US";
+    assert.equal(await popup.locator("#podcast-player-label").textContent(), english ? "Button & shortcut fixes" : "按键修复");
+    assert.equal(await popup.locator("#podcast-features input").count(), 1);
+    const fullscreen = settings.locator("#podcast-fullscreen"), volume = settings.locator("#podcast-volume");
+    assert.deepEqual(await settings.locator("#podcast-fixes [data-label]").allTextContents(),
+      english ? ["Fullscreen controls", "Volume memory"] : ["全屏操作", "音量记忆"]);
+    assert.ok(await fullscreen.isChecked() && await volume.isChecked());
     await popup.screenshot({path:path.join(out,locale + "-popup.png")});
     await settings.locator("#podcast-features").screenshot({path:path.join(out,locale + "-settings.png")});
     await settings.locator("#site-podcast").uncheck();
@@ -36,6 +42,22 @@ async function run(browser, origin, locale, colorScheme) {
     const focused = () => play.evaluate(n => n === document.activeElement);
     const press = key => page.keyboard.press(key);
     const click = async target => {await target.click();await waitFrames(page)};
+    const audio = () => page.evaluate(() => {
+      const video = document.querySelector("video");
+      return [video.volume, video.muted, localStorage.getItem("@playkit-js/kaltura-player-js_volume")];
+    });
+    const silence = async () => {
+      await page.evaluate(() => {
+        const video = document.querySelector("video");
+        video.volume = 0;
+        video.muted = true;
+        localStorage.setItem("@playkit-js/kaltura-player-js_volume", "0");
+        localStorage.setItem("@playkit-js/kaltura-player-js_muted", "true");
+      });
+      await page.getByRole("button", {name:"Unmute"}).waitFor();
+      assert.deepEqual(await audio(), [0, true, "0"]);
+    };
+    const unmute = () => click(page.getByRole("button", {name:"Unmute"}));
     const hover = async visible => player.evaluate((n,on)=>n.classList.toggle("playkit-hover",on),visible);
     const start = async route => {
       await page.goto(origin + route);
@@ -106,11 +128,45 @@ async function run(browser, origin, locale, colorScheme) {
     await quick.uncheck(); assert.equal(await pref.isChecked(),false);
     await start("/watch/example");
     assert.equal(await marked.count(),0);
+    await silence(); await unmute();
+    assert.deepEqual(await audio(), [0.5, false, "0"], "master off leaves PlayKit unchanged");
     await click(full);
     await pref.check();assert.equal(await quick.isChecked(),true);
     assert.equal(preferences["tritoncal:siteTheme:podcast"],false);
+    await volume.uncheck();
+    await start("/watch/example");
+    assert.equal(await marked.count(),1);
+    await silence(); await unmute();
+    assert.deepEqual(await audio(), [0.5, false, "0"], "volume fix can be disabled independently");
+    await click(full);
+    await fullscreen.uncheck();
+    await volume.check();
+    await quick.uncheck(); await quick.check();
+    assert.equal(await fullscreen.isChecked(),false);
+    assert.equal(await volume.isChecked(),true);
+    await start("/watch/example");
+    assert.equal(await marked.count(),0);
+    await silence(); await unmute();
+    assert.deepEqual(await audio(), [0.5, false, "0.5"], "volume fix works with fullscreen controls off");
+    await click(full);
+    await page.reload();
+    await page.evaluate(() => TritonCalFeatures.ready);
+    assert.deepEqual(await audio(), [0.5, false, "0.5"], "unmuted level survives refresh");
+    await silence();
+    await page.goto(origin + "/watch/next");
+    await page.evaluate(() => TritonCalFeatures.ready);
+    assert.deepEqual(await audio(), [0, true, "0"], "deliberate zero survives switching lectures");
+    await unmute();
+    assert.deepEqual(await audio(), [0.5, false, "0.5"], "unmute works after changing lectures");
+    await silence();
+    await settings.evaluate(() => localStorage.setItem("@playkit-js/kaltura-player-js_volume", "0.37"));
+    await unmute();
+    assert.deepEqual(await audio(), [0.5, false, "0.37"], "a different tab's newer level wins");
+    await fullscreen.check();
     await start("/watch/login");
     assert.equal(await marked.count(),0);
+    await silence(); await unmute();
+    assert.deepEqual(await audio(), [0.5, false, "0"]);
     await click(full);
     assert.deepEqual(errors,[]);
     assert.deepEqual(foreignRequests,[]);
@@ -123,6 +179,6 @@ async function run(browser, origin, locale, colorScheme) {
     const origin="http://127.0.0.1:"+server.address().port;
     await run(browser,origin,"en-US","dark");
     await run(browser,origin,"zh-CN","light");
-    console.log("Podcast fullscreen controls passed in both languages: buttons, captions, focus, scroll, exclusions and independent switches.");
+    console.log("Podcast controls passed in both languages: fullscreen, captions, focus, volume memory, exclusions and nested switches.");
   } finally { await browser.close(); server.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1});

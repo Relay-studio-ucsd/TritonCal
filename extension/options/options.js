@@ -88,6 +88,11 @@
   podcastFeatures.className = "settings-card";
   podcastFeatures.innerHTML = '<div class="section-heading"><h3 id="podcast-features-title"></h3></div>';
   features.bindSwitches(podcastFeatures, "podcast");
+  const podcastFixes = document.createElement("fieldset");
+  podcastFixes.id = "podcast-fixes";
+  podcastFixes.setAttribute("aria-labelledby", "podcast-player-label");
+  features.bindSwitches(podcastFixes, "podcastFixes");
+  podcastFeatures.append(podcastFixes);
   document.querySelector("#panel-podcast").append(podcastFeatures);
   for (const link of document.querySelectorAll(".nav-link")) link.addEventListener("click", event => {
     if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

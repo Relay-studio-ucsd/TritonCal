@@ -19,6 +19,7 @@
 </head><body>
 <div id="kaltura_player"><div class="kaltura-player-container">
   <div class="playkit-player playkit-hover">
+    <div class="playkit-video-player"><video class="playkit-engine" hidden></video></div>
     <div class="playkit-overlay-action"></div>
     <div class="playkit-cue-bottom">Example caption</div>
     <div class="playkit-side-panel"></div>
@@ -30,6 +31,7 @@
         <div class="playkit-control-rewind"><button>Back</button></div>
         <div class="playkit-control-forward"><button><i>Forward</i></button></div>
         <div class="playkit-control-closed-captions"><button>CC</button></div>
+        <div class="playkit-control-volume"><button>Mute</button></div>
         <div class="playkit-control-settings"><button>Settings</button></div>
         <div class="playkit-control-fullscreen"><button>Fullscreen</button></div>
       </div>
@@ -41,6 +43,20 @@
   const player = shell.querySelector(".playkit-player");
   const caption = player.querySelector(".playkit-cue-bottom");
   const control = name => shell.querySelector(".playkit-control-" + name + " button");
+  // 无媒体源的视频也会发出浏览器原生 volumechange。模拟 PlayKit 只记住取消静音的开关。
+  const media = player.querySelector("video");
+  const storagePrefix = "@playkit-js/kaltura-player-js_";
+  media.volume = Number(localStorage.getItem(storagePrefix + "volume") ?? 1);
+  media.muted = localStorage.getItem(storagePrefix + "muted") === "true";
+  const mute = control("volume");
+  const updateMute = () => { mute.textContent = media.muted ? "Unmute" : "Mute"; };
+  media.addEventListener("volumechange", updateMute);
+  updateMute();
+  mute.onmouseup = () => {
+    media.muted = !media.muted;
+    if (!media.muted && media.volume === 0) media.volume = 0.5;
+    localStorage.setItem(storagePrefix + "muted", String(media.muted));
+  };
   control("fullscreen").onclick = () => document.fullscreenElement ? document.exitFullscreen() : shell.requestFullscreen();
   control("closed-captions").onclick = () => { caption.hidden = !caption.hidden; };
   control("play-pause").onclick = () => player.classList.toggle("playing");

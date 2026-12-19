@@ -81,6 +81,27 @@ test('Podcast controls default on, sync independently and restore the default on
   assert.equal(reopened.podcastPlayer(), true);
 });
 
+test('Podcast master retains both suboptions and respects an existing opt-out', async () => {
+  const chrome = chromeFor();
+  const master = 'tritoncal:feature:podcastPlayer';
+  const fullscreen = 'tritoncal:feature:podcastFullscreen', volume = 'tritoncal:feature:podcastVolume';
+  await chrome.storage.local.set({ [master]: false });
+  const features = create(chrome);
+  await features.ready;
+  const active = () => [features.podcastFullscreen(), features.podcastVolume()];
+  assert.deepEqual(active(), [false, false]);
+  await chrome.storage.local.set({ [master]: true });
+  assert.deepEqual(active(), [true, true]);
+  await chrome.storage.local.set({ [fullscreen]: false });
+  assert.deepEqual(active(), [false, true]);
+  await chrome.storage.local.set({ [master]: false });
+  await chrome.storage.local.set({ [fullscreen]: true, [volume]: false });
+  assert.deepEqual(active(), [false, false]);
+  await chrome.storage.local.set({ [master]: true });
+  assert.deepEqual(active(), [true, false]);
+  assert.deepEqual(await chrome.storage.local.get(), { [master]:true, [fullscreen]:true, [volume]:false });
+});
+
 test('header cards default off and remember independent selections across views', async () => {
   const chrome = chromeFor(), a = create(chrome), b = create(chrome);
   await Promise.all([a.ready, b.ready]);
