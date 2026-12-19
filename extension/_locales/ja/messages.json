@@ -629,6 +629,12 @@
   "podcastFullscreenFeatureHint": {
     "message": "ボタンと字幕の位置を固定します。映像や CC をクリックした後もスペースキーと矢印キーを使えます。"
   },
+  "podcastWindowedFeature": {
+    "message": "ウィンドウ表示時のショートカット"
+  },
+  "podcastWindowedFeatureHint": {
+    "message": "プレーヤーをクリックしなくても、スペースキーで再生・一時停止、← / → で巻き戻し・早送りができます。"
+  },
   "podcastVolumeFeature": {
     "message": "音量を記憶"
   },

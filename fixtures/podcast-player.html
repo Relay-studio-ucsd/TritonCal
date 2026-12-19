@@ -1,7 +1,7 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><title>Synthetic lecture player</title>
 <style>
-  body { margin:0 }
+  body { margin:0; min-height:200vh; min-width:150vw }
   .kaltura-player-container { position:relative; width:640px; height:400px; color:white; background:#162330 }
   .playkit-player { position:relative; height:100%; overflow:hidden; }
   .playkit-overlay-action { position:absolute; inset:0; }
@@ -65,10 +65,14 @@
   const seek = diff => { player.dataset.seconds = Number(player.dataset.seconds) + diff; };
   control("rewind").onclick = () => seek(-10);
   control("forward").onclick = () => seek(10);
+  // 与实页一致，播放器取消已处理的按键，方向键每次移动一秒。
   shell.onkeydown = e => {
-    if (e.target.tagName !== "BUTTON") return;
+    if (e.target !== control("play-pause")) return;
     if (e.key === "ArrowRight") seek(1);
-    if (e.key === "ArrowLeft") seek(-1);
+    else if (e.key === "ArrowLeft") seek(-1);
+    else if (e.key === " ") control("play-pause").click();
+    else return;
+    e.preventDefault();
   };
 </script>
 </body></html>

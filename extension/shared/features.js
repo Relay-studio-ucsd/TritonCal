@@ -13,6 +13,7 @@
     podcast: { podcastPlayer: ["podcast-player", "podcastPlayerFeature"] },
     podcastFixes: {
       podcastFullscreen: ["podcast-fullscreen", "podcastFullscreenFeature"],
+      podcastWindowed: ["podcast-windowed", "podcastWindowedFeature"],
       podcastVolume: ["podcast-volume", "podcastVolumeFeature"]
     }
   };
@@ -20,7 +21,7 @@
   const cardIds = Object.freeze(["02", "00", "01", "03", "12", "05", "08"]);
   const cardKey = code => `headerCard:${code}`;
   const defaults = { scheduleExport:true, smartLayout:true, hideAddress:true, copyStudentId:true, headerCards:false,
-    podcastPlayer:true, podcastFullscreen:true, podcastVolume:true };
+    podcastPlayer:true, podcastFullscreen:true, podcastWindowed:true, podcastVolume:true };
   for (const code of cardIds) defaults[cardKey(code)] = code === "02" || code === "00";
   const ids = Object.keys(defaults);
   const choices = { ...defaults };
@@ -65,6 +66,7 @@
   function podcastPlayer() { return choices.podcastPlayer; }
   // 设置页直接显示子项选择，播放器同时检查沿用旧偏好的总开关。
   function podcastFullscreen() { return podcastPlayer() && choices.podcastFullscreen; }
+  function podcastWindowed() { return podcastPlayer() && choices.podcastWindowed; }
   function podcastVolume() { return podcastPlayer() && choices.podcastVolume; }
   function inHeader(code) { return choices[cardKey(code)] === true; }
   function setInHeader(code, value) {
@@ -102,5 +104,5 @@
     }
   }
   globalThis.TritonCalFeatures = { ready, scheduleExport, setScheduleExport, smartLayout, setSmartLayout, profilePrivacy, copyStudentId,
-    headerCards, podcastPlayer, podcastFullscreen, podcastVolume, cardIds, inHeader, setInHeader, onChange, bindSwitches };
+    headerCards, podcastPlayer, podcastFullscreen, podcastWindowed, podcastVolume, cardIds, inHeader, setInHeader, onChange, bindSwitches };
 })();

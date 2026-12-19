@@ -629,6 +629,12 @@
   "podcastFullscreenFeatureHint": {
     "message": "固定按鈕與字幕位置。點選畫面或 CC 後，仍可用空白鍵播放或暫停，用左右方向鍵快轉或倒轉。"
   },
+  "podcastWindowedFeature": {
+    "message": "非全螢幕快捷鍵"
+  },
+  "podcastWindowedFeatureHint": {
+    "message": "非全螢幕時，不必先點選播放器，按空白鍵播放或暫停，按 ← / → 倒轉或快轉。"
+  },
   "podcastVolumeFeature": {
     "message": "記住音量"
   },

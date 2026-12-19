@@ -599,6 +599,8 @@
   "podcastPlayerFeatureHint": { "message": "Apply the selected fixes to all lectures." },
   "podcastFullscreenFeature": { "message": "Fullscreen controls" },
   "podcastFullscreenFeatureHint": { "message": "Keep buttons and captions in place. Use Space and the arrow keys after clicking the video or CC." },
+  "podcastWindowedFeature": { "message": "Windowed shortcuts" },
+  "podcastWindowedFeatureHint": { "message": "Outside fullscreen, use Space to play or pause and ← / → to seek without clicking the player first." },
   "podcastVolumeFeature": { "message": "Volume memory" },
   "podcastVolumeFeatureHint": { "message": "Keep the volume restored by Unmute when you reload or switch lectures." },
   "headerCardsFeature": { "message": "Header cards" },

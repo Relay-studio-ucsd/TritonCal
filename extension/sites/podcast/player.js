@@ -2,8 +2,11 @@
   const features = globalThis.TritonCalFeatures;
   const sites = globalThis.TritonCalSitePreferences;
   const marker = "data-tritoncal-player";
+  const watchPath = /^\/watch(?:\/|$)/i;
+  const playerSelector = "#kaltura_player .kaltura-player-container";
+  const playSelector = ".playkit-bottom-bar .playkit-control-play-pause button";
   const controls = ".playkit-control-rewind, .playkit-control-forward, .playkit-control-closed-captions, .playkit-control-fullscreen";
-  const videoSelector = "#kaltura_player .kaltura-player-container .playkit-video-player video.playkit-engine";
+  const videoSelector = playerSelector + " .playkit-video-player video.playkit-engine";
   const volumeKey = "@playkit-js/kaltura-player-js_volume";
   const mutedKey = "@playkit-js/kaltura-player-js_muted";
   let mutedAtZero = null;
@@ -40,7 +43,29 @@
     document.addEventListener("volumechange", onVolumeChange, true);
   }
 
-  // 复用 PlayKit 原生快捷键。只在焦点仍属于本次操作时交还给可见的播放按钮。
+  // 仅在焦点落到网页本身时转交快捷键。搜索框、滑块和播放器内部的按键仍由原站处理。
+  function onWindowedKey(event) {
+    if (!event.isTrusted || event.defaultPrevented || event.isComposing || event.ctrlKey ||
+        event.metaKey || event.altKey || event.shiftKey || document.fullscreenElement) return;
+    if ((event.target !== document.body && event.target !== document.documentElement) || event.target.isContentEditable) return;
+    if (event.key !== " " && event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    if (!watchPath.test(location.pathname) || sites.excludedRoute(location.href) || document.querySelector(":modal")) return;
+    const play = document.querySelector(playerSelector + " " + playSelector);
+    if (!play?.getClientRects().length || play.disabled || play.closest('[inert], [aria-disabled="true"]')) return;
+    // 按住空格只切换一次。方向键沿用 PlayKit 的原生步长，跳转按钮的步长不同。
+    if (event.key === " " && event.repeat) {
+      event.preventDefault();
+      return;
+    }
+    const shortcut = new KeyboardEvent("keydown", {
+      key:event.key, code:event.code, keyCode:event.keyCode, which:event.which,
+      repeat:event.repeat, bubbles:true, cancelable:true
+    });
+    // PlayKit 处理按键后会取消事件。播放器尚未就绪时保留网页原有操作。
+    if (!play.dispatchEvent(shortcut)) event.preventDefault();
+  }
+
+  // 全屏时只在焦点仍属于本次操作时交还给可见的播放按钮。
   function focusPlayback(source) {
     if (frame !== null) cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
@@ -48,7 +73,7 @@
       if (!player || document.fullscreenElement !== player) return;
       const active = document.activeElement;
       if (active !== document.body && active !== player && active !== source) return;
-      const play = player.querySelector(".playkit-bottom-bar .playkit-control-play-pause button");
+      const play = player.querySelector(playSelector);
       if (play?.getClientRects().length && !play.disabled) play.focus({ preventScroll:true });
     });
   }
@@ -64,10 +89,12 @@
 
   // 每次全屏切换重新识别容器，退出或关闭功能时同步撤销样式和待执行的焦点调整。
   function sync() {
-    const allowed = !sites.excludedRoute(location.href);
+    const allowed = watchPath.test(location.pathname) && !sites.excludedRoute(location.href);
     syncVolume(allowed && features.podcastVolume());
     const root = document.fullscreenElement;
-    const next = allowed && features.podcastFullscreen() && root?.matches("#kaltura_player .kaltura-player-container") ? root : null;
+    if (allowed && !root && features.podcastWindowed()) document.addEventListener("keydown", onWindowedKey);
+    else document.removeEventListener("keydown", onWindowedKey);
+    const next = allowed && features.podcastFullscreen() && root?.matches(playerSelector) ? root : null;
     if (next === player) return;
     if (frame !== null) cancelAnimationFrame(frame);
     frame = null;
@@ -85,7 +112,7 @@
   }
 
   function start() {
-    if (window !== window.top || sites.forUrl(location.href) !== "podcast" || !/^\/watch(?:\/|$)/i.test(location.pathname)) return;
+    if (window !== window.top || sites.forUrl(location.href) !== "podcast" || !watchPath.test(location.pathname)) return;
     features.ready.then(() => {
       features.onChange(sync);
       document.addEventListener("fullscreenchange", sync);

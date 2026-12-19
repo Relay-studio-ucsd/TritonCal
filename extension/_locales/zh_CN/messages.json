@@ -599,6 +599,8 @@
   "podcastPlayerFeatureHint": { "message": "对所有讲次应用下方选中的修复。" },
   "podcastFullscreenFeature": { "message": "全屏操作" },
   "podcastFullscreenFeatureHint": { "message": "固定按钮和字幕位置。点击画面或字幕开关后，仍可用空格播放或暂停，用左右方向键快退或快进。" },
+  "podcastWindowedFeature": { "message": "非全屏快捷键" },
+  "podcastWindowedFeatureHint": { "message": "非全屏时，无需先点击播放器，按空格播放或暂停，按 ← / → 快退或快进。" },
   "podcastVolumeFeature": { "message": "音量记忆" },
   "podcastVolumeFeatureHint": { "message": "取消静音后，刷新页面或切换讲次时保留恢复后的音量。" },
   "headerCardsFeature": { "message": "顶栏卡片" },

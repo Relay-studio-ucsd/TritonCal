@@ -629,6 +629,12 @@
   "podcastFullscreenFeatureHint": {
     "message": "Panatilihin sa puwesto ang mga pindutan at subtitle. Magagamit pa rin ang Space at mga arrow key pagkaklik sa video o CC."
   },
+  "podcastWindowedFeature": {
+    "message": "Mga shortcut sa window"
+  },
+  "podcastWindowedFeatureHint": {
+    "message": "Kahit hindi i-click ang player, pindutin ang Space para mag-play o mag-pause at ← / → para umatras o umabante."
+  },
   "podcastVolumeFeature": {
     "message": "Tandaan ang lakas ng tunog"
   },

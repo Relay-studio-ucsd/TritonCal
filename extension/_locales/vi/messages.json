@@ -629,6 +629,12 @@
   "podcastFullscreenFeatureHint": {
     "message": "Giữ nguyên vị trí nút và phụ đề. Vẫn dùng được phím cách và phím mũi tên sau khi nhấp vào video hoặc CC."
   },
+  "podcastWindowedFeature": {
+    "message": "Phím tắt ở chế độ cửa sổ"
+  },
+  "podcastWindowedFeatureHint": {
+    "message": "Không cần nhấp vào trình phát. Nhấn phím cách để phát hoặc tạm dừng, dùng ← / → để tua lùi hoặc tua tới."
+  },
   "podcastVolumeFeature": {
     "message": "Ghi nhớ âm lượng"
   },

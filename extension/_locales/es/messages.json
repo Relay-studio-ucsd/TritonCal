@@ -629,6 +629,12 @@
   "podcastFullscreenFeatureHint": {
     "message": "Mantiene fijos los botones y subtítulos. Usa la barra espaciadora y las flechas tras hacer clic en el video o en CC."
   },
+  "podcastWindowedFeature": {
+    "message": "Atajos en modo ventana"
+  },
+  "podcastWindowedFeatureHint": {
+    "message": "Sin hacer clic en el reproductor, usa la barra espaciadora para reproducir o pausar y ← / → para retroceder o avanzar."
+  },
   "podcastVolumeFeature": {
     "message": "Recordar volumen"
   },

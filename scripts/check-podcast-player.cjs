@@ -1,4 +1,4 @@
-// 用合成 PlayKit 控件测试浏览器真实全屏、焦点和原生按钮，不加载课程媒体。
+// 用合成 PlayKit 控件测试窗口和全屏快捷键、焦点和原生按钮，不加载课程媒体。
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const { chromium } = require("playwright");
@@ -26,10 +26,11 @@ async function run(browser, origin, locale, colorScheme) {
     const english = locale === "en-US";
     assert.equal(await popup.locator("#podcast-player-label").textContent(), english ? "Button & shortcut fixes" : "按键修复");
     assert.equal(await popup.locator("#podcast-features input").count(), 1);
-    const fullscreen = settings.locator("#podcast-fullscreen"), volume = settings.locator("#podcast-volume");
+    const fullscreen = settings.locator("#podcast-fullscreen"), windowed = settings.locator("#podcast-windowed");
+    const volume = settings.locator("#podcast-volume");
     assert.deepEqual(await settings.locator("#podcast-fixes [data-label]").allTextContents(),
-      english ? ["Fullscreen controls", "Volume memory"] : ["全屏操作", "音量记忆"]);
-    assert.ok(await fullscreen.isChecked() && await volume.isChecked());
+      english ? ["Fullscreen controls", "Windowed shortcuts", "Volume memory"] : ["全屏操作", "非全屏快捷键", "音量记忆"]);
+    assert.ok(await fullscreen.isChecked() && await windowed.isChecked() && await volume.isChecked());
     await popup.screenshot({path:path.join(out,locale + "-popup.png")});
     await settings.locator("#podcast-features").screenshot({path:path.join(out,locale + "-settings.png")});
     await settings.locator("#site-podcast").uncheck();
@@ -59,13 +60,81 @@ async function run(browser, origin, locale, colorScheme) {
     };
     const unmute = () => click(page.getByRole("button", {name:"Unmute"}));
     const hover = async visible => player.evaluate((n,on)=>n.classList.toggle("playkit-hover",on),visible);
-    const start = async route => {
+    const open = async route => {
       await page.goto(origin + route);
       await page.evaluate(() => TritonCalFeatures.ready);
       assert.equal(await marked.count(),0);
+    };
+    const start = async route => {
+      await open(route);
       await click(full);
       assert.equal(await root.evaluate(n=>document.fullscreenElement===n),true);
     };
+    // 检查浏览器默认滚动行为，不用假键盘事件替代真实按键。
+    const handled = async key => {
+      await page.evaluate(() => {
+        window.keyHandled = null;
+        const check = event => {
+          if (!event.isTrusted) return;
+          window.keyHandled = event.defaultPrevented;
+          window.removeEventListener("keydown",check);
+        };
+        window.addEventListener("keydown",check);
+      });
+      await press(key);
+      return page.evaluate(()=>window.keyHandled);
+    };
+    await open("/watch/example");
+    assert.ok(await page.evaluate(()=>document.activeElement===document.body && document.body.scrollHeight>innerHeight));
+    assert.equal(await handled("Space"),true);
+    assert.equal(await isPlaying(),true);
+    await page.keyboard.down("Space"); await page.keyboard.down("Space"); await page.keyboard.up("Space");
+    assert.equal(await isPlaying(),false,"holding Space toggles playback just once");
+    assert.equal(await handled("ArrowRight"),true);
+    assert.equal(await player.getAttribute("data-seconds"),"31");
+    assert.equal(await handled("ArrowLeft"),true);
+    assert.equal(await player.getAttribute("data-seconds"),"30");
+    await waitFrames(page);
+    assert.ok(await page.evaluate(()=>scrollX===0 && scrollY===0 && document.activeElement===document.body));
+    await press("Control+ArrowRight");
+    assert.equal(await player.getAttribute("data-seconds"),"30");
+    const input = page.getByRole("textbox"), slider = page.getByRole("slider");
+    await click(input); await press("Space"); await press("ArrowLeft");
+    assert.equal(await input.inputValue()," ");
+    await input.fill("");
+    await click(slider); assert.equal(await handled("ArrowRight"),false);
+    assert.equal(await player.getAttribute("data-seconds"),"30");
+    await play.focus(); await press("ArrowRight");
+    assert.equal(await player.getAttribute("data-seconds"),"31","no double seek when PlayKit has focus");
+    await click(page.locator(".playkit-overlay-action"));
+    assert.equal(await isPlaying(),true);
+    assert.equal(await handled("Space"),true);
+    assert.equal(await isPlaying(),false);
+    await play.evaluate(node=>node.disabled=true);
+    assert.equal(await handled("ArrowRight"),false);
+    await play.evaluate(node=>node.disabled=false);
+    await root.evaluate(node=>node.hidden=true);
+    assert.equal(await handled("ArrowRight"),false);
+    await root.evaluate(node=>node.hidden=false);
+    assert.equal(await handled("ArrowLeft"),true);
+    assert.equal(await player.getAttribute("data-seconds"),"30");
+    await windowed.uncheck();
+    await quick.uncheck(); await quick.check();
+    assert.equal(await windowed.isChecked(),false);
+    await open("/watch/example");
+    assert.equal(await handled("Space"),false);
+    await page.waitForFunction(()=>scrollY>0);
+    assert.equal(await isPlaying(),false,"windowed switch off restores page scroll");
+    await open("/watch/example");
+    await fullscreen.uncheck(); await windowed.check();
+    assert.equal(await handled("ArrowRight"),true,"works with fullscreen fixes off");
+    await quick.uncheck();
+    assert.equal(await handled("ArrowLeft"),false,"master off");
+    await quick.check();
+    assert.equal(await handled("ArrowLeft"),true);
+    await fullscreen.check();
+    await open("/watch/login"); assert.equal(await handled("Space"),false);
+    await open("/podcast/"); assert.equal(await handled("ArrowRight"),false);
     await start("/watch/example");
     assert.equal(await marked.count(),1);
     assert.equal(await focused(),true);
@@ -104,11 +173,9 @@ async function run(browser, origin, locale, colorScheme) {
     assert.equal(await focused(),false);
     await cc.focus(); await press("Space"); await waitFrames(page);
     assert.equal(await cue.isVisible(),false,"keyboard activation of CC stays native");
-    const input = page.getByRole("textbox");
     await click(input); await press("Space"); await press("ArrowRight");
     assert.equal(await input.inputValue()," ");
     assert.equal(await player.getAttribute("data-seconds"),"30");
-    const slider = page.getByRole("slider");
     await click(slider); assert.ok(await slider.evaluate(n=>document.activeElement===n));
     // 在页面内通过模拟存储广播开关变化，避免切换浏览器标签导致自动退出全屏。
     const key = "tritoncal:feature:podcastPlayer";
@@ -125,6 +192,9 @@ async function run(browser, origin, locale, colorScheme) {
     await click(full);
     assert.equal(await marked.count(),0);
     assert.equal(await page.evaluate(()=>!!document.fullscreenElement),false);
+    await click(page.locator(".playkit-overlay-action"));
+    assert.equal(await handled("ArrowRight"),true,"windowed shortcuts resume on fullscreen exit");
+    assert.equal(await player.getAttribute("data-seconds"),"31");
     await quick.uncheck(); assert.equal(await pref.isChecked(),false);
     await start("/watch/example");
     assert.equal(await marked.count(),0);
@@ -179,6 +249,6 @@ async function run(browser, origin, locale, colorScheme) {
     const origin="http://127.0.0.1:"+server.address().port;
     await run(browser,origin,"en-US","dark");
     await run(browser,origin,"zh-CN","light");
-    console.log("Podcast controls passed in both languages: fullscreen, captions, focus, volume memory, exclusions and nested switches.");
+    console.log("Podcast controls passed in English and Chinese: windowed shortcuts, fullscreen, captions, focus, volume memory, exclusions and nested switches.");
   } finally { await browser.close(); server.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1});

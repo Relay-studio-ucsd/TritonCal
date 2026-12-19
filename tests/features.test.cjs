@@ -81,7 +81,27 @@ test('Podcast controls default on, sync independently and restore the default on
   assert.equal(reopened.podcastPlayer(), true);
 });
 
-test('Podcast master retains both suboptions and respects an existing opt-out', async () => {
+test('Podcast windowed shortcuts default on and persist independently across views and master toggles', async () => {
+  const chrome = chromeFor(), a = create(chrome), b = create(chrome);
+  const master = 'tritoncal:feature:podcastPlayer', windowed = 'tritoncal:feature:podcastWindowed';
+  await Promise.all([a.ready,b.ready]);
+  assert.equal(a.podcastWindowed(), true);
+  assert.deepEqual(await chrome.storage.local.get(), {});
+  await chrome.storage.local.set({ [windowed]:false });
+  assert.equal(a.podcastWindowed(), false);
+  assert.equal(b.podcastWindowed(), false);
+  assert.equal(a.podcastFullscreen(), true);
+  assert.equal(a.podcastVolume(), true);
+  await chrome.storage.local.set({ [master]:false });
+  await chrome.storage.local.set({ [master]:true });
+  const reopened = create(chrome);
+  await reopened.ready;
+  assert.equal(reopened.podcastWindowed(), false);
+  await chrome.storage.local.set({ [windowed]:undefined });
+  assert.equal(reopened.podcastWindowed(), true);
+});
+
+test('Podcast master retains suboptions and respects an existing opt-out', async () => {
   const chrome = chromeFor();
   const master = 'tritoncal:feature:podcastPlayer';
   const fullscreen = 'tritoncal:feature:podcastFullscreen', volume = 'tritoncal:feature:podcastVolume';
@@ -90,10 +110,12 @@ test('Podcast master retains both suboptions and respects an existing opt-out', 
   await features.ready;
   const active = () => [features.podcastFullscreen(), features.podcastVolume()];
   assert.deepEqual(active(), [false, false]);
+  assert.equal(features.podcastWindowed(), false);
   await chrome.storage.local.set({ [master]: true });
   assert.deepEqual(active(), [true, true]);
   await chrome.storage.local.set({ [fullscreen]: false });
   assert.deepEqual(active(), [false, true]);
+  assert.equal(features.podcastWindowed(), true);
   await chrome.storage.local.set({ [master]: false });
   await chrome.storage.local.set({ [fullscreen]: true, [volume]: false });
   assert.deepEqual(active(), [false, false]);
