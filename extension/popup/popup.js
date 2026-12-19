@@ -8,7 +8,9 @@
   document.head.append(themeStyle);
   const features = globalThis.TritonCalFeatures;
   const tssFeatures = document.querySelector("#tss-features");
+  const podcastFeatures = document.querySelector("#podcast-features");
   features.bindSwitches(tssFeatures);
+  features.bindSwitches(podcastFeatures, "podcast");
   const optionsButton = document.querySelector("#open-options");
   let tabId = null;
   let site = null;
@@ -70,6 +72,7 @@
     checkPage.disabled = checkingPage;
     document.querySelector("#page-controls").hidden = !site || excluded || siteState === "excluded";
     tssFeatures.hidden = !tssEligible || siteState === "excluded";
+    podcastFeatures.hidden = site !== "podcast" || excluded || siteState === "excluded";
     document.querySelector("#page-appearance-label").textContent = t("pageAppearanceToggle");
     document.querySelector("#page-appearance-toggle").checked = sites.enabled(site);
     document.querySelector("#settings-title").textContent = t("settingsTitle");

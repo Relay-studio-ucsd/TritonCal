@@ -19,7 +19,7 @@ The extension runs automatically on the exact HTTPS hosts in these eight appeara
 | PrairieLearn | `us.prairielearn.com` |
 | UCSD HDH | `hdh-web.ucsd.edu`, `hdhughousing.ucsd.edu`, `pavo.ucsd.edu` |
 
-Only the top-level TSS page observes timetable responses and hosts the timetable controller. The other seven groups run appearance code only. Appearance code also runs in matching child frames and related `about:blank` frames whose parent matches a supported host. There is no arbitrary host or subdomain wildcard. Origins outside this exact registry, including other authentication providers and embedded tools, are not matched. You sign in yourself; the extension does not read login forms, passwords, cookies or browsing history.
+Only the top-level TSS page observes timetable responses and hosts the timetable controller. UCSD Podcasts also offers fullscreen playback controls on top-level watch pages. The other six groups run appearance code only. Appearance code also runs in matching child frames and related `about:blank` frames whose parent matches a supported host. There is no arbitrary host or subdomain wildcard. Origins outside this exact registry, including other authentication providers and embedded tools, are not matched. You sign in yourself; the extension does not read login forms, passwords, cookies or browsing history.
 
 ## What information it processes
 
@@ -45,6 +45,8 @@ Site theming changes a theme marker on the document root and applies bundled CSS
 
 When opened, the popup uses the current tab's URL locally to identify its supported origin and authentication-route policy, and displays only its hostname. It asks the top-frame extension scripts for the extension's own appearance state only; it does not ask for timetable readiness or open/export a timetable. These status replies contain no page content, course data or form values. Checking again repeats only these local status messages; it does not reload the website or request schedule data. The tab URL and status replies are not saved or transmitted to a server.
 
+On UCSD Podcasts, **Enhanced fullscreen controls** keeps buttons and captions in place and restores keyboard focus after pointer clicks on the picture or playback controls. The player handles the keyboard shortcuts. TritonCal does not log clicks or keystrokes, read media or captions, or save playback history. This feature defaults on. Its only stored value is the local switch `tritoncal:feature:podcastPlayer`, independent of appearance settings.
+
 The TSS popup and Settings offer two independent switches, **Enhanced privacy** and **Student ID copy**. Both start on. The extension saves only their on/off preferences in `chrome.storage.local` under `tritoncal:feature:hideAddress` and `tritoncal:feature:copyStudentId`. Turning off **Enhanced privacy** restores both the original photo and the address row.
 
 The default-on schedule-export feature adds an Export button to the right side of the TSS Upcoming Classes header. It locates the header by its title element ID and layout classes and watches for replacement elements. This placement does not read card text or form values. The popup and Settings → Website settings → TSS share the independent local boolean `tritoncal:feature:scheduleExport`. Disabling it removes the entry and closes an open timetable dialog; passive in-memory schedule observation and appearance preferences are unchanged. The button opens Timetable preview & export, an extension-owned inset Neumorphism editor. Its picture defaults to TritonLink Classic; UI styling does not change the website.
@@ -58,13 +60,13 @@ When you click export, the browser downloads a file locally. PNG and SVG contain
 ## Browser permissions
 
 - Site match `https://tss.ucsd.edu/*` lets TritonCal display and export the timetable, arrange dashboard cards, show selected cards in the top bar, blur the profile photo and add address and ID controls on Student Overview. Only local appearance styles also apply to matching child frames.
-- Site matches `https://canvas.ucsd.edu/*` and `https://podcast.ucsd.edu/*`: local appearance only, including matching child frames; no page-content capture or processing.
+- Site matches `https://canvas.ucsd.edu/*` and `https://podcast.ucsd.edu/*`: local appearance including matching child frames. Top-level Podcast watch pages also support fullscreen layout and focus adjustments.
 - Site matches `https://a5.ucsd.edu/*` and `https://tssproxy.ucsd.edu/*`: local SSO appearance only, including CSS styling of authentication forms; no credential/form-value reads or authentication actions.
 - Site match `https://api-ce13a1a7.duosecurity.com/*`: loading-shell and observed security-key-view colours on this exact UCSD Duo tenant, under the SSO switch. Its separate stylesheet targets the document canvas, observed prompt/card containers, semantic text/illustration colours, observed primary/link/copy controls and checkbox appearance, the diagnostic strip and only the wordmark image. It does not style text/password fields or iframe/form containers. No credential, device or verification-value reads, MFA approvals or authentication actions. Other Duo tenants are not matched.
 - Site matches on the five campus hosts listed above: local campus-site appearance only, including matching child frames; no page-content capture or arbitrary subdomain access.
 - Site matches `https://ucsd.aimsparking.com/*` and `https://us.prairielearn.com/*`: local appearance only, including matching child frames; no parking, payment, assessment, answer or other page-content capture. Other AIMS Parking and PrairieLearn hosts are not matched.
 - Site matches `https://hdh-web.ucsd.edu/*`, `https://hdhughousing.ucsd.edu/*` and `https://pavo.ucsd.edu/*`: local HDH appearance only, including matching child frames; no housing, application, contract, room, address or account-content capture. Other HDH hosts are not matched.
-- `storage`: saves only language, global and per-site theme preferences, TSS feature switches, header card selections and per-site appearance preferences, so the popup, Settings page, site pages and timetable share those choices.
+- `storage`: saves only language, global and per-site theme preferences, TSS and Podcast feature switches, header card selections and per-site appearance preferences, so the popup, Settings page, site pages and timetable share those choices.
 - `activeTab`: identifies the current supported origin when the extension icon is clicked and queries its top-frame appearance state.
 
 ## Limited use

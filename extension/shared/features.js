@@ -1,6 +1,6 @@
 (() => {
   if (globalThis.TritonCalFeatures) return;
-  const controls = {
+  const tssControls = {
     scheduleExport: ["schedule-export", "scheduleExportFeature"],
     smartLayout: ["smart-layout", "smartLayoutFeature"],
     // 头像和地址共用原有开关，保留已保存的 hideAddress 偏好。
@@ -8,10 +8,14 @@
     copyStudentId: ["copy-student-id", "copyStudentIdFeature"],
     headerCards: ["header-cards", "headerCardsFeature"]
   };
+  const controls = {
+    tss: tssControls,
+    podcast: { podcastPlayer: ["podcast-player", "podcastPlayerFeature"] }
+  };
   // 总开关和每张卡片单独存储，关闭总开关时保留用户的卡片选择。
   const cardIds = Object.freeze(["02", "00", "01", "03", "12", "05", "08"]);
   const cardKey = code => `headerCard:${code}`;
-  const defaults = { scheduleExport:true, smartLayout:true, hideAddress:true, copyStudentId:true, headerCards:false };
+  const defaults = { scheduleExport:true, smartLayout:true, hideAddress:true, copyStudentId:true, headerCards:false, podcastPlayer:true };
   for (const code of cardIds) defaults[cardKey(code)] = code === "02" || code === "00";
   const ids = Object.keys(defaults);
   const choices = { ...defaults };
@@ -53,6 +57,7 @@
   function profilePrivacy() { return choices.hideAddress; }
   function copyStudentId() { return choices.copyStudentId; }
   function headerCards() { return choices.headerCards; }
+  function podcastPlayer() { return choices.podcastPlayer; }
   function inHeader(code) { return choices[cardKey(code)] === true; }
   function setInHeader(code, value) {
     if (cardIds.includes(code)) return set(cardKey(code), value);
@@ -60,11 +65,10 @@
   function onChange(listener) { listeners.add(listener); return () => listeners.delete(listener); }
 
   // 弹窗和设置页共用开关绑定，只有详细设置显示说明。内容脚本不调用此函数。
-  function bindSwitches(container) {
+  function bindSwitches(container, site = "tss") {
     const i18n = globalThis.TritonCalI18n;
-    const template = container.querySelector("template");
-    for (const id of Object.keys(controls)) {
-      const [name, key] = controls[id];
+    const template = document.getElementById("feature-switch-template");
+    for (const [id, [name, key]] of Object.entries(controls[site])) {
       const row = template.content.firstElementChild.cloneNode(true);
       const input = row.querySelector("input");
       const label = row.querySelector("[data-label]");
@@ -90,5 +94,5 @@
     }
   }
   globalThis.TritonCalFeatures = { ready, scheduleExport, setScheduleExport, smartLayout, setSmartLayout, profilePrivacy, copyStudentId,
-    headerCards, cardIds, inHeader, setInHeader, onChange, bindSwitches };
+    headerCards, podcastPlayer, cardIds, inHeader, setInHeader, onChange, bindSwitches };
 })();

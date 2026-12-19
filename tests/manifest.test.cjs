@@ -26,7 +26,7 @@ test("permissions stay minimal and site matches use only the eight explicitly su
 });
 
 test("only site theming runs in matching child frames; capture and timetable remain top-frame only", () => {
-  const entries = manifest.content_scripts.filter(script => script.css);
+  const entries = manifest.content_scripts.filter(script => script.js.includes("shared/site-theme.js"));
   assert.equal(entries.length, 9, "eight groups use nine entries because Duo has its own loading-shell stylesheet");
   for (const [id, matches] of Object.entries(siteMatches)) {
     const group = entries.filter(script => script.css.some(file => file.startsWith(`sites/${id}/`)));
@@ -42,10 +42,22 @@ test("only site theming runs in matching child frames; capture and timetable rem
   }
   const duo = entries.find(entry => entry.matches.includes("https://api-ce13a1a7.duosecurity.com/*"));
   assert.deepEqual(duo.css, ["sites/sso/duo-theme.css"], "the tenant does not receive the UCSD login-form stylesheet");
-  for (const script of manifest.content_scripts.filter(script => !script.css)) {
+  for (const script of manifest.content_scripts.filter(script => !entries.includes(script))) {
     assert.notEqual(script.all_frames, true);
     assert.notEqual(script.match_about_blank, true);
   }
+});
+
+test("Podcast controls run only on top-level watch pages in the isolated world", () => {
+  const players = manifest.content_scripts.filter(entry => entry.js.includes("sites/podcast/player.js"));
+  assert.equal(players.length, 1);
+  const [entry] = players;
+  assert.deepEqual(entry.matches, siteMatches.podcast);
+  assert.deepEqual(entry.include_globs, ["https://podcast.ucsd.edu/watch*"]);
+  assert.deepEqual(entry.css, ["sites/podcast/player.css"]);
+  assert.deepEqual(entry.js, ["shared/theme.js", "shared/site-preferences.js", "shared/features.js", "sites/podcast/player.js"]);
+  assert.notEqual(entry.world, "MAIN");
+  assert.notEqual(entry.all_frames, true);
 });
 
 test("TSS appearance starts after passive capture but before timetable modules", () => {

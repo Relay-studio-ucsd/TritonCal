@@ -74,6 +74,13 @@
       "run_at": "document_start"
     },
     {
+      "matches": ["https://podcast.ucsd.edu/*"],
+      "include_globs": ["https://podcast.ucsd.edu/watch*"],
+      "css": ["sites/podcast/player.css"],
+      "js": ["shared/theme.js", "shared/site-preferences.js", "shared/features.js", "sites/podcast/player.js"],
+      "run_at": "document_idle"
+    },
+    {
       "matches": ["https://a5.ucsd.edu/*", "https://tssproxy.ucsd.edu/*"],
       "css": ["sites/sso/site-theme.css"],
       "js": ["shared/theme.js", "shared/site-preferences.js", "shared/site-theme.js"],

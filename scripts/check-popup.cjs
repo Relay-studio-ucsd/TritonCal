@@ -53,6 +53,7 @@ async function runCase(browser, origin, locale, item) {
     await page.waitForFunction(() => document.documentElement.dataset.popupReady === "true");
     await waitState(page, item.appearance);
     assert.equal(await page.locator("#tss-features").isVisible(), Boolean(item.feature));
+    assert.equal(await page.locator("#podcast-player").isVisible(), item.host === "podcast.ucsd.edu" && item.appearance !== "excluded");
     const t = (key, ...values) => getMessage(catalogFor(locale), key, values);
     if (item.feature) {
       assert.equal(await page.getByRole("switch", { name:t("headerCardsFeature"), exact:true }).isChecked(),

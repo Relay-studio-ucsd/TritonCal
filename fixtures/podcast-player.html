@@ -1,0 +1,58 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Synthetic lecture player</title>
+<style>
+  body { margin:0 }
+  .kaltura-player-container { position:relative; width:640px; height:400px; color:white; background:#162330 }
+  .playkit-player { position:relative; height:100%; overflow:hidden; }
+  .playkit-overlay-action { position:absolute; inset:0; }
+  .playkit-bottom-bar { position:absolute; bottom:0; left:0; right:0; height:64px; opacity:0; padding:0; }
+  .playkit-hover .playkit-bottom-bar { padding:0 8px 8px; opacity:1; }
+  .playkit-seek-bar { height:20px; background:#435b74; }
+  .actions { display:flex; gap:8px; padding:4px 16px; }
+  button { height:36px; }
+  .playkit-cue-bottom { position:absolute; bottom:99px; left:30%; right:30%; text-align:center; background:black; pointer-events:none; transform:translateY(50px); }
+  .playkit-hover .playkit-cue-bottom { transform:none; }
+  .playkit-side-panel { position:absolute; top:100%; height:288px; width:100%; }
+  .transcript { position:absolute; top:16px; right:16px; height:70px; overflow:auto; }
+  .transcript div { height:240px; }
+</style>
+</head><body>
+<div id="kaltura_player"><div class="kaltura-player-container">
+  <div class="playkit-player playkit-hover">
+    <div class="playkit-overlay-action"></div>
+    <div class="playkit-cue-bottom">Example caption</div>
+    <div class="playkit-side-panel"></div>
+    <div class="transcript"><input aria-label="Search transcript"><div>Transcript</div></div>
+    <div class="playkit-bottom-bar">
+      <div class="playkit-seek-bar" role="slider" tabindex="0"></div>
+      <div class="actions">
+        <div class="playkit-control-play-pause"><button>Play</button></div>
+        <div class="playkit-control-rewind"><button>Back</button></div>
+        <div class="playkit-control-forward"><button><i>Forward</i></button></div>
+        <div class="playkit-control-closed-captions"><button>CC</button></div>
+        <div class="playkit-control-settings"><button>Settings</button></div>
+        <div class="playkit-control-fullscreen"><button>Fullscreen</button></div>
+      </div>
+    </div>
+  </div>
+</div></div>
+<script>
+  const shell = document.querySelector(".kaltura-player-container");
+  const player = shell.querySelector(".playkit-player");
+  const caption = player.querySelector(".playkit-cue-bottom");
+  const control = name => shell.querySelector(".playkit-control-" + name + " button");
+  control("fullscreen").onclick = () => document.fullscreenElement ? document.exitFullscreen() : shell.requestFullscreen();
+  control("closed-captions").onclick = () => { caption.hidden = !caption.hidden; };
+  control("play-pause").onclick = () => player.classList.toggle("playing");
+  player.querySelector(".playkit-overlay-action").onclick = () => player.classList.toggle("playing");
+  player.dataset.seconds = "30";
+  const seek = diff => { player.dataset.seconds = Number(player.dataset.seconds) + diff; };
+  control("rewind").onclick = () => seek(-10);
+  control("forward").onclick = () => seek(10);
+  shell.onkeydown = e => {
+    if (e.target.tagName !== "BUTTON") return;
+    if (e.key === "ArrowRight") seek(1);
+    if (e.key === "ArrowLeft") seek(-1);
+  };
+</script>
+</body></html>

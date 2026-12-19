@@ -65,6 +65,22 @@ test('photo and address privacy and student ID switches load, change and reset i
   assert.equal(features.scheduleExport(), true);
 });
 
+test('Podcast controls default on, sync independently and restore the default on reset', async () => {
+  const chrome = chromeFor(), a = create(chrome), b = create(chrome);
+  const key = 'tritoncal:feature:podcastPlayer';
+  await Promise.all([a.ready, b.ready]);
+  assert.equal(a.podcastPlayer(), true);
+  await chrome.storage.local.set({ [key]:false });
+  assert.equal(a.podcastPlayer(), false);
+  assert.equal(b.podcastPlayer(), false);
+  assert.equal(a.smartLayout(), true);
+  const reopened = create(chrome);
+  await reopened.ready;
+  assert.equal(reopened.podcastPlayer(), false);
+  await chrome.storage.local.set({ [key]:undefined });
+  assert.equal(reopened.podcastPlayer(), true);
+});
+
 test('header cards default off and remember independent selections across views', async () => {
   const chrome = chromeFor(), a = create(chrome), b = create(chrome);
   await Promise.all([a.ready, b.ready]);

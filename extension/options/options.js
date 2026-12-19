@@ -83,6 +83,12 @@
     else { smoothNavigation = true; location.hash = event.target.value; }
   });
   enhanceSiteRows();
+  const podcastFeatures = document.createElement("div");
+  podcastFeatures.id = "podcast-features";
+  podcastFeatures.className = "settings-card";
+  podcastFeatures.innerHTML = '<div class="section-heading"><h3 id="podcast-features-title"></h3></div>';
+  features.bindSwitches(podcastFeatures, "podcast");
+  document.querySelector("#panel-podcast").append(podcastFeatures);
   for (const link of document.querySelectorAll(".nav-link")) link.addEventListener("click", event => {
     if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     if (link.hash === location.hash) { event.preventDefault(); focusHashSection(true); }
@@ -169,7 +175,7 @@
       document.getElementById("header-card-" + code).previousElementSibling.textContent = t("headerCard" + code);
     }
     for (const [id, key] of [
-      ["features-title", "featureSettings"], ["features-legend", "featureSettings"],
+      ["features-title", "featureSettings"], ["features-legend", "featureSettings"], ["podcast-features-title", "featureSettings"],
       ["settings-label", "settingsTitle"], ["options-title", "settingsTitle"], ["options-intro", "settingsIntro"], ["global-title", "globalSettings"], ["other-title", "otherWebsites"], ["nav-global-heading", "globalSettings"], ["nav-global", "settingsGeneral"],
       ["nav-about", "settingsAbout"], ["site-section-title", "siteSettings"], ["site-theme-legend", "siteSettings"],
       ["appearance-legend", "globalSettings"], ["language-label", "interfaceLanguage"], ["language-hint", "settingsLanguageHint"],

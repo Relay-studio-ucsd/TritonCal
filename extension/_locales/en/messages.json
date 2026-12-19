@@ -595,6 +595,8 @@
   "copyStudentIdFeatureHint": { "message": "Add a copy button beside your student ID and let you select the number manually." },
   "studentIdCopied": { "message": "Copied" },
   "studentIdCopyFailed": { "message": "Copy failed" },
+  "podcastPlayerFeature": { "message": "Enhanced fullscreen controls" },
+  "podcastPlayerFeatureHint": { "message": "Keep buttons and captions in place. Use Space to play or pause and the arrow keys to seek after clicking the video or CC." },
   "headerCardsFeature": { "message": "Header cards" },
   "headerCardsFeatureHint": { "message": "Move selected Student Overview cards to the top bar. Click a card name to open it." },
   "headerCardSelection": { "message": "Cards to move when enabled" },

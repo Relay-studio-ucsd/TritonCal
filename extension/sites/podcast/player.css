@@ -1,0 +1,17 @@
+/* 只限制全屏播放器外壳的滚动，保留字幕稿、设置等面板内部的滚动。 */
+#kaltura_player .kaltura-player-container:fullscreen[data-tritoncal-player] .playkit-player {
+  overflow: clip !important;
+}
+
+/* 控制栏淡出时保持命中区域不动，小尺寸沿用 PlayKit 的紧凑内边距。 */
+#kaltura_player .kaltura-player-container:fullscreen[data-tritoncal-player] .playkit-bottom-bar {
+  padding: 0 8px 8px !important;
+}
+#kaltura_player .kaltura-player-container:fullscreen[data-tritoncal-player] .playkit-size-ty .playkit-bottom-bar {
+  padding: 4px 16px !important;
+}
+
+/* 透明进度条仍可命中，禁止底部字幕在隐藏控件时下移到进度条上。 */
+#kaltura_player .kaltura-player-container:fullscreen[data-tritoncal-player] .playkit-cue-bottom {
+  transform: none !important;
+}

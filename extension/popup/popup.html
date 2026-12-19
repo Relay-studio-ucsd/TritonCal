@@ -38,7 +38,7 @@
     #page-controls { margin-top: 14px; border-top: 1px solid var(--tc-divider); padding-top: 12px; }
     .feature-toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
     .feature-toggle input { width: 18px; height: 18px; accent-color: var(--tc-accent); }
-    #tss-features .feature-toggle { margin-top: 8px; }
+    #page-controls div .feature-toggle { margin-top: 8px; }
     .page-card:has(#tss-features:not([hidden])) .page-heading { display: flex; align-items: baseline; gap: 10px; }
     .page-card:has(#tss-features:not([hidden])) #page-controls { margin-top: 10px; padding-top: 8px; }
     .popup-shell:has(#tss-features:not([hidden])) .settings-overview { margin: 8px 0 2px; }
@@ -63,9 +63,9 @@
       <button id="check-page" class="retry" type="button" hidden></button>
       <div id="page-controls" hidden>
         <label class="feature-toggle"><span id="page-appearance-label"></span><input id="page-appearance-toggle" type="checkbox" role="switch" class="tc-switch" checked></label>
-        <div id="tss-features" hidden>
-          <template><label class="feature-toggle"><span data-label></span><input type="checkbox" role="switch" class="tc-switch"></label></template>
-        </div>
+        <template id="feature-switch-template"><label class="feature-toggle"><span data-label></span><input type="checkbox" role="switch" class="tc-switch"></label></template>
+        <div id="tss-features" hidden></div>
+        <div id="podcast-features" hidden></div>
       </div>
     </section>
 
